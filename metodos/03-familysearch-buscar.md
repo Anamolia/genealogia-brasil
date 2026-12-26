@@ -1,0 +1,54 @@
+# FamilySearch: buscar
+
+Conta gratuita. É a maior coleção aberta de registros do Brasil.
+
+## Antes: os termos do site
+Lido em 26/12/2026 ([termos](https://www.familysearch.org/en/legal/terms), versão de 01/09/2023):
+- uso pessoal e não comercial;
+- sem autorização por escrito, não se pode usar programa para baixar em lote, raspar ou colher conteúdo;
+- não republicar conteúdo do site em outro lugar sem permissão;
+- eles não falam de assistente de IA.
+
+O [robots.txt](https://www.familysearch.org/robots.txt) pede que robôs não abram páginas de registro nem fichas de pessoa.
+
+Por isso o kit tem dois modos (veja `/comecar`). Nos dois: uma página por vez, sem baixar em massa, parar em qualquer aviso, não contornar bloqueio nem código. O risco é da conta de quem usa.
+
+## As quatro buscas
+
+| Busca | Para quê | Endereço |
+|---|---|---|
+| Registros | O índice, por nome | `familysearch.org/pt/search/record/results?q.givenName=NOME&q.surname=SOBRENOME&q.anyPlace=LUGAR` |
+| Texto completo | Acha padrinho, testemunha e quem o índice esqueceu | `familysearch.org/pt/search/full-text` |
+| Imagens | Folhear o livro pelo lugar e pela data | `familysearch.org/pt/records/images/` |
+| Árvore | Ver se alguém já fez a pessoa | `familysearch.org/pt/search/tree/results` |
+
+Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
+
+## O que mais rende
+- **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
+- **Nome exato no mais raro**, nunca no sobrenome comum.
+- **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
+- **Texto completo:** uma frase entre aspas e **uma** palavra com `+`. Com três obrigatórias quase sempre dá erro.
+- **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.
+- **Mulher como titular não veio?** Inverta: o marido como titular, ela como cônjuge.
+- **Avós no nascimento civil** ficam como "outra pessoa citada". Busque no filme do cartório só pelo primeiro nome do avô, com "exato".
+- **Partículas contam:** com "dos" e sem "dos" dão listas diferentes.
+- **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
+
+## Não se engane
+- Espere a página carregar: 6 a 10 segundos no registro, até 30 no texto completo. Ler cedo dá zero falso.
+- "Faça sua busca novamente" é erro do site. Repita uma vez e anote como não pesquisado.
+- As palavras com `+` podem ser de pessoas diferentes da mesma folha.
+- O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
+- Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
+
+## Folhear um livro
+1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
+2. Calcule a posição pela data e pule direto.
+3. Leia a margem: ela traz os nomes.
+4. O assento começa ou acaba no corte da página? Abra a imagem vizinha.
+
+## Porta fechada
+Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
+
+O índice aberto da mesma página pode ser usado, marcado como "só índice".

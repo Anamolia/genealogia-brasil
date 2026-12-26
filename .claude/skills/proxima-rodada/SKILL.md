@@ -1,0 +1,23 @@
+---
+name: proxima-rodada
+description: Olha tudo o que já foi feito e diz o que vale fazer agora, o que a pessoa precisa abrir ou pedir, e o que esfriou. Use em "e agora?", "o que falta?", "continua", "onde paramos".
+argument-hint: "[ramo, ou vazio para a árvore toda]"
+---
+
+# Próxima rodada
+
+Escopo: $ARGUMENTS
+
+1. Leia `DOSSIE.md`, as propostas, `CONFERIDOS.md`, `PENDENTE-DE-OK.md`, `LANCAMENTOS.md` e `FONTES-NOVAS.md` em `minha-familia/`.
+2. Ache o **passo fraco com mais gente pendurada**. Um passo provável entre a avó e o bisavô vale mais que um trisavô novo.
+3. Reabra os descartados: algum dado novo muda a conta?
+4. Releia os papéis antigos com os nomes novos na mão.
+5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo.
+
+Responda em uma tela:
+
+- **Eu faço agora**: até três, em ordem, com o motivo. Comece pela primeira se a pessoa disse "continua".
+- **Você abre**: códigos, imagens em centro FamilySearch, com endereço e o que procurar.
+- **Você pergunta**: duas ou três perguntas para um parente.
+- **Você pede**: certidão ou processo, com livro e folha, e quanto custa se souber.
+- **Espera o seu sim**: quantos itens em `PENDENTE-DE-OK.md`.
