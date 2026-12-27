@@ -77,6 +77,7 @@ Todos em PDF, sem cadastro, na página de [bases de dados](https://www.ba.gov.br
 | Fonte | O que tem | Situação |
 |---|---|---|
 | [Digitarq](https://digitarq.arquivos.pt), Torre do Tombo | Registo Geral de Mercês, Habilitações do Santo Ofício (completas e incompletas), óbitos de Lisboa, livros de entrada do Hospital de São José | pesquisado. A busca não respeita aspas |
+| [tombo.pt](https://tombo.pt), que leva ao [Digitarq](https://digitarq.arquivos.pt) e aos arquivos de cada distrito | Livros de igreja das freguesias de Portugal, com imagem aberta e sem login | pesquisado por [imptrck](https://github.com/imptrck) em uma freguesia de Aveiro, em 27/12/2026. No Porto e em Lisboa, só vimos que abre |
 | [Projeto Resgate](https://resgate.bn.gov.br), Arquivo Histórico Ultramarino | Papéis da Bahia: Avulsos, e Castro e Almeida | catálogos pesquisados; documentos a abrir, pede verificação |
 | [Arquivos dos Açores](https://arquivos.azores.gov.pt) | Igreja e passaportes | pesquisado em parte |
 | [Cultura Açores, fontes](http://www.culturacores.azores.gov.pt/ig/Fontes.aspx) | Passaportes da Horta, 1836 a 1850 | a abrir |
@@ -224,3 +225,4 @@ Fonte de estado que já tem guia vai para o guia. O resto entra aqui, uma linha 
 
 | Fonte | O que tem, lugar e anos | Situação e dia | Quem mandou |
 |---|---|---|---|
+| [Cartório de Água Branca, Alagoas](https://www.familysearch.org/pt/search/catalog/koha:450387), no FamilySearch | Nascimentos 1889 a 1920, casamentos 1889 a 1921, óbitos 1889 a 1924. Imagem e texto completo abrem de casa, com cadastro grátis. A cidade também se chamava Mata Pequena ou Matinha de Água Branca | pesquisado em 27/12/2026. A busca comum de registros deu zero no filme 4090455, até para "Maria". Usar a de texto completo, presa ao grupo 4090455. A leitura automática erra muito | imptrck |
