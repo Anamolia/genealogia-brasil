@@ -88,6 +88,16 @@ Todos em PDF, sem cadastro, na página de [bases de dados](https://www.ba.gov.br
 | [Arquivos dos Açores](https://arquivos.azores.gov.pt) | Igreja e passaportes | pesquisado em parte. Em 27/12/2026 o site barrou a nossa conexão, também no navegador comum |
 | [Cultura Açores, fontes](http://www.culturacores.azores.gov.pt/ig/Fontes.aspx) | Passaportes da Horta, 1836 a 1850, e livros de igreja | a abrir. Barrou a nossa conexão em 27/12/2026 |
 
+## Espanha
+
+Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-por-onde-começar).
+
+| Fonte | O que tem | Situação |
+|---|---|---|
+| [Arquivo Geral Militar de Guadalajara](https://patrimoniocultural.defensa.gob.es) | Listas em PDF de quem foi chamado para o exército, uma por província. A de Lugo vai de 1853 a 1941. Procure o sobrenome com Ctrl+F, anote a caixa e o ano do *reemplazo* (a chamada, perto dos 20 anos) e peça a cópia. Ela traz pais, aldeia e profissão | pesquisado por [rafaelrogel](https://github.com/rafaelrogel) em 12/2026, [PR 30](https://github.com/jotage0410/genealogia-brasil/pull/30), na lista de Lugo. O site não abriu para nós em 27/12/2026 |
+| [PARES](https://pares.cultura.gob.es), arquivos do governo | *Catastro de Ensenada* (1752 a 1762) e processos da *Real Chancillería de Valladolid*. No Catastro, busque pelo lugar: ali ficam as *Respuestas Generales*, uma por povoado, que nem sempre citam os moradores | pesquisado por [rafaelrogel](https://github.com/rafaelrogel) em 12/2026, [PR 30](https://github.com/jotage0410/genealogia-brasil/pull/30) |
+| *Boletín Oficial de la Provincia* (BOP) | Diário oficial de cada província: chamada para o exército, lista de quem não se apresentou (*prófugos*), heranças. Quem já estava no Brasil pode aparecer ali. Procure "BOP" e o nome da província | pesquisado por [rafaelrogel](https://github.com/rafaelrogel) em 12/2026, [PR 30](https://github.com/jotage0410/genealogia-brasil/pull/30), no de Lugo, 1915 e 1921 |
+
 ## Livros
 
 | Livro | Para que serve | Situação |
