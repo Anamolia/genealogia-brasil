@@ -142,13 +142,14 @@ O que cada campo quer dizer:
 - `titulo`: vem antes do nome, como "Padre" ou "Capitão".
 - `id`: o código da pessoa no FamilySearch, se houver. Vira um link na ficha.
 - `lugar` e `docs`: usam o `slug` do lugar e do documento. Slug é um apelido curto, sem espaço e sem acento.
-- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `citado em 1900`, `1901, morreu bebê`.
+- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
 - `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `vivo`, `anos`, `nivel`, `nota` e `filhos`. Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`.
 - `pares`: outras pessoas com quem o antepassado teve filhos. Campos: `nome`, `sexo`, `anos`, `nivel`, `por_que`, `contra`, `falta` e `historia`.
 - `irmaos_e_filhos`: outros parentes que só aparecem na ficha. Campos: `nome`, `relacao` e `nota`.
 - `alerta`: um recado curto que aparece no alto da ficha.
+- `mesmo_que`: número da posição canônica quando a mesma pessoa aparece em dois ramos (implexo, como casamento entre primos). A ascendência fica na posição canônica, sem precisar duplicar os pais nem as gerações acima, e cada posição mantém a prova do seu próprio `passo`.
 - `descartados`: quem já foi procurado e não era da família. Evita refazer a mesma busca.
 
 ### documentos.json
@@ -259,7 +260,11 @@ Opcional. Sem ele, valem os padrões.
 
 ## Tamanho do arquivo
 
-As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa encolhe as fotos com o `sips`, que já vem no macOS. Em outros sistemas ele avisa e deixa as fotos como estão. Nesse caso, encolha as fotos antes.
+As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa tenta encolher as fotos usando o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nenhum deles estiver disponível, ele avisa e deixa as fotos no tamanho original. Nesse caso, encolha as fotos antes.
+
+## Impressão e PDF
+
+A página traz folhas de estilo de impressão (`@media print`) e botões "Imprimir" na ficha da pessoa, no documento aberto e nas abas Histórias, Dúvidas e Resumo. Para gerar um caderno em PDF para a família, abra o que deseja imprimir e use o imprimir do navegador escolhendo "Salvar como PDF".
 
 ## Testes
 
