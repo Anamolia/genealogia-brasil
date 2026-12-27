@@ -33,7 +33,8 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Itália | [Antenati](https://antenati.cultura.gov.it), registro civil por província |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia |
-| Alemanha, Japão, Líbano, Síria, Ucrânia | falta escrever. Contribua |
+| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. O resto do país falta escrever |
+| Japão, Líbano, Síria, Ucrânia | falta escrever. Contribua |
 
 ### Portugal: chegar na foto do livro da igreja
 Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySearch só mostra o índice.
@@ -103,6 +104,19 @@ Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu e
 *Engana* o sobrenome. Lá a pessoa usa dois, o do pai e o da mãe, e no Brasil um deles costuma sumir. Procure pelos dois.
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://github.com/jotage0410/genealogia-brasil/issues/19). Em 27/12/2026 ele achou, para uma vila de Cádiz, o arquivo da diocese, o contato do registro civil e a lista do arquivo municipal. Nós conferimos o preço da certidão e a coleção de Cádiz. Ainda não sabemos quanto demora a resposta.
+
+### Alemanha: Renânia do Norte-Vestfália
+Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
+
+1. Abra a [lista dos livros com foto](https://www.archive.nrw.de/landesarchiv-nrw/geschichte-erfahren/familienforschung/familienforschung-digital) e procure o distrito com Ctrl+F. Na parte de Westfalen-Lippe, **H** é casamento e **S** é óbito. Há óbitos de 1874 a 1938 e casamentos até 1899.
+2. Procure o mesmo código na [lista dos índices](https://www.archive.nrw.de/landesarchiv-nrw/geschichte-erfahren/familienforschung/familienforschung-digital/indexdaten-zu-den). A letra só aparece na primeira? O livro tem foto, mas não tem busca por nome. Abra o catálogo pelo código e procure o cartório (*Standesamt*), o tipo de livro e o ano.
+3. No óbito com índice, veja o campo **Rolle**. *Verstorbene Person* é quem morreu. *Anzeigende Person* é quem declarou.
+
+Exemplo inventado: Rita Curió procura o casamento dos avós, de 1890, no distrito de Lüdinghausen. Na série [P 9/9](https://www.archive.nrw.de/archivsuche?link=FINDBUCH-Fb_0D49B657-0EFA-4E78-974C-34661E8F6CD7), a lista de fotos tem H e S, e a de índices só tem S. O nome dá zero, mas vale folhear o livro de casamentos.
+
+*Engana* quando a série tem falha: confira se o livro do seu cartório e do seu ano está lá.
+
+Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 40](https://github.com/jotage0410/genealogia-brasil/pull/40). Em 27/12/2026 ele viu essa diferença nas duas listas, e nós conferimos. Grátis e sem cadastro.
 
 ### Polônia: do índice ao livro
 
