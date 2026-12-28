@@ -67,6 +67,9 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
 
 ## Deu zero? Ainda não acabou
+
+**A página terminou de carregar?** A busca de texto completo mostra (0) enquanto ainda procura, às vezes por mais de 20 segundos. Barras cinzas no lugar da lista querem dizer "espere". O zero de verdade traz uma frase dizendo que não há resultados, na língua da página ("No Results Found", em inglês). Visto em 28/12/2026. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 85](https://github.com/jotage0410/genealogia-brasil/pull/85).
+
 O zero pode ser da busca, e não do livro. Quando você tem motivo para achar que a pessoa está naquele livro, faça nesta ordem:
 
 1. **Acerte o ano.** Depende de onde você está buscando:
