@@ -65,6 +65,8 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
 - A coleção "Brasil, Registros de Cemitérios" pode trazer a mesma pessoa duas vezes, com cidades de estados diferentes. Vimos isso em dois casos, em dezembro de 2026. Não use o lugar dela sem conferir no óbito.
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
+- **Curinga com "exato" no campo vizinho pode dar zero.** Num teste, `Bent*` com `Jatobá` exato deu zero, e `Bento` com `Jatobá`, os dois exatos, trouxe dezesseis. Em outro teste, curinga e "exato" juntos funcionaram. O zero vem sem aviso: antes de acreditar, tire o "exato" ou o curinga e refaça.
+- **A busca exige sobrenome.** Só com primeiro nome, mesmo com lugar exato e janela de dez anos, ela responde "Inclua o sobrenome para evitar esta mensagem" e não devolve nada. O mesmo no texto completo. Quando você tem o primeiro nome e a cidade, mas o sobrenome pode sair de dez jeitos no índice, faça uma busca para cada grafia, ou filtre lugar e ano com um sobrenome comum e leia a lista inteira procurando o primeiro nome.
 
 ## A busca não acha: folheie pela transcrição
 
@@ -110,6 +112,24 @@ Antes de aceitar um zero, veja quanto do livro está no índice:
 **O que voltou no teste, em 27/12/2026:** num livro de casamentos de Viçosa, em Alagoas (filme 005536559), só 4 de 10 casais lidos no papel vieram na busca. No texto completo, nenhum dos 2 testados.
 
 **Quando engana:** a grafia pode ser outra no índice, então a conta pode ser um pouco melhor do que parece. E vale só para aquele livro: o vizinho pode estar bem indexado. Dica de [Slayther13](https://github.com/Slayther13), no [PR 50](https://github.com/jotage0410/genealogia-brasil/pull/50).
+
+### A imagem para num ano, o índice vai muito além
+Para uma cidade, "o que o FamilySearch tem" são **duas coisas**, e elas não cobrem os mesmos anos:
+
+- **As imagens** dos livros, que você acha em Imagens ou no Catálogo. Elas param num ano.
+- **O índice** estadual, como "Brasil, São Paulo, Registro Civil, 1925-2023". Ele costuma ir **décadas além** das imagens.
+
+Isso tem duas consequências. Dá para achar o registro no índice e **não ter imagem nenhuma** para conferir. E dá para concluir errado que "a cidade acaba em tal ano" olhando só as imagens.
+
+1. Antes de dizer "não tem", olhe as duas: busca de **Imagens** pelo lugar **e** busca de **Registros** com filtro de lugar e ano.
+2. Achou no índice e não tem imagem? O achado fica em **só índice**, nunca em provado.
+3. **Teste o zero com um sobrenome comum** na mesma cidade e no mesmo período. "Silva" dá centenas e o seu nome dá zero? A cobertura existe, e o problema é o nome. "Silva" também dá zero? Aí é falta de cobertura.
+
+**Exemplo inventado:** numa cidade do interior paulista, as imagens de óbito vão até 1975 e as de casamento até 1942. Mesmo assim, uma busca por óbitos daquela cidade em 1989 devolve centenas de resultados indexados, de livros que não estão disponíveis em imagem.
+
+**O que voltou no teste, em 28/12/2026:** numa cidade onde as imagens de óbito param em julho de 1975, uma busca por óbitos de 1978 a 1992 com um sobrenome comum devolveu 253.
+
+**Quando engana:** o índice é leitura de máquina e erra muito em data e grafia. Ele serve para achar, não para provar. E a conta vale para aquela cidade: a vizinha pode estar coberta de outro jeito. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
 
 ### O livro que a busca nunca leu
 Há livro aberto, com foto, que não tem transcrição. A busca de texto completo não passa por ele e não avisa. O zero dela não vale para esse livro.
