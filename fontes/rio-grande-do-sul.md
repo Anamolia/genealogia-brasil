@@ -10,6 +10,8 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Arquivo Histórico do Rio Grande do Sul (AHRS)](https://cultura.rs.gov.br/arquivo-historico-do-rs) | Registros de imigração (alemã, italiana, polonesa e outras), livros de entrada de colonos, sesmarias, terras públicas, códices militares e documentos da Revolução Farroupilha | Grátis para consultar inventários e orientações de pesquisa. Parte dos catálogos de imigração foi publicada e indexada; pedidos seguem pela página do arquivo | endereço abriu em 27/12/2026; falta busca de controle |
 | [Acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Cerca de 630 mil fichas de pedido de carteira de trabalho no RS (1933 a 1968), com pais, data e lugar de nascimento, estado civil, filhos, profissão, firma e foto | Parte (1933 a 1944, cerca de 46 mil fichas) está em banco de dados no Núcleo de Documentação Histórica da UFPel (Pelotas). Confirme se há atendimento à distância na página de contato | endereço abriu em 27/12/2026; não testado com pedido |
 | FamilySearch, Igreja Católica (1738 a 1952), Registro Civil (1810 a 2022) e Registros Diversos do RS (1748 a 1998) | Batismos, casamentos e óbitos católicos, livros civis (incluindo cópias de cartórios no APERS), escrituras e registros de escravizados | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). O RS tem cobertura forte tanto no civil quanto no paroquial; para colônias alemãs, procure também livros de igrejas evangélicas/luteranas no Catálogo | exige login no navegador; não testado aqui |
+| [Relação de colonos chegados e destinos](https://www.familysearch.org/search/film/008162683?cat=1148359), códice C234 do AHRS, no FamilySearch | Colonos chegados a Porto Alegre de 1857 a 1863: navio, dia, chefe da família, nacionalidade, religião, profissão, número de pessoas por sexo e idade, destino e quem trouxe | Conta grátis. [Passo a passo, com o índice por sobrenome](#colonos-chegados-a-porto-alegre-de-1857-a-1863) | lido em 28/12/2026: parte do índice e quatro páginas do livro |
+| [Lista de colonos de São Leopoldo, 1848](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Cada casa, por picada e lote: nome, idade, profissão, religião e país de todas as pessoas | Conta grátis. [Passo a passo](#colonos-de-são-leopoldo-em-1848-casa-por-casa) | lido em 28/12/2026: cerca de 25 imagens |
 | [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
@@ -24,6 +26,31 @@ A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-a
 Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com Simão Jatobá como testamenteiro. Os dois se conheciam; o parentesco, só o processo diz.
 
 *Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
+
+### Colonos chegados a Porto Alegre de 1857 a 1863
+O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome, mas a busca por nome do FamilySearch pode não mostrar: é preciso folhear.
+
+1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) com a conta aberta. São 3.181 imagens; este livro é o item 3.
+2. Fique nas miniaturas. A primeira imagem do filme tem cadeado, e abrir por ela dá "Image Restricted".
+3. O índice vai da imagem 236 à 337. Ache o sobrenome e anote a página.
+4. Some 339 à página para saber a imagem. Mais adiante no livro a conta muda: na página 137 já é 340. Confira o número no alto da folha.
+5. Leia a linha até o fim: destino e observações ficam à direita.
+
+Exemplo inventado: o índice diz "Jatobá, Bento, 9". A página 9 está na imagem 348.
+
+*Engana* de dois jeitos. Nas páginas lidas de 1857, a família aparece só com o nome do chefe e o número de pessoas; nas de 1859, cada pessoa tem nome e idade. E os nomes estão aportuguesados: teste as variações.
+
+### Colonos de São Leopoldo em 1848, casa por casa
+Mostra a família inteira muito antes do registro civil, com quem veio da Europa e quem nasceu no Brasil.
+
+1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) pelas miniaturas. O livro começa na imagem 129, com o ano no título.
+2. O nome da picada fica no alto de cada página. Padre Eterno está na imagem 165, Dois Irmãos vai da 204 à 223 e Picada Feliz da 229 à 232.
+3. Leia a casa toda: "M" é a mulher e "f" é filho ou filha. A primeira coluna traz o lote.
+4. Compare as idades com os batismos e casamentos da igreja.
+
+Exemplo inventado: lote 90, "Bento Jatobá, 30, lavrador, católico, Prússia; Rosa, M, 28; Ana, f, 2, Brasil".
+
+*Engana:* a mulher aparece sem sobrenome, e dois casais no mesmo lote podem não ser parentes. Não vi índice por nome neste livro.
 
 ## Presencial
 
