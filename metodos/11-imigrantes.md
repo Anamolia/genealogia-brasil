@@ -39,6 +39,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
+| França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
@@ -168,6 +169,22 @@ Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
+
+### França: registro civil da Córsega
+Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
+
+1. Descubra a **comuna**. Procure em casamento, óbito e naturalização, também dos irmãos: um deles pode ter casado em outro lugar, com o nome da vila escrito.
+2. Abra os [Archives de Corse](https://archives.isula.corsica/) e clique em **Etat civil**.
+3. Escolha a comuna na lista. A tela traz os livros dela, com os anos.
+4. Comece pela **table décennale**, o índice de dez em dez anos. Depois vá ao **registre des actes** do ano, com nascimentos (*naissances*), casamentos (*mariages*) e óbitos (*décès*).
+5. O livro abre pelo ícone da coluna **Voir le document**, em outra janela. Nada aconteceu? O navegador bloqueou: permita as janelas desse site e clique de novo. Para ir direto a uma página, escreva o número na caixa à esquerda e aperte Enter.
+6. O texto pode estar em **italiano**, mesmo com a ilha já francesa. Procure *nascita*, *matrimonio* e *morte* na margem, ao lado do nome.
+
+Exemplo inventado: o óbito de Bento Curió diz "natural da França, 80 anos" em 1920. O casamento do irmão dá a comuna. Procure Bento na *table décennale* que cobre 1840 e abra o livro do ano que ela indicar.
+
+*Engana* tomar "França" mais sobrenome italiano por prova: isso é só pista, até um registro dizer a comuna. Os anos mudam de uma comuna para outra.
+
+Em 28/12/2026 a lista de uma comuna abriu sem cadastro e trouxe 15 livros, de 1800 a 1902. Um livro de 1820 a 1839 abriu com 210 imagens, em italiano nas páginas que lemos, e nele achamos um nascimento e um casamento. O casamento trazia os pais dos noivos. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 76](https://github.com/jotage0410/genealogia-brasil/pull/76).
 
 ### Alemanha: Renânia do Norte-Vestfália
 Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
