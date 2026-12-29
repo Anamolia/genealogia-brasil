@@ -54,7 +54,8 @@ class PdfTexto(unittest.TestCase):
                 ]
             )
         self.assertEqual(
-            chamado[0][0][:7], ["pdftotext", "-enc", "UTF-8", "-f", "10", "-l", "20"]
+            chamado[0][0][:7],
+            ["pdftotext", "-enc", "UTF-8", "-f", "10", "-l", "20"],
         )
         self.assertEqual(chamado[0][1], 30)
 
@@ -94,7 +95,9 @@ class PdfTexto(unittest.TestCase):
             mock.patch.object(
                 pdf_texto.shutil,
                 "which",
-                side_effect=lambda x: "/usr/bin/swift" if x == "swift" else None,
+                side_effect=lambda x: (
+                    "/usr/bin/swift" if x == "swift" else None
+                ),
             ),
             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
             contextlib.redirect_stdout(io.StringIO()),
@@ -129,13 +132,23 @@ class PdfTexto(unittest.TestCase):
             mock.patch.object(
                 pdf_texto.shutil,
                 "which",
-                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+                side_effect=lambda x: (
+                    "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None
+                ),
             ),
             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
             contextlib.redirect_stdout(io.StringIO()),
         ):
             pdf_texto.main(
-                [str(self.pdf), str(self.saida), "--ocr", "--de", "3", "--ate", "8"]
+                [
+                    str(self.pdf),
+                    str(self.saida),
+                    "--ocr",
+                    "--de",
+                    "3",
+                    "--ate",
+                    "8",
+                ]
             )
         self.assertEqual(chamado[0][0], "ocrmypdf")
         self.assertIn("--pages", chamado[0])
@@ -143,7 +156,9 @@ class PdfTexto(unittest.TestCase):
 
     def test_recusa_intervalo_invalido(self):
         with self.assertRaises(SystemExit):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--de", "10", "--ate", "5"])
+            pdf_texto.main(
+                [str(self.pdf), str(self.saida), "--de", "10", "--ate", "5"]
+            )
         with self.assertRaises(SystemExit):
             pdf_texto.main([str(self.pdf), str(self.saida), "--de", "0"])
 
@@ -169,7 +184,9 @@ class PdfTexto(unittest.TestCase):
             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--de", "9", "--ate", "10"])
+            pdf_texto.main(
+                [str(self.pdf), str(self.saida), "--de", "9", "--ate", "10"]
+            )
 
         conteudo = self.saida.read_text("utf-8")
         self.assertIn("=== p9\n", conteudo)
@@ -182,12 +199,18 @@ class PdfTexto(unittest.TestCase):
         import buscar_texto
 
         chamado = []
-        self.pdf.write_bytes(b"%PDF-1.4\n1 0 obj << /Type /Pages /Count 15 >> endobj\n")
+        self.pdf.write_bytes(
+            b"%PDF-1.4\n1 0 obj << /Type /Pages /Count 15 >> endobj\n"
+        )
 
         def fake_rodar(cmd, timeout=None):
             chamado.append(cmd)
             self.saida.write_text(
-                "[OCR skipped on page(s) 1-9]\fpagina dez Bento Jatobá\fpagina onze Rita Curió\f[OCR skipped on page(s) 12-15]",
+                (
+                    "[OCR skipped on page(s) 1-9]\fpagina dez "
+                    "Bento Jatobá\fpagina onze Rita Curió\f[OCR "
+                    "skipped on page(s) 12-15]"
+                ),
                 "utf-8",
             )
 
@@ -196,12 +219,16 @@ class PdfTexto(unittest.TestCase):
             mock.patch.object(
                 pdf_texto.shutil,
                 "which",
-                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+                side_effect=lambda x: (
+                    "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None
+                ),
             ),
             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--de", "10"])
+            pdf_texto.main(
+                [str(self.pdf), str(self.saida), "--ocr", "--de", "10"]
+            )
         self.assertIn("--pages", chamado[0])
         self.assertIn("10-15", chamado[0])
         conteudo = self.saida.read_text("utf-8")
@@ -217,7 +244,8 @@ class PdfTexto(unittest.TestCase):
 
         def fake_rodar(cmd, timeout=None):
             self.saida.write_text(
-                "pagina um\fpagina dois\f[OCR skipped on page(s) 3-10]", "utf-8"
+                "pagina um\fpagina dois\f[OCR skipped on page(s) 3-10]",
+                "utf-8",
             )
 
         with (
@@ -225,15 +253,21 @@ class PdfTexto(unittest.TestCase):
             mock.patch.object(
                 pdf_texto.shutil,
                 "which",
-                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+                side_effect=lambda x: (
+                    "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None
+                ),
             ),
             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--ate", "2"])
+            pdf_texto.main(
+                [str(self.pdf), str(self.saida), "--ocr", "--ate", "2"]
+            )
         conteudo = self.saida.read_text("utf-8")
         self.assertNotIn("OCR skipped", conteudo)
-        self.assertEqual(sorted(dict(buscar_texto.paginas(conteudo)).keys()), [1, 2])
+        self.assertEqual(
+            sorted(dict(buscar_texto.paginas(conteudo)).keys()), [1, 2]
+        )
 
 
 if __name__ == "__main__":

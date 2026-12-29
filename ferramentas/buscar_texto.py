@@ -25,9 +25,12 @@ from grafias import expressao
 
 def limpar(texto):
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
-    # letras separadas por um espaço só; dois espaços continuam separando palavras
+    # letras separadas por um espaço só; dois espaços continuam separando
+    # palavras
     texto = re.sub(
-        r"(?<!\w)(?:\w ){3,}\w(?!\w)", lambda m: m.group().replace(" ", ""), texto
+        r"(?<!\w)(?:\w ){3,}\w(?!\w)",
+        lambda m: m.group().replace(" ", ""),
+        texto,
     )
     if not texto.isascii():
         texto = "".join(
@@ -47,7 +50,10 @@ def paginas(texto):
 
 
 def limpar_regex(padrao):
-    """Remove acentos e deixa minúscula preservando escapes como \\s, \\d e \\w."""
+    (
+        """Remove acentos e deixa minúscula preservando escapes como \\s,"""
+        """ \\d e \\w."""
+    )
     saida, i = [], 0
     while i < len(padrao):
         if padrao[i] == "\\" and i + 1 < len(padrao):
@@ -68,12 +74,15 @@ def procurar(texto, padroes, antes=80, depois=130):
 
 def _procurar_paginas(partes, padroes, antes=80, depois=130):
     achados = {termo: [] for termo in padroes}
-    for numero, corpo in partes:
-        corpo = limpar(corpo)
+    for numero, texto in partes:
+        corpo = limpar(texto)
         for termo, padrao in padroes.items():
             for m in padrao.finditer(corpo):
                 achados[termo].append(
-                    (numero, corpo[max(0, m.start() - antes) : m.end() + depois])
+                    (
+                        numero,
+                        corpo[max(0, m.start() - antes) : m.end() + depois],
+                    )
                 )
     return achados
 
@@ -85,13 +94,21 @@ def main():
     )
     ap.add_argument("--lista", help="arquivo com um nome por linha")
     ap.add_argument(
-        "--grafias", action="store_true", help="aceita as grafias antigas de cada nome"
+        "--grafias",
+        action="store_true",
+        help="aceita as grafias antigas de cada nome",
     )
     ap.add_argument(
-        "--regex", action="append", default=[], help="expressão regular, sem acento"
+        "--regex",
+        action="append",
+        default=[],
+        help="expressão regular, sem acento",
     )
     ap.add_argument(
-        "--max", type=int, default=8, help="trechos por nome e arquivo (padrão: 8)"
+        "--max",
+        type=int,
+        default=8,
+        help="trechos por nome e arquivo (padrão: 8)",
     )
     args = ap.parse_args()
 
@@ -108,17 +125,21 @@ def main():
         arquivos = [a for a in arquivos if a != args.lista]
         with Path(args.lista).open(encoding="utf-8") as lista_nomes:
             nomes.extend(
-                x.strip() for x in lista_nomes if x.strip() and not x.startswith("#")
+                x.strip()
+                for x in lista_nomes
+                if x.strip() and not x.startswith("#")
             )
     if not arquivos or not (nomes or args.regex):
         ap.error(
-            "diga ao menos um arquivo de texto (.txt, .md, .tsv ou .csv) e um nome"
+            "diga ao menos um arquivo de texto (.txt, .md, .tsv ou "
+            ".csv) e um nome"
         )
 
     padroes = {}
     for nome in nomes:
         palavras = [
-            expressao(p) if args.grafias else re.escape(limpar(p)) for p in nome.split()
+            expressao(p) if args.grafias else re.escape(limpar(p))
+            for p in nome.split()
         ]
         padroes[nome] = re.compile(
             r"(?<!\w)" + r"\s+(?:d[aeo]s?\s+)?".join(palavras) + r"(?!\w)"
@@ -133,7 +154,8 @@ def main():
         print(f"\n=== {arquivo}: {len(partes)} páginas, {letras} letras")
         if letras < 50 * len(partes):
             print(
-                "  AVISO: quase sem texto. É foto? Rode pdf_texto.py com --ocr. Zero aqui não diz nada."
+                "  AVISO: quase sem texto. É foto? Rode pdf_texto."
+                "py com --ocr. Zero aqui não diz nada."
             )
         for termo, lista in _procurar_paginas(partes, padroes).items():
             print(f"  {termo}: {len(lista)}")
