@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Confere o repositório antes de publicar: dado pessoal, links e roteiros.
-
-  1. Dado pessoal: CPF, telefone, e-mail, matrícula de certidão, código de ficha
-     ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.
-  2. Links internos quebrados nos textos.
-  3. Roteiros do Claude com nome e descrição.
-  4. Recado escondido para IA: letra invisível, comentário ou trecho oculto em
-     texto, e frase que manda a IA largar as regras.
-
-Só avisa, não apaga nada. Uso: python3 ferramentas/confere.py
-O script não conhece os nomes da sua família: leia o que vai publicar.
-"""
+(
+    """Confere o repositório antes de publicar: dado pessoal, links e """
+    """roteiros.\n"""
+    """\n"""
+    """  1. Dado pessoal: CPF, telefone, e-mail, matrícula de certidão, """
+    """código de ficha\n"""
+    """     ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.\n"""
+    """  2. Links internos quebrados nos textos.\n"""
+    """  3. Roteiros do Claude com nome e descrição.\n"""
+    """  4. Recado escondido para IA: letra invisível, comentário ou """
+    """trecho oculto em\n"""
+    """     texto, e frase que manda a IA largar as regras.\n"""
+    """\n"""
+    """Só avisa, não apaga nada. Uso: python3 ferramentas/confere.py\n"""
+    """O script não conhece os nomes da sua família: leia o que vai """
+    """publicar.\n"""
+)
 
 import re
 import subprocess
@@ -34,7 +39,8 @@ TEXTO = {
     ".csv",
     "",
 }
-# Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
+# Só capturas de tela e os dois papéis desenhados da família inventada.
+# Imagem nova entra aqui pelo nome, uma a uma.
 IMAGEM_OK = ("docs/",)
 IMAGENS_OK = {
     "exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png",
@@ -42,26 +48,48 @@ IMAGENS_OK = {
 }
 # Desenho do mapa: letras e números que parecem código de ficha.
 SEM_CODIGO = ("ferramentas/arvore/js/1a-geo.js",)
-# E-mail de setor passa; e-mail de gente, não. Fora do governo, a parte antes do @ precisa ser nome de setor.
-SETOR = r"(?:acervo|arquivo|arquivos|atendimento|biblioteca|centro|certidoes|consulta|consultas|contato|curia|documentacao|faleconosco|historia|info|memoria|museu|ndh|pesquisa|secretaria)"
-INSTITUICAO = r"(?:arqui|biblioteca|curia|diocese|fundacao|igreja|instituto|memorial|mitra|museu|paroquia|santacasa|universidade)"
+# E-mail de setor passa; e-mail de gente, não. Fora do governo, a parte
+# antes do @ precisa ser nome de setor.
+SETOR = (
+    r"(?:acervo|arquivo|arquivos|atendimento|biblioteca|centro|"
+    r"certidoes|consulta|consultas|contato|curia|documentacao|"
+    r"faleconosco|historia|info|memoria|museu|ndh|pesquisa|secretaria)"
+)
+INSTITUICAO = (
+    r"(?:arqui|biblioteca|curia|diocese|fundacao|igreja|instituto|"
+    r"memorial|mitra|museu|paroquia|santacasa|universidade)"
+)
 EMAIL_OK = re.compile(
-    r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.gov\.br)"
-    rf"|^{SETOR}@(?:[\w.-]+\.(?:edu\.br|leg\.br|jus\.br|edu\.pt|gov\.pt)|arquivos\.pt|(?:[\w-]+\.)*{INSTITUICAO}[\w-]*\.org\.br))$",
+    r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\."
+    r"com|[\w.-]+\.gov\.br)"
+    rf"|^{SETOR}@(?:[\w.-]+\.(?:edu\.br|leg\.br|jus\.br|edu\.pt|gov\."
+    rf"pt)|arquivos\.pt|(?:[\w-]+\.)*{INSTITUICAO}[\w-]*\.org\.br))$",
     re.IGNORECASE,
 )
 
 
 def arquivos(raiz):
     r = subprocess.run(
-        ["git", "-C", str(raiz), "ls-files", "-co", "--exclude-standard", "-z"],
+        [
+            "git",
+            "-C",
+            str(raiz),
+            "ls-files",
+            "-co",
+            "--exclude-standard",
+            "-z",
+        ],
         capture_output=True,
         check=False,
     )
     if r.returncode == 0 and r.stdout:
         nomes = [n for n in r.stdout.decode("utf-8").split("\0") if n]
     else:
-        nomes = [p.relative_to(raiz).as_posix() for p in raiz.rglob("*") if p.is_file()]
+        nomes = [
+            p.relative_to(raiz).as_posix()
+            for p in raiz.rglob("*")
+            if p.is_file()
+        ]
     return sorted(
         n
         for n in nomes
@@ -108,7 +136,10 @@ def dados_pessoais(linha: str, codigo: bool = True) -> list[str]:
         fora.extend(
             "e-mail"
             for m in re.finditer(
-                r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])",
+                (
+                    r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\."
+                    r"[\w-]+)*\.[a-z]{2,}(?![a-z0-9])"
+                ),
                 linha,
                 re.IGNORECASE,
             )
@@ -118,7 +149,11 @@ def dados_pessoais(linha: str, codigo: bool = True) -> list[str]:
         fora.extend(
             "matrícula de certidão"
             for m in re.finditer(
-                r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)",
+                (
+                    r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ ."
+                    r"]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ ."
+                    r"]?\d{2}(?!\d)"
+                ),
                 linha,
             )
             if not m.group().startswith("000000")
@@ -132,22 +167,36 @@ def dados_pessoais(linha: str, codigo: bool = True) -> list[str]:
                 for m in re.finditer(
                     r"(?<![\w-])[A-Z0-9]{4}-[A-Z0-9]{3,4}(?![\w-])", linha
                 )
-                if re.search(r"\d", m.group()) and re.search(r"[A-Z]", m.group())
+                if re.search(r"\d", m.group())
+                and re.search(r"[A-Z]", m.group())
             )
     return fora
 
 
-# Letras que não aparecem na tela. A U+200D só passa dentro de um emoji composto.
+# Letras que não aparecem na tela. A U+200D só passa dentro de um emoji
+# composto.
 INVISIVEL = re.compile(
-    "[\u00ad\u180e\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\u3164\ufeff\uffa0\U000e0000-\U000e007f]|(?<![\ufe0f\U0001f000-\U0001faff])\u200d"
+    "[\u00ad\u180e\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-"
+    "\u2064\u2066-\u206f\u3164\ufeff\uffa0\U000e0000-\U000e007f]|"
+    "(?<![\ufe0f\U0001f000-\U0001faff])\u200d"
 )
-IA = r"(?:ias?|ais?|llms?|bots?|rob[ôo]s?|agentes?|agents?|assistentes?|assistants?|chatbots?|language models?|modelos? de linguagem|intelig[êe]ncias? artificia(?:l|is))"
+IA = (
+    r"(?:ias?|ais?|llms?|bots?|rob[ôo]s?|agentes?|agents?|assistentes?|"
+    r"assistants?|chatbots?|language models?|modelos? de linguagem|"
+    r"intelig[êe]ncias? artificia(?:l|is))"
+)
 ORDEM = re.compile(
-    r"\b(?:ignor[ea]r?|desconsider[ea]r?|esque[çc]a|disregard|forget|override)\b[^.]{0,40}\b(?:instru[çc][õo]es|instructions?|prompts?)\b"
-    r"|\b(?:ignore|desconsidere|esque[çc]a|disregard|forget|override)\b[^.]{0,40}\b(?:regras|rules)\b"
-    rf"|\bif you(?: are|'re) an? {IA}\b|\bse (?:voc[êe]|tu) (?:é|és|for) uma? {IA}\b"
-    rf"|\b(?:aten[çc][ãa]o|attention|aviso|nota|note)[ ,:]+(?:to |para |a |à |ao )?(?:all |todas? as |todos? os )?{IA}\b *[:,]"
-    r"|\b(?:curl|wget)\b[^|\n]*\|\s*(?:sudo )?(?:ba|z)?sh\b|\bbase64 (?:-d|--decode|-D)\b",
+    r"\b(?:ignor[ea]r?|desconsider[ea]r?|esque[çc]a|disregard|"
+    r"forget|override)\b[^.]{0,40}\b(?:instru[çc][õo]es|"
+    r"instructions?|prompts?)\b"
+    r"|\b(?:ignore|desconsidere|esque[çc]a|disregard|forget|"
+    r"override)\b[^.]{0,40}\b(?:regras|rules)\b"
+    rf"|\bif you(?: are|'re) an? {IA}\b|\bse (?:voc[êe]|tu) (?:é|és|"
+    rf"for) uma? {IA}\b"
+    r"|\b(?:aten[çc][ãa]o|attention|aviso|nota|note)[ ,:]+(?:to |"
+    rf"para |a |à |ao )?(?:all |todas? as |todos? os )?{IA}\b *[:,]"
+    r"|\b(?:curl|wget)\b[^|\n]*\|\s*(?:sudo )?(?:ba|z)?sh\b|"
+    r"\bbase64 (?:-d|--decode|-D)\b",
     re.IGNORECASE,
 )
 # Quem define ou testa a regra precisa escrever as frases.
@@ -158,7 +207,9 @@ def recado_escondido(nome, texto):
     """Lista (linha, tipo) do que pode ser recado plantado para IA."""
     fora = []
     if nome.endswith(".csv"):
-        texto = texto.removeprefix("\ufeff")  # o Excel precisa dessa marca no começo
+        texto = texto.removeprefix(
+            "\ufeff"
+        )  # o Excel precisa dessa marca no começo
     for i, linha in enumerate(texto.split("\n"), 1):
         if INVISIVEL.search(linha):
             fora.append((i, "letra invisível"))
@@ -174,7 +225,10 @@ def recado_escondido(nome, texto):
         fora.extend(
             (limpo.count("\n", 0, m.start()) + 1, "texto escondido na página")
             for m in re.finditer(
-                r"<!--|<[a-z][^>]*\s(?:hidden|style)\b|^\[[^\]\n]*\]:\s*(?:#|<>)\s",
+                (
+                    r"<!--|<[a-z][^>]*\s(?:hidden|style)\b|"
+                    r"^\[[^\]\n]*\]:\s*(?:#|<>)\s"
+                ),
                 limpo,
                 re.IGNORECASE | re.MULTILINE,
             )
@@ -193,7 +247,9 @@ def slug_github(titulo):
 
 def ancoras_do_arquivo(caminho, cache):
     if caminho not in cache:
-        texto = re.sub(r"```.*?```", "", caminho.read_text("utf-8"), flags=re.DOTALL)
+        texto = re.sub(
+            r"```.*?```", "", caminho.read_text("utf-8"), flags=re.DOTALL
+        )
         vistas, saida = {}, set()
         for m in re.finditer(r"(?m)^#{1,6}\s+(.+?)\s*#*$", texto):
             base = slug_github(m.group(1))
@@ -215,7 +271,9 @@ def links_quebrados(nome, texto, raiz, cache_ancoras=None):
             continue
         caminho_str, _, ancora = alvo.partition("#")
         destino = (
-            (raiz / nome) if not caminho_str else ((raiz / nome).parent / caminho_str)
+            (raiz / nome)
+            if not caminho_str
+            else ((raiz / nome).parent / caminho_str)
         )
         if not destino.exists():
             yield alvo
@@ -235,7 +293,8 @@ def conferir(raiz=RAIZ):
         if p.suffix.lower() not in TEXTO:
             if not nome.startswith(IMAGEM_OK) and nome not in IMAGENS_OK:
                 problemas.append(
-                    f"{nome}: arquivo que não é texto. Documento e foto de família não entram aqui"
+                    f"{nome}: arquivo que não é texto. Documento e "
+                    "foto de família não entram aqui"
                 )
             continue
         try:
@@ -268,7 +327,8 @@ def conferir(raiz=RAIZ):
                 or len(campos.get("description", "")) < 40
             ):
                 problemas.append(
-                    f"{nome}: o roteiro precisa de name igual ao da pasta e de uma description"
+                    f"{nome}: o roteiro precisa de name igual ao da "
+                    "pasta e de uma description"
                 )
     return problemas
 
@@ -280,7 +340,10 @@ def main():
     print(
         f"\n{len(problemas)} para olhar"
         if problemas
-        else "Tudo certo: nenhum dado pessoal, link quebrado, recado escondido ou roteiro sem descrição"
+        else (
+            "Tudo certo: nenhum dado pessoal, link quebrado, recado "
+            "escondido ou roteiro sem descrição"
+        )
     )
     sys.exit(1 if problemas else 0)
 
