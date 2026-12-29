@@ -18,8 +18,10 @@ import unicodedata
 
 # (pedaço, trocas). Vale a primeira linha que casar, então o mais longo vem antes.
 TROCAS = [
-    (r"aes$|ais$", ["aes", "ais"]),
+    (r"aens$|aes$|ais$", ["aes", "ais", "aens"]),
+    (r"oens$|oes$|oez$", ["oes", "oens", "oez"]),
     (r"ao$|am$", ["ao", "am", "an"]),
+    (r"(?:mp|m|n)(?=[çc]a[om]$)", ["n", "mp", "m", "nn"]),
     (r"es$|ez$", ["es", "ez", "is"]),
     (r"ph|ff|f", ["f", "ph", "ff"]),
     (r"th|tt|ct|t", ["t", "th", "tt", "ct"]),
@@ -78,7 +80,7 @@ def pedacos(nome):
 
 def peso(pedaco):
     """Quanto menor, mais comum é a troca: som de s, i e y, finais em es e ais."""
-    if pedaco in ("s", "ss", "z", "c", "es", "ez", "aes", "ais", "i", "y", "ph", "th"):
+    if pedaco in ("s", "ss", "z", "c", "es", "ez", "aes", "ais", "aens", "oes", "oens", "i", "y", "ph", "th"):
         return 0
     return 2 if pedaco in ("e", "o", "u") else 1
 
