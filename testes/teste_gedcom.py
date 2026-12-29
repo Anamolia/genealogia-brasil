@@ -90,7 +90,8 @@ GED_EXEMPLO = """0 HEAD
 
 
 class Gedcom(unittest.TestCase):
-    def setUp(self):
+    # O Python 3.9 ainda não tem typing.override.
+    def setUp(self):  # ty: ignore[missing-override-decorator]
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.pasta = Path(self.tmp.name)
@@ -121,8 +122,14 @@ class Gedcom(unittest.TestCase):
 
     def test_homonimos_na_protecao_de_notas(self):
         pessoas = {
-            "1": {"nome": "Rita Curió", "outros_nomes": ["Rita Ipê Jatobá", "Clara Bem-te-vi"]},
-            "2": {"nome": "Rita Curió da Mata", "outros_nomes": ["Rita Ipê", "Rita Curió"]},
+            "1": {
+                "nome": "Rita Curió",
+                "outros_nomes": ["Rita Ipê Jatobá", "Clara Bem-te-vi"],
+            },
+            "2": {
+                "nome": "Rita Curió da Mata",
+                "outros_nomes": ["Rita Ipê", "Rita Curió"],
+            },
         }
         cita = gedcom._cita_vivo(pessoas, {"1"})
         self.assertFalse(cita("Rita Curió da Mata"))
@@ -134,30 +141,73 @@ class Gedcom(unittest.TestCase):
         self.assertFalse(cita("Rita de outra família"))
 
     def test_parse_datas(self):
-        self.assertEqual(gedcom.parse_data_ged("12 NOV 1899"), (1899, "12/11/1899", "12/11/1899"))
-        self.assertEqual(gedcom.parse_data_ged("ABT 1901"), (1901, None, "por volta de 1901"))
-        self.assertEqual(gedcom.parse_data_ged("BEF 1890"), (1890, None, "antes de 1890"))
-        self.assertEqual(gedcom.parse_data_ged("BET 1880 AND 1885"), (1885, None, "entre 1880 e 1885"))
+        self.assertEqual(
+            gedcom.parse_data_ged("12 NOV 1899"), (1899, "12/11/1899", "12/11/1899")
+        )
+        self.assertEqual(
+            gedcom.parse_data_ged("ABT 1901"), (1901, None, "por volta de 1901")
+        )
+        self.assertEqual(
+            gedcom.parse_data_ged("BEF 1890"), (1890, None, "antes de 1890")
+        )
+        self.assertEqual(
+            gedcom.parse_data_ged("BET 1880 AND 1885"),
+            (1885, None, "entre 1880 e 1885"),
+        )
         self.assertEqual(gedcom.para_data_ged("06/02/1926"), "6 FEB 1926")
-        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de 1901"), "ABT 1901")
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1901, "por volta de 1901"), "ABT 1901"
+        )
         # Não fabrica data exata quando o texto cita outro ano (ex.: batismo no ano seguinte)
-        self.assertEqual(gedcom.para_data_ged(None, 1870, "Nasceu em 1870, batizado em 03/02/1871"), "1870")
-        self.assertEqual(gedcom.para_data_ged(None, 1871, "Batizado em 03/02/1871"), "3 FEB 1871")
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1870, "Nasceu em 1870, batizado em 03/02/1871"),
+            "1870",
+        )
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1871, "Batizado em 03/02/1871"), "3 FEB 1871"
+        )
         # Data estruturada exata não vira aproximada por causa de "depois de" no texto do fato
-        self.assertEqual(gedcom.para_data_ged("12/05/1880", 1880, "Casa com Ana Jatobá depois de enviuvar"), "12 MAY 1880")
-        self.assertEqual(gedcom.para_data_ged(None, 1880, "Casa com Ana Jatobá depois de enviuvar"), "1880")
-        self.assertEqual(gedcom.para_data_ged(None, 1880, "Morreu antes de 12/05/1880"), "BEF 12 MAY 1880")
-        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"), "ABT MAY 1901")
-        self.assertEqual(gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"), "BEF 12 MAR 1850")
+        self.assertEqual(
+            gedcom.para_data_ged(
+                "12/05/1880", 1880, "Casa com Ana Jatobá depois de enviuvar"
+            ),
+            "12 MAY 1880",
+        )
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1880, "Casa com Ana Jatobá depois de enviuvar"),
+            "1880",
+        )
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1880, "Morreu antes de 12/05/1880"),
+            "BEF 12 MAY 1880",
+        )
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"),
+            "ABT MAY 1901",
+        )
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"),
+            "BEF 12 MAR 1850",
+        )
         self.assertEqual(gedcom.para_data_ged(None, 1850, "c. 1850"), "ABT 1850")
-        self.assertEqual(gedcom._anos_para_ged("nascido em 12/03/1850"), ("12 MAR 1850", "", False))
-        self.assertEqual(gedcom._anos_para_ged("1850\u20131910"), ("1850", "1910", False))
+        self.assertEqual(
+            gedcom._anos_para_ged("nascido em 12/03/1850"), ("12 MAR 1850", "", False)
+        )
+        self.assertEqual(
+            gedcom._anos_para_ged("1850\u20131910"), ("1850", "1910", False)
+        )
 
     def test_data_por_extenso_nao_perde_dia_nem_mes(self):
-        for texto, espera in [("12 de março de 1890", "12 MAR 1890"), ("1º de Março de 1890", "1 MAR 1890"),
-                              ("março de 1890", "MAR 1890"), ("nasceu em marco de 1890, na Vila do Ipê", "MAR 1890")]:
+        for texto, espera in [
+            ("12 de março de 1890", "12 MAR 1890"),
+            ("1º de Março de 1890", "1 MAR 1890"),
+            ("março de 1890", "MAR 1890"),
+            ("nasceu em marco de 1890, na Vila do Ipê", "MAR 1890"),
+        ]:
             self.assertEqual(gedcom.para_data_ged(None, 1890, texto), espera, texto)
-        self.assertEqual(gedcom.para_data_ged(None, 1890, "citado em março de 1892"), "1890")
+        self.assertEqual(
+            gedcom.para_data_ged(None, 1890, "citado em março de 1892"), "1890"
+        )
         for ged in ("MAR 1890", "ABT MAR 1890", "BEF MAR 1890", "AFT MAR 1890"):
             ano, _, texto = gedcom.parse_data_ged(ged)
             self.assertEqual(gedcom.para_data_ged(None, ano, texto), ged)
@@ -165,7 +215,10 @@ class Gedcom(unittest.TestCase):
     def test_data_por_extenso_no_resumo_do_irmao(self):
         for texto, espera in [
             ("nasceu em março de 1890", ("MAR 1890", "", False)),
-            ("nasceu em 1º de março de 1890, morreu antes de maio de 1950", ("1 MAR 1890", "BEF MAY 1950", False)),
+            (
+                "nasceu em 1º de março de 1890, morreu antes de maio de 1950",
+                ("1 MAR 1890", "BEF MAY 1950", False),
+            ),
             ("morreu em 12 de maio de 1950", ("", "12 MAY 1950", False)),
         ]:
             self.assertEqual(gedcom._anos_para_ged(texto), espera, texto)
@@ -175,7 +228,9 @@ class Gedcom(unittest.TestCase):
         arq.write_text(GED_EXEMPLO, "utf-8")
         csv_out = self.pasta / "nomes.csv"
         arv_out = self.pasta / "arvore"
-        r = gedcom.importar(arq, para_nomes=csv_out, para_arvore=arv_out, raiz_id="@I1@", hoje=HOJE)
+        r = gedcom.importar(
+            arq, para_nomes=csv_out, para_arvore=arv_out, raiz_id="@I1@", hoje=HOJE
+        )
         self.assertEqual(r["vivos"], 1)
         self.assertEqual(r["implexos"], 1)
 
@@ -197,12 +252,22 @@ class Gedcom(unittest.TestCase):
         self.assertIn("Hélio Jequitibá", [x["nome"] for x in por_pos[2]["irmaos"]])
 
         # O lugar do casamento vai junto, para o marido e para a mulher, e a data volta inteira na exportação
-        self.assertIn("Casa com Dalva Ipê em Curitiba, Paraná.", [f["texto"] for f in por_pos[2]["fatos"]])
-        self.assertIn("Casa com Otávio Jequitibá em Curitiba, Paraná.", [f["texto"] for f in por_pos[3]["fatos"]])
+        self.assertIn(
+            "Casa com Dalva Ipê em Curitiba, Paraná.",
+            [f["texto"] for f in por_pos[2]["fatos"]],
+        )
+        self.assertIn(
+            "Casa com Otávio Jequitibá em Curitiba, Paraná.",
+            [f["texto"] for f in por_pos[3]["fatos"]],
+        )
         gedcom.exportar(arv_out, self.pasta / "volta.ged", hoje=HOJE)
-        self.assertIn("1 MARR\n2 DATE 19 MAY 1956", (self.pasta / "volta.ged").read_text("utf-8"))
+        self.assertIn(
+            "1 MARR\n2 DATE 19 MAY 1956", (self.pasta / "volta.ged").read_text("utf-8")
+        )
 
-        docs = json.loads((arv_out / "documentos.json").read_text("utf-8"))["documentos"]
+        docs = json.loads((arv_out / "documentos.json").read_text("utf-8"))[
+            "documentos"
+        ]
         self.assertEqual(len(docs), 1)
         self.assertIn("Casamento de Bento Jatobá", docs[0]["titulo"])
 
@@ -230,15 +295,56 @@ class Gedcom(unittest.TestCase):
     def test_exportar_implexo_sem_duplicar_indi(self):
         dados = self.pasta / "imp"
         dados.mkdir()
-        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-            {"pos": 2, "nome": "Pai Sabiá", "anos": "1900 a 1970", "nivel": "certo"},
-            {"pos": 3, "nome": "Mãe Sabiá", "anos": "1902 a 1980", "nivel": "certo"},
-            {"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "anos": "1870 a 1940", "nivel": "provado"},
-            {"pos": 5, "nome": "Rita Curió", "sexo": "F", "anos": "1874 a 1950", "nivel": "provado"},
-            {"pos": 6, "nome": "Bento Jatobá", "mesmo_que": 4, "nivel": "provavel"},
-            {"pos": 7, "nome": "Ana Imbuia", "sexo": "F", "anos": "1878 a 1960", "nivel": "provado"},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "Pai Sabiá",
+                            "anos": "1900 a 1970",
+                            "nivel": "certo",
+                        },
+                        {
+                            "pos": 3,
+                            "nome": "Mãe Sabiá",
+                            "anos": "1902 a 1980",
+                            "nivel": "certo",
+                        },
+                        {
+                            "pos": 4,
+                            "nome": "Bento Jatobá",
+                            "sexo": "M",
+                            "anos": "1870 a 1940",
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 5,
+                            "nome": "Rita Curió",
+                            "sexo": "F",
+                            "anos": "1874 a 1950",
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 6,
+                            "nome": "Bento Jatobá",
+                            "mesmo_que": 4,
+                            "nivel": "provavel",
+                        },
+                        {
+                            "pos": 7,
+                            "nome": "Ana Imbuia",
+                            "sexo": "F",
+                            "anos": "1878 a 1960",
+                            "nivel": "provado",
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         saida = self.pasta / "imp.ged"
         gedcom.exportar(dados, saida, hoje=HOJE)
         txt = saida.read_text("utf-8")
@@ -257,20 +363,53 @@ class Gedcom(unittest.TestCase):
             ("ABT 1859", "", "cerca de 1859", ("ABT 1859", "")),
             ("ABT 1859", "1921", "cerca de 1859 a 1921", ("ABT 1859", "1921")),
             ("", "BEF 1921", "morreu antes de 1921", ("", "BEF 1921")),
-            ("1859", "BEF 1921", "nasceu em 1859, morreu antes de 1921", ("1859", "BEF 1921")),
-            ("ABT 1859", "BEF 1921", "cerca de 1859, morreu antes de 1921", ("ABT 1859", "BEF 1921")),
-            ("ABT 1859", "ABT 1921", "cerca de 1859, morreu por volta de 1921", ("ABT 1859", "ABT 1921")),
+            (
+                "1859",
+                "BEF 1921",
+                "nasceu em 1859, morreu antes de 1921",
+                ("1859", "BEF 1921"),
+            ),
+            (
+                "ABT 1859",
+                "BEF 1921",
+                "cerca de 1859, morreu antes de 1921",
+                ("ABT 1859", "BEF 1921"),
+            ),
+            (
+                "ABT 1859",
+                "ABT 1921",
+                "cerca de 1859, morreu por volta de 1921",
+                ("ABT 1859", "ABT 1921"),
+            ),
             # antes de 12 de novembro de 1921 ainda pode ser em 1921
-            ("1859", "BEF 12 NOV 1921", "nasceu em 1859, morreu antes de 1922", ("1859", "BEF 1922")),
+            (
+                "1859",
+                "BEF 12 NOV 1921",
+                "nasceu em 1859, morreu antes de 1922",
+                ("1859", "BEF 1922"),
+            ),
         ):
-            pessoa = {"sexo": "M", "nasc": evento("BIRT", nasc), "morte": evento("DEAT", morte)}
+            pessoa = {
+                "sexo": "M",
+                "nasc": evento("BIRT", nasc),
+                "morte": evento("DEAT", morte),
+            }
             self.assertEqual(gedcom._anos_resumo(pessoa), resumo)
             self.assertEqual(gedcom._anos_para_ged(resumo), (*volta, False), resumo)
-        batizada = {"sexo": "F", "nasc": evento("CHR", "ABT 1859"), "morte": evento("DEAT", "BEF 1921")}
-        self.assertEqual(gedcom._anos_resumo(batizada), "batizada por volta de 1859, morreu antes de 1921")
+        batizada = {
+            "sexo": "F",
+            "nasc": evento("CHR", "ABT 1859"),
+            "morte": evento("DEAT", "BEF 1921"),
+        }
+        self.assertEqual(
+            gedcom._anos_resumo(batizada),
+            "batizada por volta de 1859, morreu antes de 1921",
+        )
 
     def test_decodificar_ansel(self):
-        bruto = b"0 HEAD\n1 CHAR ANSEL\n0 @I1@ INDI\n1 NAME Jo\xe4ao /Curi\xe2o/\n0 TRLR\n"
+        bruto = (
+            b"0 HEAD\n1 CHAR ANSEL\n0 @I1@ INDI\n1 NAME Jo\xe4ao /Curi\xe2o/\n0 TRLR\n"
+        )
         txt = gedcom.decodificar_gedcom(bruto)
         self.assertIn("Jo\u00e3o", txt)
         self.assertIn("Curi\u00f3", txt)
@@ -288,13 +427,22 @@ class Gedcom(unittest.TestCase):
         # Sem --substituir, recusa sobrescrever pessoas.json
         with self.assertRaises(ValueError):
             gedcom.importar(arq_novo, para_arvore=arv, raiz_id="@I1@", hoje=HOJE)
-        self.assertEqual(json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0]["nome"], "Clara Sabiá")
+        self.assertEqual(
+            json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0]["nome"],
+            "Clara Sabiá",
+        )
 
         # Com --substituir, cria backup datado (inclusive familia.json e historias.json), limpa arquivos antigos
         # e nunca sobrescreve backup anterior no mesmo segundo.
-        (arv / "familia.json").write_text(json.dumps({"titulo": "Família Antiga", "fora": [3]}), "utf-8")
-        (arv / "historias.json").write_text(json.dumps({"historias": [{"slug": "h1", "titulo": "Velha"}]}), "utf-8")
-        r = gedcom.importar(arq_novo, para_arvore=arv, raiz_id="@I1@", substituir=True, hoje=HOJE)
+        (arv / "familia.json").write_text(
+            json.dumps({"titulo": "Família Antiga", "fora": [3]}), "utf-8"
+        )
+        (arv / "historias.json").write_text(
+            json.dumps({"historias": [{"slug": "h1", "titulo": "Velha"}]}), "utf-8"
+        )
+        r = gedcom.importar(
+            arq_novo, para_arvore=arv, raiz_id="@I1@", substituir=True, hoje=HOJE
+        )
         self.assertTrue(r["backup"])
         self.assertTrue((Path(r["backup"]) / "pessoas.json").exists())
         self.assertTrue((Path(r["backup"]) / "documentos.json").exists())
@@ -302,9 +450,16 @@ class Gedcom(unittest.TestCase):
         self.assertTrue((Path(r["backup"]) / "historias.json").exists())
         self.assertFalse((arv / "familia.json").exists())
         self.assertFalse((arv / "historias.json").exists())
-        self.assertEqual(json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0]["nome"], "Bento Jatobá")
-        self.assertEqual(json.loads((arv / "documentos.json").read_text("utf-8"))["documentos"], [])
-        r2 = gedcom.importar(arq_novo, para_arvore=arv, raiz_id="@I1@", substituir=True, hoje=HOJE)
+        self.assertEqual(
+            json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0]["nome"],
+            "Bento Jatobá",
+        )
+        self.assertEqual(
+            json.loads((arv / "documentos.json").read_text("utf-8"))["documentos"], []
+        )
+        r2 = gedcom.importar(
+            arq_novo, para_arvore=arv, raiz_id="@I1@", substituir=True, hoje=HOJE
+        )
         self.assertNotEqual(r["backup"], r2["backup"])
         self.assertTrue(Path(r["backup"]).exists())
         self.assertTrue(Path(r2["backup"]).exists())
@@ -452,26 +607,77 @@ class Gedcom(unittest.TestCase):
 
     def test_exportar_anos_reserva_casamento_correto_irmaos_e_sufixo(self):
         self.assertEqual(gedcom._nome_ged("Bento Curió Filho"), "Bento /Curió/ Filho")
-        self.assertEqual(gedcom._nome_ged("João da Silva Júnior"), "João /da Silva/ Júnior")
+        self.assertEqual(
+            gedcom._nome_ged("João da Silva Júnior"), "João /da Silva/ Júnior"
+        )
         dados = self.pasta / "dados"
         dados.mkdir()
-        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-            {"pos": 2, "nome": "Pai Sabiá", "anos": "1900 a 1980", "nivel": "certo",
-             "irmaos": [
-                 {"nome": "Citado Sabiá", "sexo": "M", "anos": "citado em 1905"},
-                 {"nome": "Aprox Sabiá", "sexo": "M", "anos": "cerca de 1903"},
-             ]},
-            {"pos": 3, "nome": "Mãe Sabiá", "anos": "1905 a 1985", "nivel": "certo"},
-            {"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "anos": "1870 a 1940", "nivel": "provado",
-             "fatos": [
-                 {"ano": 1890, "texto": "Casa com Rita Curió."},
-                 {"ano": 1905, "texto": "Casa com Ana Imbuia."},
-             ]},
-            {"pos": 5, "nome": "Rita Curió", "sexo": "F", "anos": "1872 a 1900", "nivel": "provado"},
-            {"pos": 6, "nome": "Bento Jatobá", "mesmo_que": 4, "nivel": "provado"},
-            {"pos": 7, "nome": "Ana Imbuia", "sexo": "F", "anos": "1880 a 1950", "nivel": "provado"},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "Pai Sabiá",
+                            "anos": "1900 a 1980",
+                            "nivel": "certo",
+                            "irmaos": [
+                                {
+                                    "nome": "Citado Sabiá",
+                                    "sexo": "M",
+                                    "anos": "citado em 1905",
+                                },
+                                {
+                                    "nome": "Aprox Sabiá",
+                                    "sexo": "M",
+                                    "anos": "cerca de 1903",
+                                },
+                            ],
+                        },
+                        {
+                            "pos": 3,
+                            "nome": "Mãe Sabiá",
+                            "anos": "1905 a 1985",
+                            "nivel": "certo",
+                        },
+                        {
+                            "pos": 4,
+                            "nome": "Bento Jatobá",
+                            "sexo": "M",
+                            "anos": "1870 a 1940",
+                            "nivel": "provado",
+                            "fatos": [
+                                {"ano": 1890, "texto": "Casa com Rita Curió."},
+                                {"ano": 1905, "texto": "Casa com Ana Imbuia."},
+                            ],
+                        },
+                        {
+                            "pos": 5,
+                            "nome": "Rita Curió",
+                            "sexo": "F",
+                            "anos": "1872 a 1900",
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 6,
+                            "nome": "Bento Jatobá",
+                            "mesmo_que": 4,
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 7,
+                            "nome": "Ana Imbuia",
+                            "sexo": "F",
+                            "anos": "1880 a 1950",
+                            "nivel": "provado",
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         saida = self.pasta / "out.ged"
         gedcom.exportar(dados, saida, hoje=HOJE)
         txt = saida.read_text("utf-8")
@@ -491,15 +697,26 @@ class Gedcom(unittest.TestCase):
 
     def test_raiz_no_empate_e_a_primeira_do_arquivo(self):
         def raiz(*datas):
-            ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Rita{i} /Curió/\n1 BIRT\n2 DATE {d}\n" for i, d in enumerate(datas, 1)) + "0 TRLR\n"
+            ged = (
+                "0 HEAD\n"
+                + "".join(
+                    f"0 @I{i}@ INDI\n1 NAME Rita{i} /Curió/\n1 BIRT\n2 DATE {d}\n"
+                    for i, d in enumerate(datas, 1)
+                )
+                + "0 TRLR\n"
+            )
             return gedcom._escolher_raiz(*gedcom.parse_gedcom(ged)[:2])
+
         self.assertEqual(raiz("", "", ""), "@I1@")
         self.assertEqual(raiz("1990", "2001", "2001"), "@I2@")
 
     def test_cli_importar_diz_de_quem_a_arvore_parte(self):
         arq = self.pasta / "raiz.ged"
-        arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Clara /Sabiá/\n1 BIRT\n2 DATE 1980\n"
-                       "0 @I2@ INDI\n1 NAME Breno /Sabiá/\n1 BIRT\n2 DATE 1999\n0 TRLR\n", "utf-8")
+        arq.write_text(
+            "0 HEAD\n0 @I1@ INDI\n1 NAME Clara /Sabiá/\n1 BIRT\n2 DATE 1980\n"
+            "0 @I2@ INDI\n1 NAME Breno /Sabiá/\n1 BIRT\n2 DATE 1999\n0 TRLR\n",
+            "utf-8",
+        )
         arv = str(self.pasta / "arv_raiz")
 
         def roda(*extra):
@@ -507,6 +724,7 @@ class Gedcom(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 gedcom.main(["importar", str(arq), "--para-arvore", arv, *extra])
             return buf.getvalue()
+
         saida = roda()
         self.assertIn("a árvore parte de Breno Sabiá (@I2@). Escolhi", saida)
         self.assertIn("--raiz", saida)
@@ -517,11 +735,25 @@ class Gedcom(unittest.TestCase):
     def test_cli_exportar_imprime_avisos_de_privacidade(self):
         dados = self.pasta / "homonimo"
         dados.mkdir()
-        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Renato Sabiá", "sexo": "M", "vivo": True},
-            {"pos": 2, "nome": "Renato Jatobá", "sexo": "M", "anos": "1880 a 1950", "nivel": "certo",
-             "historia": ["Renato comprou a fazenda em 1920."]},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Renato Sabiá", "sexo": "M", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "Renato Jatobá",
+                            "sexo": "M",
+                            "anos": "1880 a 1950",
+                            "nivel": "certo",
+                            "historia": ["Renato comprou a fazenda em 1920."],
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         saida = self.pasta / "hom.ged"
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -549,7 +781,9 @@ class Gedcom(unittest.TestCase):
         arq.write_text(ged, "utf-8")
         arv = self.pasta / "arv_notas"
         gedcom.importar(arq, para_arvore=arv, raiz_id="@I1@", hoje=HOJE)
-        hist = json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0]["historia"]
+        hist = json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"][0][
+            "historia"
+        ]
         self.assertNotIn("@N1@", " ".join(hist))
         self.assertIn("Primeira parte com espaco preservado\nSegunda linha.", hist)
         self.assertIn("Nota compartilhada.", hist)
@@ -557,7 +791,11 @@ class Gedcom(unittest.TestCase):
         # Exporta nota longa (>200 chars com espaços) e relê sem colar palavras
         texto_longo = " ".join(f"palavra{i}" for i in range(45))
         linhas = gedcom._ged_linhas(1, "NOTE", texto_longo)
-        ged_rt = "0 HEAD\n0 @I1@ INDI\n1 NAME Bento /Jatobá/\n" + "\n".join(linhas) + "\n0 TRLR\n"
+        ged_rt = (
+            "0 HEAD\n0 @I1@ INDI\n1 NAME Bento /Jatobá/\n"
+            + "\n".join(linhas)
+            + "\n0 TRLR\n"
+        )
         indis, _, _ = gedcom.parse_gedcom(ged_rt)
         self.assertEqual(indis["@I1@"]["notas"][0], texto_longo)
 
@@ -590,12 +828,16 @@ class Gedcom(unittest.TestCase):
         arq.write_text(ged, "utf-8")
         csv_out = self.pasta / "nomes.csv"
         arv_out = self.pasta / "arv_ev"
-        gedcom.importar(arq, para_nomes=csv_out, para_arvore=arv_out, raiz_id="@I1@", hoje=HOJE)
+        gedcom.importar(
+            arq, para_nomes=csv_out, para_arvore=arv_out, raiz_id="@I1@", hoje=HOJE
+        )
         por_nome = {x["nome"]: x for x in nomes.ler(csv_out)}
         self.assertIn("Batizado Jatobá", por_nome)
         self.assertEqual(por_nome["Batizado Jatobá"]["nasceu"], "1850")
         # Não transfere o lugar de BIRT sem data para o fato de CHR (não inventa "É batizado em São Paulo")
-        ficha_bat = json.loads((arv_out / "pessoas.json").read_text("utf-8"))["pessoas"][0]
+        ficha_bat = json.loads((arv_out / "pessoas.json").read_text("utf-8"))[
+            "pessoas"
+        ][0]
         self.assertNotIn("São Paulo", " ".join(f["texto"] for f in ficha_bat["fatos"]))
         self.assertIn("Sepultado Curió", por_nome)
         self.assertEqual(por_nome["Sepultado Curió"]["morreu"], "1995")
@@ -605,29 +847,104 @@ class Gedcom(unittest.TestCase):
         # Raiz inválida não grava nomes.csv pela metade
         csv_vazio = self.pasta / "nao_grava.csv"
         with self.assertRaises(ValueError):
-            gedcom.importar(arq, para_nomes=csv_vazio, para_arvore=self.pasta / "arv_erro", raiz_id="@I999@", hoje=HOJE)
+            gedcom.importar(
+                arq,
+                para_nomes=csv_vazio,
+                para_arvore=self.pasta / "arv_erro",
+                raiz_id="@I999@",
+                hoje=HOJE,
+            )
         self.assertFalse(csv_vazio.exists())
 
-    def test_exportar_casamento_exige_sobrenome_batizado_nasceu_morreu_e_canonica_orfa(self):
+    def test_exportar_casamento_exige_sobrenome_batizado_nasceu_morreu_e_canonica_orfa(
+        self,
+    ):
         dados = self.pasta / "marias"
         dados.mkdir()
-        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-            {"pos": 2, "nome": "Pai Sabiá", "anos": "nasceu em 1850 e morreu em 1910", "nivel": "certo",
-             "irmaos": [{"nome": "Batiz Sabiá", "sexo": "M", "anos": "batizado em 1890"}]},
-            {"pos": 3, "nome": "Mãe Sabiá", "anos": "batizada em 1855", "morte": "Já morreu", "nivel": "certo"},
-            {"pos": 4, "nome": "João Jatobá", "sexo": "M", "anos": "1825 a 1900", "nivel": "provado",
-             "fatos": [
-                 {"ano": 1870, "data": "01/02/1870", "texto": "Casa com Maria Imbuia."},
-                 {"ano": 1885, "data": "05/06/1885", "texto": "Casa com Maria Jatobá."},
-             ]},
-            {"pos": 5, "nome": "Maria Imbuia", "sexo": "F", "anos": "1830 a 1880", "nivel": "provado"},
-            {"pos": 6, "nome": "João Jatobá", "mesmo_que": 4, "nivel": "provado"},
-            {"pos": 7, "nome": "Maria Jatobá", "sexo": "F", "anos": "1840 a 1910", "nivel": "provado"},
-            # Canônica 12 está acima do ponteiro 6 (órfã), e pos 14 (pai de 7) aponta para 12: não pode gerar @I14@ ausente
-            {"pos": 12, "nome": "Órfão Acima", "anos": "1790 a 1860", "nivel": "familia"},
-            {"pos": 14, "nome": "Órfão Acima", "anos": "1790 a 1860", "mesmo_que": 12, "nivel": "familia"},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "Pai Sabiá",
+                            "anos": "nasceu em 1850 e morreu em 1910",
+                            "nivel": "certo",
+                            "irmaos": [
+                                {
+                                    "nome": "Batiz Sabiá",
+                                    "sexo": "M",
+                                    "anos": "batizado em 1890",
+                                }
+                            ],
+                        },
+                        {
+                            "pos": 3,
+                            "nome": "Mãe Sabiá",
+                            "anos": "batizada em 1855",
+                            "morte": "Já morreu",
+                            "nivel": "certo",
+                        },
+                        {
+                            "pos": 4,
+                            "nome": "João Jatobá",
+                            "sexo": "M",
+                            "anos": "1825 a 1900",
+                            "nivel": "provado",
+                            "fatos": [
+                                {
+                                    "ano": 1870,
+                                    "data": "01/02/1870",
+                                    "texto": "Casa com Maria Imbuia.",
+                                },
+                                {
+                                    "ano": 1885,
+                                    "data": "05/06/1885",
+                                    "texto": "Casa com Maria Jatobá.",
+                                },
+                            ],
+                        },
+                        {
+                            "pos": 5,
+                            "nome": "Maria Imbuia",
+                            "sexo": "F",
+                            "anos": "1830 a 1880",
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 6,
+                            "nome": "João Jatobá",
+                            "mesmo_que": 4,
+                            "nivel": "provado",
+                        },
+                        {
+                            "pos": 7,
+                            "nome": "Maria Jatobá",
+                            "sexo": "F",
+                            "anos": "1840 a 1910",
+                            "nivel": "provado",
+                        },
+                        # Canônica 12 está acima do ponteiro 6 (órfã), e pos 14 (pai de 7) aponta para 12: não pode gerar @I14@ ausente
+                        {
+                            "pos": 12,
+                            "nome": "Órfão Acima",
+                            "anos": "1790 a 1860",
+                            "nivel": "familia",
+                        },
+                        {
+                            "pos": 14,
+                            "nome": "Órfão Acima",
+                            "anos": "1790 a 1860",
+                            "mesmo_que": 12,
+                            "nivel": "familia",
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         saida = self.pasta / "marias.ged"
         gedcom.exportar(dados, saida, hoje=HOJE)
         txt = saida.read_text("utf-8")
@@ -654,27 +971,64 @@ class Gedcom(unittest.TestCase):
         # Dois fatos de casamento ambíguos para a mesma esposa não gravam data errada
         dados_amb = self.pasta / "amb"
         dados_amb.mkdir()
-        (dados_amb / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-            {"pos": 2, "nome": "João Jatobá", "anos": "1825 a 1900", "nivel": "provado",
-             "fatos": [
-                 {"ano": 1870, "texto": "Casa com Maria Jatobá."},
-                 {"ano": 1885, "texto": "Casa com Maria Jatobá."},
-             ]},
-            {"pos": 3, "nome": "Maria Jatobá", "anos": "1830 a 1905", "nivel": "provado"},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados_amb / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "João Jatobá",
+                            "anos": "1825 a 1900",
+                            "nivel": "provado",
+                            "fatos": [
+                                {"ano": 1870, "texto": "Casa com Maria Jatobá."},
+                                {"ano": 1885, "texto": "Casa com Maria Jatobá."},
+                            ],
+                        },
+                        {
+                            "pos": 3,
+                            "nome": "Maria Jatobá",
+                            "anos": "1830 a 1905",
+                            "nivel": "provado",
+                        },
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         gedcom.exportar(dados_amb, self.pasta / "amb.ged", hoje=HOJE)
         self.assertNotIn("1 MARR", (self.pasta / "amb.ged").read_text("utf-8"))
 
         # Pai falecido com casamento anterior + mãe viva: nunca atribui MARR à mãe viva (normal nem --sem-vivos)
         dados_viva = self.pasta / "mae_viva"
         dados_viva.mkdir()
-        (dados_viva / "pessoas.json").write_text(json.dumps({"pessoas": [
-            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-            {"pos": 2, "nome": "João Jatobá", "anos": "1920 a 1990", "nivel": "certo",
-             "fatos": [{"ano": 1950, "data": "10/05/1950", "texto": "Casa com Rita Curió."}]},
-            {"pos": 3, "nome": "Olívia Imbuia", "sexo": "F", "vivo": True},
-        ]}, ensure_ascii=False), "utf-8")
+        (dados_viva / "pessoas.json").write_text(
+            json.dumps(
+                {
+                    "pessoas": [
+                        {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                        {
+                            "pos": 2,
+                            "nome": "João Jatobá",
+                            "anos": "1920 a 1990",
+                            "nivel": "certo",
+                            "fatos": [
+                                {
+                                    "ano": 1950,
+                                    "data": "10/05/1950",
+                                    "texto": "Casa com Rita Curió.",
+                                }
+                            ],
+                        },
+                        {"pos": 3, "nome": "Olívia Imbuia", "sexo": "F", "vivo": True},
+                    ]
+                },
+                ensure_ascii=False,
+            ),
+            "utf-8",
+        )
         for sem in (False, True):
             out_v = self.pasta / f"mae_viva_{sem}.ged"
             gedcom.exportar(dados_viva, out_v, sem_vivos=sem, hoje=HOJE)
@@ -735,7 +1089,8 @@ GED_VIVOS = """0 HEAD
 
 
 class Privacidade(unittest.TestCase):
-    def setUp(self):
+    # O Python 3.9 ainda não tem typing.override.
+    def setUp(self):  # ty: ignore[missing-override-decorator]
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.pasta = Path(self.tmp.name)
@@ -763,9 +1118,13 @@ class Privacidade(unittest.TestCase):
     def test_filho_sem_data_de_quem_morreu_ha_mais_de_110_anos(self):
         def filho_de(morte_do_pai, nascimento=""):
             return self.importa(
-                "0 HEAD\n0 @I1@ INDI\n1 NAME Gaspar /Sabiá/\n1 DEAT\n2 DATE " + morte_do_pai + "\n1 FAMS @F1@\n"
+                "0 HEAD\n0 @I1@ INDI\n1 NAME Gaspar /Sabiá/\n1 DEAT\n2 DATE "
+                + morte_do_pai
+                + "\n1 FAMS @F1@\n"
                 "0 @I2@ INDI\n1 NAME Rita /Sabiá/\n" + nascimento + "1 FAMC @F1@\n"
-                "0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I2@\n0 TRLR\n")["vivos"]
+                "0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I2@\n0 TRLR\n"
+            )["vivos"]
+
         self.assertEqual(filho_de("1868"), 0)
         self.assertEqual(filho_de("BEF 1915"), 0)
         # Filho póstumo de 1916 pode ter nascido em 1917: ainda não passou dos 110 em 2026
@@ -777,27 +1136,52 @@ class Privacidade(unittest.TestCase):
     def test_batismo_e_enterro_nao_viram_nascimento_e_morte(self):
         dados = self.pasta / "arvore" / "dados"
         self.importa(GED_VIVOS, para_arvore=dados, raiz_id="@I1@")
-        ficha = next(p for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"] if p["pos"] == 2)
+        ficha = next(
+            p
+            for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"]
+            if p["pos"] == 2
+        )
         self.assertEqual(ficha["nasc"]["texto"], "batizado em 20/09/1868")
-        self.assertEqual(ficha["morte"]["texto"], "foi sepultado em 03/03/1940, em Vila do Ipê")
+        self.assertEqual(
+            ficha["morte"]["texto"], "foi sepultado em 03/03/1940, em Vila do Ipê"
+        )
         self.assertEqual(ficha["anos"], "batizado em 1868, morreu em 1940")
         gedcom.exportar(dados, self.pasta / "v.ged", hoje=HOJE)
-        bloco = (self.pasta / "v.ged").read_text("utf-8").split("0 @I2@ INDI")[1].split("\n0 @")[0]
+        bloco = (
+            (self.pasta / "v.ged")
+            .read_text("utf-8")
+            .split("0 @I2@ INDI")[1]
+            .split("\n0 @")[0]
+        )
         self.assertIn("1 CHR\n2 DATE 20 SEP 1868", bloco)
         self.assertNotIn("1 BIRT", bloco)
         self.assertIn("1 DEAT Y\n1 BURI\n2 DATE 3 MAR 1940", bloco)
 
     def test_xaras_com_codigos_diferentes_sao_duas_linhas(self):
-        ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Maria /Jatobá/\n1 SEX F\n1 DEAT Y\n" for i in (1, 2)) + "0 TRLR\n"
+        ged = (
+            "0 HEAD\n"
+            + "".join(
+                f"0 @I{i}@ INDI\n1 NAME Maria /Jatobá/\n1 SEX F\n1 DEAT Y\n"
+                for i in (1, 2)
+            )
+            + "0 TRLR\n"
+        )
         csv = self.pasta / "nomes.csv"
         self.importa(ged, para_nomes=csv)
-        self.assertEqual([x["onde"] for x in nomes.ler(csv)], ["GEDCOM @I1@", "GEDCOM @I2@"])
+        self.assertEqual(
+            [x["onde"] for x in nomes.ler(csv)], ["GEDCOM @I1@", "GEDCOM @I2@"]
+        )
         self.importa(ged, para_nomes=csv)  # de novo: não dobra
         self.assertEqual(len(nomes.ler(csv)), 2)
 
     def test_le_utf16(self):
         csv = self.pasta / "nomes.csv"
-        self.importa("0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode("utf-16"), para_nomes=csv)
+        self.importa(
+            "0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode(
+                "utf-16"
+            ),
+            para_nomes=csv,
+        )
         self.assertEqual(nomes.ler(csv)[0]["nome"], "Inácio Curió")
 
 

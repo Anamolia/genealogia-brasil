@@ -14,6 +14,7 @@ Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
 Nota ou fonte de falecido que cita alguém vivo do arquivo não é importada.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -34,17 +35,39 @@ import nomes  # noqa: E402
 import tabela_csv  # noqa: E402
 
 MESES_GED = {
-    "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
-    "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
+    "JAN": 1,
+    "FEB": 2,
+    "MAR": 3,
+    "APR": 4,
+    "MAY": 5,
+    "JUN": 6,
+    "JUL": 7,
+    "AUG": 8,
+    "SEP": 9,
+    "OCT": 10,
+    "NOV": 11,
+    "DEC": 12,
 }
 NUM_MES_GED = {v: k for k, v in MESES_GED.items()}
 MESES_PT = [
-    "", "janeiro", "fevereiro", "março", "abril", "maio", "junho",
-    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+    "",
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
 ]
 # "12 de março de 1890", "1º de maio de 1890" e "março de 1890"
 DATA_POR_EXTENSO = re.compile(
-    rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b", re.IGNORECASE
+    rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b",
+    re.IGNORECASE,
 )
 NIVEL_ROTULO = {
     "provado": "Provado",
@@ -53,12 +76,27 @@ NIVEL_ROTULO = {
     "familia": "Memória da família",
     "pista": "Pista",
 }
-SUFIXOS_NOME = {"filho", "filha", "neto", "neta", "junior", "júnior", "sobrinho", "sobrinha", "segundo", "terceiro"}
+SUFIXOS_NOME = {
+    "filho",
+    "filha",
+    "neto",
+    "neta",
+    "junior",
+    "júnior",
+    "sobrinho",
+    "sobrinha",
+    "segundo",
+    "terceiro",
+}
 
 # Diacríticos ANSEL mais comuns em português (o combinador vem antes da letra)
 ANSEL_COMB = {
-    "\xe1": "\u0300", "\xe2": "\u0301", "\xe3": "\u0302", "\xe4": "\u0303",
-    "\xe8": "\u0308", "\xf0": "\u0327",
+    "\xe1": "\u0300",
+    "\xe2": "\u0301",
+    "\xe3": "\u0302",
+    "\xe4": "\u0303",
+    "\xe8": "\u0308",
+    "\xf0": "\u0327",
 }
 
 
@@ -82,6 +120,7 @@ def decodificar_gedcom(bruto):
 
 def _converter_ansel(texto):
     import unicodedata
+
     saida, i = [], 0
     while i < len(texto):
         ch = texto[i]
@@ -107,7 +146,9 @@ def parse_data_ged(texto):
     if not raw:
         return None, None, ""
     up = raw.upper()
-    m_bet = re.match(r"^(?:BET\s+.*?(\d{4}).*?AND|FROM\s+.*?(\d{4}).*?TO)\s+.*?(\d{4})", up)
+    m_bet = re.match(
+        r"^(?:BET\s+.*?(\d{4}).*?AND|FROM\s+.*?(\d{4}).*?TO)\s+.*?(\d{4})", up
+    )
     if m_bet:
         a1, a2 = int(m_bet.group(1) or m_bet.group(2)), int(m_bet.group(3))
         return max(a1, a2), None, f"entre {a1} e {a2}"
@@ -121,7 +162,13 @@ def parse_data_ged(texto):
         data_br = f"{d:02d}/{ms:02d}/{a:04d}"
         if not pref:
             return a, data_br, data_br
-        rot = {"ABT": "por volta de", "EST": "por volta de", "CAL": "por volta de", "BEF": "antes de", "AFT": "depois de"}[pref]
+        rot = {
+            "ABT": "por volta de",
+            "EST": "por volta de",
+            "CAL": "por volta de",
+            "BEF": "antes de",
+            "AFT": "depois de",
+        }[pref]
         return a, None, f"{rot} {data_br}"
     m_my = re.match(r"^([A-Z]{3})\s+(\d{4})$", resto)
     if m_my and m_my.group(1) in MESES_GED:
@@ -129,14 +176,26 @@ def parse_data_ged(texto):
         data_br = f"{ms:02d}/{a:04d}"
         if not pref:
             return a, data_br, f"{MESES_PT[ms]} de {a}"
-        rot = {"ABT": "por volta de", "EST": "por volta de", "CAL": "por volta de", "BEF": "antes de", "AFT": "depois de"}[pref]
+        rot = {
+            "ABT": "por volta de",
+            "EST": "por volta de",
+            "CAL": "por volta de",
+            "BEF": "antes de",
+            "AFT": "depois de",
+        }[pref]
         return a, None, f"{rot} {MESES_PT[ms]} de {a}"
     m_y = re.search(r"\b(\d{4})\b", resto)
     if m_y:
         a = int(m_y.group(1))
         if not pref:
             return a, None, str(a)
-        rot = {"ABT": "por volta de", "EST": "por volta de", "CAL": "por volta de", "BEF": "antes de", "AFT": "depois de"}[pref]
+        rot = {
+            "ABT": "por volta de",
+            "EST": "por volta de",
+            "CAL": "por volta de",
+            "BEF": "antes de",
+            "AFT": "depois de",
+        }[pref]
         return a, None, f"{rot} {a}"
     return None, None, raw
 
@@ -211,7 +270,9 @@ def _anos_para_ged(texto_anos):
     if not t:
         return "", "", False
     # as contas abaixo leem "12/3/1890" e "3/1890": passa a data por extenso para número
-    low = DATA_POR_EXTENSO.sub(lambda m: "/".join(filter(None, (m[1], str(_mes(m[2])), m[3]))), t.lower())
+    low = DATA_POR_EXTENSO.sub(
+        lambda m: "/".join(filter(None, (m[1], str(_mes(m[2])), m[3]))), t.lower()
+    )
     if re.match(r"^(?:citad[oa]|casad[oa]|casou|vivia)\b", low):
         return "", "", False
 
@@ -229,9 +290,15 @@ def _anos_para_ged(texto_anos):
         low,
     )
     if m_faixa:
-        return f"{qual(m_faixa.group(1))}{m_faixa.group(2)}", f"{qual(m_faixa.group(3))}{m_faixa.group(4)}", False
+        return (
+            f"{qual(m_faixa.group(1))}{m_faixa.group(2)}",
+            f"{qual(m_faixa.group(3))}{m_faixa.group(4)}",
+            False,
+        )
 
-    m_bebe = re.match(r"^\s*((?:(?:por volta|cerca)\s+de\s+|c\.\s+)?)(\d{4})\b.*morreu\s+beb[êe]", low)
+    m_bebe = re.match(
+        r"^\s*((?:(?:por volta|cerca)\s+de\s+|c\.\s+)?)(\d{4})\b.*morreu\s+beb[êe]", low
+    )
     if m_bebe:
         d = f"{qual(m_bebe.group(1))}{m_bebe.group(2)}"
         return d, d, False
@@ -259,8 +326,13 @@ def _anos_para_ged(texto_anos):
     elif re.search(r"\b(?:morreu|faleceu|já falecid[oa])\b", low):
         sem_data = True
 
-    if not n_ged and not sem_data:  # "cerca de 1859", sozinho ou antes de ", morreu antes de 1921"
-        m_so = re.fullmatch(r"((?:(?:por volta|cerca|antes|depois)\s+de\s+|após\s+|c\.\s+)?)(\d{4})\??(?:,\s*morreu\b.*)?", low)
+    if (
+        not n_ged and not sem_data
+    ):  # "cerca de 1859", sozinho ou antes de ", morreu antes de 1921"
+        m_so = re.fullmatch(
+            r"((?:(?:por volta|cerca|antes|depois)\s+de\s+|após\s+|c\.\s+)?)(\d{4})\??(?:,\s*morreu\b.*)?",
+            low,
+        )
         if m_so:
             n_ged = f"{qual(m_so.group(1))}{m_so.group(2)}"
     return n_ged, m_ged, sem_data
@@ -321,7 +393,7 @@ def parse_gedcom(texto: str):
 
     notas_globais = {}
     for r in raizes:
-        if r["tag"] in ("NOTE", "SNOTE") and r["xref"]:
+        if r["tag"] in ("NOTE", "SNOTE") and r["xref"] is not None:
             notas_globais[r["xref"]] = r["val"].strip()
 
     def resolver_nota(valor):
@@ -332,13 +404,14 @@ def parse_gedcom(texto: str):
 
     fontes = {}
     for r in raizes:
-        if r["tag"] == "SOUR" and r["xref"]:
+        if r["tag"] == "SOUR" and r["xref"] is not None:
             tit = primeiro(r, "TITL")
             aut = primeiro(r, "AUTH")
             nota = primeiro(r, "NOTE") or primeiro(r, "SNOTE")
             fontes[r["xref"]] = {
                 "id": r["xref"],
-                "titulo": (tit["val"] if tit else "").strip() or f"Fonte {r['xref'].strip('@')}",
+                "titulo": (tit["val"] if tit else "").strip()
+                or f"Fonte {r['xref'].strip('@')}",
                 "autor": (aut["val"] if aut else "").strip(),
                 "nota": resolver_nota(nota["val"] if nota else ""),
             }
@@ -353,20 +426,31 @@ def parse_gedcom(texto: str):
                 ano, data_br, txt = parse_data_ged(d_no["val"] if d_no else "")
                 lugar = (p_no["val"] if p_no else "").strip()
                 valor = ev["val"].strip().upper()
-                evento = {"tag": t, "ano": ano, "data": data_br, "texto": txt, "lugar": lugar, "val": valor}
+                evento = {
+                    "tag": t,
+                    "ano": ano,
+                    "data": data_br,
+                    "texto": txt,
+                    "lugar": lugar,
+                    "val": valor,
+                }
                 if ano is not None:
                     return evento
                 if primeiro_evento is None:
                     primeiro_evento = evento
-                if com_info is None and (valor == "Y" or (valor != "N" and (txt or lugar))):
+                if com_info is None and (
+                    valor == "Y" or (valor != "N" and (txt or lugar))
+                ):
                     com_info = evento
         return com_info or primeiro_evento
 
     pessoas = {}
     for r in raizes:
-        if r["tag"] != "INDI" or not r["xref"]:
+        if r["tag"] != "INDI" or r["xref"] is None:
             continue
-        nomes_raw = [nome for n in todos(r, "NAME") if (nome := _limpar_nome_ged(n["val"]))]
+        nomes_raw = [
+            nome for n in todos(r, "NAME") if (nome := _limpar_nome_ged(n["val"]))
+        ]
         nome = nomes_raw[0] if nomes_raw else r["xref"].strip("@")
         outros = nomes_raw[1:]
         sexo_no = primeiro(r, "SEX")
@@ -401,14 +485,19 @@ def parse_gedcom(texto: str):
 
     familias = {}
     for r in raizes:
-        if r["tag"] != "FAM" or not r["xref"]:
+        if r["tag"] != "FAM" or r["xref"] is None:
             continue
         marr = primeiro(r, "MARR")
         cas = None
         if marr:
             d_no, p_no = primeiro(marr, "DATE"), primeiro(marr, "PLAC")
             ano, data_br, txt = parse_data_ged(d_no["val"] if d_no else "")
-            cas = {"ano": ano, "data": data_br, "texto": txt, "lugar": (p_no["val"] if p_no else "").strip()}
+            cas = {
+                "ano": ano,
+                "data": data_br,
+                "texto": txt,
+                "lugar": (p_no["val"] if p_no else "").strip(),
+            }
         marido, esposa = primeiro(r, "HUSB"), primeiro(r, "WIFE")
         familias[r["xref"]] = {
             "id": r["xref"],
@@ -426,7 +515,12 @@ def _tem_obito_confirmado(morte):
         return False
     if morte.get("val") == "N":
         return False
-    return bool(morte.get("ano") or morte.get("texto") or morte.get("lugar") or morte.get("val") == "Y")
+    return bool(
+        morte.get("ano")
+        or morte.get("texto")
+        or morte.get("lugar")
+        or morte.get("val") == "Y"
+    )
 
 
 def _ano_com_limite_superior(ev):
@@ -444,7 +538,10 @@ def _pai_ou_mae_morreu_antes_de(ano, p, pessoas, familias):
         fam = familias.get(fid) or {}
         for gid in (fam.get("husb"), fam.get("wife")):
             morte = pessoas[gid].get("morte") if gid in pessoas else None
-            if _tem_obito_confirmado(morte) and (_ano_com_limite_superior(morte) or ano) < ano:
+            if (
+                _tem_obito_confirmado(morte)
+                and (_ano_com_limite_superior(morte) or ano) < ano
+            ):
                 return True
     return False
 
@@ -454,7 +551,9 @@ def _pessoa_viva(p, pessoas, familias, hoje):
     if _tem_obito_confirmado(p.get("morte")):
         return False
     nasc_ano = _ano_com_limite_superior(p.get("nasc"))
-    if nasc_ano is None and _pai_ou_mae_morreu_antes_de(hoje - nomes.VIVO, p, pessoas, familias):
+    if nasc_ano is None and _pai_ou_mae_morreu_antes_de(
+        hoje - nomes.VIVO, p, pessoas, familias
+    ):
         return False  # nasceu, no máximo, no ano seguinte ao da morte
     if nasc_ano is not None:
         return nasc_ano > hoje - nomes.VIVO
@@ -464,23 +563,35 @@ def _pessoa_viva(p, pessoas, familias, hoje):
     while abertas:
         fid = abertas.pop()
         fam = familias.get(fid)
-        if not fam or fid in vistas:  # família repetida: casamento entre parentes, ou laço por erro no arquivo
+        if (
+            not fam or fid in vistas
+        ):  # família repetida: casamento entre parentes, ou laço por erro no arquivo
             continue
         vistas.add(fid)
         eventos = [fam.get("casamento")]
         for cid in fam["chil"]:
             filho = pessoas.get(cid)
             if filho:
-                eventos += [filho.get("nasc"), filho["morte"] if _tem_obito_confirmado(filho.get("morte")) else None]
+                eventos += [
+                    filho.get("nasc"),
+                    filho["morte"]
+                    if _tem_obito_confirmado(filho.get("morte"))
+                    else None,
+                ]
                 abertas += filho["fams"]
-        if any(ano is not None and ano <= hoje - 100 for ano in map(_ano_com_limite_superior, eventos)):
+        if any(
+            ano is not None and ano <= hoje - 100
+            for ano in map(_ano_com_limite_superior, eventos)
+        ):
             return False
     return True
 
 
 def _verbo_evento(ev, sexo):
     """Batismo não é nascimento e enterro não é morte: diz qual dos dois o arquivo traz."""
-    verbo = {"CHR": "batizad", "BAPM": "batizad", "BURI": "foi sepultad"}.get(ev.get("tag"))
+    verbo = {"CHR": "batizad", "BAPM": "batizad", "BURI": "foi sepultad"}.get(
+        ev.get("tag")
+    )
     return verbo and verbo + ("a" if sexo == "F" else "o")
 
 
@@ -490,14 +601,25 @@ def _anos_resumo(p):
     n = nasc.get("ano")
     m = morte.get("ano") if _tem_obito_confirmado(morte) else None
     cerca = str(nasc.get("texto") or "").startswith("por volta de ")
-    duvida = re.match(r"(antes de|por volta de) (.+)", str(morte.get("texto") or "")) if m else None
+    duvida = (
+        re.match(r"(antes de|por volta de) (.+)", str(morte.get("texto") or ""))
+        if m
+        else None
+    )
     batismo = nasc.get("tag") in ("CHR", "BAPM")
     if n and m and not duvida and not batismo:
         return f"{'cerca de ' if cerca else ''}{n} a {m}"
-    if m is not None and duvida and duvida.group(1) == "antes de" and duvida.group(2) != str(m):
+    if (
+        m is not None
+        and duvida
+        and duvida.group(1) == "antes de"
+        and duvida.group(2) != str(m)
+    ):
         m += 1  # "antes de 12/11/1921" pode ser em 1921: só com o ano, o certo é "antes de 1922"
     if batismo:
-        inicio = f"{_verbo_evento(nasc, p['sexo'])} {'por volta de' if cerca else 'em'} {n}"
+        inicio = (
+            f"{_verbo_evento(nasc, p['sexo'])} {'por volta de' if cerca else 'em'} {n}"
+        )
     else:
         inicio = f"{'cerca de' if cerca else 'nasceu em'} {n}"
     fim = f"morreu {duvida.group(1) if duvida else 'em'} {m}"
@@ -509,14 +631,23 @@ def _texto_evento(ev, sexo=""):
         return None
     if ev.get("tag") in ("DEAT", "BURI") and not _tem_obito_confirmado(ev):
         return None
-    partes = [x for x in (ev.get("texto"), f"em {ev['lugar']}" if ev.get("lugar") else "") if x]
+    partes = [
+        x
+        for x in (ev.get("texto"), f"em {ev['lugar']}" if ev.get("lugar") else "")
+        if x
+    ]
     if not partes and ev.get("tag") in ("DEAT", "BURI"):
         return {"texto": "Já morreu", "ano": None, "lugar": None}
     if not partes:
         return None
     texto, verbo = ", ".join(partes), _verbo_evento(ev, sexo)
     if verbo:
-        liga = "em " if ev.get("texto") and not re.match(r"(?:entre|antes|depois|por volta)\b", texto) else ""
+        liga = (
+            "em "
+            if ev.get("texto")
+            and not re.match(r"(?:entre|antes|depois|por volta)\b", texto)
+            else ""
+        )
         texto = f"{verbo} {liga}{texto}"
     return {"texto": texto, "ano": ev.get("ano"), "lugar": None}
 
@@ -526,6 +657,7 @@ def _cita_vivo(pessoas, vivos_ids):
 
     Vale o nome inteiro, o primeiro nome com um sobrenome e o primeiro nome sozinho quando nenhum falecido
     tem o mesmo. Na dúvida diz que sim: a nota continua no GEDCOM original."""
+
     def partes(nome):
         return [w for w in re.split(r"[\W_]+", monta.dobra(nome).lower()) if w]
 
@@ -550,11 +682,14 @@ def _cita_vivo(pessoas, vivos_ids):
     ordem = {k: sorted(v, reverse=True) for k, v in tamanhos.items()}
 
     def cita(texto):
-        achados = [(w.group().lower(), w.group()[0].isupper()) for w in re.finditer(r"[^\W_]+", monta.dobra(str(texto or "")))]
+        achados = [
+            (w.group().lower(), w.group()[0].isupper())
+            for w in re.finditer(r"[^\W_]+", monta.dobra(str(texto or "")))
+        ]
         w = [a for a, _ in achados]
         for i, (palavra, maiuscula) in enumerate(achados):
             candidatos = vivos.get(palavra)
-            if not candidatos:
+            if candidatos is None:
                 continue
             falecidos = mortos.get(palavra)
             # O nome completo mais longo prevalece. Em empate vale o falecido.
@@ -562,37 +697,58 @@ def _cita_vivo(pessoas, vivos_ids):
                 if i + tamanho > len(w):
                     continue
                 trecho = tuple(w[i : i + tamanho])
-                if falecidos and trecho in falecidos:
+                if falecidos is not None and trecho in falecidos:
                     break
                 if trecho in candidatos:
                     return True
             else:
-                if maiuscula and not falecidos:
+                if maiuscula and falecidos is None:
                     return True
                 for x in w[i + 1 : i + 5]:
-                    if len(x) > 1 and x not in monta.LIGACAO and x in sobrenomes[palavra]:
+                    if (
+                        len(x) > 1
+                        and x not in monta.LIGACAO
+                        and x in sobrenomes[palavra]
+                    ):
                         return True
         return False
+
     return cita
 
 
 def _escolher_raiz(pessoas, familias):
     """Escolhe a pessoa mais jovem sem filhos cadastrados; no empate, a que vem primeiro no arquivo."""
-    folhas = [p for p in pessoas.values() if not any(familias.get(f, {}).get("chil") for f in p["fams"])]
+    folhas = [
+        p
+        for p in pessoas.values()
+        if not any(familias.get(f, {}).get("chil") for f in p["fams"])
+    ]
     candidatos = folhas or list(pessoas.values())
     if not candidatos:
         return None
-    return max(candidatos, key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999)["id"]
+    return max(
+        candidatos,
+        key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999,
+    )["id"]
 
 
-def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None):
+def importar(
+    caminho_ged,
+    para_nomes=None,
+    para_arvore=None,
+    raiz_id=None,
+    substituir=False,
+    hoje=None,
+):
     hoje = hoje or datetime.date.today().year
     texto = decodificar_gedcom(Path(caminho_ged).read_bytes())
     pessoas, familias, fontes = parse_gedcom(texto)
     if not pessoas:
         raise ValueError("Nenhuma pessoa (INDI) encontrada no arquivo GEDCOM.")
 
-    vivos_ids = {pid for pid, p in pessoas.items() if _pessoa_viva(p, pessoas, familias, hoje)}
+    vivos_ids = {
+        pid for pid, p in pessoas.items() if _pessoa_viva(p, pessoas, familias, hoje)
+    }
     resumo = {
         "total_gedcom": len(pessoas),
         "vivos": len(vivos_ids),
@@ -607,7 +763,9 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
     # A nota de um falecido pode falar de quem está vivo, até com data e endereço. Ela sai inteira aqui,
     # porque depois só os antepassados diretos ficam na árvore e ninguém mais saberia que aquele nome é de um vivo.
     cita = _cita_vivo(pessoas, vivos_ids)
-    aviso_nota = "Texto não importado: cita uma pessoa viva. Está no arquivo GEDCOM original."
+    aviso_nota = (
+        "Texto não importado: cita uma pessoa viva. Está no arquivo GEDCOM original."
+    )
     for pid, p in pessoas.items():
         if pid not in vivos_ids:
             limpas = [n for n in p["notas"] if not cita(n)]
@@ -657,9 +815,11 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 for fid in p["famc"]:
                     fam = familias.get(fid)
                     if fam:
-                        for gid in (fam["husb"], fam["wife"]):
-                            if gid and gid in pessoas and gid not in vivos_ids:
-                                pais_nomes.append(pessoas[gid]["nome"])
+                        pais_nomes.extend(
+                            pessoas[gid]["nome"]
+                            for gid in (fam["husb"], fam["wife"])
+                            if gid and gid in pessoas and gid not in vivos_ids
+                        )
                 conj_nomes = []
                 for fid in p["fams"]:
                     fam = familias.get(fid)
@@ -667,13 +827,25 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                         outro = fam["wife"] if fam["husb"] == pid else fam["husb"]
                         if outro and outro in pessoas and outro not in vivos_ids:
                             conj_nomes.append(pessoas[outro]["nome"])
-                lugs = sorted({ev["lugar"] for ev in (p.get("nasc"), p.get("morte")) if ev and ev.get("lugar")})
-                morte_ano = p["morte"]["ano"] if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano") else ""
+                lugs = sorted(
+                    {
+                        ev["lugar"]
+                        for ev in (p.get("nasc"), p.get("morte"))
+                        if ev and ev.get("lugar")
+                    }
+                )
+                morte_ano = (
+                    p["morte"]["ano"]
+                    if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano")
+                    else ""
+                )
                 nova = nomes.linha(
                     p["nome"],
                     outras_formas="|".join(p["outros_nomes"]),
                     sexo=p["sexo"],
-                    nasceu=p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else "",
+                    nasceu=p["nasc"]["ano"]
+                    if p.get("nasc") and p["nasc"]["ano"]
+                    else "",
                     morreu=morte_ano,
                     lugares="|".join(lugs),
                     pais="|".join(dict.fromkeys(pais_nomes)),
@@ -682,9 +854,13 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 )
                 # Dois códigos do arquivo são duas pessoas, mesmo com o nome igual: uma linha só serve para um código.
                 xaras = por_nome.setdefault(nomes.limpo(nova["nome"]), [])
-                livres = [x for x in xaras if id(x) not in usadas and nomes.mesma(x, nova)]
+                livres = [
+                    x for x in xaras if id(x) not in usadas and nomes.mesma(x, nova)
+                ]
                 igual = next((x for x in livres if x["onde"] == nova["onde"]), None)
-                igual = igual or next((x for x in livres if not x["onde"].startswith("GEDCOM ")), None)
+                igual = igual or next(
+                    (x for x in livres if not x["onde"].startswith("GEDCOM ")), None
+                )
                 igual = igual or next(iter(livres), None)
                 if igual is None:
                     igual = nova
@@ -703,7 +879,16 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
         pessoas_arq = pasta / "pessoas.json"
         docs_arq = pasta / "documentos.json"
         pasta.mkdir(parents=True, exist_ok=True)
-        arqs_arvore = [pasta / n for n in ("pessoas.json", "documentos.json", "familia.json", "historias.json", "lugares.json")]
+        arqs_arvore = [
+            pasta / n
+            for n in (
+                "pessoas.json",
+                "documentos.json",
+                "familia.json",
+                "historias.json",
+                "lugares.json",
+            )
+        ]
         existentes = [a for a in arqs_arvore if a.exists()]
         if existentes:
             carimbo = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -725,38 +910,83 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
             pos, pid = fila.popleft()
             p = pessoas[pid]
             if pid in pos_por_id:
-                fichas.append({
-                    "pos": pos,
-                    "nome": p["nome"],
-                    "sexo": p["sexo"] or ("F" if pos % 2 else "M"),
-                    "vivo": pid in vivos_ids,
-                    "nivel": "familia",
-                    "mesmo_que": pos_por_id[pid],
-                })
+                fichas.append(
+                    {
+                        "pos": pos,
+                        "nome": p["nome"],
+                        "sexo": p["sexo"] or ("F" if pos % 2 else "M"),
+                        "vivo": pid in vivos_ids,
+                        "nivel": "familia",
+                        "mesmo_que": pos_por_id[pid],
+                    }
+                )
                 resumo["implexos"] += 1
                 continue
             pos_por_id[pid] = pos
             vivo = pid in vivos_ids
             if vivo:
-                fichas.append({"pos": pos, "nome": p["nome"], "sexo": p["sexo"] or None, "vivo": True})
+                fichas.append(
+                    {
+                        "pos": pos,
+                        "nome": p["nome"],
+                        "sexo": p["sexo"] or None,
+                        "vivo": True,
+                    }
+                )
             else:
                 fatos = []
                 if p.get("nasc") and p["nasc"]["ano"]:
-                    verbo = ("É batizada" if p["sexo"] == "F" else "É batizado") if p["nasc"]["tag"] in ("CHR", "BAPM") else "Nasce"
+                    verbo = (
+                        ("É batizada" if p["sexo"] == "F" else "É batizado")
+                        if p["nasc"]["tag"] in ("CHR", "BAPM")
+                        else "Nasce"
+                    )
                     onde = f" em {p['nasc']['lugar']}" if p["nasc"]["lugar"] else ""
-                    fatos.append({"ano": p["nasc"]["ano"], "data": p["nasc"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
+                    fatos.append(
+                        {
+                            "ano": p["nasc"]["ano"],
+                            "data": p["nasc"]["data"],
+                            "texto": f"{verbo}{onde}.",
+                            "lugar": None,
+                            "docs": [],
+                        }
+                    )
                 for fid in p["fams"]:
                     fam = familias.get(fid)
                     if fam and fam["casamento"] and fam["casamento"]["ano"]:
                         outro_id = fam["wife"] if fam["husb"] == pid else fam["husb"]
                         outro = pessoas.get(outro_id)
                         if outro and outro_id not in vivos_ids:
-                            onde = f" em {fam['casamento']['lugar']}" if fam["casamento"]["lugar"] else ""
-                            fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}{onde}.", "lugar": None, "docs": []})
+                            onde = (
+                                f" em {fam['casamento']['lugar']}"
+                                if fam["casamento"]["lugar"]
+                                else ""
+                            )
+                            fatos.append(
+                                {
+                                    "ano": fam["casamento"]["ano"],
+                                    "data": fam["casamento"]["data"],
+                                    "texto": f"Casa com {outro['nome']}{onde}.",
+                                    "lugar": None,
+                                    "docs": [],
+                                }
+                            )
                 if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano"):
                     onde = f" em {p['morte']['lugar']}" if p["morte"]["lugar"] else ""
-                    verbo = ("É sepultada" if p["sexo"] == "F" else "É sepultado") if p["morte"]["tag"] == "BURI" else "Morre"
-                    fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
+                    verbo = (
+                        ("É sepultada" if p["sexo"] == "F" else "É sepultado")
+                        if p["morte"]["tag"] == "BURI"
+                        else "Morre"
+                    )
+                    fatos.append(
+                        {
+                            "ano": p["morte"]["ano"],
+                            "data": p["morte"]["data"],
+                            "texto": f"{verbo}{onde}.",
+                            "lugar": None,
+                            "docs": [],
+                        }
+                    )
                 irmaos = []
                 if p["famc"]:
                     fam_pais = familias.get(p["famc"][0])
@@ -765,7 +995,11 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                             if cid != pid and cid in pessoas:
                                 irm = pessoas[cid]
                                 iv = cid in vivos_ids
-                                item_irm = {"nome": irm["nome"], "sexo": irm["sexo"] or None, "vivo": iv}
+                                item_irm = {
+                                    "nome": irm["nome"],
+                                    "sexo": irm["sexo"] or None,
+                                    "vivo": iv,
+                                }
                                 if not iv:
                                     item_irm["anos"] = _anos_resumo(irm)
                                     item_irm["nivel"] = "familia"
@@ -773,22 +1007,28 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 doc_slugs = []
                 for sid in p["fontes"]:
                     if sid in fontes:
-                        slug = re.sub(r"[^a-z0-9]+", "-", f"fonte-{sid.strip('@').lower()}").strip("-")
+                        slug = re.sub(
+                            r"[^a-z0-9]+", "-", f"fonte-{sid.strip('@').lower()}"
+                        ).strip("-")
                         doc_slugs.append(slug)
-                        d = docs_usados.setdefault(slug, {
-                            "slug": slug,
-                            "titulo": fontes[sid]["titulo"],
-                            "data": None,
-                            "ano": None,
-                            "tipo": "papel",
-                            "lugar": None,
-                            "foto": None,
-                            "link": None,
-                            "transcricao": None,
-                            "explicacao": fontes[sid]["nota"] or "Importado de GEDCOM. Confira o documento original.",
-                            "papeis": [],
-                            "lido": "resumo",
-                        })
+                        d = docs_usados.setdefault(
+                            slug,
+                            {
+                                "slug": slug,
+                                "titulo": fontes[sid]["titulo"],
+                                "data": None,
+                                "ano": None,
+                                "tipo": "papel",
+                                "lugar": None,
+                                "foto": None,
+                                "link": None,
+                                "transcricao": None,
+                                "explicacao": fontes[sid]["nota"]
+                                or "Importado de GEDCOM. Confira o documento original.",
+                                "papeis": [],
+                                "lido": "resumo",
+                            },
+                        )
                         if not any(x.get("pos") == pos for x in d["papeis"]):
                             d["papeis"].append({"pos": pos, "papel": "citado na fonte"})
                 ficha = {
@@ -807,7 +1047,9 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                         "contra": None,
                         "falta": "Abrir a imagem do documento que prova este passo.",
                         "docs": doc_slugs,
-                    } if pos > 1 else {},
+                    }
+                    if pos > 1
+                    else {},
                     "historia": p["notas"],
                     "fatos": fatos,
                     "irmaos": irmaos,
@@ -825,11 +1067,25 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                     if fam_pais["wife"] and fam_pais["wife"] in pessoas:
                         fila.append((2 * pos + 1, fam_pais["wife"]))
 
-        pessoas_arq.write_text(json.dumps({"pessoas": fichas, "descartados": []}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        pessoas_arq.write_text(
+            json.dumps(
+                {"pessoas": fichas, "descartados": []}, ensure_ascii=False, indent=2
+            )
+            + "\n",
+            "utf-8",
+        )
         # Trata os arquivos da árvore juntos: limpa documentos antigos e remove familia.json/historias.json
         # antigos (já salvos no backup) para não aplicar título, 'fora' ou histórias às posições da nova árvore.
         if docs_usados or docs_arq.exists():
-            docs_arq.write_text(json.dumps({"documentos": list(docs_usados.values())}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+            docs_arq.write_text(
+                json.dumps(
+                    {"documentos": list(docs_usados.values())},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n",
+                "utf-8",
+            )
         for antigo in (pasta / "familia.json", pasta / "historias.json"):
             if antigo.exists():
                 antigo.unlink()
@@ -848,7 +1104,11 @@ def _ged_linhas(nivel, tag, texto):
         t = tag if idx == 0 else "CONT"
         n = nivel if idx == 0 else nivel + 1
         if len(pedaco) <= 200:
-            linhas.append(f"{n} {t} {pedaco}".rstrip() if not pedaco.endswith(" ") else f"{n} {t} {pedaco}")
+            linhas.append(
+                f"{n} {t} {pedaco}".rstrip()
+                if not pedaco.endswith(" ")
+                else f"{n} {t} {pedaco}"
+            )
             continue
         pos = 0
         primeiro_bloco = True
@@ -857,7 +1117,9 @@ def _ged_linhas(nivel, tag, texto):
             # Evita cortar bem antes ou depois de espaço, mantendo espaços intactos no CONC
             if fim < len(pedaco) and (pedaco[fim - 1] == " " or pedaco[fim] == " "):
                 ajuste = fim - 1
-                while ajuste > pos + 50 and (pedaco[ajuste - 1] == " " or pedaco[ajuste] == " "):
+                while ajuste > pos + 50 and (
+                    pedaco[ajuste - 1] == " " or pedaco[ajuste] == " "
+                ):
                     ajuste -= 1
                 if ajuste > pos + 50:
                     fim = ajuste
@@ -880,7 +1142,13 @@ def _nome_ged(nome):
     while len(partes) > 2 and partes[-1].lower() in SUFIXOS_NOME:
         sufixos.insert(0, partes.pop())
     inicio_sob = len(partes) - 1
-    if inicio_sob > 1 and partes[inicio_sob - 1].lower() in ("da", "de", "do", "das", "dos"):
+    if inicio_sob > 1 and partes[inicio_sob - 1].lower() in (
+        "da",
+        "de",
+        "do",
+        "das",
+        "dos",
+    ):
         inicio_sob -= 1
     base = f"{' '.join(partes[:inicio_sob])} /{' '.join(partes[inicio_sob:])}/"
     return f"{base} {' '.join(sufixos)}" if sufixos else base
@@ -908,20 +1176,28 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
     hoje = hoje or datetime.date.today().year
     pasta = Path(pasta_dados)
     # Reusa exatamente a sanitização de vivos e 'fora' de monta.py
-    pagina, avisos, _ = monta.monta(pasta, pasta.parent / "fotos", sem_vivos=sem_vivos, hoje=hoje)
-    m = re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.DOTALL)
+    pagina, avisos, _ = monta.monta(
+        pasta, pasta.parent / "fotos", sem_vivos=sem_vivos, hoje=hoje
+    )
+    m = re.search(
+        r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.DOTALL
+    )
     if m is None:
         raise ValueError("A página da árvore não contém os dados para exportar.")
     pacote = json.loads(m.group(1))
     pessoas = {p["pos"]: p for p in pacote["pessoas"]}
-    lugares = {l["slug"]: l for l in pacote["lugares"]}
+    lugares = {lugar["slug"]: lugar for lugar in pacote["lugares"]}
     docs = {d["slug"]: d for d in pacote["documentos"]}
 
     def nome_lugar(slug):
-        l = lugares.get(slug)
-        if not l:
+        lugar = lugares.get(slug)
+        if not lugar:
             return ""
-        return f"{l['nome']}, {l['regiao']}" if l.get("regiao") else l["nome"]
+        return (
+            f"{lugar['nome']}, {lugar['regiao']}"
+            if lugar.get("regiao")
+            else lugar["nome"]
+        )
 
     # Ignora ancestrais órfãos pendurados acima de um ponteiro mesmo_que
     ponteiros = {p["pos"] for p in pessoas.values() if p.get("mesmo_que")}
@@ -958,7 +1234,13 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         chave = (hid or "", wid or "")
         if chave not in fams:
             fid = f"@F{len(fams) + 1}@"
-            fams[chave] = {"id": fid, "husb": hid or "", "wife": wid or "", "chil": [], "marr": None}
+            fams[chave] = {
+                "id": fid,
+                "husb": hid or "",
+                "wife": wid or "",
+                "chil": [],
+                "marr": None,
+            }
             if hid:
                 fams_por_indi_s.setdefault(hid, []).append(fid)
             if wid:
@@ -968,28 +1250,37 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
     def achar_casamento(pai_pos, mae_pos):
         pai = ativas.get(pai_pos)
         mae = ativas.get(mae_pos)
-        if pai and pai.get("mesmo_que") in ativas:
+        if pai is not None and pai.get("mesmo_que") in ativas:
             pai = ativas[pai["mesmo_que"]]
-        if mae and mae.get("mesmo_que") in ativas:
+        if mae is not None and mae.get("mesmo_que") in ativas:
             mae = ativas[mae["mesmo_que"]]
-        if (pai and pai.get("vivo")) or (mae and mae.get("vivo")):
+        if (pai is not None and pai.get("vivo")) or (
+            mae is not None and mae.get("vivo")
+        ):
             return None
         candidatos = []
         for gen, outro in ((pai, mae), (mae, pai)):
-            if not gen or gen.get("vivo"):
+            if gen is None:
                 continue
-            outro_nome = outro["nome"] if outro and not outro.get("vivo") else ""
-            outro_outros = outro.get("outros_nomes") if outro and not outro.get("vivo") else ()
+            outro_nome = outro["nome"] if outro is not None else ""
+            outro_outros = outro.get("outros_nomes") if outro is not None else ()
             do_gen = []
             for f in gen.get("fatos") or []:
                 ft = f.get("texto") or ""
                 if not re.match(r"Casa\b", ft, re.IGNORECASE):
                     continue
-                if outro_nome and not _fato_combina_conjuge(ft, outro_nome, outro_outros):
+                if outro_nome and not _fato_combina_conjuge(
+                    ft, outro_nome, outro_outros
+                ):
                     continue
                 if not outro_nome and (gen.get("pares") or []):
                     continue
-                do_gen.append((para_data_ged(f.get("data"), f.get("ano"), ft), nome_lugar(f.get("lugar"))))
+                do_gen.append(
+                    (
+                        para_data_ged(f.get("data"), f.get("ano"), ft),
+                        nome_lugar(f.get("lugar")),
+                    )
+                )
             if len(do_gen) > 1:
                 return None
             candidatos.extend(do_gen)
@@ -997,11 +1288,18 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             return None
         # Se pai e mãe anotam o mesmo casamento (datas iguais ou mesmo ano), escolhe o registro mais detalhado;
         # se apontam para datas/anos diferentes, é ambíguo e não grava data.
-        anos = {m.group(0) for dg, _ in candidatos for m in [re.search(r"\d{4}", dg or "")] if m}
+        anos = {
+            m.group(0)
+            for dg, _ in candidatos
+            for m in [re.search(r"\d{4}", dg or "")]
+            if m
+        }
         datas = {dg for dg, _ in candidatos if dg}
         if len(anos) > 1 or (len(datas) > 1 and not any(len(d) == 4 for d in datas)):
             return None
-        return max(candidatos, key=lambda item: (len(item[0] or ""), len(item[1] or "")))
+        return max(
+            candidatos, key=lambda item: (len(item[0] or ""), len(item[1] or ""))
+        )
 
     for pos in sorted(ativas):
         p = ativas[pos]
@@ -1067,15 +1365,20 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         iid = indi_por_pos[pos]
         out.append(f"0 {iid} INDI")
         out.append(f"1 NAME {_nome_ged(p['nome'])}")
-        for outro in p.get("outros_nomes") or []:
-            out.append(f"1 NAME {_nome_ged(outro)}")
+        out.extend(
+            f"1 NAME {_nome_ged(outro)}" for outro in p.get("outros_nomes") or []
+        )
         if p.get("sexo") in ("M", "F"):
             out.append(f"1 SEX {p['sexo']}")
         if not p.get("vivo"):
             n_res, m_res, morreu_sem_data = _anos_para_ged(p.get("anos"))
             nasc = p.get("nasc") or {}
             if nasc.get("ano") or nasc.get("texto") or nasc.get("lugar"):
-                tag = "CHR" if re.match(r"batizad", str(nasc.get("texto") or ""), re.IGNORECASE) else "BIRT"
+                tag = (
+                    "CHR"
+                    if re.match(r"batizad", str(nasc.get("texto") or ""), re.IGNORECASE)
+                    else "BIRT"
+                )
                 out.append(f"1 {tag}")
                 dg = para_data_ged(None, nasc.get("ano"), nasc.get("texto"))
                 if dg:
@@ -1084,7 +1387,13 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
                 if lg:
                     out.append(f"2 PLAC {lg}")
             elif n_res:
-                tag_res = "CHR" if re.match(r"^\s*batizad[oa]\b", str(p.get("anos") or ""), re.IGNORECASE) else "BIRT"
+                tag_res = (
+                    "CHR"
+                    if re.match(
+                        r"^\s*batizad[oa]\b", str(p.get("anos") or ""), re.IGNORECASE
+                    )
+                    else "BIRT"
+                )
                 out.append(f"1 {tag_res}")
                 out.append(f"2 DATE {n_res}")
 
@@ -1092,7 +1401,11 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             if morte.get("ano") or morte.get("texto") or morte.get("lugar"):
                 dg = para_data_ged(None, morte.get("ano"), morte.get("texto"))
                 lg = nome_lugar(morte.get("lugar"))
-                if re.match(r"(?:foi )?(?:sepultad|enterrad)", str(morte.get("texto") or ""), re.IGNORECASE):
+                if re.match(
+                    r"(?:foi )?(?:sepultad|enterrad)",
+                    str(morte.get("texto") or ""),
+                    re.IGNORECASE,
+                ):
                     out += ["1 DEAT Y", "1 BURI"]
                 else:
                     out.append("1 DEAT" + (" Y" if not (dg or lg) else ""))
@@ -1141,7 +1454,13 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         if not irm.get("vivo") and irm.get("anos"):
             n_ged, m_ged, sem_data = _anos_para_ged(irm["anos"])
             if n_ged:
-                tag_irm = "CHR" if re.match(r"^\s*batizad[oa]\b", str(irm.get("anos") or ""), re.IGNORECASE) else "BIRT"
+                tag_irm = (
+                    "CHR"
+                    if re.match(
+                        r"^\s*batizad[oa]\b", str(irm.get("anos") or ""), re.IGNORECASE
+                    )
+                    else "BIRT"
+                )
                 out.append(f"1 {tag_irm}")
                 out.append(f"2 DATE {n_ged}")
             if m_ged or sem_data:
@@ -1170,14 +1489,24 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         d = docs[slug]
         out.append(f"0 {sid} SOUR")
         out.extend(_ged_linhas(1, "TITL", d["titulo"]))
-        detalhes = [x for x in (d.get("data"), nome_lugar(d.get("lugar")), d.get("explicacao"), d.get("link")) if x]
+        detalhes = [
+            x
+            for x in (
+                d.get("data"),
+                nome_lugar(d.get("lugar")),
+                d.get("explicacao"),
+                d.get("link"),
+            )
+            if x
+        ]
         if detalhes:
             out.extend(_ged_linhas(1, "NOTE", " | ".join(detalhes)))
 
     out.append("0 TRLR")
     Path(saida_ged).write_text("\n".join(out) + "\n", "utf-8")
     return {
-        "pessoas": sum(1 for p in ativas.values() if not p.get("mesmo_que")) + len(extras_indi),
+        "pessoas": sum(1 for p in ativas.values() if not p.get("mesmo_que"))
+        + len(extras_indi),
         "familias": len(fams),
         "fontes": len(sour_id_por_slug),
         "avisos": avisos,
@@ -1185,45 +1514,83 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    imp = sub.add_parser("importar", help="lê um .ged e gera nomes.csv e/ou arvore/dados/")
+    imp = sub.add_parser(
+        "importar", help="lê um .ged e gera nomes.csv e/ou arvore/dados/"
+    )
     imp.add_argument("arquivo", help="caminho do arquivo .ged")
     imp.add_argument("--para-nomes", help="caminho do nomes.csv a criar ou completar")
-    imp.add_argument("--para-arvore", help="pasta onde gravar pessoas.json (e documentos.json)")
+    imp.add_argument(
+        "--para-arvore", help="pasta onde gravar pessoas.json (e documentos.json)"
+    )
     imp.add_argument("--raiz", help="ID da pessoa na posição 1 (ex.: @I1@)")
-    imp.add_argument("--substituir", action="store_true", help="permite trocar pessoas.json existente (cria cópia datada antes)")
+    imp.add_argument(
+        "--substituir",
+        action="store_true",
+        help="permite trocar pessoas.json existente (cria cópia datada antes)",
+    )
 
     exp = sub.add_parser("exportar", help="gera um .ged a partir de arvore/dados/")
     exp.add_argument("dados", help="pasta com pessoas.json")
     exp.add_argument("saida", help="caminho do arquivo .ged a criar")
-    exp.add_argument("--sem-vivos", action="store_true", help="remove nomes e dados de pessoas vivas")
+    exp.add_argument(
+        "--sem-vivos", action="store_true", help="remove nomes e dados de pessoas vivas"
+    )
 
     args = ap.parse_args(argv)
     if args.cmd == "importar":
         if not args.para_nomes and not args.para_arvore:
             ap.error("use --para-nomes e/ou --para-arvore")
         try:
-            r = importar(args.arquivo, args.para_nomes, args.para_arvore, args.raiz, args.substituir)
+            r = importar(
+                args.arquivo,
+                args.para_nomes,
+                args.para_arvore,
+                args.raiz,
+                args.substituir,
+            )
         except (OSError, ValueError) as e:
             sys.exit(f"Não deu: {e}")
-        print(f"Lido {args.arquivo}: {r['total_gedcom']} pessoas ({r['vivos']} tratadas como vivas).")
+        print(
+            f"Lido {args.arquivo}: {r['total_gedcom']} pessoas ({r['vivos']} tratadas como vivas)."
+        )
         if args.para_nomes:
-            print(f"  nomes.csv: entraram {r['nomes_novos']}, completei {r.get('nomes_completados', 0)}.")
+            print(
+                f"  nomes.csv: entraram {r['nomes_novos']}, completei {r.get('nomes_completados', 0)}."
+            )
         if args.para_arvore:
             if r["backup"]:
                 print(f"  cópia antiga guardada em: {r['backup']}")
-            print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
-            print(f"  a árvore parte de {r['raiz']}." + ("" if args.raiz else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
-                  "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
+            print(
+                f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}"
+                + (f" ({r['implexos']} com implexo)." if r["implexos"] else ".")
+            )
+            print(
+                f"  a árvore parte de {r['raiz']}."
+                + (
+                    ""
+                    if args.raiz
+                    else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
+                    "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."
+                )
+            )
         if r["textos_retirados"]:
-            print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
+            print(
+                f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original."
+            )
         if r["lugares_encontrados"]:
-            print(f"  lugares citados ({len(r['lugares_encontrados'])}): ponha coordenadas em lugares.json se quiser o mapa.")
+            print(
+                f"  lugares citados ({len(r['lugares_encontrados'])}): ponha coordenadas em lugares.json se quiser o mapa."
+            )
     else:
         r = exportar(args.dados, args.saida, args.sem_vivos)
-        print(f"Gravado {args.saida}: {r['pessoas']} pessoas, {r['familias']} famílias, {r['fontes']} fontes.")
+        print(
+            f"Gravado {args.saida}: {r['pessoas']} pessoas, {r['familias']} famílias, {r['fontes']} fontes."
+        )
         if args.sem_vivos:
             print("  versão sem nomes nem dados de pessoas vivas.")
         for a in r["avisos"]:
@@ -1232,5 +1599,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     from saida import acentos
+
     acentos()
     main()
