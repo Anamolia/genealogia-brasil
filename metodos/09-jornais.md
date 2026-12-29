@@ -70,7 +70,7 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 - **Assinantes** de jornal literário.
 
 ## Nota de falecimento, missa e agradecimento
-Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de quem travou.
+Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de [quem travou](22-pessoa-travou-lados.md).
 
 1. Comece pela data da morte. Sem data, use o intervalo em que a pessoa some dos papéis.
 2. Leia os dias seguintes e também os de cerca de um mês e de um ano depois: há missa de sétimo dia, de trigésimo e de aniversário.
