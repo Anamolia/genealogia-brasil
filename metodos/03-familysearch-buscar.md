@@ -200,6 +200,12 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 
   Exemplo inventado: o óbito de Rita Curió, no índice, traz o filho "Gaspar Sabiá Horta", de 20 anos. Gaspar Sabiá é o pai dela, e Horta é o sobrenome do médico. A certidão só diz "deixou filhos". *Engana:* pode ser filho de verdade, com sobrenome mal lido. Por isso a imagem decide. Testado em dezembro de 2026, num óbito paulista: a certidão não traz esse filho, e o sobrenome dele é o do médico que assinou o atestado. O índice também tinha trocado o nome da mãe. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 332](https://github.com/jotage0410/genealogia-brasil/pull/332).
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
+- **A idade do índice pode trocar dias por anos.** Ele guarda o número e perde a palavra do lado. O mesmo pode acontecer com meses. O bebê de vinte dias vira um homem de vinte anos, e a árvore ganha um adulto que não existiu.
+  1. Antes de aceitar a idade num óbito, faça a conta: ela cabe no casamento dos pais e nos irmãos?
+  2. Não cabe? Leia a idade na imagem, por extenso.
+  3. Procura uma criança que a família diz que morreu pequena? Tire a idade e o ano de nascimento da busca. Deixe os pais, o lugar e o ano do óbito.
+
+  Exemplo inventado: no índice, Simão Jatobá morre com "20 anos" em 1942. Os pais casaram em 1940. São vinte dias. *Engana:* pode ser também filho de um casamento anterior, com a mesma idade de verdade. Testado em dezembro de 2026, num óbito paulista: o índice dava anos, e a imagem dizia dias. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 333](https://github.com/jotage0410/genealogia-brasil/pull/333).
 - **O mesmo registro pode ter dois índices, e só um abrir a imagem.** O índice abriu sem "Ver o documento original"? Antes de marcar "só índice", refaça a busca por outro caminho: pelo cônjuge, pelos pais, ou só com sobrenome, lugar e ano. Veio outra linha com a mesma data e o mesmo número de termo? Abra: ela pode ter a imagem.
 
   Exemplo inventado: o óbito de Bento Jatobá, de 1957, aparece em duas linhas. A que veio pela busca do nome dele não tem imagem; a que veio pela busca da esposa, Rita Curió, abre a certidão. *Engana:* nem todo registro tem a segunda linha, e data igual com termo diferente é outro registro. Testado em 28/12/2026, em um óbito de São Paulo. Dica de [almeidafb](https://github.com/almeidafb), no [PR 117](https://github.com/jotage0410/genealogia-brasil/pull/117).
