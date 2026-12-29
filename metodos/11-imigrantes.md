@@ -111,6 +111,8 @@ Exemplo inventado: Bento Jatobá nasceu em 1884 e não tem batismo. A lista de 1
 
 Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do século 19, lido na imagem: quatro anos estavam quase vazios e cinco tinham a lista. A pessoa procurada não estava nela, e não pedimos nenhum registro à conservatória. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
 
+**O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -223,6 +225,19 @@ Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu e
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://github.com/jotage0410/genealogia-brasil/issues/19). Em 27/12/2026 ele achou, para uma vila de Cádiz, o arquivo da diocese, o contato do registro civil e a lista do arquivo municipal. Nós conferimos o preço da certidão e a coleção de Cádiz. Ainda não sabemos quanto demora a resposta.
 
+### Espanha: a diocese não está no FamilySearch
+Há dioceses inteiras sem livros de igreja no FamilySearch. A de Zamora é uma: por local, o catálogo traz censos e o *Catastro de Ensenada*, mas nenhum "Church records". Mesmo assim, dá para achar gente da vila: muitos casaram em outra cidade cuja diocese foi indexada, como Valladolid, Segóvia ou Ávila, e o índice desses casamentos diz "natural de" a vila e traz os pais.
+
+1. No [catálogo](https://www.familysearch.org/pt/search/catalog), busque por **local**: "Vila, Província, España", e depois só a província. Sem "Church records", não espere achar o batismo pelo nome.
+2. Em [Registros históricos](https://www.familysearch.org/pt/search/), deixe o primeiro nome vazio, ponha só o sobrenome e, em **Qualquer lugar**, o nome da vila, marcado como **exato**.
+3. Leia os resultados: vêm noivos e pais nascidos na vila e casados em outra diocese, e às vezes passaportes. Anote os do sobrenome da família como pista.
+4. Teste as grafias do sobrenome, com e sem *s* no fim e com a primeira letra trocada. A que aparece ligada à vila mostra qual é a certa.
+5. Para o batismo, escreva à diocese da vila e pergunte onde está o livro, o preço e o prazo. A de Zamora atende pelo [Obispado](https://www.diocesisdezamora.es/), que encaminha ao arquivo diocesano.
+
+**Exemplo inventado:** a avó Rita Curió veio da "Vila do Cedro, Zamora". O catálogo não tem livros de Zamora. A busca "Curió" com o lugar "Vila do Cedro" exato traz um Bento Curió nascido lá em 1820, casado em Valladolid em 1848, filho de Simão Curió: pode ser tio dela.
+
+**Quando engana:** o índice só traz o lugar quando o padre escreveu, e quem casou na própria vila não aparece. Nome igual não é a mesma pessoa. Testado em 28/12/2026, com uma vila de Zamora: vieram 10 registros de dois sobrenomes, de casamentos em Valladolid e de passaportes. Uma grafia deu zero e a outra deu 6, o que confirmou a leitura do sobrenome. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
 ### Itália: descobrir o comune e usar o Portale Antenati
 Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazione** (distrito/aldeia). No Brasil, procure primeiro na matrícula da Hospedaria de São Paulo, no casamento religioso (onde o padre costumava escrever a diocese ou a terra), no óbito e na certidão de naturalização.
 
@@ -320,6 +335,29 @@ Serve quando nenhum papel diz de onde a família veio. Muita gente da mesma vila
 Exemplo inventado: a família é Curió, e os compadres são Jatobá, Imbuia e Sabiá. Só uma vila tem os três, com dezenas de assinantes cada. Comece por ela.
 
 *Engana* porque a lista é de um século depois, sobrenome comum está em toda parte e nem todo município tem página. **Dá direção, não prova.** Testado em 28/12/2026, com 93 páginas de duas províncias do sul: uma vila juntou quatro sobrenomes de compadres, mas a família procurada ainda não apareceu nela. Na nossa conferência, no mesmo dia, o site não respondeu: se acontecer com você, tente mais tarde. Dica de [gabriellorencetti](https://github.com/gabriellorencetti), no [PR 164](https://github.com/jotage0410/genealogia-brasil/pull/164).
+
+### Itália: Sicília, o que abre e o que fecha
+O mesmo registro civil siciliano está em dois lugares, e cada um fecha uma parte.
+
+- **No FamilySearch**, as coleções "Tribunale" (de 1866 ou de 1900 em diante, conforme a província) abrem para quem está logado. Os filmes do "Archivio di Stato" (1820 a 1865, e em algumas províncias até 1899) e os "Matrimoni, allegati" vêm com "Imagem com restrição": só num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator). O texto completo desses filmes também fica fechado.
+- **O índice pode cobrir só a capital da província.** Vimos uma coleção "Stato Civile (Archivio di Stato) 1820–1865" de uma província siciliana em que só a cidade-sede estava indexada, e nenhuma outra comuna. Zero ali não testa nada: veja no catálogo que comunas o índice tem.
+- **A saída é o [Portale Antenati](https://antenati.cultura.gov.it)**, com as mesmas imagens abertas. Use o endereço `search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO` (veja acima). No visor, a "Galleria" pula de página, e o duplo clique amplia. O índice do ano fica nas últimas páginas do livro.
+- **Igreja:** os livros da Arquidiocese de Siracusa (1768 a 1876) estão indexados no FamilySearch, e os batismos trazem o pai e a mãe.
+
+**Exemplo inventado:** Serafina Imbuia nasceu em 1850 numa comuna siciliana. O índice da província dá zero, o filme do Archivio di Stato tem cadeado, e o livro de 1850 abre no Antenati, com o índice no fim.
+
+**Quando engana:** o Antenati responde "403 Forbidden" depois de muitas páginas seguidas, ou quando é aberto por programa. Espere, volte mais tarde e abra poucas páginas por vez, no navegador. Testado em 12/2026. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
+### Argentina: italianos que passaram por Buenos Aires antes de São Paulo
+Muita família italiana casou e batizou os primeiros filhos em Buenos Aires, nos anos 1880 e 1890, e só depois veio para São Paulo. Essas famílias não passaram pela Hospedaria, e o rastro da Itália fica na Argentina.
+
+1. **Quando suspeitar:** o índice brasileiro traz "Buenos Ayres" ao lado da mãe ou de um filho, ou a família não aparece na Hospedaria.
+2. **Igreja:** no FamilySearch, a coleção "Argentina, Capital Federal, registros parroquiales, 1640-1978" abre a imagem de casa. Busque o casal com o lugar "Argentina". O casamento dá a idade e os pais dos noivos, e às vezes diz que os pais moravam na Itália.
+3. **Navio:** a [consulta de antecedentes migratórios](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) do Archivo General de la Nación busca por sobrenome, nome, navio e ano de chegada ao porto de Buenos Aires, de 1882 a 1937, e dá um certificado em PDF. Não pede login nem código. O buscador do CEMLA, que tem a mesma base, pede CAPTCHA.
+
+**Exemplo inventado:** o batismo de Ana Imbuia, em São Paulo, em 1895, diz que a mãe era "natural de Buenos Ayres". Em Buenos Aires está o casamento dos pais, de 1888, com os avós que ficaram na Itália.
+
+**Quando engana:** o índice argentino pode errar o ano (1888 lido como 1880): confira na imagem. O nome pode vir traduzido para o espanhol (Vincenzo vira Vicente). A consulta do Archivo não cobre antes de 1882. Usado em 28/12/2026 numa família italiana: o ano do índice estava errado, e a imagem corrigiu. Na mesma data, a página da consulta do Archivo abriu, mas o servidor da busca não respondeu, nem no navegador. Tente outro dia. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
