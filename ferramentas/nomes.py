@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
-"""A lista de nomes da família, e quem dela aparece em cada documento.
+"""Localiza pessoas da família em documentos, inclusive com grafias antigas.
 
-Você abre um papel procurando uma pessoa e outra da família está ali, de
-testemunha, vizinha ou madrinha. Este script passa o texto pela lista inteira,
-com as grafias e abreviações antigas, e avisa.
+O comando montar cria ou completa minha-familia/nomes.csv a partir dos
+dados da árvore. Use anotar para acrescentar uma pessoa ou uma grafia.
+A lista abre no Excel e exclui quem pode estar vivo.
 
-  montar   cria ou completa a lista com os dados da árvore em HTML
-  anotar   põe uma pessoa, ou uma forma nova do nome, na lista
-  texto    diz quem da lista aparece em um texto, livro ou pasta
-  quem     diz quem pode ser um nome que você achou
-  formas   mostra como procurar cada pessoa: grafias, abreviações e curinga
+O comando texto procura a lista inteira em um arquivo ou pasta. Use quem
+para identificar candidatos e formas para consultar variantes, abreviações
+e curingas. Confirme cada ocorrência na imagem do documento.
 
 Uso:
-  python3 nomes.py montar minha-familia/arvore/dados
-  python3 nomes.py anotar "Olívia Imbuia" --forma "Olívia Embuia"
-  python3 nomes.py texto papel.txt --procurava "Gaspar Jatobá"
-  python3 nomes.py quem "Ant.º Embuia" --ano 1890
-  python3 nomes.py formas "Firmina Bem-te-vi"
-
-A lista fica em minha-familia/nomes.csv e abre no Excel. Gente viva não entra.
-O que o script acha é pista: abra a imagem antes de dizer que é a pessoa.
+    python3 nomes.py montar minha-familia/arvore/dados
+    python3 nomes.py anotar "Olívia Imbuia" --forma "Olívia Embuia"
+    python3 nomes.py texto papel.txt --procurava "Gaspar Jatobá"
+    python3 nomes.py quem "Ant.º Embuia" --ano 1890
+    python3 nomes.py formas "Firmina Bem-te-vi"
 """
 
 import argparse
@@ -435,10 +430,7 @@ TITULOS = {
 
 
 def sem_acento(texto):
-    """
-    Tira acento e junta o que o papel separou. Guarda maiúsculas e
-    pontuação.
-    """
+    """Remove acentos e une palavras, preservando caixa e pontuação."""
     texto = re.sub(
         r"(\w)-\s*\n\s*(\w)", r"\1\2", texto
     )  # palavra partida no fim da linha
@@ -479,10 +471,7 @@ PEDACO = re.compile(
 
 
 def palavras(nome):
-    """
-    As palavras de um nome, sem título, partícula nem comentário ("Rita
-    Curió, a viúva").
-    """
+    """Separa o nome e descarta títulos, partículas e comentários."""
     nome = re.sub(r"\(.*?\)|,.*", "", sem_acento(nome or ""))
     p = [x for x in PEDACO.findall(nome) if re.match(r"\w", x)]
     if any(x[0].isupper() for x in p):
@@ -494,10 +483,7 @@ def palavras(nome):
 
 
 def cortes(palavra):
-    """
-    A palavra e ela com uma letra a menos: serve para achar uma letra
-    trocada.
-    """
+    """Gera a palavra original e versões com uma letra removida."""
     return {palavra} | {
         palavra[:i] + palavra[i + 1 :] for i in range(len(palavra))
     }
@@ -509,10 +495,7 @@ ABREVIADO = re.compile(r"([a-z]{3,})\.([a-z]{1,3})")
 
 
 def abrevia(escrito, sobrenome):
-    """
-    "nogr.a" pode ser "nogueira"? As letras vêm na mesma ordem, e o final é
-    igual.
-    """
+    """Confere a ordem e o final das letras de uma abreviação."""
     m = ABREVIADO.fullmatch(escrito)
     if (
         not m
@@ -552,9 +535,10 @@ class Leitor:
                     self.por_corte.setdefault(c, []).append(v)
 
     def formas(self, palavra, prenome=False):
-        """
-        {palavra do texto: 0 igual, 1 grafia ou abreviação, 2 uma letra
-        trocada}
+        """Classifica as palavras encontradas pelo tipo de correspondência.
+
+        O valor 0 indica igualdade, 1 indica variante ou abreviação e 2
+        indica a troca de uma letra.
         """
         chave = (palavra, prenome)
         if chave not in self.memoria:
@@ -667,9 +651,7 @@ def linha(nome, **campos):
 
 
 def uma_pessoa(nome):
-    """
-    "Rita, Bento e Tomé, filhos" são várias: cada uma precisa da sua linha.
-    """
+    """Verifica se o nome identifica uma só pessoa."""
     return (
         nome.count(",") < 2
         and not re.search(r"\se\s+[A-ZÀ-Ý]", nome)
@@ -678,12 +660,10 @@ def uma_pessoa(nome):
 
 
 def anos_do_resumo(texto):
-    """
-    (nasceu, morreu) do campo "anos". Só acredita na morte com "morreu" ou
-    em "1901 a 1980".
+    """Extrai os anos de nascimento e óbito do resumo da pessoa.
 
-    "nasceu em 1850, casou em 1875" não diz quando a pessoa morreu, e
-    "citada de 1860 a 1870" não diz nada dos dois.
+    Um casamento posterior ao nascimento não indica óbito. Um intervalo
+    que registra apenas quando a pessoa foi citada não define sua vida.
     """
     t = str(texto or "")
     ano = r"\b(?:1[4-9]\d\d|20\d\d)\b"
@@ -722,9 +702,14 @@ def anos_do_resumo(texto):
 
 
 def da_arvore(pasta):
-    """
-    Lê pessoas.json, documentos.json, lugares.json e familia.json. Devolve
-    (linhas, vivos, juntos).
+    """Lê as fichas da árvore para montar a lista de nomes.
+
+    Args:
+        pasta: Diretório com pessoas, documentos, lugares e família em JSON.
+
+    Returns:
+        Uma tupla com linhas individuais, pessoas possivelmente vivas e
+        nomes coletivos que ainda precisam ser separados.
     """
 
     def abre(nome, vazio):
@@ -1135,10 +1120,7 @@ class Pagina:
         return max(perto or [a for _, a in self.anos], default=None)
 
     def sobrenome(self, i):
-        """
-        A palavra i, se pode ser sobrenome. "mor.es" e "nat.al" são
-        "moradores" e "natural", não Moraes e Natal.
-        """
+        """Distingue sobrenomes de "mor.es" e "nat.al"."""
         return (
             ""
             if "." in self.baixo[i] and self.itens[i][0][0].islower()
@@ -1146,10 +1128,7 @@ class Pagina:
         )
 
     def nome_a_partir(self, i, maximo=5):
-        """
-        Posições das palavras do nome que começa em i, até a pontuação ou
-        "filho de".
-        """
+        """Localiza as palavras do nome até a pontuação ou "filho de"."""
         saida, j = [i], i + 1
         while j < len(self.itens) and len(saida) <= maximo:
             w = self.baixo[j]
@@ -1171,13 +1150,16 @@ class Pagina:
 
 
 def procurar(paginas_do_texto, pessoas, ano=None):
-    """
-    Passa a lista pelo texto. Devolve (achados por pessoa, sobrenomes
-    soltos).
+    """Procura pessoas e sobrenomes nas páginas de um documento.
 
-    Sem o ano do documento, usa os anos escritos na página: quem nasceu
-    depois
-    deles não entra nos achados.
+    Args:
+        paginas_do_texto: Pares de número da página e texto.
+        pessoas: Lista de pessoas a procurar, com grafias e parentes.
+        ano: Ano do documento. Se omitido, usa os anos da página para
+            excluir pessoas que ainda não tinham nascido.
+
+    Returns:
+        Uma tupla com as ocorrências por pessoa e os sobrenomes isolados.
     """
     folhas = [(n, Pagina(t)) for n, t in paginas_do_texto]
     leitor = Leitor(
