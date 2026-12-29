@@ -571,6 +571,20 @@ Exemplo inventado: em 1870 aparece "Jatobá, Simão de Bento, pai, 12 de março 
 
 Testado em 28/12/2026: quatro anos, 1829, 1837, 1850 e 1870, lidos na imagem em uma aldeia do distrito de Monthey. Em 29/12/2026 um sobrenome comum trouxe 2.998 resultados. Os anos de 1846 e 1880 não foram testados. Dica de [math251](https://github.com/math251), no [PR 217](https://github.com/jotage0410/genealogia-brasil/pull/217).
 
+### Luxemburgo: registro civil, paróquias no Matricula e jornais
+Serve quando o óbito ou o casamento no Brasil diz apenas "natural da Alemanha", mas a família conta que veio de Luxemburgo (ou um irmão aparece como natural do Grão-Ducado). No Brasil, quem falava luxemburguês muitas vezes saía como alemão no papel.
+
+1. **Confirme pelo óbito de irmãos no Brasil:** outro cartório pode ter anotado "natural do Grão-Ducado de Luxemburgo".
+2. **Comece pelo registro civil pós-1796 no FamilySearch:** há três coleções que se completam: [Registro Civil, 1796-1941](https://www.familysearch.org/search/collection/1709358) (índices e imagens abertas, ora em francês, ora em alemão, com *tables décennales*), [Igreja e Registro Civil, 1601-1923](https://www.familysearch.org/search/collection/5000012) e [Registros da Igreja, 1601-1948](https://www.familysearch.org/search/collection/2037955) (somente imagens para folhear). Em comunas fundidas nas últimas décadas, busque tanto pelo nome da comuna nova quanto pelo nome antigo da aldeia e pelo cantão. Comece pelo **casamento civil**, que costuma trazer data e local exatos de nascimento dos dois noivos, nomes dos pais e data de óbito de genitor já falecido.
+3. **Imagem paroquial fora do índice ou restrita?** Abra grátis e sem login a [Arquidiocese de Luxemburgo no Matricula Online](https://data.matricula-online.eu/en/LU/luxemburg/). Os endereços das paróquias costumam usar a **grafia alemã** do nome da localidade, não a francesa. As imagens abrem no navegador. Por programa, dão erro 403.
+4. **Anúncios de partida e leilões de bens (*Versteigerung*):** busque o nome e a aldeia por frase exata nos jornais digitalizados da [eLuxemburgensia](https://eluxemburgensia.lu) (Biblioteca Nacional de Luxemburgo). Não use `OR`: em francês, `or` é palavra comum (ouro), e vem coisa demais.
+
+Exemplo inventado: Bento Jatobá tem óbito no Brasil dizendo "natural da Alemanha", mas o óbito do irmão, em comarca vizinha, diz "Luxemburgo". No Registro Civil (`1709358`), o nascimento de Bento traz os pais e a aldeia; o casamento civil dos pais, de décadas antes, traz a data de nascimento dos dois, os avós e a data exata em que o avô faleceu.
+
+*Engana:* parte dos livros paroquiais dos séculos XVII e XVIII não está no Matricula Online, e sim em arquivo civil. Índices automáticos também trocam letras de sobrenomes luxemburgueses (`T` por `C` ou `F`). E na busca da eLuxemburgensia, a leitura automática da letra gótica erra bastante, então zero não prova nada.
+
+Testado em 28 e 29/12/2026: no Registro Civil do FamilySearch, lemos na imagem um nascimento em alemão e um casamento em francês. O catálogo do Matricula Online abriu, e a busca da eLuxemburgensia também, grátis e sem conta. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 309](https://github.com/jotage0410/genealogia-brasil/pull/309).
+
 ### França: uma busca só em muitos arquivos
 Serve quando você tem um sobrenome francês pouco comum e não sabe em que arquivo procurar. Serve mais ainda para padre, militar, policial e funcionário, que deixaram pasta com nome no governo. O [FranceArchives](https://francearchives.gouv.fr/fr/) junta o catálogo do Arquivo Nacional da França, do arquivo das colônias (ANOM) e de muitos arquivos de cidade e departamento.
 
@@ -589,7 +603,7 @@ Exemplo inventado: Rita Curió sabe que o tio-bisavô, o padre Jatobaux, veio da
 ### Luxemburgo e a divisa da França com o Sarre: que livro abre
 Serve para família "alemã" que veio de aldeia perto de Trier, Echternach ou Saarlouis. Ali a fronteira mudou, e o papel pode estar no país vizinho.
 
-**Luxemburgo.** A coleção "Luxembourg, Church and Civil Registration, 1601-1923", no FamilySearch, tem índice e, nos livros que testamos, imagem aberta.
+**Luxemburgo.** A coleção "Luxembourg, Church and Civil Registration, 1601-1923", no FamilySearch, tem índice e, nos livros que testamos, imagem aberta. As outras coleções e os jornais estão em [Luxemburgo](#luxemburgo-registro-civil-paróquias-no-matricula-e-jornais).
 
 1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), escreva o homem e, em cônjuge, o sobrenome de solteira da mulher.
 2. Achou o casamento civil, de cerca de 1800 em diante? Abra a imagem. Ele dá o dia e o lugar em que cada noivo nasceu, os pais e, às vezes, o dia em que um deles morreu.
