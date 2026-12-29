@@ -27,17 +27,22 @@ por site. O diário pode ser aberto no Excel.
     python3 buscas.py placar
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import datetime as dt
 import io
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nomes import GRUPO, PARTICULAS, limpo
 from tabela_csv import detectar, em_texto, trava
+
+Linha = dict[str, str]
 
 DIARIO = (
     Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
@@ -131,7 +136,7 @@ SOM = [
 ]
 
 
-def abrir(caminho):
+def abrir(caminho: Path) -> tuple[str, str, str, list[str]]:
     """Identifica o formato do diário salvo por uma planilha.
 
     Args:
@@ -153,7 +158,7 @@ def abrir(caminho):
     return achado
 
 
-def ler(caminho):
+def ler(caminho: Path) -> list[Linha]:
     if not caminho.exists():
         return []
     texto, sinal, _, _ = abrir(caminho)
@@ -166,7 +171,7 @@ def ler(caminho):
     ]
 
 
-def acrescentar(caminho, linha):
+def acrescentar(caminho: Path, linha: Linha) -> None:
     with trava(caminho):
         try:
             with open(caminho, "x", encoding="utf-8-sig", newline="") as f:
@@ -183,23 +188,23 @@ def acrescentar(caminho, linha):
             )
 
 
-def pedacos(texto):
-    p = re.findall(r"[a-z0-9]+\*?", limpo(texto))
+def pedacos(texto: str) -> list[str]:
+    p = [m.group() for m in re.finditer(r"[a-z0-9]+\*?", limpo(texto))]
     return [x for x in p if x not in SOLTAS] or p
 
 
-def som(palavra, familia=True):
+def som(palavra: str, familia: bool = True) -> str:
     """Agrupa grafias pelo som e, se solicitado, por família de prenomes."""
     if palavra.isdigit():
         return palavra.lstrip("0") or "0"
     if familia and palavra in GRUPO:
-        return f"={GRUPO[palavra]}"
+        return f"={GRUPO.get(palavra)}"
     for padrao, troca in SOM:
         palavra = re.sub(padrao, troca, palavra)
     return palavra
 
 
-def bate(pedido, palavra):
+def bate(pedido: str, palavra: str) -> bool:
     if "*" not in pedido + palavra:
         return som(pedido) == som(palavra)
     # "Virg*": o som do g e do c no fim depende da letra que falta, então
@@ -213,7 +218,7 @@ def bate(pedido, palavra):
     )
 
 
-def periodo(texto):
+def periodo(texto: str) -> tuple[int, int] | None:
     anos = [
         int(a)
         for a in re.findall(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)", texto or "")
@@ -221,12 +226,16 @@ def periodo(texto):
     return (min(anos), max(anos)) if anos else None
 
 
-def cruza(a, b):
-    a, b = periodo(a), periodo(b)
-    return not a or not b or (a[0] <= b[1] and b[0] <= a[1])
+def cruza(a: str, b: str) -> bool:
+    primeiro, segundo = periodo(a), periodo(b)
+    return (
+        primeiro is None
+        or segundo is None
+        or (primeiro[0] <= segundo[1] and segundo[0] <= primeiro[1])
+    )
 
 
-def sem_teste(x):
+def sem_teste(x: Linha) -> bool:
     return (
         bool(ZERO.match(limpo(x["resultado"])))
         and limpo(x["como"]) in ("busca", "indice", "transcricao")
@@ -234,14 +243,14 @@ def sem_teste(x):
     )
 
 
-def falhou(x):
+def falhou(x: Linha) -> bool:
     return bool(
         FALHA.search(limpo(x["resultado"] + " " + x["falta"]))
         or CODIGO_DO_SITE.search(limpo(x["resultado"]))
     )
 
 
-def site_de(onde):
+def site_de(onde: str) -> tuple[str, ...]:
     """Reconhece sites e arquivos por nome ou apelido, como FS."""
     texto = limpo(onde)
     achados = set()
@@ -255,7 +264,9 @@ def site_de(onde):
     return tuple(sorted(achados))
 
 
-def chave(x):
+def chave(
+    x: Linha,
+) -> tuple[tuple[str, ...], tuple[str, ...], tuple[int, int] | None, str]:
     """Agrupa buscas por livro, nome, período e método de consulta."""
     onde = [
         p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4
@@ -264,11 +275,11 @@ def chave(x):
         tuple(sorted(map(som, onde))),
         tuple(sorted(map(som, pedacos(x["procurei"])))),
         periodo(x["anos"]),
-        limpo(x["como"]),
+        str(limpo(x["como"])),
     )
 
 
-def mesmo_alvo(a, b):
+def mesmo_alvo(a: Linha, b: Linha) -> bool:
     """Compara as chaves e distingue sites conhecidos sem nome em comum."""
     if chave(a) != chave(b):
         return False
@@ -276,7 +287,7 @@ def mesmo_alvo(a, b):
     return not sa or not sb or bool(set(sa) & set(sb))
 
 
-def dia_ordenavel(texto):
+def dia_ordenavel(texto: str | None) -> tuple[int, int, int]:
     """Converte YYYY-MM-DD ou DD/MM/YYYY (Excel) para tupla comparável."""
     s = (texto or "").strip()
     m_iso = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", s)
@@ -288,7 +299,7 @@ def dia_ordenavel(texto):
     return (0, 0, 0)
 
 
-def ultimas(linhas):
+def ultimas(linhas: Iterable[Linha]) -> list[Linha]:
     """Seleciona a anotação mais recente de cada busca.
 
     Args:
@@ -299,7 +310,7 @@ def ultimas(linhas):
         Uma anotação por grupo, na ordem em que os grupos apareceram.
         Em caso de empate na data, prevalece a última linha lida.
     """
-    grupos = []
+    grupos: list[tuple[tuple[tuple[int, int, int], int], Linha]] = []
     por_chave = {}
     for ordem, x in enumerate(linhas):
         tempo = (dia_ordenavel(x.get("dia")), ordem)
@@ -307,17 +318,18 @@ def ultimas(linhas):
         # Preserve a ordem de chegada e compare o site da anotação mais
         # recente.
         candidatos = por_chave.setdefault(chave(x), [])
-        achou = next((g for g in candidatos if mesmo_alvo(g[1], x)), None)
+        achou = next(
+            (i for i in candidatos if mesmo_alvo(grupos[i][1], x)), None
+        )
         if achou is None:
-            grupo = [tempo, x]
-            grupos.append(grupo)
-            candidatos.append(grupo)
-        elif tempo >= achou[0]:
-            achou[0], achou[1] = tempo, x
+            candidatos.append(len(grupos))
+            grupos.append((tempo, x))
+        elif tempo >= grupos[achou][0]:
+            grupos[achou] = (tempo, x)
     return [x for _, x in grupos]
 
 
-def mostrar(x):
+def mostrar(x: Linha) -> None:
     print(
         f"{x['dia']}  {x['onde']}"
         + "".join(f" | {x[c]}" for c in ("lugar", "anos") if x[c])
@@ -338,7 +350,7 @@ def mostrar(x):
         )
 
 
-def cmd_ver(args):
+def cmd_ver(args: argparse.Namespace) -> None:
     if args.anos and not periodo(args.anos):
         sys.exit("Escreva os anos com quatro números, como 1880-1885.")
     pedido = pedacos(args.texto)
@@ -360,7 +372,7 @@ def cmd_ver(args):
         mostrar(x)
 
 
-def cmd_anotar(args):
+def cmd_anotar(args: argparse.Namespace) -> None:
     linha = {
         c: " ".join((getattr(args, c, "") or "").split()) for c in COLUNAS
     }
@@ -399,7 +411,7 @@ def cmd_anotar(args):
         )
 
 
-def cmd_faltando(args):
+def cmd_faltando(args: argparse.Namespace) -> None:
     abertas = ultimas(ler(args.diario))
     listas = [("O SITE FALHOU: REFAZER", [x for x in abertas if falhou(x)])]
     listas.append(
@@ -427,11 +439,11 @@ def cmd_faltando(args):
         print("Nada pela metade.")
 
 
-def rendeu(x):
+def rendeu(x: Linha) -> bool:
     return not falhou(x) and not ZERO.match(limpo(x["resultado"]))
 
 
-def cmd_placar(args):
+def cmd_placar(args: argparse.Namespace) -> None:
     buscas = ultimas(ler(args.diario))
     if not buscas:
         print("Nenhuma busca anotada ainda.")
@@ -474,11 +486,11 @@ def cmd_placar(args):
     print("Menos de dez buscas numa linha é pouco para concluir.")
 
 
-def modo(texto):
+def modo(texto: str) -> str:
     return next((c for c in COMO if limpo(c) == limpo(texto)), texto)
 
 
-def main():
+def main() -> None:
     p = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
