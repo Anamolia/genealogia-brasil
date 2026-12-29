@@ -87,6 +87,18 @@ Passo a passo:
 3. Peça a certidão. Achou o registro anterior? Peça esse também, e vá subindo.
 4. Leia como o dono ganhou o bem. Herança costuma apontar para um inventário: procure por ele.
 
+**Não sabe o número do registro? Peça a busca pelo nome.** Todo cartório de imóveis tem um livro em ordem alfabética, o **Indicador Pessoal**, com o nome de quem comprou, vendeu ou herdou (Lei 6.015, art. 180). Ele aponta o número da transcrição.
+
+1. Ligue ou escreva ao cartório. Peça "busca no **indicador pessoal**, nos livros de **transcrições**", com o nome, as grafias e os anos. Exemplo inventado: Bento Curió, também Bento Corió, de 1921 a 1950.
+2. Diga quem você é e para que quer: pesquisa da história da família. Na busca pelo nome o cartório tem de perguntar as duas coisas ([Provimento 149 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), art. 126). Quando você já sabe o número do registro, basta se identificar (art. 123).
+3. Pergunte o preço antes, e se é por nome.
+
+*Engana* o site: a busca on-line do [RI Digital](https://ridigital.org.br/CE/DefaultCE.aspx) é só por CPF e só mostra registro de 1976 em diante. A própria página avisa que as transcrições "não serão objeto de busca". Zero ali não diz nada sobre os bisavós.
+
+Preço em São Paulo, em 2026: R$ 7,53 pela informação sem certidão e R$ 75,60 pela certidão, mais o imposto da cidade ([tabela por estado](https://ridigital.org.br/ConsultaTaxas/EmolumentosEstado.aspx), vista em 27/12/2026). Peça primeiro só a informação, com o número e a data. A certidão vem depois, se valer.
+
+Testado em parte: em dezembro de 2026 pedimos essa busca por e-mail a três cartórios paulistas. Até 29/12 um tinha respondido, e o pedido dele se faz pelo RI Digital ou no balcão. Ainda não há achado para contar. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 318](https://github.com/jotage0410/genealogia-brasil/pull/318).
+
 Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterior, de 1949, em nome de Bento Curió, e diz que ela o recebeu por herança. O próximo passo é o inventário de Bento.
 
 *Engana* porque terra sem papel, posse e venda "de boca" não aparecem. O dono de hoje pode estar vivo: esse dado não se guarda nem se pesquisa.
