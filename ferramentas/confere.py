@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-(
-    """Confere o repositório antes de publicar: dado pessoal, links e """
-    """roteiros.\n"""
-    """\n"""
-    """  1. Dado pessoal: CPF, telefone, e-mail, matrícula de certidão, """
-    """código de ficha\n"""
-    """     ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.\n"""
-    """  2. Links internos quebrados nos textos.\n"""
-    """  3. Roteiros do Claude com nome e descrição.\n"""
-    """  4. Recado escondido para IA: letra invisível, comentário ou """
-    """trecho oculto em\n"""
-    """     texto, e frase que manda a IA largar as regras.\n"""
-    """\n"""
-    """Só avisa, não apaga nada. Uso: python3 ferramentas/confere.py\n"""
-    """O script não conhece os nomes da sua família: leia o que vai """
-    """publicar.\n"""
-)
+"""Confere o repositório antes de publicar: dado pessoal, links e roteiros.
+
+  1. Dados: CPF, telefone, e-mail, matrícula de certidão, código de ficha
+     ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.
+  2. Links internos quebrados nos textos.
+  3. Roteiros do Claude com nome e descrição.
+  4. Recado escondido para IA: letra invisível, comentário ou trecho oculto em
+     texto, e frase que manda a IA largar as regras.
+
+Uso:
+  python3 ferramentas/confere.py
+
+A conferência apenas relata os problemas e não apaga arquivos.
+O script não conhece os nomes da sua família: leia o que vai publicar.
+"""
 
 import re
 import subprocess
@@ -69,6 +67,7 @@ EMAIL_OK = re.compile(
 
 
 def arquivos(raiz):
+    """Lista os caminhos a revisar, excluindo dados familiares locais."""
     r = subprocess.run(
         [
             "git",
@@ -100,6 +99,7 @@ def arquivos(raiz):
 
 
 def cpf_valido(numero):
+    """Verifica os dígitos do CPF sem consultar dados cadastrais."""
     d = [int(c) for c in re.sub(r"\D", "", numero)]
     if len(d) != 11 or len(set(d)) == 1:
         return False
@@ -114,7 +114,16 @@ DIGITO = re.compile(r"\d")
 
 
 def dados_pessoais(linha: str, codigo: bool = True) -> list[str]:
-    """Lista o que parece dado pessoal em uma linha."""
+    """Identifica padrões de dados pessoais para revisão manual.
+
+    Args:
+        linha: Linha de texto a conferir.
+        codigo: Inclui códigos de ficha e links de registro do FamilySearch.
+
+    Returns:
+        Lista de tipos encontrados. Uma lista vazia não garante que o texto
+        esteja livre de dados pessoais.
+    """
     fora = []
     # Os formatos numéricos também aceitam algarismos fora do ASCII.
     numero = DIGITO.search(linha) is not None
@@ -246,6 +255,7 @@ def slug_github(titulo):
 
 
 def ancoras_do_arquivo(caminho, cache):
+    """Reutiliza as âncoras do Markdown ou as calcula e guarda no cache."""
     if caminho not in cache:
         texto = re.sub(
             r"```.*?```", "", caminho.read_text("utf-8"), flags=re.DOTALL
@@ -263,6 +273,18 @@ def ancoras_do_arquivo(caminho, cache):
 
 
 def links_quebrados(nome, texto, raiz, cache_ancoras=None):
+    """Verifica os destinos internos fora dos trechos de código.
+
+    Args:
+        nome: Caminho do documento em relação à raiz.
+        texto: Conteúdo Markdown do documento.
+        raiz: Diretório do repositório.
+        cache_ancoras: Dicionário opcional de âncoras por arquivo, atualizado
+            à medida que os destinos são examinados.
+
+    Yields:
+        Cada destino cujo caminho ou âncora Markdown não foi encontrado.
+    """
     cache = cache_ancoras if cache_ancoras is not None else {}
     sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.DOTALL)
     sem_codigo = re.sub(r"`[^`\n]+`", "", sem_codigo)
@@ -287,6 +309,14 @@ def links_quebrados(nome, texto, raiz, cache_ancoras=None):
 
 
 def conferir(raiz=RAIZ):
+    """Examina os arquivos do projeto sem alterar seu conteúdo.
+
+    Args:
+        raiz: Diretório do repositório a conferir.
+
+    Returns:
+        Lista de avisos com o caminho do arquivo e o motivo da revisão.
+    """
     problemas, cache_ancoras = [], {}
     for nome in arquivos(raiz):
         p = raiz / nome
@@ -334,6 +364,7 @@ def conferir(raiz=RAIZ):
 
 
 def main():
+    """Exibe os avisos e sinaliza falha se houver problemas."""
     problemas = conferir()
     for p in problemas:
         print(p)
