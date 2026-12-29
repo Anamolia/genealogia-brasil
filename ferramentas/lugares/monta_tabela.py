@@ -26,12 +26,15 @@ acontecimentos em ordem cronológica. Exemplos de leitura:
     (?)                   fontes divergentes ou incompletas segundo o IBGE
 """
 
+from __future__ import annotations
+
 import csv
 import re
 import struct
 import subprocess
 import sys
 import zipfile
+from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -85,7 +88,7 @@ NOVOS = {
 }
 
 
-def colunas(pagina):
+def colunas(pagina: str) -> list[list[str]]:
     """Separa as colunas de uma página na ordem de leitura."""
     linhas = pagina.splitlines()
     topo = next(
@@ -94,7 +97,7 @@ def colunas(pagina):
     if topo is None:
         return []
     inicio = [m.start() for m in re.finditer(CABECALHO, linhas[topo])]
-    cols = [[] for _ in inicio]
+    cols: list[list[str]] = [[] for _ in inicio]
     for linha in linhas[topo + 1 :]:
         if linha.lstrip().startswith(SOBRA):
             continue
@@ -112,7 +115,7 @@ def colunas(pagina):
     return cols
 
 
-def genealogia(texto):
+def genealogia(texto: str) -> dict[str, tuple[str, list[list[str | int]]]]:
     """Agrupa os fatos da divisão territorial por município.
 
     Args:
@@ -125,7 +128,8 @@ def genealogia(texto):
     Raises:
         ValueError: Se um fato aparecer antes do primeiro código municipal.
     """
-    todos, topo, atual, sobra = {}, None, None, None
+    todos: dict[str, tuple[str, list[list[str | int]]]] = {}
+    topo, atual, sobra = None, None, None
     for pagina in texto.split("\f"):
         for coluna in colunas(pagina):
             for linha in coluna:
@@ -166,8 +170,13 @@ def genealogia(texto):
                         # código
                     ):
                         fato, nome = sobra
-                        fato[-1] = fato[-1][: -len(nome)].strip()
-                    todos[codigo[1]] = (nome, atual := [])
+                        fato[-1] = str(fato[-1])[: -len(nome)].strip()
+                    if not isinstance(nome, str):
+                        raise ValueError(
+                            f"Nome ausente para o município {codigo[1]}"
+                        )
+                    atual: list[list[str | int]] = []
+                    todos[str(codigo[1])] = (nome, atual)
                     topo = sobra = None
                     continue
                 if atual is None:
@@ -188,20 +197,20 @@ def genealogia(texto):
                 elif re.match(r"(?:desmem|anex)", s):
                     atual.append(["ato", s])
                 elif atual:
-                    atual[-1][-1] += " " + s
+                    atual[-1][-1] = f"{atual[-1][-1]} {s}"
                     sobra = (atual[-1], s)
                 else:
                     atual.append(["ato", s])
     return todos
 
 
-def resumo(nome, fatos):
+def resumo(nome: str, fatos: Sequence[Sequence[str | int]]) -> str:
     """A história de um município em uma linha só."""
     r = []
     for f in fatos:
         if f[0] == "ato":
-            duvida = " (?)" if "(1)" in f[1] else ""
-            ato = re.sub(r"\s*\(1\)\s*", " ", f[1]).strip()
+            duvida = " (?)" if "(1)" in str(f[1]) else ""
+            ato = re.sub(r"\s*\(1\)\s*", " ", str(f[1])).strip()
             volta = re.match(
                 r"anexado (?:a|ao|à) (.+?),? e desmembrado de (.+)", ato
             )
@@ -222,16 +231,16 @@ def resumo(nome, fatos):
         else:
             anos, como, _, volta = (
                 str(f[0]) if f[0] == f[1] else f"{f[0]}-{f[1]}",
-                *re.sub(r"(desmembrado de) \d{4} ", r"\1 ", f[2]).partition(
-                    " e desmembrado de "
-                ),
+                *re.sub(
+                    r"(desmembrado de) \d{4} ", r"\1 ", str(f[2])
+                ).partition(" e desmembrado de "),
             )
             r.append(anos if como == nome else f"{anos} {como}")
             r += [f"de {volta}"] if volta else []
     return re.sub(r"^sede em ", "de ", " | ".join(r))
 
 
-def localidades(caminho):
+def localidades(caminho: Path | str) -> Iterator[dict[str, str]]:
     """Lê os registros da primeira tabela DBF do arquivo do IBGE.
 
     Args:
@@ -262,7 +271,7 @@ def localidades(caminho):
         }
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> None:
     a = argv if argv is not None else sys.argv[1:]
     if len(a) != 1:
         sys.exit(__doc__)

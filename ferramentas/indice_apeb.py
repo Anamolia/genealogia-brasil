@@ -32,6 +32,8 @@ observação. Elas NÃO são separadas aqui: o texto do PDF não marca onde acab
 interessado e começa a parte. Confira sempre no PDF.
 """
 
+from __future__ import annotations
+
 import argparse
 import re
 import sys
@@ -52,7 +54,7 @@ CABECALHO = re.compile(
 )
 
 
-def consertar_acentos(texto):
+def consertar_acentos(texto: str) -> str:
     """Desfaz a leitura de texto Latin-1 como Mac Roman.
 
     Não recupera letras ausentes no PDF. Por exemplo, se o índice perdeu
@@ -66,14 +68,14 @@ def consertar_acentos(texto):
     return texto.translate(troca)
 
 
-def sem_acento(texto):
+def sem_acento(texto: str) -> str:
     """Remove marcas de acento, reduz espaços e converte para maiúsculas."""
     decomposto = unicodedata.normalize("NFD", texto)
     limpo = "".join(c for c in decomposto if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", limpo).strip().upper()
 
 
-def montar(texto):
+def montar(texto: str) -> list[tuple[str, str]]:
     """Reúne as linhas de cada processo na ordem do índice.
 
     Args:
@@ -106,7 +108,7 @@ def montar(texto):
     ]
 
 
-def main():
+def main() -> None:
     """Exporta o índice em TSV ou mostra os processos da busca."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("entrada", help="texto extraído do PDF do índice")
