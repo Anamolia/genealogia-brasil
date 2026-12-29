@@ -245,6 +245,28 @@ class Aparece(Base):
         self.assertIn("Firmina Bem-te-vi", self.partes("faleceu Firmina Jequitibá, viuva")["QUEM DA LISTA APARECE"])
         self.assertIn("Benedita Jatobá", self.partes("Jatobá, Benedicta, 1920")["QUEM DA LISTA APARECE"])
 
+    def test_sobrenome_abreviado(self):
+        gente = {"Simão Magalhães": "Mag.es", "Ana Nogueira": "Nogr.ª", "Gaspar Medeiros": "Med.os",
+                 "Clara Vasconcelos": "Vasc.los", "Bento Carvalho": "Carv.º", "Tomé Guimarães": "Guim.es"}
+        for nome, papel in gente.items():
+            primeiro = nome.split()[0]
+            pessoa = nomes.Pessoa(nomes.linha(nome))
+            achados, _ = nomes.procurar([(1, f"Testemunhas {primeiro} de {papel} e outros.")], [pessoa])
+            self.assertEqual([a["escrito"] for a in achados[id(pessoa)]], [nomes.sem_acento(f"{primeiro} de {papel}")], nome)
+        # letra que não existe no nome, fim diferente ou começo curto demais: não é
+        for papel in ("Nogt.ª", "Nogr.º", "No.ª"):
+            self.assertFalse(nomes.abrevia(nomes.limpo(papel), "nogueira"), papel)
+
+    def test_abreviacao_em_minuscula_nao_e_sobrenome(self):
+        for nome, texto in (("Rita Moraes", "Madrinha Rita Curió mor.es nesta villa."), ("Bento Natal", "Bento Jatobá nat.al do Cedro."),
+                            ("Bento Moraes", "Gaspar e Rita mor.es, Bento Jatobá e outros.")):
+            pessoa = nomes.Pessoa(nomes.linha(nome))
+            self.assertEqual(nomes.procurar([(1, texto)], [pessoa])[0][id(pessoa)], [], nome)
+
+    def test_abreviacao_de_sobrenome_comum_nao_vira_o_raro(self):
+        leitor = nomes.Leitor({"ferr.a"})
+        self.assertEqual((leitor.formas("ferreira"), leitor.formas("ferrara")), ({"ferr.a": 1}, {"ferr.a": 2}))
+
     def test_ano(self):
         self.assertIn("Olívia Imbuia", self.partes("a madrinha Olivia Embuia", "--ano", "1880")["O ANO NÃO DEIXA"])
         self.assertIn("era criança", self.partes("a madrinha Olivia Embuia", "--ano", "1905")["QUEM DA LISTA APARECE"])

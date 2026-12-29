@@ -245,11 +245,25 @@ def cortes(palavra):
     return {palavra} | {palavra[:i] + palavra[i + 1:] for i in range(len(palavra))}
 
 
+# "Nogr.a", "Med.os" e "Guim.es": letras do começo do sobrenome, ponto e o final.
+ABREVIADO = re.compile(r"([a-z]{3,})\.([a-z]{1,3})")
+
+
+def abrevia(escrito, sobrenome):
+    """"nogr.a" pode ser "nogueira"? As letras vêm na mesma ordem, e o final é igual."""
+    m = ABREVIADO.fullmatch(escrito)
+    if not m or escrito[0] != sobrenome[0] or not sobrenome.endswith(m.group(2)):
+        return False
+    comeco = iter(sobrenome[: -len(m.group(2))])
+    return all(letra in comeco for letra in m.group(1))
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
     def __init__(self, vocabulario):
         self.vocabulario = vocabulario
+        self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
         self.por_corte = {}
         for v in vocabulario:
@@ -269,6 +283,12 @@ class Leitor:
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
                 achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+            if not prenome and len(palavra) > 3:
+                for v in self.abreviadas:
+                    if abrevia(v, palavra):
+                        # "Ferr.a" é Ferreira antes de ser Ferrara: o sobrenome raro fica em dúvida
+                        comum = palavra not in COMUNS and any(abrevia(v, c) for c in COMUNS)
+                        achadas[v] = 2 if comum else 1
             if prenome and palavra in GRUPO:
                 achadas.update((v, 1) for v in PRENOMES[GRUPO[palavra]] if v in self.vocabulario)
                 # João e Joana, Francisco e Francisca: outro grupo é outra pessoa
@@ -585,6 +605,10 @@ class Pagina:
         perto = [a for k, a in self.anos if abs(k - i) <= 40]
         return max(perto or [a for _, a in self.anos], default=None)
 
+    def sobrenome(self, i):
+        """A palavra i, se pode ser sobrenome. "mor.es" e "nat.al" são "moradores" e "natural", não Moraes e Natal."""
+        return "" if "." in self.baixo[i] and self.itens[i][0][0].islower() else self.baixo[i]
+
     def nome_a_partir(self, i, maximo=5):
         """Posições das palavras do nome que começa em i, até a pontuação ou "filho de"."""
         saida, j = [i], i + 1
@@ -654,11 +678,11 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                 for s in resto:
                     formas = leitor.formas(s)
                     for j in seguinte:
-                        if f.baixo[j] in formas and j not in achadas:
+                        if f.sobrenome(j) in formas and j not in achadas:
                             achadas[j] = (s, formas[f.baixo[j]])
                             break
                 invertido = False
-                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.baixo[i - 2] in leitor.formas(resto[-1]):
+                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.sobrenome(i - 2) in leitor.formas(resto[-1]):
                     achadas[i - 2] = (resto[-1], leitor.formas(resto[-1])[f.baixo[i - 2]])  # "Jatobá, Bento"
                     invertido = True
                 ditas = {s for s, _ in achadas.values()}
