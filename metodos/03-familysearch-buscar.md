@@ -69,7 +69,7 @@ Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcri�
   5. Abra a imagem e compare a rua e o número com os do óbito dos filhos. Mesma casa é prova forte.
 
   Exemplo inventado: Francesco Pettirosso, filho de Pietro e Caterina, está no óbito como "Francisco Petiros", filho de "Pedro Petiros" e "Catarina Petiros". A casa é a mesma em que a filha dele morreu oito anos depois. *Engana:* o índice pode errar também o ano; no caso testado, errou por seis. Confira pelos anos do livro. Nome comum sem outro dado que bata não basta. Zero aqui não prova nada, porque curinga com "exato" às vezes falha: tire um dos dois e refaça. Testado em 29/12/2026, em um óbito da Baixada Fluminense: com o sobrenome certo não vinha nada, e com o começo ele veio na primeira linha. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
-- **Avós no nascimento civil** ficam como "outra pessoa citada". Busque no filme do cartório só pelo primeiro nome do avô, com "exato".
+- **Avós no nascimento civil** ficam como "outra pessoa citada". Busque no filme do cartório só pelo primeiro nome do avô, com "exato". Os maternos podem sair com o parentesco trocado: veja [os avós no lugar errado do índice](#nascimento-com-a-imagem-fechada-os-avós-podem-estar-no-lugar-errado-do-índice).
 - **Partículas contam:** com "dos" e sem "dos" dão listas diferentes. Com sobrenome **exato**, escreva como está no índice: "Silva" exato deu zero, e "Da Silva" exato trouxe os registros (27/12/2026). Há registro indexado sem a partícula, então tente dos dois jeitos.
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
 - **Varrer um resultado grande de uma vez: `&count=100`.** O texto completo mostra 20 resultados por página. Acrescentando `&count=100` ao fim do endereço dos resultados, ele carrega até cem de uma vez. Um resultado de 76 itens, que vinha em quatro páginas, vira uma leitura só, e some o risco de pular uma página sem perceber. Para passar de cem, vá de `&offset=100`, `&offset=200`. *Engana:* acima de cem ele não passa, e a página fica pesada — espere o carregamento acabar antes de ler, senão você lê um zero falso. Testado em 29/12/2026, num resultado de 76 itens. Dica de [araujogbs](https://github.com/araujogbs), no [PR 200](https://github.com/jotage0410/genealogia-brasil/pull/200).
@@ -86,6 +86,21 @@ Em alguns livros antigos de batismo o índice guarda a criança como `UNKNOWN`, 
 Exemplo inventado: "Bento Jatobá" no texto completo leva a uma página de 1870. No índice há uma criança sem nome, nascida em "5 March 1706": é o filho Curió, nascido em 5 de março de 1870.
 
 *Engana* quando duas crianças nasceram no mesmo dia e mês: confira os pais na imagem. Testado em 29/12/2026, com três batismos do mesmo livro. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
+
+### Nascimento com a imagem fechada: os avós podem estar no lugar errado do índice
+O nascimento no cartório costuma dizer os quatro avós. Quando a imagem não abre, o índice pode ter guardado os nomes, mas com o parentesco trocado.
+
+1. Abra o registro do nascimento de um filho do casal e leia a página até o fim.
+2. Olhe **Pais e irmãos** do pai da criança. Os avós maternos podem aparecer ali, como se fossem pais dele. Um sinal: a mãe da criança sai como "irmã" do próprio marido.
+3. Olhe **Outras pessoas neste registro**. Os avós paternos podem estar soltos ali, no meio das testemunhas e do escrivão.
+4. Repita com outro filho do mesmo casal. Os mesmos dois nomes de novo são uma boa pista.
+5. Procure o batismo ou o casamento do pai com esses dois nomes como pais.
+
+**Exemplo inventado:** no nascimento de Rita, filha de Bento Jatobá e Ana Curió, o índice dá Gaspar Curió e Joana Ipê como pais de Bento. São os sogros dele. Em "Outras pessoas" estão Simão Jatobá e Maria Sabiá, e os dois voltam no nascimento de um irmão de Rita. A busca pelo batismo de Bento, com Simão e Maria como pais, acha o assento.
+
+*Engana:* testemunha, declarante e escrivão também caem em "Outras pessoas", e o índice não diz quem é avô. Sem ver a imagem, fica como **provável**, no máximo. Peça a certidão ou veja a imagem num centro do FamilySearch.
+
+*Testado em 29/12/2026*, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", em três nascimentos das primeiras décadas do século 20, só no índice, porque as imagens estavam fechadas. Nos três, o pai da criança saiu com os pais da mulher como se fossem dele. Em dois, de irmãos, o batismo da mãe, lido na imagem, confirmou que o casal era o dela; no terceiro, só o sobrenome indica isso. Nesses dois, o outro casal estava em "Outras pessoas" (num deles, só pelos sobrenomes) e levou a um batismo com os mesmos pais, também lido na imagem. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 326](https://github.com/jotage0410/genealogia-brasil/pull/326).
 
 ## Texto completo: a sintaxe que o site documenta
 
