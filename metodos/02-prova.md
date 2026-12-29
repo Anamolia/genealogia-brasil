@@ -88,7 +88,7 @@ Todos com família inventada.
   2. Se for na Alemanha, faça a mesma busca no [GEDBAS](https://gedbas.genealogy.net/). Abra a ficha e compare o dia do nascimento, os casamentos e a morte.
   3. Faça o mesmo com a aldeia onde o seu casal morava. O livro de famílias de lá pode dar o casamento certo.
 
-  Exemplo inventado: a sua Rita Curió teve filhos com Bento Jatobá em 1820. A Rita batizada na aldeia vizinha casou com outro em 1808 e com um terceiro em 1819. São duas mulheres, e os pais da segunda saem da árvore. *Engana* porque o GEDBAS é árvore feita por outra pessoa: serve para levantar a dúvida, e o registro decide. Não achar outro casamento também não prova que é a mesma. Testado em 29/12/2026, em um caso do vale do Mosela: a ligação, que também estava na árvore coletiva do FamilySearch, caiu.
+  Exemplo inventado: a sua Rita Curió teve filhos com Bento Jatobá em 1820. A Rita batizada na aldeia vizinha casou com outro em 1808 e com um terceiro em 1819. São duas mulheres, e os pais da segunda saem da árvore. *Engana* porque o GEDBAS é árvore feita por outra pessoa: serve para levantar a dúvida, e o registro decide. Não achar outro casamento também não prova que é a mesma. Testado em 29/12/2026, em um caso do vale do Mosela: a ligação, que também estava na árvore coletiva do FamilySearch, caiu. Dica de [Anamolia](https://github.com/Anamolia), no [PR 249](https://github.com/jotage0410/genealogia-brasil/pull/249).
 
 ## A data não bate: ainda pode ser a pessoa
 No Brasil, a data do papel muitas vezes não é a do nascimento.
