@@ -74,6 +74,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
+| França | [FranceArchives](#frança-uma-busca-só-em-muitos-arquivos), uma busca por nome em muitos arquivos |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
 | Hungria | [Aldeias alemãs do Bakony](#hungria-aldeias-alemãs-do-bakony-em-veszprém), livros de igreja |
 | Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md#quando-há-dois-livros-do-mesmo-ato) |
@@ -399,6 +400,21 @@ Exemplo inventado: Bento Jatobá casa no Sul em 1894, "natural da Bélgica", fil
 *Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas. Filho "natural" pode ter o pai citado, se ele o reconheceu.
 
 Testado em 28/12/2026 em uma aldeia da província de Namur, [Orchimont](https://www.familysearch.org/pt/records/images/search-results?place=6735712&page=1): há registro civil de 1796 a 1900 e livros de igreja de 1655 a 1796. Lidos nascimentos de 1861 a 1870 e três casamentos, de 1826 a 1860. Os livros da igreja e as outras aldeias não foram testados. Dica de [math251](https://github.com/math251), no [PR 176](https://github.com/jotage0410/genealogia-brasil/pull/176).
+
+### França: uma busca só em muitos arquivos
+Serve quando você tem um sobrenome francês pouco comum e não sabe em que arquivo procurar. Serve mais ainda para padre, militar, policial e funcionário, que deixaram pasta com nome no governo. O [FranceArchives](https://francearchives.gouv.fr/fr/) junta o catálogo do Arquivo Nacional da França, do arquivo das colônias (ANOM) e de muitos arquivos de cidade e departamento.
+
+1. Escreva só o sobrenome na busca e toque em **Rechercher**.
+2. À esquerda, abra **Dates**, ponha **Année de début** e **Année de fin** e toque em **Valider**.
+3. Faça outra busca com o sobrenome e o ofício em francês: `prêtre` (padre), `militaire`, `passeport`.
+4. **Clique no nome.** A lista não mostra tudo: é na ficha, em **Contenu**, que vem o resumo da pasta.
+5. Anote a **Cote**, que é o código da pasta. É com ela que se pede a cópia. O botão **Voir sur le site d'origine** leva ao arquivo que guarda o papel.
+
+Exemplo inventado: Rita Curió sabe que o tio-bisavô, o padre Jatobaux, veio da França por volta de 1860. Ela busca `Jatobaux prêtre`, com datas de 1830 a 1880. Aparece "JATOBAUX, B.", e a ficha diz que ele foi missionário numa colônia francesa antes de vir. É uma etapa da vida que os papéis do Brasil não contavam.
+
+*Engana* porque é catálogo, e não o papel: muitas pastas não têm foto e trazem só as iniciais. Iniciais iguais são pista, não prova. A data pode ser a do conjunto inteiro, como "1870 a 1970". Não substitui o livro de nascimento, que está no site do arquivo de cada departamento. O endereço copiado de uma ficha às vezes dá "Page non trouvée": volte à busca e clique no nome.
+
+*Testado* em 28/12/2026, grátis e sem conta: um sobrenome raro trouxe 204 resultados, 14 deles entre 1790 e 1885, e a ficha de um padre deu a carreira dele. Não pedimos cópia. O endereço veio da [lista de fontes por país reunida por danmunz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), em inglês, que tem mais de mil sites de 110 países e serve para famílias de outros lugares. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 181](https://github.com/jotage0410/genealogia-brasil/pull/181).
 
 ### Alemanha: Renânia do Norte-Vestfália
 Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
