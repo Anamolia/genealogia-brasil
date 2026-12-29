@@ -27,6 +27,17 @@ Guia montado e conferido nas páginas oficiais em **26/12/2026**, com **testes r
 
 **Obituários recentes de Curitiba e RMC (Serviço Funerário Municipal):** o portal `curitiba.pr.gov.br` bloqueia robôs (`HTTP 403`) e exibe apenas as últimas 48h online, mas as listas diárias oficiais (com nº da FAF, idade, profissão, filiação, cônjuge, velório e sepultamento — inclusive moradores do interior falecidos em hospitais de Curitiba) permanecem indexadas abertamente na *Tribuna do Paraná* (`tribunapr.com.br/noticias/falecimentos/`) e na *Gazeta do Povo* (`gazetadopovo.com.br/curitiba/falecimentos/falecimentos-curitiba-D-M-AAAA/`, sem zero à esquerda no dia e no mês).
 
+**Estrangeiro que morava no interior do Paraná.** O registro dele podia ficar na delegacia da cidade, e não só em Curitiba.
+
+1. No [Novo SIAN](https://novosian.an.gov.br/multinivel/br-rjanrio-bn-servico-de-pol-icia-mar-itima-a-erea-e-de-fronteiras-pr-04f13a4d3e452b32), busque BR RJANRIO BN pelo código de referência. É o fundo da polícia marítima, aérea e de fronteiras do Paraná. Abra o fundo e leia **Área de Notas**, **Outras**: ali estão os fichários 155 a 163. Eles não saem no PDF nem no XML que o site exporta.
+2. Veja a série [BN.0.PNT](https://novosian.an.gov.br/multinivel/br-rjanrio-bn-0-pnt-prontu-arios-de-estrangeiros-9f05b0f514e8e3ac), que reúne os prontuários.
+3. Morava na roça? Pergunte também pela inscrição na delegacia da época, no [livro modelo 21](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), que o decreto 3.010, de 1938, mandava a polícia ter. Um [jornal de abril de 1941](https://hemeroteca-pdf.bn.gov.br/092932/per092932_1941_05430.pdf#page=7) conta como era o registro nas zonas rurais.
+4. Onde já havia serviço próprio, podia valer o [procedimento das cidades](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2537-27-agosto-1940-412556-publicacaooriginal-1-pe.html), de 1940. Em 1942 saiu também o [certificado provisório](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-4051-23-janeiro-1942-414403-publicacaooriginal-1-pe.html), em casos específicos.
+
+Exemplo inventado: Bento Jatobá era colono. Procure a delegacia da época e peça a busca no livro de inscrição, mesmo sem saber o número da carteira.
+
+*Engana* porque a lei mandava ter o livro, mas ele pode não ter sobrado. Conferido em 29/12/2026: o fundo, a série e a nota abriram no SIAN. Nenhuma delegacia foi consultada. Dica de [rugged97](https://github.com/rugged97), no [PR 251](https://github.com/jotage0410/genealogia-brasil/pull/251).
+
 ## Presencial
 
 **Arquivo Público do Paraná (DEAP), em Curitiba** — conferido em 26/12/2026 no [Portal DEAP](https://www.administracao.pr.gov.br/ArquivoPublico), [Atendimento](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Atendimento-do-Arquivo-Publico), [Sala de Pesquisa Presencial](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Sala-de-Pesquisa-Historica-Presencial), [Diários Oficiais](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Pesquisa-em-Diarios-Oficiais), [FAQ](https://www.administracao.pr.gov.br/ArquivoPublico/FAQ/Perguntas-Frequentes-Arquivo-Publico) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-parana/departamento-estadual-de-arquivo-publico-do-parana) (CODEARQ `BR PRAPPR`):
