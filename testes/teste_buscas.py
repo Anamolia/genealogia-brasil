@@ -42,7 +42,8 @@ class Diario(unittest.TestCase):
         }
         padrao.update(campos)
         return self.roda(
-            "anotar", *[x for c, v in padrao.items() if v for x in ("--" + c, v)]
+            "anotar",
+            *[x for c, v in padrao.items() if v for x in ("--" + c, v)],
         )
 
     def test_ultimas_preserva_ordem_quando_falta_site(self):
@@ -65,9 +66,12 @@ class Diario(unittest.TestCase):
         self.anotar()
         self.assertIn("Bento Jatobá", self.roda("ver", "vila do ipe"))
         self.assertIn(
-            "Bento Jatobá", self.roda("ver", "004700000", "--anos", "1884-1890")
+            "Bento Jatobá",
+            self.roda("ver", "004700000", "--anos", "1884-1890"),
         )
-        self.assertIn("Ninguém", self.roda("ver", "vila do ipe", "--anos", "1900-1910"))
+        self.assertIn(
+            "Ninguém", self.roda("ver", "vila do ipe", "--anos", "1900-1910")
+        )
 
     def test_aberto_nao_e_lido(self):
         self.assertIn("Aberto não é lido", self.anotar(li=""))
@@ -98,9 +102,13 @@ class Diario(unittest.TestCase):
         self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"))
         self.anotar(li="imagens 31 a 50", anos="1890-1895")
         self.assertIn(
-            "FICOU PELA METADE: 1", self.roda("faltando"), "outros anos não fecham"
+            "FICOU PELA METADE: 1",
+            self.roda("faltando"),
+            "outros anos não fecham",
         )
-        self.assertIn("Fechou", self.anotar(onde="filme 4700000", li="imagens 31 a 50"))
+        self.assertIn(
+            "Fechou", self.anotar(onde="filme 4700000", li="imagens 31 a 50")
+        )
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
     def test_zero_sem_teste(self):
@@ -118,14 +126,19 @@ class Diario(unittest.TestCase):
             self.assertIn(
                 "sem teste",
                 self.anotar(
-                    onde=f"filme 480000{i}", como="busca", li="", resultado=zero
+                    onde=f"filme 480000{i}",
+                    como="busca",
+                    li="",
+                    resultado=zero,
                 ),
                 zero,
             )
         self.assertIn("ZERO SEM TESTE: 7", self.roda("faltando"))
         self.assertIn(
             "sem teste",
-            self.anotar(onde="filme 4900000", como="indice", li="", resultado="0"),
+            self.anotar(
+                onde="filme 4900000", como="indice", li="", resultado="0"
+            ),
         )
         self.assertIn(
             "Fechou",
@@ -139,7 +152,9 @@ class Diario(unittest.TestCase):
         )
         for achou in ("05 resultados", "3 resultados, nenhum é ele"):
             self.assertNotIn(
-                "sem teste", self.anotar(como="busca", li="", resultado=achou), achou
+                "sem teste",
+                self.anotar(como="busca", li="", resultado=achou),
+                achou,
             )
 
     def test_site_que_falhou_nao_some(self):
@@ -150,14 +165,27 @@ class Diario(unittest.TestCase):
 
     def test_codigo_de_erro_do_site_nao_e_busca_feita(self):
         for i, recusa in enumerate(
-            ("429", "429, uso passou da licença do site", "deu 503", "HTTP 403")
+            (
+                "429",
+                "429, uso passou da licença do site",
+                "deu 503",
+                "HTTP 403",
+            )
         ):
-            self.anotar(onde=f"filme 481000{i}", como="busca", li="", resultado=recusa)
+            self.anotar(
+                onde=f"filme 481000{i}", como="busca", li="", resultado=recusa
+            )
         self.assertIn("O SITE FALHOU: REFAZER: 4", self.roda("faltando"))
         for i, achou in enumerate(
-            ("429 resultados, nenhum é ele", "403 fichas", "achei na página 429")
+            (
+                "429 resultados, nenhum é ele",
+                "403 fichas",
+                "achei na página 429",
+            )
         ):
-            self.anotar(onde=f"filme 482000{i}", como="busca", li="", resultado=achou)
+            self.anotar(
+                onde=f"filme 482000{i}", como="busca", li="", resultado=achou
+            )
         self.assertIn(
             "O SITE FALHOU: REFAZER: 4",
             self.roda("faltando"),
@@ -181,9 +209,14 @@ class Diario(unittest.TestCase):
         )
         for i, recado in enumerate(recados):
             self.anotar(
-                onde=f"filme {4830000 + i}", como="busca", li="", resultado=recado
+                onde=f"filme {4830000 + i}",
+                como="busca",
+                li="",
+                resultado=recado,
             )
-        self.assertIn(f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando"))
+        self.assertIn(
+            f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando")
+        )
         # Imagem trancada não é falha do site: não adianta refazer de casa
         self.anotar(
             onde="filme 4840000",
@@ -191,7 +224,9 @@ class Diario(unittest.TestCase):
             li="",
             resultado="achei a ficha, imagem bloqueada",
         )
-        self.assertIn(f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando"))
+        self.assertIn(
+            f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando")
+        )
 
     def test_planilha_que_trocou_o_separador_ou_as_letras(self):
         self.anotar()
@@ -200,7 +235,10 @@ class Diario(unittest.TestCase):
         csv.writer(com_virgula).writerows(
             csv.reader(io.StringIO(original), delimiter=";")
         )
-        for texto, formato in ((com_virgula.getvalue(), "utf-8"), (original, "cp1252")):
+        for texto, formato in (
+            (com_virgula.getvalue(), "utf-8"),
+            (original, "cp1252"),
+        ):
             self.diario.write_bytes(texto.encode(formato))
             self.anotar(procurei="Rita Curió")
             self.assertEqual(
@@ -213,14 +251,17 @@ class Diario(unittest.TestCase):
     def test_anos_sem_quatro_numeros_avisam(self):
         self.anotar()
         for anos in ("188", "século XIX"):
-            self.assertIn("quatro números", self.roda("ver", "Ipê", "--anos", anos))
+            self.assertIn(
+                "quatro números", self.roda("ver", "Ipê", "--anos", anos)
+            )
             self.assertIn("quatro números", self.anotar(anos=anos))
 
     def test_sinais_de_busca_na_frente_do_nome(self):
         self.anotar(procurei="-Bento")
         self.anotar(procurei="+Bento")
         self.assertEqual(
-            [x["procurei"] for x in buscas.ler(self.diario)], ["-Bento", "+Bento"]
+            [x["procurei"] for x in buscas.ler(self.diario)],
+            ["-Bento", "+Bento"],
         )
         self.assertIn(
             "; +Bento;",
@@ -237,47 +278,62 @@ class Diario(unittest.TestCase):
         self.diario.write_bytes(self.diario.read_bytes().rstrip(b"\n"))
         self.anotar(procurei="Rita")
         self.assertEqual(
-            [x["procurei"] for x in buscas.ler(self.diario)], ["Bento; Simão", "Rita"]
+            [x["procurei"] for x in buscas.ler(self.diario)],
+            ["Bento; Simão", "Rita"],
         )
 
     def test_ficha_vazia_tem_as_mesmas_colunas(self):
-        cabecalho = (RAIZ / "modelos" / "buscas.csv").read_text("utf-8-sig").strip()
+        cabecalho = (
+            (RAIZ / "modelos" / "buscas.csv").read_text("utf-8-sig").strip()
+        )
         self.assertEqual(cabecalho.split(";"), buscas.COLUNAS)
 
     def test_sites_diferentes_com_mesmo_numero_nao_colidem(self):
         self.anotar(
-            onde="FamilySearch, filme 4700000", li="imagens 1 a 10", falta="11 a 20"
+            onde="FamilySearch, filme 4700000",
+            li="imagens 1 a 10",
+            falta="11 a 20",
         )
         self.anotar(onde="Digitarq, livro 4700000", li="imagens 1 a 20")
         self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"))
 
     def test_apelido_e_titulo_fecham_mesmo_filme(self):
         self.anotar(
-            onde="FamilySearch, filme 4700000", li="imagens 1 a 10", falta="11 a 20"
+            onde="FamilySearch, filme 4700000",
+            li="imagens 1 a 10",
+            falta="11 a 20",
         )
         self.assertIn(
-            "Fechou", self.anotar(onde="FS, filme 4700000", li="imagens 11 a 20")
+            "Fechou",
+            self.anotar(onde="FS, filme 4700000", li="imagens 11 a 20"),
         )
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
         self.anotar(
-            onde="FamilySearch, filme 4800000", li="imagens 1 a 10", falta="11 a 20"
+            onde="FamilySearch, filme 4800000",
+            li="imagens 1 a 10",
+            falta="11 a 20",
         )
         self.assertIn(
             "Fechou",
             self.anotar(
-                onde="Batismos de Vila Rica, filme 4800000", li="imagens 11 a 20"
+                onde="Batismos de Vila Rica, filme 4800000",
+                li="imagens 11 a 20",
             ),
         )
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
         # "Livro de tombo" é livro paroquial, não o site Digitarq
         self.anotar(
-            onde="Livro de tombo, filme 4900000", li="imagens 1 a 10", falta="11 a 20"
+            onde="Livro de tombo, filme 4900000",
+            li="imagens 1 a 10",
+            falta="11 a 20",
         )
         self.assertIn(
             "Fechou",
-            self.anotar(onde="FamilySearch, filme 4900000", li="imagens 11 a 20"),
+            self.anotar(
+                onde="FamilySearch, filme 4900000", li="imagens 11 a 20"
+            ),
         )
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
@@ -297,16 +353,24 @@ class Diario(unittest.TestCase):
         )
         self.anotar(onde="FamilySearch, filme 4700002")
         self.anotar(
-            onde="FamilySearch, filme 4700003", como="busca", li="", resultado="zero"
+            onde="FamilySearch, filme 4700003",
+            como="busca",
+            li="",
+            resultado="zero",
         )
-        self.anotar(onde="Hemeroteca", como="busca", li="", resultado="o site deu erro")
+        self.anotar(
+            onde="Hemeroteca", como="busca", li="", resultado="o site deu erro"
+        )
         saida = self.roda("placar")
         self.assertIn("4 busca(s)", saida)
         self.assertIn("imagem: achou em 1 de 2\n", saida)
         self.assertIn(
-            "busca: achou em 0 de 1; zeros sem teste: 1; o site falhou: 1", saida
+            "busca: achou em 0 de 1; zeros sem teste: 1; o site falhou: 1",
+            saida,
         )
-        self.assertIn("familysearch: achou em 1 de 3; zeros sem teste: 1", saida)
+        self.assertIn(
+            "familysearch: achou em 1 de 3; zeros sem teste: 1", saida
+        )
         self.assertIn("hemeroteca: nenhuma terminou; o site falhou: 1", saida)
         self.assertLess(
             saida.index("imagem:"),

@@ -1,34 +1,44 @@
 #!/usr/bin/env python3
-"""O diário de buscas: o que já foi procurado, onde, e até que página.
-
-  ver       antes de abrir um livro, diz se alguém já passou por ele
-  anotar    depois de procurar, guarda uma linha
-  faltando  lista o que ficou pela metade e os zeros sem teste
-  placar    conta o que rendeu, por jeito de procurar e por site
-
-Uso:
-  python3 buscas.py ver "Vila do Ipê" --anos 1880-1885
-  python3 buscas.py ver 4700000
-  python3 buscas.py anotar --onde "FamilySearch, filme 004700000" --lugar "Vila do Ipê" \\
-      --anos 1880-1885 --procurei "Bento Jatobá" --como imagem \\
-      --li "imagens 1 a 30" --falta "31 a 50" --resultado "não achei"
-  python3 buscas.py faltando
-  python3 buscas.py placar
-
-Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
---falta. A linha nova fecha a velha.
-
-O site falhou? Ponha em --resultado o que ele disse, como "429", "sessão vencida"
-ou "Faça sua busca novamente". A busca não conta como feita e fica em "refazer".
-
-O diário é minha-familia/buscas.csv e abre no Excel. Cada busca é uma linha
-nova no fim, então vários agentes podem anotar ao mesmo tempo. O "ver" aceita
-grafia antiga (Mogi e Moji) e número com ou sem zeros na frente.
-"""
+(
+    """O diário de buscas: o que já foi procurado, onde, e até que """
+    """página.\n"""
+    """\n"""
+    """  ver       antes de abrir um livro, diz se alguém já passou por """
+    """ele\n"""
+    """  anotar    depois de procurar, guarda uma linha\n"""
+    """  faltando  lista o que ficou pela metade e os zeros sem teste\n"""
+    """  placar    conta o que rendeu, por jeito de procurar e por site\n"""
+    """\n"""
+    """Uso:\n"""
+    """  python3 buscas.py ver "Vila do Ipê" --anos 1880-1885\n"""
+    """  python3 buscas.py ver 4700000\n"""
+    """  python3 buscas.py anotar --onde "FamilySearch, filme 004700000" """
+    """--lugar "Vila do Ipê" \\\n"""
+    """      --anos 1880-1885 --procurei "Bento Jatobá" --como imagem \\\n"""
+    """      --li "imagens 1 a 30" --falta "31 a 50" --resultado "não """
+    """achei"\n"""
+    """  python3 buscas.py faltando\n"""
+    """  python3 buscas.py placar\n"""
+    """\n"""
+    """Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e """
+    """modo, sem\n"""
+    """--falta. A linha nova fecha a velha.\n"""
+    """\n"""
+    """O site falhou? Ponha em --resultado o que ele disse, como "429", """
+    """"sessão vencida"\n"""
+    """ou "Faça sua busca novamente". A busca não conta como feita e """
+    """fica em "refazer".\n"""
+    """\n"""
+    """O diário é minha-familia/buscas.csv e abre no Excel. Cada busca é """
+    """uma linha\n"""
+    """nova no fim, então vários agentes podem anotar ao mesmo tempo. O """
+    """"ver" aceita\n"""
+    """grafia antiga (Mogi e Moji) e número com ou sem zeros na frente.\n"""
+)
 
 import argparse
 import csv
-import datetime
+import datetime as dt
 import io
 import re
 import sys
@@ -38,7 +48,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nomes import GRUPO, PARTICULAS, limpo
 from tabela_csv import detectar, em_texto, trava
 
-DIARIO = Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
+DIARIO = (
+    Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
+)
 COLUNAS = [
     "dia",
     "onde",
@@ -55,15 +67,20 @@ COLUNAS = [
 ]
 COMO = ("imagem", "transcrição", "busca", "índice", "livro")
 ZERO = re.compile(
-    r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado)"
+    r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|"
+    r"aparece|consta|tem)|nenhum|ninguem|sem resultado)"
 )
 FALHA = re.compile(
-    r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad|nao respond|nao funcion|em manutencao|tempo esgotado|captcha|"
-    r"faca sua busca novamente|tente (novamente )?mais tarde|sessao (venc|expir)|(site|busca|acesso) (\w+ )?(bloque|caiu|travou))"
+    r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad|nao "
+    r"respond|nao funcion|em manutencao|tempo esgotado|captcha|"
+    r"faca sua busca novamente|tente (novamente )?mais tarde|sessao "
+    r"(venc|expir)|(site|busca|acesso) (\w+ )?(bloque|caiu|travou))"
 )
-# "429", "deu 503" e "403, acesso negado" são o site recusando. "403 fichas" é resultado de busca.
+# "429", "deu 503" e "403, acesso negado" são o site recusando. "403 fichas"
+# é resultado de busca.
 CODIGO_DO_SITE = re.compile(
-    r"(^|\b(http|deu|veio|codigo|resposta) )(401|403|429|50[234])(?=$|[,.;:)]| (do|da|no|na|e|por)\b)"
+    r"(^|\b(http|deu|veio|codigo|resposta) )(401|403|429|"
+    r"50[234])(?=$|[,.;:)]| (do|da|no|na|e|por)\b)"
 )
 SOLTAS = PARTICULAS | {
     "n",
@@ -124,11 +141,15 @@ SOM = [
 
 
 def abrir(caminho):
-    """Texto, separador e formato das letras. O Excel e o Numbers às vezes trocam os dois ao salvar."""
+    """
+    Texto, separador e formato das letras. O Excel e o Numbers às vezes
+    trocam os dois ao salvar.
+    """
     achado = detectar(caminho, ("onde", "procurei", "resultado"))
     if achado is None:
         sys.exit(
-            f"Não entendi o cabeçalho de {caminho}. A primeira linha precisa ser: {';'.join(COLUNAS)}"
+            f"Não entendi o cabeçalho de {caminho}. A primeira "
+            f"linha precisa ser: {';'.join(COLUNAS)}"
         )
     return achado
 
@@ -139,7 +160,9 @@ def ler(caminho):
     texto, sinal, _, _ = abrir(caminho)
     return [
         {c: (x.get(c) or "").strip() for c in COLUNAS}
-        for x in csv.DictReader(io.StringIO(texto, newline=""), delimiter=sinal)
+        for x in csv.DictReader(
+            io.StringIO(texto, newline=""), delimiter=sinal
+        )
         if x.get("onde") not in (None, "")
     ]
 
@@ -153,8 +176,12 @@ def acrescentar(caminho, linha):
             pass
         texto, sinal, formato, colunas = abrir(caminho)
         comeco = "" if texto.endswith("\n") else "\n"
-        with open(caminho, "a", encoding=formato, errors="replace", newline="") as f:
-            f.write(comeco + em_texto([linha.get(c, "") for c in colunas], sinal))
+        with open(
+            caminho, "a", encoding=formato, errors="replace", newline=""
+        ) as f:
+            f.write(
+                comeco + em_texto([linha.get(c, "") for c in colunas], sinal)
+            )
 
 
 def pedacos(texto):
@@ -163,7 +190,10 @@ def pedacos(texto):
 
 
 def som(palavra, familia=True):
-    """Como a palavra soa. Prenome vira o grupo dele: Manoel, Manuel e Mel são um só."""
+    """
+    Como a palavra soa. Prenome vira o grupo dele: Manoel, Manuel e Mel são
+    um só.
+    """
     if palavra.isdigit():
         return palavra.lstrip("0") or "0"
     if familia and palavra in GRUPO:
@@ -176,7 +206,8 @@ def som(palavra, familia=True):
 def bate(pedido, palavra):
     if "*" not in pedido + palavra:
         return som(pedido) == som(palavra)
-    # "Virg*": o som do g e do c no fim depende da letra que falta, então ele sai da conta
+    # "Virg*": o som do g e do c no fim depende da letra que falta, então
+    # ele sai da conta
     a, b = (
         som(x.rstrip("*cg") if "*" in x else x, familia=False)
         for x in (pedido, palavra)
@@ -187,7 +218,10 @@ def bate(pedido, palavra):
 
 
 def periodo(texto):
-    anos = [int(a) for a in re.findall(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)", texto or "")]
+    anos = [
+        int(a)
+        for a in re.findall(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)", texto or "")
+    ]
     return (min(anos), max(anos)) if anos else None
 
 
@@ -212,7 +246,10 @@ def falhou(x):
 
 
 def site_de(onde):
-    """Identifica o site ou arquivo conhecido em 'onde', reconhecendo apelidos como FS -> familysearch."""
+    """
+    Identifica o site ou arquivo conhecido em 'onde', reconhecendo apelidos
+    como FS -> familysearch.
+    """
     texto = limpo(onde)
     achados = set()
     for token in re.findall(r"[a-z0-9]+", texto):
@@ -226,10 +263,13 @@ def site_de(onde):
 
 
 def chave(x):
-    """Mesmo livro, mesmo nome, mesmos anos, mesmo modo: a linha mais nova vale."""
-    onde = [p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4] or pedacos(
-        x["onde"]
-    )
+    """
+    Mesmo livro, mesmo nome, mesmos anos, mesmo modo: a linha mais nova
+    vale.
+    """
+    onde = [
+        p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4
+    ] or pedacos(x["onde"])
     return (
         tuple(sorted(map(som, onde))),
         tuple(sorted(map(som, pedacos(x["procurei"])))),
@@ -239,13 +279,12 @@ def chave(x):
 
 
 def mesmo_alvo(a, b):
-    """Mesma chave, separando apenas quando ambos citam sites conhecidos e diferentes."""
+    """
+    Mesma chave, separando apenas quando ambos citam sites conhecidos e
+    diferentes.
+    """
     if chave(a) != chave(b):
         return False
-    return sites_compativeis(a, b)
-
-
-def sites_compativeis(a, b):
     sa, sb = site_de(a["onde"]), site_de(b["onde"])
     return not sa or not sb or bool(set(sa) & set(sb))
 
@@ -263,15 +302,19 @@ def dia_ordenavel(texto):
 
 
 def ultimas(linhas):
-    """Mantém a anotação mais recente de cada busca (respeitando o campo dia em ISO ou DD/MM/AAAA)."""
+    """
+    Mantém a anotação mais recente de cada busca (respeitando o campo dia em
+    ISO ou DD/MM/AAAA).
+    """
     grupos = []
     por_chave = {}
     for ordem, x in enumerate(linhas):
         tempo = (dia_ordenavel(x.get("dia")), ordem)
         # Um livro sem site explícito pode corresponder a mais de um grupo.
-        # Preserve a ordem de chegada e compare o site da anotação mais recente.
+        # Preserve a ordem de chegada e compare o site da anotação mais
+        # recente.
         candidatos = por_chave.setdefault(chave(x), [])
-        achou = next((g for g in candidatos if sites_compativeis(g[1], x)), None)
+        achou = next((g for g in candidatos if mesmo_alvo(g[1], x)), None)
         if achou is None:
             grupo = [tempo, x]
             grupos.append(grupo)
@@ -297,7 +340,9 @@ def mostrar(x):
         if x[c]:
             print(f"    {rotulo}: {x[c]}")
     if sem_teste(x):
-        print("    ZERO SEM TESTE: busque ali um nome que você sabe que existe")
+        print(
+            "    ZERO SEM TESTE: busque ali um nome que você sabe que existe"
+        )
 
 
 def cmd_ver(args):
@@ -306,25 +351,35 @@ def cmd_ver(args):
     pedido = pedacos(args.texto)
     achadas = []
     for x in ler(args.diario):
-        dela = pedacos(" ".join(v for c, v in x.items() if c not in ("dia", "link")))
+        dela = pedacos(
+            " ".join(v for c, v in x.items() if c not in ("dia", "link"))
+        )
         if all(any(bate(p, q) for q in dela) for p in pedido) and cruza(
             x["anos"], args.anos
         ):
             achadas.append(x)
     if not achadas:
         print(
-            "Ninguém anotou busca assim. Tente também só o lugar, ou só o número do filme."
+            "Ninguém anotou busca assim. Tente também só o lugar, "
+            "ou só o número do filme."
         )
     for x in achadas:
         mostrar(x)
 
 
 def cmd_anotar(args):
-    linha = {c: " ".join((getattr(args, c, "") or "").split()) for c in COLUNAS}
-    linha["dia"] = linha["dia"] or datetime.date.today().isoformat()
-    if linha["como"] in ("imagem", "livro") and not linha["li"] and not falhou(linha):
+    linha = {
+        c: " ".join((getattr(args, c, "") or "").split()) for c in COLUNAS
+    }
+    linha["dia"] = linha["dia"] or dt.date.today().isoformat()
+    if (
+        linha["como"] in ("imagem", "livro")
+        and not linha["li"]
+        and not falhou(linha)
+    ):
         sys.exit(
-            'Diga até onde leu, com --li (por exemplo: "imagens 1 a 30"). Aberto não é lido.'
+            'Diga até onde leu, com --li (por exemplo: "imagens 1 '
+            'a 30"). Aberto não é lido.'
         )
     if linha["anos"] and not periodo(linha["anos"]):
         sys.exit("Escreva os anos com quatro números, como 1880-1885.")
@@ -335,11 +390,19 @@ def cmd_anotar(args):
     ]
     acrescentar(args.diario, linha)
     print("Anotado.")
-    if antes and not linha["falta"] and not sem_teste(linha) and not falhou(linha):
-        print(f"Fechou a anotação de {antes[0]['dia']} que estava pela metade.")
+    if (
+        antes
+        and not linha["falta"]
+        and not sem_teste(linha)
+        and not falhou(linha)
+    ):
+        print(
+            f"Fechou a anotação de {antes[0]['dia']} que estava pela metade."
+        )
     if sem_teste(linha):
         print(
-            "Zero sem teste. Busque, no mesmo livro ou filme, um nome que você sabe que existe e anote com --teste."
+            "Zero sem teste. Busque, no mesmo livro ou filme, um "
+            "nome que você sabe que existe e anote com --teste."
         )
 
 
@@ -347,12 +410,19 @@ def cmd_faltando(args):
     abertas = ultimas(ler(args.diario))
     listas = [("O SITE FALHOU: REFAZER", [x for x in abertas if falhou(x)])]
     listas.append(
-        ("FICOU PELA METADE", [x for x in abertas if x["falta"] and not falhou(x)])
+        (
+            "FICOU PELA METADE",
+            [x for x in abertas if x["falta"] and not falhou(x)],
+        )
     )
     listas.append(
         (
             "ZERO SEM TESTE",
-            [x for x in abertas if sem_teste(x) and not x["falta"] and not falhou(x)],
+            [
+                x
+                for x in abertas
+                if sem_teste(x) and not x["falta"] and not falhou(x)
+            ],
         )
     )
     for titulo, lista in listas:
@@ -374,7 +444,8 @@ def cmd_placar(args):
         print("Nenhuma busca anotada ainda.")
         return
     print(
-        f"O QUE RENDEU ATÉ AQUI: {len(buscas)} busca(s). Vale a última anotação de cada uma."
+        f"O QUE RENDEU ATÉ AQUI: {len(buscas)} busca(s). Vale a "
+        "última anotação de cada uma."
     )
     for titulo, grupo in (
         ("POR JEITO DE PROCURAR", lambda x: modo(x["como"])),
@@ -394,12 +465,16 @@ def cmd_placar(args):
                 len(lista) - len(valeram),
             )
             texto = (
-                f"achou em {boas} de {len(valeram)}" if valeram else "nenhuma terminou"
+                f"achou em {boas} de {len(valeram)}"
+                if valeram
+                else "nenhuma terminou"
             )
             texto += (f"; zeros sem teste: {secos}" if secos else "") + (
                 f"; o site falhou: {caiu}" if caiu else ""
             )
-            linhas.append((-boas / max(len(valeram), 1), -len(valeram), nome, texto))
+            linhas.append(
+                (-boas / max(len(valeram), 1), -len(valeram), nome, texto)
+            )
         print(titulo)
         for _, _, nome, texto in sorted(linhas):
             print(f"    {nome}: {texto}")
@@ -412,9 +487,12 @@ def modo(texto):
 
 def main():
     p = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    p.add_argument("--diario", type=Path, default=DIARIO, help=argparse.SUPPRESS)
+    p.add_argument(
+        "--diario", type=Path, default=DIARIO, help=argparse.SUPPRESS
+    )
     s = p.add_subparsers(dest="acao", required=True)
     v = s.add_parser("ver", help="alguém já procurou aqui?")
     v.add_argument("texto", help="lugar, filme, livro ou nome")
@@ -445,14 +523,19 @@ def main():
     r.set_defaults(faz=cmd_placar)
     pedido = []
     for x in sys.argv[1:]:  # "-Bento" é nome a excluir da busca, não opção
-        if pedido and re.fullmatch(r"--\w+", pedido[-1]) and re.match(r"-[^-]", x):
+        if (
+            pedido
+            and re.fullmatch(r"--\w+", pedido[-1])
+            and re.match(r"-[^-]", x)
+        ):
             pedido[-1] += "=" + x
         else:
             pedido.append(x)
     args = p.parse_args(pedido)
     if not args.diario.parent.is_dir():
         sys.exit(
-            f"Não achei {args.diario.parent}. Crie minha-familia/ primeiro (roteiro comecar)."
+            f"Não achei {args.diario.parent}. Crie minha-familia/ "
+            "primeiro (roteiro comecar)."
         )
     args.faz(args)
 
