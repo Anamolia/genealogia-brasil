@@ -1,7 +1,4 @@
-(
-    """lugar.py: de que município era o lugar naquele ano. Nada """
-    """aqui usa a internet: os textos do IBGE são trechos curtos."""
-)
+"""Testa a identificação de municípios com trechos locais do IBGE."""
 
 import contextlib
 import io
@@ -181,10 +178,7 @@ class Tabela(unittest.TestCase):
         self.assertGreater(achou / (achou + len(falta)), 0.998, falta[:20])
 
     def test_erro_de_digitacao_da_fonte_e_nome_com_e_no_meio(self):
-        """
-        O PDF do IBGE escreve "Garanhus" e "Carauaru". E "Pontes e Lacerda"
-        é uma cidade só, não duas.
-        """
+        """Preserva Pontes e Lacerda e corrige Garanhus e Carauaru."""
         por_nome = {(m["nome"], m["uf"]): m for m in lugar.tabela().values()}
         self.assertEqual(
             lugar.mae("Garanhus", por_nome["Angelim", "PE"])["nome"],
@@ -423,10 +417,7 @@ class Juntar(unittest.TestCase):
         self.assertIn("1889", dict(lugar.onde(passos, 1880))["Cartório"])
 
     def test_texto_de_outra_cidade_nao_vale(self):
-        """
-        O IBGE responde, para Brejolândia, com o texto de Tabocas do Brejo
-        Velho. O nome certo é o da tabela.
-        """
+        """Rejeita o texto de Tabocas do Brejo Velho para Brejolândia."""
         errado = (
             "Elevado à categoria de município com a denominação "
             "de Tabocas do Brejo Velho, pela Lei Estadual nº "

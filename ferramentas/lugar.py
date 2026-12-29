@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
-(
-    """De que município era esse lugar naquele ano, e onde estão os """
-    """papéis.\n"""
-    """\n"""
-    """O Brasil tinha pouco mais de 640 municípios em 1872 e tem 5.571 """
-    """hoje. Quem nasceu em Votorantim em 1930 nasceu\n"""
-    """no município de Sorocaba, e é lá que o papel está. Procurar pelo """
-    """nome de hoje dá zero, e o zero é falso.\n"""
-    """\n"""
-    """  python3 ferramentas/lugar.py "Votorantim, SP" --ano 1930    de """
-    """quem era naquele ano, e onde procurar\n"""
-    """  python3 ferramentas/lugar.py "Votorantim, SP"               a """
-    """história inteira do lugar\n"""
-    """  python3 ferramentas/lugar.py "Villa Platina, MG"            """
-    """nome antigo: diz que cidade é hoje\n"""
-    """\n"""
-    """Sem internet, responde com a tabela do IBGE que está em """
-    """ferramentas/lugares/, que vai de 1872 a 2010. Com\n"""
-    """internet, lê também a "formação administrativa" do município no """
-    """IBGE, que tem os distritos, os nomes de antes de\n"""
-    """1872 e o dia de cada lei, e guarda em minha-familia/lugares/. """
-    """Para o IBGE vai só o código do município: nenhum\n"""
-    """nome da família sai do computador. Use --so-tabela para não """
-    """acessar a internet.\n"""
-)
+"""Identifica o município responsável por um lugar em determinado ano.
+
+Quem nasceu em Votorantim em 1930 nasceu no município de Sorocaba.
+Procurar apenas pelo nome de hoje pode esconder o registro.
+
+Para descobrir onde procurar em um ano específico, use:
+
+    python3 ferramentas/lugar.py "Votorantim, SP" --ano 1930
+
+Para ver a história do lugar ou consultar um nome antigo, use:
+
+    python3 ferramentas/lugar.py "Votorantim, SP"
+    python3 ferramentas/lugar.py "Villa Platina, MG"
+
+A opção --so-tabela limita a pesquisa às tabelas do IBGE de 1872 a 2010,
+em ferramentas/lugares/. Sem essa opção, o programa também consulta a
+formação administrativa no IBGE para obter distritos, nomes anteriores
+a 1872 e datas das leis. Envia apenas o código do município e salva a
+resposta em minha-familia/lugares/.
+"""
 
 from __future__ import annotations
 
@@ -157,10 +152,7 @@ TROCAS_CHAVE = tuple(
 
 
 def chave(nome):
-    """
-    O nome sem o que mudou com o tempo: Villa Platina = Vila Platina,
-    Manhuassú = Manhuaçu, Nictheroy = Niterói.
-    """
+    """Normaliza grafias históricas como Nictheroy e Niterói."""
     return _chave(str(nome or ""))
 
 
@@ -186,9 +178,14 @@ def _chave(nome: str) -> str:
 
 
 def separa(texto, uf=""):
-    """
-    "Votorantim, SP", "Votorantim (São Paulo)" ou "Votorantim/SP" viram
-    ("Votorantim", "SP").
+    """Separa o nome do lugar da indicação do estado.
+
+    Args:
+        texto: Lugar com ou sem estado, como "Votorantim (São Paulo)".
+        uf: Sigla informada à parte, com prioridade sobre a do texto.
+
+    Returns:
+        Par com o nome do lugar e a sigla, vazia se não identificada.
     """
     t = " ".join(str(texto or "").split())
     m = re.fullmatch(
@@ -212,10 +209,7 @@ def separa(texto, uf=""):
 
 
 def lista_de(texto, compostos=()):
-    """
-    "São João Batista, Matinha e Viana" vira três nomes. A sigla no fim,
-    quando há, é o estado daquela época.
-    """
+    """Separa os lugares de uma lista preservando os nomes compostos."""
     texto, _, uf = (
         texto.partition(", ")
         if re.search(r", [A-Z]{2}$", texto) and texto.count(",") == 1
@@ -232,10 +226,7 @@ def lista_de(texto, compostos=()):
 
 
 def fatos(historia, nome, compostos=()):
-    """
-    Lê a coluna "historia": o formato está explicado em
-    ferramentas/lugares/monta_tabela.py.
-    """
+    """Interpreta a coluna historia gerada por monta_tabela.py."""
     r = []
     for trecho in filter(None, historia.split(" | ")):
         duvida, parte = "(?)" in trecho, trecho.replace("(?)", "").strip()
@@ -275,10 +266,7 @@ def tabela():
 
 @functools.cache
 def vilas():
-    """
-    As vilas de hoje, que são sedes de distrito: {chave: [(código do
-    município, nome, lat, lon)]}.
-    """
+    """Agrupa as sedes de distrito por nome normalizado."""
     r = {}
     with open(TABELA / "distritos.csv", encoding="utf-8", newline="") as f:
         for v in csv.DictReader(f):
@@ -290,10 +278,7 @@ def vilas():
 
 @functools.cache
 def indice():
-    """
-    {chave do nome: [(código, "hoje" ou "antigo", nome, de, até)]}, com o
-    nome de hoje primeiro.
-    """
+    """Indexa os municípios por nome, com os nomes atuais primeiro."""
     r = {}
     for codigo, m in tabela().items():
         if m["existe"]:
@@ -313,9 +298,15 @@ def indice():
 
 
 def acha(nome, uf=""):
-    """
-    Os lugares com esse nome: [{codigo, como, nome, de, ate}]. como é
-    "hoje", "antigo" ou "vila".
+    """Busca municípios e vilas pelos nomes atuais e históricos.
+
+    Args:
+        nome: Nome do lugar, com ou sem indicação do estado.
+        uf: Sigla para restringir a busca ao estado atual ou de origem.
+
+    Returns:
+        Lista de candidatos com código, nome, período e tipo de ocorrência
+        ("hoje", "antigo" ou "vila"). A lista fica vazia se nada coincidir.
     """
     nome, uf = separa(nome, uf)
     for tentativa in (
@@ -361,10 +352,7 @@ def acha(nome, uf=""):
 
 
 def mae(nome, filho, uf=""):
-    """
-    O município-mãe pelo nome da época. Procura no estado certo e, se não
-    houver, no estado de que a terra era.
-    """
+    """Busca o município de origem no estado atual e no da época."""
     ufs = [uf] if uf else [filho["uf"], *ERA_DE.get(filho["uf"], ())]
     for u in ufs:
         nomes = [
@@ -391,10 +379,7 @@ def mae(nome, filho, uf=""):
 
 
 def pela_tabela(m, ano):
-    """
-    Como estava o município naquele ano, só com a tabela. nivel: município,
-    parte (de outro), ? (mudou nesse meio) ou nada.
-    """
+    """Estima a situação do município no ano usando as tabelas locais."""
     fs, nomes = (
         m["fatos"],
         [f for f in m["fatos"] if f["tipo"] in ("nome", "sede")],
@@ -478,9 +463,19 @@ def pela_tabela(m, ano):
 
 
 def baixa(codigo, tempo=15):
-    """
-    O texto de um município: do que já foi guardado ou do IBGE. Devolve {}
-    quando não deu.
+    """Consulta a formação administrativa do município.
+
+    Args:
+        codigo: Código do IBGE em formato de texto.
+        tempo: Limite de espera da consulta em segundos.
+
+    Returns:
+        Dados salvos ou obtidos do IBGE. Uma falha na consulta remota
+        produz um dicionário vazio.
+
+    Raises:
+        OSError: Se a cópia local existir, mas não puder ser lida.
+        json.JSONDecodeError: Se a cópia local contiver JSON inválido.
     """
     arquivo = GUARDA / f"{codigo}.json"
     if arquivo.exists():
@@ -518,10 +513,7 @@ def baixa(codigo, tempo=15):
 
 
 def paragrafos(dados):
-    """
-    A formação administrativa, um fato por linha. Alguns municípios trazem
-    isso dentro do histórico.
-    """
+    """Separa a formação administrativa em linhas, uma por fato."""
     t = dados.get("FORMACAO_ADMINISTRATIVA") or ""
     if not t.strip():
         t = re.split(
@@ -673,10 +665,7 @@ def limpa(nome):
 
 
 def trocas_de_nome(linhas, hoje):
-    """
-    [(linha, tipo, de, para)]: "o município de X passou a denominar-se Y" e
-    as outras formas de dizer isso.
-    """
+    """Localiza mudanças de nome e identifica a grafia anterior e a nova."""
     r = []
     for linha in linhas:
         for i, rx in enumerate(TROCAS):
@@ -723,10 +712,7 @@ def trocas_de_nome(linhas, hoje):
 
 
 def eventos(linhas, hoje):
-    """
-    O que aconteceu com o lugar: [{ano, tipo, nome, mae, frase}]. tipo:
-    distrito, município, nome, figura, extinto.
-    """
+    """Extrai eventos datados e as frases que os documentam."""
     trocas, meus, r = trocas_de_nome(linhas, hoje), {chave(hoje)}, []
     for linha in linhas:  # os nomes que o próprio lugar já teve
         m = re.match(
@@ -970,10 +956,7 @@ def _estado_inicial(hoje: str) -> _Estado:
 
 
 def pelo_texto(evs, ano, hoje):
-    """
-    Como estava o lugar naquele ano, pelo texto do IBGE. O fato do próprio
-    ano já conta.
-    """
+    """Reconstrói a situação do lugar incluindo os fatos do ano consultado."""
     est = _estado_inicial(hoje)
     for e in evs:
         if e["ano"] > ano:
@@ -1054,10 +1037,7 @@ def pelo_texto(evs, ano, hoje):
 
 
 def do_distrito(linhas, nome, municipio):
-    """
-    Os fatos de um distrito, tirados do texto do município a que ele
-    pertence hoje.
-    """
+    """Extrai os fatos do distrito no histórico do município atual."""
     trocas, meus, r = (
         [
             x
@@ -1172,15 +1152,12 @@ def do_distrito(linhas, nome, municipio):
 
 
 def nomes_de(texto):
-    """ "Bonfim e Pará" são dois municípios; "Passa e Fica" é um só."""
+    """Separa municípios preservando nomes compostos como Passa e Fica."""
     return [texto] if chave(texto) in indice() else lista_de(texto)[0]
 
 
 def estado(codigo, ano, textos, vila=""):
-    """
-    Como estava o lugar naquele ano. textos: função que dá as linhas do IBGE
-    de um município, ou lista vazia.
-    """
+    """Reconstrói a situação do lugar no ano a partir dos textos do IBGE."""
     m, linhas = tabela()[codigo], textos(codigo)
     if vila:
         evs = do_distrito(linhas, vila, m["nome"])
@@ -1310,10 +1287,7 @@ def estado(codigo, ano, textos, vila=""):
 
 
 def sobe(codigo, ano, textos, vila=""):
-    """
-    Do lugar até o município que valia naquele ano: [estado do lugar, estado
-    da mãe, estado da avó...].
-    """
+    """Segue a origem do lugar até o município que o abrangia naquele ano."""
     passos, vistos = [], set()
     while len(passos) < 6:
         e = estado(codigo, ano, textos, vila)
@@ -1340,10 +1314,7 @@ def sobe(codigo, ano, textos, vila=""):
 
 
 def saiu_daqui(codigo):
-    """
-    Os municípios que nasceram da terra deste: os papéis deles de antes
-    estão aqui.
-    """
+    """Identifica os municípios que se desmembraram deste território."""
     m, r = tabela()[codigo], []
     for x in tabela().values():
         if x["codigo"] == codigo or (
@@ -1424,9 +1395,7 @@ def diz(e, ano):
 
 
 def onde(passos, ano):
-    """
-    Onde procurar um papel daquele ano, e que nomes pôr no campo do lugar.
-    """
+    """Indica onde procurar o documento e quais nomes usar na consulta."""
     base, topo = passos[0], passos[-1]
     sede = (
         topo["nomes"][0]
@@ -1662,10 +1631,7 @@ def apresenta(x):
 
 
 def escolhe(achados):
-    """
-    O que contar por inteiro e o que só citar. Município de hoje ganha de
-    vila e de nome antigo; homônimos demais viram lista.
-    """
+    """Prioriza municípios atuais e separa os homônimos a listar."""
     unicos = list(
         {
             (x["codigo"], x["nome"] if x["como"] == "vila" else ""): x
