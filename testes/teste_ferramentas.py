@@ -27,7 +27,9 @@ class Grafias(unittest.TestCase):
             self.assertIn(
                 antiga, grafias.variantes(hoje)[:8], hoje
             )  # nomes.py formas mostra só oito
-            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(hoje), antiga), hoje
+            )
 
     def test_assumpcao(self):
         for hoje, antiga in (
@@ -36,10 +38,15 @@ class Grafias(unittest.TestCase):
             ("Redenção", "redempcao"),
         ):
             self.assertIn(antiga, grafias.variantes(hoje), hoje)
-            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
-        self.assertTrue(re.fullmatch(grafias.expressao("Assunção"), "assumpcam"))
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(hoje), antiga), hoje
+            )
+        self.assertTrue(
+            re.fullmatch(grafias.expressao("Assunção"), "assumpcam")
+        )
         self.assertFalse(
-            [v for v in grafias.variantes("Lourenço") if "mp" in v], "só antes de ção"
+            [v for v in grafias.variantes("Lourenço") if "mp" in v],
+            "só antes de ção",
         )
 
     def test_trocas_conhecidas(self):
@@ -64,7 +71,9 @@ class Grafias(unittest.TestCase):
             ("Nogueira", "nogeira"),
         ]:
             self.assertIn(espera, grafias.variantes(nome), nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
 
     def test_regex_pega_o_nome_e_as_variantes(self):
         for nome in ("Menezes", "Baptista", "Jatobá", "Araújo", "Conceição"):
@@ -81,7 +90,9 @@ class Grafias(unittest.TestCase):
             ("Areias", "areas"),
         ):
             self.assertIn(espera, grafias.variantes(nome)[:8], nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
 
     def test_ou_vira_o_e_oi(self):
         for nome, espera in (
@@ -91,7 +102,9 @@ class Grafias(unittest.TestCase):
             ("Goulart", "gulart"),
         ):
             self.assertIn(espera, grafias.variantes(nome), nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
         self.assertTrue(re.fullmatch(grafias.expressao("Sousa"), "soza"))
 
     def test_ei_e_ai_que_a_fala_encurta(self):
@@ -103,9 +116,12 @@ class Grafias(unittest.TestCase):
             ("Meireles", "meyreles"),
         ):
             self.assertIn(espera, grafias.variantes(nome), nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
         self.assertFalse(
-            re.fullmatch(grafias.expressao("Leitão"), "letao"), "só antes de j, r e x"
+            re.fullmatch(grafias.expressao("Leitão"), "letao"),
+            "só antes de j, r e x",
         )
 
     def test_nao_dobra_a_primeira_letra(self):
@@ -120,7 +136,9 @@ class Grafias(unittest.TestCase):
             ("Honório", "onorio"),
         ):
             self.assertIn(espera, grafias.variantes(nome), nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
 
     def test_h_a_mais_no_comeco_vai_no_fim_da_lista(self):
         for nome, espera in (
@@ -129,7 +147,9 @@ class Grafias(unittest.TestCase):
             ("Alencar", "halencar"),
         ):
             self.assertEqual(espera, grafias.variantes(nome)[-1], nome)
-            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+            self.assertTrue(
+                re.fullmatch(grafias.expressao(nome), espera), nome
+            )
         self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
 
 
@@ -145,18 +165,24 @@ class Busca(unittest.TestCase):
         )[nome]
 
     def test_acento_pagina_e_quebra(self):
-        texto = "nada aqui\fo tenente Bento JATOBÁ casou\fe Bento Jato-\nba morreu"
+        texto = (
+            "nada aqui\fo tenente Bento JATOBÁ casou\fe Bento Jato-\nba morreu"
+        )
         self.assertEqual([n for n, _ in self.procura(texto, "Jatobá")], [2, 3])
 
     def test_letras_separadas(self):
-        self.assertEqual(len(self.procura("J O R N A L  D E  C U R I O", "Curió")), 1)
+        self.assertEqual(
+            len(self.procura("J O R N A L  D E  C U R I O", "Curió")), 1
+        )
 
     def test_grafia_antiga(self):
         self.assertFalse(self.procura("Rita de Menezes", "Meneses"))
         self.assertTrue(self.procura("Rita de Menezes", "Meneses", True))
 
     def test_paginas_marcadas(self):
-        self.assertEqual(buscar_texto.paginas("=== p7\nabc\n=== p8\ndef")[1][0], 8)
+        self.assertEqual(
+            buscar_texto.paginas("=== p7\nabc\n=== p8\ndef")[1][0], 8
+        )
         self.assertEqual(
             buscar_texto.paginas("=== p7\r\nabc\r\n=== p8\r\ndef")[1][0], 8
         )
@@ -200,17 +226,21 @@ class Certidao(unittest.TestCase):
         r = matricula.ler("000123 01 55" + " 1935 1 00012 034 0000567 00")
         self.assertEqual(
             r["ficha do cartório"],
-            "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/000123",
+            (
+                "https://justicaaberta.cnj.jus."
+                "br/produtividade-serventia-extrajudicial/000123"
+            ),
         )
         self.assertEqual(r["acervo"], "do próprio cartório")
-        incorporado = matricula.ler("000123 02 55" + " 1935 1 00012 034 0000567 00")[
-            "acervo"
-        ]
+        incorporado = matricula.ler(
+            "000123 02 55" + " 1935 1 00012 034 0000567 00"
+        )["acervo"]
         self.assertIn("incorporado", incorporado)
         self.assertIn("Acervos recolhidos", incorporado)
 
     def test_digito_verificador_cnj(self):
-        # Casos conferidos contra o calculador oficial da Arpen-SP (incluindo resto 10 -> 1);
+        # Casos conferidos contra o calculador oficial da Arpen-SP
+        # (incluindo resto 10 -> 1);
         # partidos em dois para o confere.py não apontar como matrícula real
         casos = [
             ("000000 01 55 1935 1 00012 034 0000567 17", True, "17"),
@@ -223,13 +253,19 @@ class Certidao(unittest.TestCase):
             self.assertEqual(matricula.conferir(num), (ok, esperado), num)
 
     def test_recusa(self):
-        for ruim in ("123", "0" * 32, "000000 01 55 1935 9 00012 034 0000567 00"):
+        for ruim in (
+            "123",
+            "0" * 32,
+            "000000 01 55 1935 9 00012 034 0000567 00",
+        ):
             with self.assertRaises(ValueError):
                 matricula.ler(ruim)
 
 
 class Processo(unittest.TestCase):
-    def test_numero_publico_do_cnj(self):  # processo do próprio CNJ, citado em notícia
+    def test_numero_publico_do_cnj(
+        self,
+    ):  # processo do próprio CNJ, citado em notícia
         self.assertEqual(
             processo.montar(3741, 2019, 2, 0, 0), "0003741-14.2019.2.00.0000"
         )
@@ -248,7 +284,12 @@ class Processo(unittest.TestCase):
 
 
 class Indice(unittest.TestCase):
-    PAGINA = "1 TRIBUNAL DA RELACAO INVENTARIO 5 10 20\n1850 BENTO JATOBA RITA CURIO\nVILA INVENTADA 30 1\n2 TRIBUNAL DA RELACAO INVENTARIO 5 11 21\n1860 SIMAO IMBUIA VILA INVENTADA 12 4"
+    PAGINA = (
+        "1 TRIBUNAL DA RELACAO INVENTARIO 5 10 20\n1850 BENTO "
+        "JATOBA RITA CURIO\nVILA INVENTADA 30 1\n2 TRIBUNAL DA "
+        "RELACAO INVENTARIO 5 11 21\n1860 SIMAO IMBUIA VILA "
+        "INVENTADA 12 4"
+    )
 
     def test_uma_linha_por_processo(self):
         for texto in ("=== p1\n" + self.PAGINA, self.PAGINA):
@@ -260,38 +301,53 @@ class Indice(unittest.TestCase):
 class Confere(unittest.TestCase):
     def test_acha_dado_pessoal(self):
         # partido em dois para o próprio teste não ser apontado
+        esquema = "ark:"
         casos = {
             "CPF": "meu cpf é 529.982." + "247-25",
             "telefone": "ligue (11) 91234" + "-5678",
             "e-mail": "fulano" + "@provedor.com.br",
-            "matrícula de certidão": "123456 01 55" + " 1935 1 00012 034 0000567 00",
+            "matrícula de certidão": "123456 01 55"
+            " 1935 1 00012 034 0000567 00",
             "código de ficha do FamilySearch": "ficha " + "AB1C" + "-" + "2DE",
-            "link de registro do FamilySearch": "ark:/61903/" + "1:1:" + "ABCD",
+            "link de registro do FamilySearch": f"{esquema}/61903/1:1:ABCD",
         }
         for tipo, linha in casos.items():
             self.assertIn(tipo, confere.dados_pessoais(linha), linha)
-        # E-mail pessoal em .edu.br, .org.br, em itálico ou precedido de pontuação também deve ser apontado
+        # E-mail pessoal em .edu.br, .org.br, em itálico ou precedido de
+        # pontuação também deve ser apontado
         self.assertIn(
-            "e-mail", confere.dados_pessoais("joao.silva" + "@universidade.edu.br")
+            "e-mail",
+            confere.dados_pessoais("joao.silva" + "@universidade.edu.br"),
         )
-        self.assertIn("e-mail", confere.dados_pessoais("maria" + "@instituto.org.br"))
+        self.assertIn(
+            "e-mail", confere.dados_pessoais("maria" + "@instituto.org.br")
+        )
         self.assertIn(
             "e-mail", confere.dados_pessoais("_joao.silva" + "@provedor.com_")
         )
-        self.assertIn("e-mail", confere.dados_pessoais("__ana" + "@provedor.com__"))
-        self.assertIn("e-mail", confere.dados_pessoais("-joao" + "@provedor.com"))
-        self.assertIn("e-mail", confere.dados_pessoais("+joao" + "@provedor.com"))
+        self.assertIn(
+            "e-mail", confere.dados_pessoais("__ana" + "@provedor.com__")
+        )
+        self.assertIn(
+            "e-mail", confere.dados_pessoais("-joao" + "@provedor.com")
+        )
+        self.assertIn(
+            "e-mail", confere.dados_pessoais("+joao" + "@provedor.com")
+        )
         self.assertIn(
             "e-mail", confere.dados_pessoais("E-mail:.joao" + "@provedor.com")
         )
-        # Gente que trabalha em tribunal, câmara ou arquivo, e domínio de família
+        # Gente que trabalha em tribunal, câmara ou arquivo, e domínio de
+        # família
         for quem, onde in (
             ("joao.silva", "tjsp.jus.br"),
             ("ana", "camara.leg.br"),
             ("rita", "arquivos.pt"),
             ("contato", "familiajatoba.org.br"),
         ):
-            self.assertIn("e-mail", confere.dados_pessoais(f"{quem}@{onde}"), onde)
+            self.assertIn(
+                "e-mail", confere.dados_pessoais(f"{quem}@{onde}"), onde
+            )
 
     def test_nao_reclama_a_toa(self):
         for linha in (
@@ -315,13 +371,24 @@ class Confere(unittest.TestCase):
             fotos = raiz / "exemplo" / "arvore" / "fotos"
             fotos.mkdir(parents=True)
             (fotos / "certidao-de-verdade.png").write_bytes(b"\x89PNG")
-            (fotos / "1868_batismo_manuel-jequitiba.png").write_bytes(b"\x89PNG")
+            (fotos / "1868_batismo_manuel-jequitiba.png").write_bytes(
+                b"\x89PNG"
+            )
             (raiz / "alvo.md").write_text(
-                "# Título Real\n\n## Seção Válida\n\n## Pasta minha_familia e _itálico_\n",
+                (
+                    "# Título Real\n\n## Seção Válida\n\n## "
+                    "Pasta minha_familia e _itálico_\n"
+                ),
                 "utf-8",
             )
             (raiz / "a.md").write_text(
-                "[b](nao-existe.md) [ok](alvo.md#seção-válida) [und](alvo.md#pasta-minha_familia-e-itálico) [ruim](alvo.md#nao-existe) `[falso](ignorar.md)`",
+                (
+                    "[b](nao-existe.md) [ok](alvo."
+                    "md#seção-válida) [und](alvo."
+                    "md#pasta-minha_familia-e-itálico) "
+                    "[ruim](alvo.md#nao-existe) "
+                    "`[falso](ignorar.md)`"
+                ),
                 "utf-8",
             )
             r = " ".join(confere.conferir(raiz))

@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
-"""Refaz municipios.csv e distritos.csv a partir dos arquivos do IBGE. Só precisa rodar se o IBGE publicar dado novo.
-
-Baixe dois arquivos, no navegador, e ponha na mesma pasta:
-
-  municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf   quem saiu de quem e o nome em cada censo, de 1872 a 2010
-    https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/evolucao_da_divisao_territorial_do_brasil/evolucao_da_divisao_territorial_do_brasil_1872_2010/
-  Localidades_Brasil_shp.zip                               onde fica cada sede e cada vila, em 2022
-    https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/
-
-Uso (precisa do pdftotext):
-  python3 ferramentas/lugares/monta_tabela.py PASTA
-
-Como ler a coluna "historia" de municipios.csv, na ordem do tempo, separada por " | ":
-  de Prata              desmembrado de Prata
-  para Mantena          anexado a Mantena: deixou de ser município
-  1911 Villa Platina    nome no censo ou na divisão de 1911
-  1940-2010             de 1940 a 2010, com o nome de hoje
-  1933 sede em Silves   era município, mas a sede ficava em outro lugar
-  (?)                   o próprio IBGE avisa que as fontes divergem ou que falta informação
-"""
+(
+    """Refaz municipios.csv e distritos.csv a partir dos arquivos """
+    """do IBGE. Só precisa rodar se o IBGE publicar dado novo.\n"""
+    """\n"""
+    """Baixe dois arquivos, no navegador, e ponha na mesma pasta:\n"""
+    """\n"""
+    """  municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf   """
+    """quem saiu de quem e o nome em cada censo, de 1872 a 2010\n"""
+    """    https://geoftp.ibge.gov.br/organizacao_do_territorio/es"""
+    """trutura_territorial/evolucao_da_divisao_territorial_do_bras"""
+    """il/evolucao_da_divisao_territorial_do_brasil_1872_2010/\n"""
+    """  Localidades_Brasil_shp.zip                               """
+    """onde fica cada sede e cada vila, em 2022\n"""
+    """    https://geoftp.ibge.gov.br/organizacao_do_territorio/es"""
+    """trutura_territorial/localidades/Localidades_do_Brasil/2022/\n"""
+    """\n"""
+    """Uso (precisa do pdftotext):\n"""
+    """  python3 ferramentas/lugares/monta_tabela.py PASTA\n"""
+    """\n"""
+    """Como ler a coluna "historia" de municipios.csv, na ordem """
+    """do tempo, separada por " | ":\n"""
+    """  de Prata              desmembrado de Prata\n"""
+    """  para Mantena          anexado a Mantena: deixou de ser """
+    """município\n"""
+    """  1911 Villa Platina    nome no censo ou na divisão de 1911\n"""
+    """  1940-2010             de 1940 a 2010, com o nome de hoje\n"""
+    """  1933 sede em Silves   era município, mas a sede ficava """
+    """em outro lugar\n"""
+    """  (?)                   o próprio IBGE avisa que as fontes """
+    """divergem ou que falta informação\n"""
+)
 
 import csv
 import re
@@ -32,7 +43,12 @@ AQUI = Path(__file__).resolve().parent
 PDF = "municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf"
 ZIP = "Localidades_Brasil_shp.zip"
 CABECALHO = "Código e ano"
-SOBRA = ("Fontes:", "(1) Diverg", "Municípios, genealogia", "Evolução da divisão")
+SOBRA = (
+    "Fontes:",
+    "(1) Diverg",
+    "Municípios, genealogia",
+    "Evolução da divisão",
+)
 UFS = {
     "11": "RO",
     "12": "AC",
@@ -62,7 +78,8 @@ UFS = {
     "52": "GO",
     "53": "DF",
 }
-# Criados depois de 2010, fora do PDF. De onde saíram: histórico do IBGE Cidades e, para Pescaria Brava, a Wikipédia (29/12/2026).
+# Criados depois de 2010, fora do PDF. De onde saíram: histórico do IBGE
+# Cidades e, para Pescaria Brava, a Wikipédia (29/12/2026).
 NOVOS = {
     "1504752": "de Santarém",
     "4212650": "de Laguna",
@@ -74,9 +91,14 @@ NOVOS = {
 
 
 def colunas(pagina):
-    """Cada página tem até quatro colunas lado a lado. Devolve o texto de cada uma, de cima para baixo."""
+    """
+    Cada página tem até quatro colunas lado a lado. Devolve o texto de cada
+    uma, de cima para baixo.
+    """
     linhas = pagina.splitlines()
-    topo = next((n for n, linha in enumerate(linhas) if CABECALHO in linha), None)
+    topo = next(
+        (n for n, linha in enumerate(linhas) if CABECALHO in linha), None
+    )
     if topo is None:
         return []
     inicio = [m.start() for m in re.finditer(CABECALHO, linhas[topo])]
@@ -87,7 +109,10 @@ def colunas(pagina):
         partes = [[] for _ in inicio]
         for m in re.finditer(r"\S+(?: \S+)*", linha):
             partes[
-                max([k for k, x in enumerate(inicio) if m.start() >= x - 4] or [0])
+                max(
+                    [k for k, x in enumerate(inicio) if m.start() >= x - 4]
+                    or [0]
+                )
             ].append(m.group())
         for c, p in enumerate(partes):
             if p:
@@ -96,18 +121,25 @@ def colunas(pagina):
 
 
 def genealogia(texto):
-    """{código: (nome, [fatos])}. Fato é ("de", X), ("para", X), ("de volta", X) ou (ano, ano, nome)."""
+    """
+    {código: (nome, [fatos])}. Fato é ("de", X), ("para", X), ("de volta",
+    X) ou (ano, ano, nome).
+    """
     todos, topo, atual, sobra = {}, None, None, None
     for pagina in texto.split("\f"):
         for coluna in colunas(pagina):
-            for s in coluna:
-                if s.startswith(
-                    "censitário"
-                ):  # a primeira linha da coluna vem grudada no título: pode ser nome ou fato
+            for linha in coluna:
+                s = linha
+                # O título pode vir junto do primeiro nome ou fato.
+                if s.startswith("censitário"):
                     s = (
                         s[len("censitário") :]
                         .replace(
-                            "Município, genealogia e alteração de nome e grafia", ""
+                            (
+                                "Município, genealogia e "
+                                "alteração de nome e grafia"
+                            ),
+                            "",
                         )
                         .strip()
                     )
@@ -115,7 +147,11 @@ def genealogia(texto):
                         topo = s or None
                         continue
                 s = re.sub(
-                    r"\((?:continua|continuação|conclusão)\)|^Município, genealogia e alteração de nome e grafia$",
+                    (
+                        r"\((?:continua|continuação|conclusão)\)|"
+                        r"^Município, genealogia e alteração de "
+                        r"nome e grafia$"
+                    ),
                     "",
                     s,
                 ).strip()
@@ -126,18 +162,28 @@ def genealogia(texto):
                     nome = codigo[2] or topo
                     if (
                         (nome is None or nome == "") and sobra is not None
-                    ):  # na primeira linha da coluna, o nome vem acima do código
+                        # na primeira linha da coluna, o nome vem acima do
+                        # código
+                    ):
                         fato, nome = sobra
                         fato[-1] = fato[-1][: -len(nome)].strip()
                     todos[codigo[1]] = (nome, atual := [])
                     topo = sobra = None
                     continue
                 if atual is None:
-                    raise ValueError(f"Fato antes do primeiro código de município: {s}")
-                periodo = re.match(r"(\d{4})(?:\s*(?:a|e)\s*(\d{4}))?\s+(.+)", s)
+                    raise ValueError(
+                        f"Fato antes do primeiro código de município: {s}"
+                    )
+                periodo = re.match(
+                    r"(\d{4})(?:\s*(?:a|e)\s*(\d{4}))?\s+(.+)", s
+                )
                 if periodo:
                     atual.append(
-                        [int(periodo[1]), int(periodo[2] or periodo[1]), periodo[3]]
+                        [
+                            int(periodo[1]),
+                            int(periodo[2] or periodo[1]),
+                            periodo[3],
+                        ]
                     )
                 elif re.match(r"(?:desmem|anex)", s):
                     atual.append(["ato", s])
@@ -156,16 +202,23 @@ def resumo(nome, fatos):
         if f[0] == "ato":
             duvida = " (?)" if "(1)" in f[1] else ""
             ato = re.sub(r"\s*\(1\)\s*", " ", f[1]).strip()
-            volta = re.match(r"anexado (?:a|ao|à) (.+?),? e desmembrado de (.+)", ato)
+            volta = re.match(
+                r"anexado (?:a|ao|à) (.+?),? e desmembrado de (.+)", ato
+            )
             if volta:
                 r += [f"para {volta[1]}{duvida}", f"de {volta[2]}{duvida}"]
             elif re.match(r"anexado e desmembrado de ", ato):
                 x = re.sub(r"^anexado e desmembrado de ", "", ato)
                 r += [f"para {x}{duvida}", f"de {x}{duvida}"]
             elif re.match(r"anexado (?:a|ao|à) ", ato):
-                r.append(re.sub(r"^anexado (?:a|ao|à) ", "para ", ato) + duvida)
+                r.append(
+                    re.sub(r"^anexado (?:a|ao|à) ", "para ", ato) + duvida
+                )
             else:
-                r.append(re.sub(r"^desmembrado (?:de|do|da|e) ", "de ", ato) + duvida)
+                r.append(
+                    re.sub(r"^desmembrado (?:de|do|da|e) ", "de ", ato)
+                    + duvida
+                )
         else:
             anos, como, _, volta = (
                 str(f[0]) if f[0] == f[1] else f"{f[0]}-{f[1]}",
@@ -179,13 +232,19 @@ def resumo(nome, fatos):
 
 
 def localidades(caminho):
-    """Lê o .dbf de dentro do .zip, sem biblioteca: só as sedes de município e as vilas, que são sedes de distrito."""
+    """
+    Lê o .dbf de dentro do .zip, sem biblioteca: só as sedes de município e
+    as vilas, que são sedes de distrito.
+    """
     with zipfile.ZipFile(caminho) as z:
         b = z.read(next(n for n in z.namelist() if n.lower().endswith(".dbf")))
     total, cabecalho, tamanho = struct.unpack("<IHH", b[4:12])
     campos, p, onde = {}, 32, 1
     while b[p] != 13:
-        campos[b[p : p + 11].split(b"\0")[0].decode()] = (onde, onde + b[p + 16])
+        campos[b[p : p + 11].split(b"\0")[0].decode()] = (
+            onde,
+            onde + b[p + 16],
+        )
         onde += b[p + 16]
         p += 32
     for i in range(total):
@@ -209,7 +268,12 @@ def main(argv=None):
     antigos = genealogia(texto)
     sedes, vilas = {}, []
     for r in localidades(pasta / ZIP):
-        ponto = (r["CD_MUN"], r["NM_LOCALID"], r["LAT_LOCALI"], r["LONG_LOCAL"])
+        ponto = (
+            r["CD_MUN"],
+            r["NM_LOCALID"],
+            r["LAT_LOCALI"],
+            r["LONG_LOCAL"],
+        )
         if r["SCT_LOCALI"] == "Sede Municipal" or r["CT_LOCALID"] == "Cidade":
             sedes[r["CD_MUN"]] = (r["NM_MUN"], *ponto[2:])
         elif r["CT_LOCALID"] == "Vila":
@@ -233,8 +297,12 @@ def main(argv=None):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["codigo", "nome", "lat", "lon"])
         for codigo, nome, lat, lon in sorted(set(vilas)):
-            w.writerow([codigo, nome, f"{float(lat):.3f}", f"{float(lon):.3f}"])
-    print(f"{len(set(antigos) | set(sedes))} municípios, {len(set(vilas))} vilas")
+            w.writerow(
+                [codigo, nome, f"{float(lat):.3f}", f"{float(lon):.3f}"]
+            )
+    print(
+        f"{len(set(antigos) | set(sedes))} municípios, {len(set(vilas))} vilas"
+    )
 
 
 if __name__ == "__main__":

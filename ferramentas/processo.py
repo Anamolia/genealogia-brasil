@@ -26,7 +26,9 @@ def _validar_campos(seq, ano, ramo, tribunal, vara):
     ]
     for nome, val, minimo, maximo in valores:
         if not (minimo <= val <= maximo):
-            raise ValueError(f"{nome} fora da faixa ({minimo} a {maximo}): {val}")
+            raise ValueError(
+                f"{nome} fora da faixa ({minimo} a {maximo}): {val}"
+            )
     return tuple(v for _, v, _, _ in valores)
 
 
@@ -44,7 +46,8 @@ def montar(seq, ano, ramo, tribunal, vara):
 
 def conferir(numero):
     m = re.fullmatch(
-        r"(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})", numero.strip()
+        r"(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})",
+        numero.strip(),
     )
     if not m:
         raise ValueError("o formato é NNNNNNN-DD.AAAA.J.TR.OOOO")
@@ -64,7 +67,11 @@ if __name__ == "__main__":
             print(montar(*a))
         elif len(a) == 1 and a[0] not in ("-h", "--help"):
             certo, numero = conferir(a[0])
-            print("Dígito certo" if certo else f"Dígito errado. O certo seria {numero}")
+            print(
+                "Dígito certo"
+                if certo
+                else f"Dígito errado. O certo seria {numero}"
+            )
         else:
             sys.exit(__doc__)
     except ValueError as erro:
