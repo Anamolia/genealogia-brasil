@@ -1,40 +1,31 @@
 #!/usr/bin/env python3
-(
-    """O diário de buscas: o que já foi procurado, onde, e até que """
-    """página.\n"""
-    """\n"""
-    """  ver       antes de abrir um livro, diz se alguém já passou por """
-    """ele\n"""
-    """  anotar    depois de procurar, guarda uma linha\n"""
-    """  faltando  lista o que ficou pela metade e os zeros sem teste\n"""
-    """  placar    conta o que rendeu, por jeito de procurar e por site\n"""
-    """\n"""
-    """Uso:\n"""
-    """  python3 buscas.py ver "Vila do Ipê" --anos 1880-1885\n"""
-    """  python3 buscas.py ver 4700000\n"""
-    """  python3 buscas.py anotar --onde "FamilySearch, filme 004700000" """
-    """--lugar "Vila do Ipê" \\\n"""
-    """      --anos 1880-1885 --procurei "Bento Jatobá" --como imagem \\\n"""
-    """      --li "imagens 1 a 30" --falta "31 a 50" --resultado "não """
-    """achei"\n"""
-    """  python3 buscas.py faltando\n"""
-    """  python3 buscas.py placar\n"""
-    """\n"""
-    """Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e """
-    """modo, sem\n"""
-    """--falta. A linha nova fecha a velha.\n"""
-    """\n"""
-    """O site falhou? Ponha em --resultado o que ele disse, como "429", """
-    """"sessão vencida"\n"""
-    """ou "Faça sua busca novamente". A busca não conta como feita e """
-    """fica em "refazer".\n"""
-    """\n"""
-    """O diário é minha-familia/buscas.csv e abre no Excel. Cada busca é """
-    """uma linha\n"""
-    """nova no fim, então vários agentes podem anotar ao mesmo tempo. O """
-    """"ver" aceita\n"""
-    """grafia antiga (Mogi e Moji) e número com ou sem zeros na frente.\n"""
-)
+r"""Registra e consulta o andamento das buscas em minha-familia/buscas.csv.
+
+Antes de abrir um livro, use ver para conferir as buscas anteriores.
+A consulta aceita grafias antigas, como Mogi e Moji, e números de filme
+com ou sem zeros à esquerda.
+
+    python3 buscas.py ver "Vila do Ipê" --anos 1880-1885
+    python3 buscas.py ver 4700000
+
+Depois da pesquisa, acrescente uma linha ao diário com anotar:
+
+    python3 buscas.py anotar --onde "FamilySearch, filme 004700000" \
+        --lugar "Vila do Ipê" --anos 1880-1885 --procurei "Bento Jatobá" \
+        --como imagem --li "imagens 1 a 30" --falta "31 a 50" \
+        --resultado "não achei"
+
+Ao concluir a leitura, repita os dados da busca sem --falta. Se o site
+falhar, registre a mensagem em --resultado, por exemplo "429" ou
+"sessão vencida". A busca ficará marcada para refazer.
+
+Use faltando para ver buscas incompletas e resultados negativos sem
+teste de controle. Use placar para comparar os resultados por método e
+por site. O diário pode ser aberto no Excel.
+
+    python3 buscas.py faltando
+    python3 buscas.py placar
+"""
 
 import argparse
 import csv
@@ -141,9 +132,17 @@ SOM = [
 
 
 def abrir(caminho):
-    """
-    Texto, separador e formato das letras. O Excel e o Numbers às vezes
-    trocam os dois ao salvar.
+    """Identifica o formato do diário salvo por uma planilha.
+
+    Args:
+        caminho: Caminho para o diário em CSV.
+
+    Returns:
+        Tupla com texto, separador, codificação e nomes das colunas.
+
+    Raises:
+        SystemExit: Se o cabeçalho não contiver as colunas obrigatórias.
+        OSError: Se não for possível ler o arquivo.
     """
     achado = detectar(caminho, ("onde", "procurei", "resultado"))
     if achado is None:
@@ -190,10 +189,7 @@ def pedacos(texto):
 
 
 def som(palavra, familia=True):
-    """
-    Como a palavra soa. Prenome vira o grupo dele: Manoel, Manuel e Mel são
-    um só.
-    """
+    """Agrupa grafias pelo som e, se solicitado, por família de prenomes."""
     if palavra.isdigit():
         return palavra.lstrip("0") or "0"
     if familia and palavra in GRUPO:
@@ -246,10 +242,7 @@ def falhou(x):
 
 
 def site_de(onde):
-    """
-    Identifica o site ou arquivo conhecido em 'onde', reconhecendo apelidos
-    como FS -> familysearch.
-    """
+    """Reconhece sites e arquivos por nome ou apelido, como FS."""
     texto = limpo(onde)
     achados = set()
     for token in re.findall(r"[a-z0-9]+", texto):
@@ -263,10 +256,7 @@ def site_de(onde):
 
 
 def chave(x):
-    """
-    Mesmo livro, mesmo nome, mesmos anos, mesmo modo: a linha mais nova
-    vale.
-    """
+    """Agrupa buscas por livro, nome, período e método de consulta."""
     onde = [
         p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4
     ] or pedacos(x["onde"])
@@ -279,10 +269,7 @@ def chave(x):
 
 
 def mesmo_alvo(a, b):
-    """
-    Mesma chave, separando apenas quando ambos citam sites conhecidos e
-    diferentes.
-    """
+    """Compara as chaves e distingue sites conhecidos sem nome em comum."""
     if chave(a) != chave(b):
         return False
     sa, sb = site_de(a["onde"]), site_de(b["onde"])
@@ -302,9 +289,15 @@ def dia_ordenavel(texto):
 
 
 def ultimas(linhas):
-    """
-    Mantém a anotação mais recente de cada busca (respeitando o campo dia em
-    ISO ou DD/MM/AAAA).
+    """Seleciona a anotação mais recente de cada busca.
+
+    Args:
+        linhas: Registros do diário em ordem de inclusão. O campo dia
+            aceita AAAA-MM-DD ou DD/MM/AAAA.
+
+    Returns:
+        Uma anotação por grupo, na ordem em que os grupos apareceram.
+        Em caso de empate na data, prevalece a última linha lida.
     """
     grupos = []
     por_chave = {}
