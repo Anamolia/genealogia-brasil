@@ -777,12 +777,23 @@ def cmd_anotar(args):
                 sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito compatível. Pode estar viva: não entra na lista.")
         if iguais:
             nova["nome"] = iguais[0]["nome"]
-            diz = "Completei" if completar(iguais[0], nova) else "Nada novo em"
+            divergencias = []
+            for campo, nome in (("nasceu", "Nascimento"), ("morreu", "Óbito")):
+                antes, agora = iguais[0][campo], nova[campo]
+                if antes and agora and antes != agora:
+                    divergencias.append(f"{nome}: mantive {antes}, recebi {agora}.")
+            if completar(iguais[0], nova):
+                diz = "Completei"
+            else:
+                diz = "Confira as datas de" if divergencias else "Nada novo em"
             mudou_tipo = args.tipo and iguais[0]["tipo"] != args.tipo
             if mudou_tipo:
                 print(f"Era \"{iguais[0]['tipo']}\", agora é \"{args.tipo}\".")
                 iguais[0]["tipo"] = args.tipo
             print(f"{diz}: {Pessoa(iguais[0]).rotulo()}")
+            if divergencias:
+                print(*divergencias, sep="\n")
+                print(f"Confira a fonte antes de corrigir a lista em {args.lista}.")
         else:
             nova["tipo"] = args.tipo or "família"
             lista.append(nova)
