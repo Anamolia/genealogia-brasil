@@ -14,6 +14,8 @@ internet, lê também a "formação administrativa" do município no IBGE, que t
 nome da família sai do computador. Use --so-tabela para não acessar a internet.
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import datetime
@@ -26,7 +28,7 @@ import sys
 import unicodedata
 import urllib.request
 from pathlib import Path
-from typing import Optional, TypedDict
+from typing import TypedDict
 
 AQUI = Path(__file__).resolve().parent
 TABELA = AQUI / "lugares"
@@ -764,11 +766,11 @@ class _Estado(TypedDict, total=False):
     nivel: str
     nome: str
     mae: str
-    desde: Optional[int]
+    desde: int | None
     frases: list[dict[str, object]]
-    depois: Optional[dict[str, object]]
+    depois: dict[str, object] | None
     no_ano: list[dict[str, object]]
-    antes_de: Optional[int]
+    antes_de: int | None
 
 
 def _estado_inicial(hoje: str) -> _Estado:
