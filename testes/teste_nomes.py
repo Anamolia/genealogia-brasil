@@ -212,6 +212,28 @@ class Lista(Base):
             self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
 
 
+class Grafias(unittest.TestCase):
+    def test_troca_da_inicial_nao_perde_grafias(self) -> None:
+        leitor = nomes.Leitor(
+            {"elena", "helena", "pharia", "faria", "guerino", "xaria"}
+            | {f"termo{i}" for i in range(300)}
+        )
+        for nome, variante in (
+            ("elena", "helena"),
+            ("helena", "elena"),
+            ("faria", "pharia"),
+            ("querino", "guerino"),
+        ):
+            with self.subTest(nome=nome):
+                formas = leitor.formas(nome)
+                self.assertEqual(formas[variante], 1)
+                self.assertNotIn("xaria", formas)
+
+    def test_erro_na_primeira_letra_ainda_e_pista_fraca(self) -> None:
+        leitor = nomes.Leitor({"xequitiba", "xxquitiba"})
+        self.assertEqual(leitor.formas("jequitiba"), {"xequitiba": 2})
+
+
 class Aparece(Base):
     def setUp(self):
         super().setUp()

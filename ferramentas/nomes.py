@@ -22,10 +22,8 @@ A lista fica em minha-familia/nomes.csv e abre no Excel. Gente viva não entra.
 O que o script acha é pista: abra a imagem antes de dizer que é a pessoa.
 """
 import argparse
-import csv
 import datetime
 import json
-import os
 import re
 import sys
 import unicodedata
@@ -33,9 +31,9 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from buscar_texto import paginas  # noqa: E402
-from grafias import curingas, expressao, variantes  # noqa: E402
-import tabela_csv  # noqa: E402
+import tabela_csv
+from buscar_texto import paginas
+from grafias import VOGAIS, curingas, expressao, pedacos, variantes
 
 LISTA = Path(__file__).resolve().parent.parent / "minha-familia" / "nomes.csv"
 COLUNAS = ["nome", "outras_formas", "sexo", "nasceu", "morreu", "lugares", "pais", "conjuge", "ramo", "quem_e", "tipo", "onde"]
@@ -183,27 +181,12 @@ vitorino victorino
 GRUPO = {forma: i for i, g in enumerate(PRENOMES) for forma in g}
 
 # Sobrenome ou devoção que meio Brasil tem: sozinho não aponta para ninguém.
-COMUNS = set("""
-silva santos souza sousa oliveira pereira costa ferreira rodrigues almeida lima alves gomes ribeiro carvalho
-martins araujo barbosa barros rocha dias nascimento moreira nunes marques machado mendes freitas cardoso ramos
-goncalves teixeira vieira lopes fernandes correia correa cunha melo mello azevedo campos pinto borges reis castro
-monteiro moura cruz batista baptista andrade miranda coelho pires neves fonseca farias xavier bastos guimaraes
-jesus conceicao conceico assuncao espirito santo santa sant santana anjos paixao rosario amor divino gloria graca gracas
-martires encarnacao ressurreicao trindade luz purificacao natividade piedade dores penha carmo rosa maria jose joao francisco
-francisca antonio antonia ana filho neto junior sobrinho
-""".split())
+COMUNS = {"silva", "santos", "souza", "sousa", "oliveira", "pereira", "costa", "ferreira", "rodrigues", "almeida", "lima", "alves", "gomes", "ribeiro", "carvalho", "martins", "araujo", "barbosa", "barros", "rocha", "dias", "nascimento", "moreira", "nunes", "marques", "machado", "mendes", "freitas", "cardoso", "ramos", "goncalves", "teixeira", "vieira", "lopes", "fernandes", "correia", "correa", "cunha", "melo", "mello", "azevedo", "campos", "pinto", "borges", "reis", "castro", "monteiro", "moura", "cruz", "batista", "baptista", "andrade", "miranda", "coelho", "pires", "neves", "fonseca", "farias", "xavier", "bastos", "guimaraes", "jesus", "conceicao", "conceico", "assuncao", "espirito", "santo", "santa", "sant", "santana", "anjos", "paixao", "rosario", "amor", "divino", "gloria", "graca", "gracas", "martires", "encarnacao", "ressurreicao", "trindade", "luz", "purificacao", "natividade", "piedade", "dores", "penha", "carmo", "rosa", "maria", "jose", "joao", "francisco", "francisca", "antonio", "antonia", "ana", "filho", "neto", "junior", "sobrinho"}
 # Nome de batismo que toda página tem: sozinho, perto de um parente, ainda diz pouco.
-MUITO_COMUNS = {GRUPO[x] for x in "maria ana antonio antonia manoel jose joao francisco francisca joaquim joaquina pedro luis".split()}
-PARTICULAS = set("de da do dos das d di del della von van y".split())
-PARA = set("""
-e com filho filha filhos natural naturais morador moradora moradores casado casada casados viuvo viuva solteiro
-solteira nascido nascida baptizado baptizada batizado batizada por em que foi foram sua seu mulher marido irmao irma
-neto neta pai mae para se ao aos na no nas nos sendo sao testemunhas padrinhos legitimo legitima
-""".split())
-TITULOS = set("""
-d dona dom sr sra senhor senhora dr doutor padre p.e frei soror capitao cap.am cap.m cap.tm alferes tenente ten.te major coronel cel
-sargento cabo barao baronesa visconde viscondessa conde condessa professor professora comendador conego vigario
-""".split())
+MUITO_COMUNS = {GRUPO[x] for x in ["maria", "ana", "antonio", "antonia", "manoel", "jose", "joao", "francisco", "francisca", "joaquim", "joaquina", "pedro", "luis"]}
+PARTICULAS = {"de", "da", "do", "dos", "das", "d", "di", "del", "della", "von", "van", "y"}
+PARA = {"e", "com", "filho", "filha", "filhos", "natural", "naturais", "morador", "moradora", "moradores", "casado", "casada", "casados", "viuvo", "viuva", "solteiro", "solteira", "nascido", "nascida", "baptizado", "baptizada", "batizado", "batizada", "por", "em", "que", "foi", "foram", "sua", "seu", "mulher", "marido", "irmao", "irma", "neto", "neta", "pai", "mae", "para", "se", "ao", "aos", "na", "no", "nas", "nos", "sendo", "sao", "testemunhas", "padrinhos", "legitimo", "legitima"}
+TITULOS = {"d", "dona", "dom", "sr", "sra", "senhor", "senhora", "dr", "doutor", "padre", "p.e", "frei", "soror", "capitao", "cap.am", "cap.m", "cap.tm", "alferes", "tenente", "ten.te", "major", "coronel", "cel", "sargento", "cabo", "barao", "baronesa", "visconde", "viscondessa", "conde", "condessa", "professor", "professora", "comendador", "conego", "vigario"}
 
 
 # ---------- texto ----------
@@ -258,6 +241,18 @@ def abrevia(escrito, sobrenome):
     return all(letra in comeco for letra in m.group(1))
 
 
+def iniciais(palavra: str) -> set[str]:
+    """Iniciais admitidas por grafias.expressao, inclusive com H opcional."""
+    partes = pedacos(palavra)
+    letras = {"h"} if partes and partes[0][0] in VOGAIS else set()
+    for atual, trocas in partes:
+        letras.add(atual[0])
+        letras.update(t[0] for t in trocas if t)
+        if "" not in trocas:
+            break
+    return letras
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
@@ -265,8 +260,10 @@ class Leitor:
         self.vocabulario = vocabulario
         self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
+        self.por_inicial: dict[str, list[str]] = {}
         self.por_corte = {}
         for v in vocabulario:
+            self.por_inicial.setdefault(v[:1], []).append(v)
             if len(v) >= 7 and v.isalpha():
                 for c in cortes(v):
                     self.por_corte.setdefault(c, []).append(v)
@@ -282,7 +279,16 @@ class Leitor:
                         achadas[v] = 2
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
-                achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+                # Em textos curtos é mais barato testar as palavras diretamente.
+                if len(self.vocabulario) <= 256:
+                    candidatas = self.vocabulario
+                else:
+                    candidatas = (
+                        v
+                        for letra in iniciais(palavra)
+                        for v in self.por_inicial.get(letra, ())
+                    )
+                achadas.update((v, 1) for v in candidatas if rx.fullmatch(v))
             if not prenome and len(palavra) > 3:
                 for v in self.abreviadas:
                     if abrevia(v, palavra):
@@ -370,16 +376,16 @@ def anos_do_resumo(texto):
     todos = [int(a) for a in re.findall(ano, t)]
     if not todos:
         return None, None
-    fim = re.search(r"\b(?:morr|falec)\w*[^,;.]*", t, re.I)
-    outro = re.match(r"\W*(?:(?:já )?(?:morr|falec)|citad|casad|casou|viveu|vivia)", t, re.I)
+    fim = re.search(r"\b(?:morr|falec)\w*[^,;.]*", t, re.IGNORECASE)
+    outro = re.match(r"\W*(?:(?:já )?(?:morr|falec)|citad|casad|casou|viveu|vivia)", t, re.IGNORECASE)
     faixa = re.search(rf"({ano})\??\s*(?:a|até|-|\u2013)\s*(?:(?:por volta|cerca|antes|depois) de |após |c\. ?)?({ano})", t)
     no_fim = [int(a) for a in re.findall(ano, fim.group())] if fim else []
     if no_fim:
         morreu = no_fim[-1]
-    elif fim and re.search(r"beb[êe]", fim.group(), re.I):
+    elif fim and re.search(r"beb[êe]", fim.group(), re.IGNORECASE):
         morreu = todos[-1]
     else:
-        morreu = int(faixa.group(2)) if faixa and not outro and not re.search(r"\bentre\s*$", t[:faixa.start()], re.I) else None
+        morreu = int(faixa.group(2)) if faixa and not outro and not re.search(r"\bentre\s*$", t[:faixa.start()], re.IGNORECASE) else None
     return None if outro else todos[0], morreu
 
 
@@ -504,7 +510,7 @@ def da_arvore(pasta):
                 conjuge="|".join(x for x in [nome_de(pos ^ 1) if pos > 1 else "", *pares] if x), ramo=ramo_de(pos),
                 quem_e=geracao, onde=f"árvore, posição {pos}"))
 
-        def desce_filhos(genitor, filhos, geracao_pai):
+        def desce_filhos(genitor, filhos, geracao_pai, pos=pos):
             nonlocal vivos
             for filho in filhos or []:
                 if not isinstance(filho, dict) or not filho.get("nome"):
@@ -539,8 +545,10 @@ def da_arvore(pasta):
                     linhas.append(linha(x["nome"], sexo=x.get("sexo"), nasceu=n, morreu=m if m != "sim" else "", pais=filiacao,
                                         conjuge=par, ramo=ramo_de(pos), quem_e=quem))
                 desce_filhos({**x, "vivo": eh_vivo}, x.get("filhos"), pos.bit_length())
-    for x in dados.get("descartados") or []:
-        linhas.append(linha(x["nome"], tipo="não é", quem_e=x.get("motivo") or x.get("situacao") or "descartado"))
+    linhas.extend(
+        linha(x["nome"], tipo="não é", quem_e=x.get("motivo") or x.get("situacao") or "descartado")
+        for x in dados.get("descartados") or []
+    )
     for d in abre("documentos.json", {}).get("documentos", []):
         for x in d.get("papeis") or []:
             if x.get("nome") and not x.get("pos"):
@@ -758,7 +766,7 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                 continue
             a, b = min(nome), max(nome)
             escrito = f.texto[f.itens[a][1]: f.itens[b][2]]
-            soltos.setdefault(sorted(raros[w])[0], OrderedDict()).setdefault(escrito.lower(), []).append((numero, escrito, f.trecho(a, b)))
+            soltos.setdefault(min(raros[w]), OrderedDict()).setdefault(escrito.lower(), []).append((numero, escrito, f.trecho(a, b)))
     return achados, soltos
 
 
@@ -856,7 +864,7 @@ GRAU = {0: "", 1: "grafia diferente da lista", 2: "uma letra trocada, pode ser o
 
 def mostrar(p, casos, ano, maximo, sinal="p."):
     casos = sorted(casos, key=lambda a: (-a["forca"], -a["inteiro"], a["grau"], a["pagina"]))
-    pode, aviso = p.no_ano(ano)
+    _, aviso = p.no_ano(ano)
     folhas = sorted({a["pagina"] for a in casos})
     lugar = f"{sinal} {', '.join(map(str, folhas[:12]))}{' ...' if len(folhas) > 12 else ''}"
     print(f"  {p.rotulo()}\n      {len(casos)} vez(es), {lugar}")
