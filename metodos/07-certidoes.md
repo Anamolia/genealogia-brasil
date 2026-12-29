@@ -47,7 +47,7 @@ Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casam
 *Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
 
 ## Quem pode pedir
-Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026.
+Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigos 120 e 121, em 29/12/2026.
 
 | Certidão | Regra |
 |---|---|
@@ -56,6 +56,10 @@ Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalh
 | Nascimento e casamento em inteiro teor | Requerimento assinado, com motivo, parentesco e se a pessoa é falecida |
 | Inteiro teor com dado sensível, de pessoa falecida | Parente em linha reta (filho, neto, bisneto) pede sem juiz |
 | Inteiro teor com dado sensível, pedido por terceiro | Precisa de autorização do juiz |
+| **Busca no índice** do cartório, quando você não sabe o livro nem o ano | Qualquer pessoa, sem dizer por quê e sem requerimento. O estado fixa o preço (art. 121). Procurar fora do índice, folha por folha, depende de pedido por escrito, e o cartório decide |
+| Processo de casamento (habilitação) e papéis entregues ao cartório, de quem já morreu | Quem apresentar a certidão de óbito (art. 120). Dos noivos vivos: só eles, quem tiver procuração ou com ordem do juiz |
+
+Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que qualquer pessoa consegue. Ele é a chave do outro pedido. O que o processo traz está em [Processo de casamento](#processo-de-casamento-os-papéis-que-os-noivos-entregaram). Só lemos a regra: falta testar no balcão. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 316](https://github.com/jotage0410/genealogia-brasil/pull/316).
 
 A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CERTIDAO.md`.
 
