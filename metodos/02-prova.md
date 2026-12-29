@@ -51,6 +51,22 @@ Você procura um antepassado e ele aparece inteiro na árvore coletiva, com pais
 
 Testado em 28/12/2026, numa família de imigrantes: a única fonte da ficha era o mesmo óbito que já tinha sido lido. Dica de [araujogbs](https://github.com/araujogbs), no [PR 115](https://github.com/jotage0410/genealogia-brasil/pull/115).
 
+## A aba Recordações: o papel de casa que não está nas fontes
+
+Folha de Bíblia, caderno do avô, certidão guardada na gaveta: muita gente fotografa e põe na aba "Recordações" ("Memories", em inglês) da ficha, no FamilySearch. A foto não aparece na aba Fontes e pode estar sem título. Serve quando o livro da igreja não está na internet, e para conferir se os pais dados pela árvore são os certos.
+
+1. **Abra a aba Recordações** da pessoa, dos pais que a árvore dá, dos irmãos, dos filhos, dos tios e de quem tem o mesmo sobrenome no lugar. Anote quem pôs a foto, o dia e o que o papel diz: livro, folha e número.
+2. **Amplie com a roda do mouse e leia até o pé da página.** Embaixo de uma certidão pode haver outro texto, com a lista dos filhos.
+3. **Compare com a ficha.** A data de nascimento é igual, mas o papel é de outro pai? A data pode ter vindo dali, e a ligação estar errada.
+4. **Abra "Últimas alterações".** Procure "Parentesco excluído" e "Unificar". Os pais de antes ficam ali, com o dia e o motivo, quando alguém escreveu.
+5. **Tente derrubar.** O óbito da outra mãe lista os filhos vivos? A pessoa, viva naquele ano, está lá?
+
+**Exemplo.** A árvore diz que Rita Jatobá, de 3 de maio de 1850, é filha de Bento. Na aba Recordações há uma folha escrita por Caetano, irmão dele: "meus filhos: Rita, 3 de maio de 1850". O óbito da mulher de Bento, em 1902, conta três filhos vivos, sem Rita, que só morreu em 1920. Rita deve ser filha de Caetano: **provável**.
+
+**Quando engana.** A foto costuma ser cópia e não dizer de onde veio. A folha dá o nome da criança, não com quem ela casou depois, e primas com o mesmo nome são comuns. A lista de filhos de um óbito pode esquecer alguém. Sem papel que ligue os dois lados, não passa de provável. História sem papel vale como "família", não como prova. E a foto é de outra pessoa: use para pesquisar, não publique. Se ela citar gente viva, esses dados não se usam.
+
+Testado em 28/12/2026, em um caso, com a foto e o óbito lidos na imagem. Dica de [bruschu](https://github.com/bruschu), no [PR 177](https://github.com/jotage0410/genealogia-brasil/pull/177). No mesmo dia, [felipewilliam2](https://github.com/felipewilliam2) abriu as Recordações de 52 fichas, uma a uma: a foto de uma certidão deu os pais de um noivo cujo livro estava fechado, e em outra ficha seis fotos confirmaram três irmãos ([issue 166](https://github.com/jotage0410/genealogia-brasil/issues/166)).
+
 ## Homônimos: a linha do tempo
 Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro com data, estado civil, profissão, cônjuge e moradia. Se um é "solteiro" num ano em que o outro já é "viúvo", são dois. Isso já derrubou um ramo inteiro que parecia pronto.
 
