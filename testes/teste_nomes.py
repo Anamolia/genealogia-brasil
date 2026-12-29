@@ -49,10 +49,14 @@ class Lista(Base):
             self.assertNotIn(vivo, antes)
         self.assertIn("Olívia Embuia", antes)
         self.assertIn(
-            "Sílvia Andiroba", antes, "sobrinha falecida em irmaos[].filhos deve entrar"
+            "Sílvia Andiroba",
+            antes,
+            "sobrinha falecida em irmaos[].filhos deve entrar",
         )
         self.assertNotIn(
-            "Marcos Andiroba", antes, "sobrinho vivo em irmaos[].filhos não deve entrar"
+            "Marcos Andiroba",
+            antes,
+            "sobrinho vivo em irmaos[].filhos não deve entrar",
         )
         self.nomes("montar", DADOS)
         self.assertEqual(antes, self.lista.read_text("utf-8-sig"))
@@ -67,7 +71,12 @@ class Lista(Base):
 
     def test_sobrenome_de_casada_ignora_sufixo_filho(self):
         self.nomes(
-            "anotar", "Rita Curió", "--sexo", "F", "--conjuge", "Bento Jatobá Filho"
+            "anotar",
+            "Rita Curió",
+            "--sexo",
+            "F",
+            "--conjuge",
+            "Bento Jatobá Filho",
         )
         p = nomes.Pessoa(nomes.ler(self.lista)[0])
         self.assertIn(["rita", "jatoba"], p.formas)
@@ -77,7 +86,12 @@ class Lista(Base):
         self.nomes("montar", DADOS)
         self.nomes("anotar", "Firmina Bem-te-vi", "--forma", "Firmina Bentevy")
         self.nomes(
-            "anotar", "Tomé Imbuia", "--tipo", "ligado", "--quem", "testemunha em 1871"
+            "anotar",
+            "Tomé Imbuia",
+            "--tipo",
+            "ligado",
+            "--quem",
+            "testemunha em 1871",
         )
         self.nomes("montar", DADOS)
         depois = self.lista.read_text("utf-8-sig")
@@ -88,7 +102,9 @@ class Lista(Base):
         self.nomes("anotar", "Rita Curió", "--morreu", "2010")
         self.nomes("anotar", "Rita Curió", "--nasceu", "1930")
         (pessoa,) = nomes.ler(self.lista)
-        self.assertEqual((pessoa["nasceu"], pessoa["morreu"]), ("1930", "2010"))
+        self.assertEqual(
+            (pessoa["nasceu"], pessoa["morreu"]), ("1930", "2010")
+        )
 
     def test_obito_nao_vale_para_homonimo_ou_nascimento_posterior(self):
         self.nomes("anotar", "Rita Curió", "--morreu", "2010")
@@ -105,7 +121,9 @@ class Lista(Base):
     def test_vivo_nao_entra_por_anotar(self):
         self.assertIn(
             "não entra",
-            self.nomes("anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)),
+            self.nomes(
+                "anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)
+            ),
         )
         self.assertFalse(self.lista.exists())
 
@@ -119,7 +137,9 @@ class Lista(Base):
         )
 
     def test_avisa_datas_diferentes_sem_substituir(self):
-        self.nomes("anotar", "Bento Jatobá", "--nasceu", "1810", "--morreu", "1880")
+        self.nomes(
+            "anotar", "Bento Jatobá", "--nasceu", "1810", "--morreu", "1880"
+        )
         aviso = self.nomes(
             "anotar", "Bento Jatobá", "--nasceu", "1811", "--morreu", "1881"
         )
@@ -127,9 +147,12 @@ class Lista(Base):
             self.assertIn(valor, aviso)
         self.assertNotIn("Nada novo", aviso)
         (pessoa,) = nomes.ler(self.lista)
-        self.assertEqual((pessoa["nasceu"], pessoa["morreu"]), ("1810", "1880"))
+        self.assertEqual(
+            (pessoa["nasceu"], pessoa["morreu"]), ("1810", "1880")
+        )
         self.assertIn(
-            "Nada novo", self.nomes("anotar", "Bento Jatobá", "--morreu", "1880")
+            "Nada novo",
+            self.nomes("anotar", "Bento Jatobá", "--morreu", "1880"),
         )
 
     def test_avisa_data_mesmo_ao_completar_outro_campo(self):
@@ -139,7 +162,9 @@ class Lista(Base):
         )
         self.assertIn("1871", aviso)
         (pessoa,) = nomes.ler(self.lista)
-        self.assertEqual((pessoa["morreu"], pessoa["lugares"]), ("1870", "Vila Ipê"))
+        self.assertEqual(
+            (pessoa["morreu"], pessoa["lugares"]), ("1870", "Vila Ipê")
+        )
 
     def test_anotar_concorrente_nao_perde_nomes(self):
         script = RAIZ / "ferramentas" / "nomes.py"
@@ -167,7 +192,9 @@ class Lista(Base):
         gravados = {x["nome"] for x in nomes.ler(self.lista)}
         self.assertEqual(len(gravados), 8)
 
-    def test_sobrinho_antigo_sem_data_entra_e_mesmo_que_invalido_nao_some(self):
+    def test_sobrinho_antigo_sem_data_entra_e_mesmo_que_invalido_nao_some(
+        self,
+    ):
         dados = self.casa / "dados"
         dados.mkdir()
         (dados / "pessoas.json").write_text(
@@ -259,7 +286,12 @@ class Lista(Base):
         )
         self.nomes("montar", dados)
         presentes = {x["nome"] for x in nomes.ler(self.lista)}
-        for vivo in ("Clara Sabiá", "Jurema Sabiá", "Vanda Ipê", "Leda Aroeira"):
+        for vivo in (
+            "Clara Sabiá",
+            "Jurema Sabiá",
+            "Vanda Ipê",
+            "Leda Aroeira",
+        ):
             self.assertNotIn(vivo, presentes)
         self.assertIn("Ciclo Um Jatobá", presentes)
         self.assertIn("Ciclo Dois Curió", presentes)
@@ -278,10 +310,18 @@ class Lista(Base):
                             "sexo": "M",
                             "anos": "1900 a 1970",
                             "pares": [
-                                {"nome": "Dora Imbuia", "anos": "nasceu em 1950"}
+                                {
+                                    "nome": "Dora Imbuia",
+                                    "anos": "nasceu em 1950",
+                                }
                             ],
                         },
-                        {"pos": 5, "nome": "Vanda Ipê", "vivo": True, "mesmo_que": 9},
+                        {
+                            "pos": 5,
+                            "nome": "Vanda Ipê",
+                            "vivo": True,
+                            "mesmo_que": 9,
+                        },
                         {
                             "pos": 9,
                             "nome": "Vanda Ipê",
@@ -322,7 +362,10 @@ class Lista(Base):
                                 },
                                 {
                                     "nome": "Nadir Jatobá",
-                                    "nasc": {"ano": 1900, "texto": "depois de 1900"},
+                                    "nasc": {
+                                        "ano": 1900,
+                                        "texto": "depois de 1900",
+                                    },
                                 },
                                 {
                                     "nome": "Gaspar Jatobá",
@@ -401,7 +444,12 @@ class Aparece(Base):
 
     def test_avisa_quem_nao_foi_procurado(self):
         p = self.partes(
-            "recebi em matrimonio a Gaspar Jatubá e Carolina de tal, filha de Thomé Cambuci. Testemunhas M.el\nJiquitibá, casado, e o Alferes Raul Jatobá.",
+            (
+                "recebi em matrimonio a Gaspar Jatubá e "
+                "Carolina de tal, filha de Thomé Cambuci. "
+                "Testemunhas M.el\nJiquitibá, casado, e o "
+                "Alferes Raul Jatobá."
+            ),
             "--procurava",
             "Gaspar Jatobá",
             nome="1901_casamento_x.txt",
@@ -415,15 +463,20 @@ class Aparece(Base):
 
     def test_filho_de_nao_vira_nome(self):
         p = self.partes(
-            "Gaspar, filho de Bento Aroeira, e Manuel, morador com Simão Jatobá."
+            "Gaspar, filho de Bento Aroeira, e Manuel, "
+            "morador com Simão Jatobá."
         )
         self.assertNotIn("Gaspar Jatobá,", p.get("QUEM DA LISTA APARECE", ""))
-        self.assertNotIn("Manuel Jequitibá,", p.get("QUEM DA LISTA APARECE", ""))
+        self.assertNotIn(
+            "Manuel Jequitibá,", p.get("QUEM DA LISTA APARECE", "")
+        )
 
     def test_nome_de_casada_e_indice_invertido(self):
         self.assertIn(
             "Firmina Bem-te-vi",
-            self.partes("faleceu Firmina Jequitibá, viuva")["QUEM DA LISTA APARECE"],
+            self.partes("faleceu Firmina Jequitibá, viuva")[
+                "QUEM DA LISTA APARECE"
+            ],
         )
         self.assertIn(
             "Benedita Jatobá",
@@ -450,9 +503,12 @@ class Aparece(Base):
                 [nomes.sem_acento(f"{primeiro} de {papel}")],
                 nome,
             )
-        # letra que não existe no nome, fim diferente ou começo curto demais: não é
+        # letra que não existe no nome, fim diferente ou começo curto
+        # demais: não é
         for papel in ("Nogt.ª", "Nogr.º", "No.ª"):
-            self.assertFalse(nomes.abrevia(nomes.limpo(papel), "nogueira"), papel)
+            self.assertFalse(
+                nomes.abrevia(nomes.limpo(papel), "nogueira"), papel
+            )
 
     def test_abreviacao_em_minuscula_nao_e_sobrenome(self):
         for nome, texto in (
@@ -475,7 +531,9 @@ class Aparece(Base):
     def test_ano(self):
         self.assertIn(
             "Olívia Imbuia",
-            self.partes("a madrinha Olivia Embuia", "--ano", "1880")["O ANO NÃO DEIXA"],
+            self.partes("a madrinha Olivia Embuia", "--ano", "1880")[
+                "O ANO NÃO DEIXA"
+            ],
         )
         self.assertIn(
             "era criança",
@@ -510,8 +568,12 @@ class Aparece(Base):
             "Pode ser:\n  Manuel Jequitibá",
             self.nomes("quem", "M.el Gequitibá", "--ano", "1900"),
         )
-        self.assertIn("outro primeiro nome", self.nomes("quem", "Tomé Cambuci"))
-        self.assertIn("Ninguém parecido", self.nomes("quem", "Honório Gameleira"))
+        self.assertIn(
+            "outro primeiro nome", self.nomes("quem", "Tomé Cambuci")
+        )
+        self.assertIn(
+            "Ninguém parecido", self.nomes("quem", "Honório Gameleira")
+        )
 
     def test_formas(self):
         s = self.nomes("formas", "Manuel Jequitibá")
@@ -543,7 +605,9 @@ class Aparece(Base):
         self.nomes("anotar", "Joana Gameleira")
         self.assertNotIn(
             "Joana Gameleira",
-            self.partes("compareceu João Gameleira").get("QUEM DA LISTA APARECE", ""),
+            self.partes("compareceu João Gameleira").get(
+                "QUEM DA LISTA APARECE", ""
+            ),
         )
 
     def test_benedito_abreviado_e_benedita_separados(self):
@@ -608,7 +672,9 @@ class Arquivos(Base):
         outra.write_bytes(b"dois")
         self.guarda(outra)
         self.assertEqual(
-            (self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg").read_bytes(),
+            (
+                self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg"
+            ).read_bytes(),
             b"um",
         )
         self.assertEqual(
@@ -625,7 +691,8 @@ class Arquivos(Base):
         self.assertIn("já está guardado", self.guarda(copia))
         self.assertTrue(copia.exists())
         self.assertIn("REPETIDOS", self.arquivos("ver"))
-        # Mesmo se tentar guardar em outra pasta (fotos vs evidencias), barra duplicata
+        # Mesmo se tentar guardar em outra pasta (fotos vs evidencias),
+        # barra duplicata
         self.assertIn(
             "já está guardado",
             self.arquivos(
@@ -654,7 +721,8 @@ class Arquivos(Base):
         self.assertIn(
             "proposta.md",
             self.guarda(
-                self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg", "1872"
+                self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg",
+                "1872",
             ),
         )
 
