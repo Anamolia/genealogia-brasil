@@ -1,4 +1,7 @@
-"""lugar.py: de que município era o lugar naquele ano. Nada aqui usa a internet: os textos do IBGE são trechos curtos."""
+(
+    """lugar.py: de que município era o lugar naquele ano. Nada """
+    """aqui usa a internet: os textos do IBGE são trechos curtos."""
+)
 
 import contextlib
 import io
@@ -33,17 +36,36 @@ import lugar  # noqa: E402 - depende do caminho local definido acima
     "2904407",
     "3541406",
 )
-TEXTO_VOTORANTIM = """Distrito criado com a denominação de Votorantim, pela Lei Estadual n.º 1.250, de 18-08-1911, subordinado ao município de Sorocaba.
-Em divisão administrativa referente ao ano de 1911, o distrito de Votorantim figura no município de Sorocaba.
-Elevado à categoria de município com a denominação de Votorantim, pela Lei Estadual n.º 8.092, de 28-02-1964, desmembrado de Sorocaba. Sede no atual distrito de Votorantim. Constituído do distrito sede. Instalado em 27-03-1965."""
-TEXTO_PRAINHA = """Distrito criado com a denominação de Prainha, em 1758.
-Elevado à categoria de vila com a denominação de Prainha, pela Lei Provincial n.º 941, de 14-08-1879, desmembrada do município de Monte Alegre. Instalado em 07-01-1881.
-Pelo Decreto Estadual n.º 78, de 27-12-1930, é extinto o município de Prainha, sendo seu território anexado ao município de Monte Alegre.
-Elevado novamente à categoria de município com a denominação de Prainha, pela Lei Estadual n.º 8, de 31-10-1935, desmembrado de Monte Alegre."""
+TEXTO_VOTORANTIM = (
+    """Distrito criado com a denominação de Votorantim, pela Lei """
+    """Estadual n.º 1.250, de 18-08-1911, subordinado ao """
+    """município de Sorocaba.\n"""
+    """Em divisão administrativa referente ao ano de 1911, o """
+    """distrito de Votorantim figura no município de Sorocaba.\n"""
+    """Elevado à categoria de município com a denominação de """
+    """Votorantim, pela Lei Estadual n.º 8.092, de 28-02-1964, """
+    """desmembrado de Sorocaba. Sede no atual distrito de """
+    """Votorantim. Constituído do distrito sede. Instalado em """
+    """27-03-1965."""
+)
+TEXTO_PRAINHA = (
+    """Distrito criado com a denominação de Prainha, em 1758.\n"""
+    """Elevado à categoria de vila com a denominação de Prainha, """
+    """pela Lei Provincial n.º 941, de 14-08-1879, desmembrada do """
+    """município de Monte Alegre. Instalado em 07-01-1881.\n"""
+    """Pelo Decreto Estadual n.º 78, de 27-12-1930, é extinto o """
+    """município de Prainha, sendo seu território anexado ao """
+    """município de Monte Alegre.\n"""
+    """Elevado novamente à categoria de município com a """
+    """denominação de Prainha, pela Lei Estadual n.º 8, de """
+    """31-10-1935, desmembrado de Monte Alegre."""
+)
 
 
 def evs(texto, nome):
-    return lugar.eventos(lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": texto}), nome)
+    return lugar.eventos(
+        lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": texto}), nome
+    )
 
 
 def roda(*args):
@@ -57,15 +79,23 @@ def roda(*args):
 class Constituicao(unittest.TestCase):
     def test_o_ano_e_o_da_lei_e_nao_o_da_constituicao(self):
         texto = (
-            "Elevado à categoria de município com a denominação de Cajueiro da Praia, pelo artigo 35 da Constituição Estadual de 05-10-1989, "
-            "com limites estabelecidos pela Lei Estadual n.º 4810, de 14-12-1995, desmembrado de Luís Correia."
+            "Elevado à categoria de município com a "
+            "denominação de Cajueiro da Praia, pelo artigo "
+            "35 da Constituição Estadual de 05-10-1989, "
+            "com limites estabelecidos pela Lei Estadual n."
+            "º 4810, de 14-12-1995, desmembrado de Luís "
+            "Correia."
         )
         self.assertEqual(
             [(e["ano"], e["tipo"]) for e in evs(texto, "Cajueiro da Praia")],
             [(1995, "município")],
         )
         # sem outra data, vale a da Constituição
-        so = "Elevado à categoria de município com a denominação de Cedro, pela Constituição Estadual de 05-10-1989, desmembrado de Ipê."
+        so = (
+            "Elevado à categoria de município com a denominação "
+            "de Cedro, pela Constituição Estadual de 05-10-1989,"
+            " desmembrado de Ipê."
+        )
         self.assertEqual([e["ano"] for e in evs(so, "Cedro")], [1989])
 
 
@@ -73,10 +103,14 @@ class Nomes(unittest.TestCase):
     def test_repetir_consulta_preserva_grafias_e_separa_nomes_distintos(self):
         for _ in range(2):
             self.assertEqual(lugar.chave("Nictheroy"), lugar.chave("Niterói"))
-            self.assertNotEqual(lugar.chave("Abaeté"), lugar.chave("Abaetetuba"))
+            self.assertNotEqual(
+                lugar.chave("Abaeté"), lugar.chave("Abaetetuba")
+            )
             self.assertEqual(lugar.chave(None), "")
             self.assertEqual(
-                lugar.lista_de("Pontes e Lacerda e Viana", ["Pontes e Lacerda"]),
+                lugar.lista_de(
+                    "Pontes e Lacerda e Viana", ["Pontes e Lacerda"]
+                ),
                 (["Pontes e Lacerda", "Viana"], ""),
             )
 
@@ -107,15 +141,20 @@ class Nomes(unittest.TestCase):
         ):
             nome, uf = lugar.separa(texto)
             self.assertEqual((nome.lower(), uf), ("votorantim", "SP"), texto)
-        self.assertEqual(lugar.separa("São João del-Rei"), ("São João del-Rei", ""))
+        self.assertEqual(
+            lugar.separa("São João del-Rei"), ("São João del-Rei", "")
+        )
 
 
 class Tabela(unittest.TestCase):
     def test_tem_os_municipios_de_hoje_e_toda_historia_se_le(self):
         t = lugar.tabela()
         self.assertEqual(
-            sum(m["existe"] for m in t.values()), 5570
-        )  # os 5.571 da lista do IBGE sem Fernando de Noronha, que é distrito estadual
+            sum(m["existe"] for m in t.values()),
+            5570,
+            # os 5.571 da lista do IBGE sem Fernando de Noronha, que é distrito
+            # estadual
+        )
         self.assertTrue(
             all(
                 m["fatos"] and m["nome"] and re.fullmatch(r"\d{7}", c)
@@ -125,7 +164,8 @@ class Tabela(unittest.TestCase):
         for m in t.values():
             if m["existe"]:
                 self.assertTrue(
-                    -34 < float(m["lat"]) < 6 and -74 < float(m["lon"]) < -32, m["nome"]
+                    -34 < float(m["lat"]) < 6 and -74 < float(m["lon"]) < -32,
+                    m["nome"],
                 )
 
     def test_quase_toda_mae_e_achada_na_propria_tabela(self):
@@ -141,12 +181,18 @@ class Tabela(unittest.TestCase):
         self.assertGreater(achou / (achou + len(falta)), 0.998, falta[:20])
 
     def test_erro_de_digitacao_da_fonte_e_nome_com_e_no_meio(self):
-        """O PDF do IBGE escreve "Garanhus" e "Carauaru". E "Pontes e Lacerda" é uma cidade só, não duas."""
+        """
+        O PDF do IBGE escreve "Garanhus" e "Carauaru". E "Pontes e Lacerda"
+        é uma cidade só, não duas.
+        """
         por_nome = {(m["nome"], m["uf"]): m for m in lugar.tabela().values()}
         self.assertEqual(
-            lugar.mae("Garanhus", por_nome["Angelim", "PE"])["nome"], "Garanhuns"
+            lugar.mae("Garanhus", por_nome["Angelim", "PE"])["nome"],
+            "Garanhuns",
         )
-        self.assertIsNone(lugar.mae("Lugar Que Não Existe", por_nome["Angelim", "PE"]))
+        self.assertIsNone(
+            lugar.mae("Lugar Que Não Existe", por_nome["Angelim", "PE"])
+        )
         self.assertIn(
             ["Pontes e Lacerda"],
             [
@@ -166,17 +212,29 @@ class Tabela(unittest.TestCase):
             (antes["nivel"], antes["maes"], depois["nivel"]),
             ("parte", ["Sorocaba"], "município"),
         )
-        self.assertEqual(lugar.pela_tabela(t[ITUIUTABA], 1911)["nome"], "Villa Platina")
+        self.assertEqual(
+            lugar.pela_tabela(t[ITUIUTABA], 1911)["nome"], "Villa Platina"
+        )
         no_meio = lugar.pela_tabela(
-            t[CAXIAS_DO_SUL], 1885
-        )  # criado entre 1872 e 1900: a tabela não sabe o ano, e diz que não sabe
-        self.assertEqual((no_meio["nivel"], no_meio["entre"]), ("?", (1872, 1900)))
+            t[CAXIAS_DO_SUL],
+            1885,
+            # criado entre 1872 e 1900: a tabela não sabe o ano, e diz que não
+            # sabe
+        )
+        self.assertEqual(
+            (no_meio["nivel"], no_meio["entre"]), ("?", (1872, 1900))
+        )
         prudente = dict(
-            lugar.onde(lugar.sobe(PRESIDENTE_PRUDENTE, 1921, lambda c: ()), 1921)
+            lugar.onde(
+                lugar.sobe(PRESIDENTE_PRUDENTE, 1921, lambda c: ()), 1921
+            )
         )  # não sabe: manda procurar nos dois
         self.assertEqual(
             prudente["Cartório"],
-            "em Presidente Prudente, se já era município, ou em Conceição do Monte Alegre",
+            (
+                "em Presidente Prudente, se já era município, "
+                "ou em Conceição do Monte Alegre"
+            ),
         )
 
     def test_municipio_que_acabou(self):
@@ -185,7 +243,10 @@ class Tabela(unittest.TestCase):
         self.assertEqual(lugar.pela_tabela(t, 1900)["nivel"], "município")
         self.assertEqual(lugar.pela_tabela(t, 1905)["nivel"], "?")
         self.assertEqual(
-            (lugar.pela_tabela(t, 1950)["nivel"], lugar.pela_tabela(t, 1950)["maes"]),
+            (
+                lugar.pela_tabela(t, 1950)["nivel"],
+                lugar.pela_tabela(t, 1950)["maes"],
+            ),
             ("parte", ["Fortaleza"]),
         )
 
@@ -199,17 +260,24 @@ class Achar(unittest.TestCase):
         self.assertEqual(self.codigos("votorantim"), [VOTORANTIM])
         sarandira = lugar.acha("Sarandira, MG")
         self.assertEqual(
-            [(a["como"], lugar.tabela()[a["codigo"]]["nome"]) for a in sarandira],
+            [
+                (a["como"], lugar.tabela()[a["codigo"]]["nome"])
+                for a in sarandira
+            ],
             [("vila", "Juiz de Fora")],
         )
         self.assertEqual(lugar.acha("Lugar Que Não Existe, MG"), [])
 
     def test_estado_pedido_vem_antes_do_estado_de_que_a_terra_era(self):
         self.assertEqual(
-            {lugar.tabela()[c]["uf"] for c in self.codigos("Leopoldina, PE")}, {"PE"}
+            {lugar.tabela()[c]["uf"] for c in self.codigos("Leopoldina, PE")},
+            {"PE"},
         )
         self.assertEqual(
-            {lugar.tabela()[c]["uf"] for c in self.codigos("Porto Nacional, GO")},
+            {
+                lugar.tabela()[c]["uf"]
+                for c in self.codigos("Porto Nacional, GO")
+            },
             {"TO"},
         )  # Goiás até 1988
 
@@ -227,11 +295,17 @@ class Texto(unittest.TestCase):
     def test_distrito_depois_municipio(self):
         e = evs(TEXTO_VOTORANTIM, "Votorantim")
         self.assertEqual(
-            [lugar.pelo_texto(e, a, "Votorantim")["nivel"] for a in (1905, 1930, 1980)],
+            [
+                lugar.pelo_texto(e, a, "Votorantim")["nivel"]
+                for a in (1905, 1930, 1980)
+            ],
             ["", "distrito", "município"],
         )
         self.assertEqual(
-            {lugar.pelo_texto(e, a, "Votorantim")["mae"] for a in (1905, 1930)},
+            {
+                lugar.pelo_texto(e, a, "Votorantim")["mae"]
+                for a in (1905, 1930)
+            },
             {"Sorocaba"},
         )
 
@@ -251,13 +325,22 @@ class Texto(unittest.TestCase):
 
     def test_troca_de_nome_com_data_escrita_de_varios_jeitos(self):
         e = evs(
-            """Elevado à categoria de vila com a denominação de Regente, por Alvará de 06-06-1755.
-Pela Lei Provincial de 06-03-1835, a vila Regente passou a denominar-se Porto Alegre.
-Pelo Decreto Estadual n.º 603, de 31 de outubro de 1938, o município aparece grafado Portalegre.""",
+            (
+                """Elevado à categoria de vila com a denominação """
+                """de Regente, por Alvará de 06-06-1755.\n"""
+                """Pela Lei Provincial de 06-03-1835, a vila """
+                """Regente passou a denominar-se Porto Alegre.\n"""
+                """Pelo Decreto Estadual n.º 603, de 31 de """
+                """outubro de 1938, o município aparece grafado """
+                """Portalegre."""
+            ),
             "Portalegre",
         )
         self.assertEqual(
-            [lugar.pelo_texto(e, a, "Portalegre")["nome"] for a in (1800, 1900, 1950)],
+            [
+                lugar.pelo_texto(e, a, "Portalegre")["nome"]
+                for a in (1800, 1900, 1950)
+            ],
             ["Regente", "Porto Alegre", "Portalegre"],
         )
         self.assertEqual(
@@ -275,23 +358,40 @@ Pelo Decreto Estadual n.º 603, de 31 de outubro de 1938, o município aparece g
 
     def test_nome_que_mudou_em_um_distrito_nao_muda_o_do_municipio(self):
         e = evs(
-            """Elevado à categoria de município com a denominação de Pilões, pela lei nº 775, de 04-12-1883, desmembrado de Areia.
-Pilões para Serraria, alterado pela lei estadual nº 80, de 13-10-1897.
-Pela lei estadual nº 1164, de 15-11-1938, o distrito de Pilões passou a denominar-se Entre Rios.""",
+            (
+                """Elevado à categoria de município com a """
+                """denominação de Pilões, pela lei nº 775, de """
+                """04-12-1883, desmembrado de Areia.\n"""
+                """Pilões para Serraria, alterado pela lei """
+                """estadual nº 80, de 13-10-1897.\n"""
+                """Pela lei estadual nº 1164, de 15-11-1938, o """
+                """distrito de Pilões passou a denominar-se Entre """
+                """Rios."""
+            ),
             "Serraria",
         )
         self.assertEqual(
-            [lugar.pelo_texto(e, a, "Serraria")["nome"] for a in (1890, 1920, 1950)],
+            [
+                lugar.pelo_texto(e, a, "Serraria")["nome"]
+                for a in (1890, 1920, 1950)
+            ],
             ["Pilões", "Serraria", "Serraria"],
         )
 
     def test_vila_antes_de_1938_era_municipio_e_depois_e_distrito(self):
         antes = evs(
-            "Elevado à categoria de vila com a denominação de Curió, pela Lei n.º 5, de 02-03-1880, desmembrado de Ipê.",
+            (
+                "Elevado à categoria de vila com a denominação "
+                "de Curió, pela Lei n.º 5, de 02-03-1880, "
+                "desmembrado de Ipê."
+            ),
             "Curió",
         )
         depois = evs(
-            "Elevado à categoria de vila com a denominação de Curió, pelo Decreto n.º 5, de 02-03-1940.",
+            (
+                "Elevado à categoria de vila com a denominação "
+                "de Curió, pelo Decreto n.º 5, de 02-03-1940."
+            ),
             "Curió",
         )
         self.assertEqual(
@@ -305,7 +405,9 @@ class Juntar(unittest.TestCase):
 
         def linhas(c):
             return tuple(
-                lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": textos.get(c, "")})
+                lugar.paragrafos(
+                    {"FORMACAO_ADMINISTRATIVA": textos.get(c, "")}
+                )
             )
 
         passos = lugar.sobe(VOTORANTIM, 1930, linhas)
@@ -321,20 +423,37 @@ class Juntar(unittest.TestCase):
         self.assertIn("1889", dict(lugar.onde(passos, 1880))["Cartório"])
 
     def test_texto_de_outra_cidade_nao_vale(self):
-        """O IBGE responde, para Brejolândia, com o texto de Tabocas do Brejo Velho. O nome certo é o da tabela."""
-        errado = "Elevado à categoria de município com a denominação de Tabocas do Brejo Velho, pela Lei Estadual nº 1676, de 13-04-1962, desmembrado do Município de Angical."
+        """
+        O IBGE responde, para Brejolândia, com o texto de Tabocas do Brejo
+        Velho. O nome certo é o da tabela.
+        """
+        errado = (
+            "Elevado à categoria de município com a denominação "
+            "de Tabocas do Brejo Velho, pela Lei Estadual nº "
+            "1676, de 13-04-1962, desmembrado do Município de "
+            "Angical."
+        )
         e = lugar.estado(
             BREJOLANDIA,
             1980,
-            lambda c: tuple(lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": errado})),
+            lambda c: tuple(
+                lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": errado})
+            ),
         )
-        self.assertEqual((e["nivel"], e["nomes"]), ("município", ["Brejolândia"]))
+        self.assertEqual(
+            (e["nivel"], e["nomes"]), ("município", ["Brejolândia"])
+        )
 
     def test_texto_sem_o_fim_da_historia_nao_rebaixa_o_municipio(self):
         def so_o_distrito(c):
             return (
                 (
-                    "Distrito criado com a denominação de Sorocaba, pela Lei n.º 5, de 02-03-1800, subordinado ao município de Itu.",
+                    (
+                        "Distrito criado com a denominação de "
+                        "Sorocaba, pela Lei n.º 5, de "
+                        "02-03-1800, subordinado ao município "
+                        "de Itu."
+                    ),
                 )
                 if c == SOROCABA
                 else ()
@@ -348,7 +467,12 @@ class Juntar(unittest.TestCase):
         def antes_do_censo(c):
             return (
                 (
-                    "Elevado à categoria de município com a denominação de Votorantim, pela Lei n.º 5, de 02-03-1905, desmembrado de Sorocaba.",
+                    (
+                        "Elevado à categoria de município com a "
+                        "denominação de Votorantim, pela Lei n."
+                        "º 5, de 02-03-1905, desmembrado de "
+                        "Sorocaba."
+                    ),
                 )
                 if c == VOTORANTIM
                 else ()
@@ -363,19 +487,24 @@ class Juntar(unittest.TestCase):
 class Comando(unittest.TestCase):
     def test_so_tabela_nao_usa_a_internet(self):
         with mock.patch(
-            "urllib.request.urlopen", side_effect=AssertionError("usou a internet")
+            "urllib.request.urlopen",
+            side_effect=AssertionError("usou a internet"),
         ):
             s = roda("Votorantim, SP", "--ano", "1930", "--so-tabela")
         self.assertIn(
             "era parte de Sorocaba", s.lower().replace("sorocaba", "Sorocaba")
         )
-        self.assertIn("https://cidades.ibge.gov.br/brasil/sp/votorantim/historico", s)
+        self.assertIn(
+            "https://cidades.ibge.gov.br/brasil/sp/votorantim/historico", s
+        )
 
     def test_sem_internet_responde_com_a_tabela_e_avisa(self):
         with (
             tempfile.TemporaryDirectory() as d,
             mock.patch.object(lugar, "GUARDA", Path(d) / "nada" / "lugares"),
-            mock.patch("urllib.request.urlopen", side_effect=OSError("sem rede")),
+            mock.patch(
+                "urllib.request.urlopen", side_effect=OSError("sem rede")
+            ),
         ):
             s = roda("Votorantim, SP", "--ano", "1930")
         self.assertIn("Sorocaba", s)
@@ -404,25 +533,40 @@ class Comando(unittest.TestCase):
         ):
             primeira = roda("Votorantim, SP", "--ano", "1930")
             roda("Votorantim, SP", "--ano", "1930")
-            self.assertTrue((Path(d) / "lugares" / f"{VOTORANTIM}.json").exists())
-        self.assertIn("era distrito de Sorocaba. Só virou município em 1964", primeira)
+            self.assertTrue(
+                (Path(d) / "lugares" / f"{VOTORANTIM}.json").exists()
+            )
+        self.assertIn(
+            "era distrito de Sorocaba. Só virou município em 1964", primeira
+        )
         self.assertEqual(
-            len(pedidos), len(set(pedidos)), "a segunda vez tem que vir da cópia"
+            len(pedidos),
+            len(set(pedidos)),
+            "a segunda vez tem que vir da cópia",
         )
         self.assertTrue(
-            all(re.fullmatch(re.escape(lugar.API) + r"\d{6}", u) for u in pedidos),
+            all(
+                re.fullmatch(re.escape(lugar.API) + r"\d{6}", u)
+                for u in pedidos
+            ),
             pedidos,
         )
 
     def test_sem_minha_familia_nao_cria_pasta(self):
         with (
             tempfile.TemporaryDirectory() as d,
-            mock.patch.object(lugar, "GUARDA", Path(d) / "minha-familia" / "lugares"),
+            mock.patch.object(
+                lugar, "GUARDA", Path(d) / "minha-familia" / "lugares"
+            ),
             mock.patch(
                 "urllib.request.urlopen",
                 lambda p, timeout: io.BytesIO(
                     json.dumps(
-                        {"355700": {"FORMACAO_ADMINISTRATIVA": TEXTO_VOTORANTIM}}
+                        {
+                            "355700": {
+                                "FORMACAO_ADMINISTRATIVA": TEXTO_VOTORANTIM
+                            }
+                        }
                     ).encode()
                 ),
             ),
@@ -436,7 +580,10 @@ class Comando(unittest.TestCase):
         self.assertIn("Votorantim (SP)", str(c.exception))
 
     def test_ano_impossivel(self):
-        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+        with (
+            self.assertRaises(SystemExit),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
             roda("Votorantim, SP", "--ano", "193")
 
 
