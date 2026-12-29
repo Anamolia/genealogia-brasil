@@ -8,7 +8,9 @@ import confere
 
 class Filtros(unittest.TestCase):
     def test_alertas_independentes_e_na_ordem(self):
-        telefone = "１２ " + "３４５６" + "-７８９０"
+        telefone = (
+            "\uff11\uff12 " + "\uff13\uff14\uff15\uff16" + "-\uff17\uff18\uff19\uff10"
+        )
         email = "curio" + "@invalid.test"
         codigo = "ABC1" + "-DEF"
         linha = f"{codigo} {email} {telefone}"
