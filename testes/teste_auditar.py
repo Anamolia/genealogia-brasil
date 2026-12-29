@@ -48,7 +48,8 @@ class Auditar(unittest.TestCase):
         self.assertEqual(r["erros"], [])
         self.assertEqual(r["avisos"], [])
         self.assertTrue(r["passos_fracos"])
-        # Evaristo (12) passou a provável: o batismo de 1928 foi lido só em resumo. Por isso ele abre a lista.
+        # Evaristo (12) passou a provável: o batismo de 1928 foi lido só em
+        # resumo. Por isso ele abre a lista.
         self.assertEqual(r["passos_fracos"][0]["pos"], 12)
 
     def test_passo_provado_com_documento_lido_so_em_resumo_gera_aviso(self):
@@ -61,7 +62,10 @@ class Auditar(unittest.TestCase):
                         "nome": "Filho Inventado",
                         "nasc": {"ano": 1900},
                         "nivel": "provado",
-                        "passo": {"filho_pos": 1, "docs": ["batismo-inventado"]},
+                        "passo": {
+                            "filho_pos": 1,
+                            "docs": ["batismo-inventado"],
+                        },
                     },
                     {
                         "pos": 4,
@@ -95,12 +99,20 @@ class Auditar(unittest.TestCase):
             },
         )
         r = auditar.auditar(self.dados, hoje=2026)
-        self.assertEqual(len([a for a in r["avisos"] if "resumo ou índice" in a]), 1)
+        self.assertEqual(
+            len([a for a in r["avisos"] if "resumo ou índice" in a]), 1
+        )
         self.assertTrue(
-            any(a.startswith("pos 2 ") and "resumo ou índice" in a for a in r["avisos"])
+            any(
+                a.startswith("pos 2 ") and "resumo ou índice" in a
+                for a in r["avisos"]
+            )
         )
         self.assertFalse(
-            any(a.startswith("pos 4 ") and "resumo ou índice" in a for a in r["avisos"])
+            any(
+                a.startswith("pos 4 ") and "resumo ou índice" in a
+                for a in r["avisos"]
+            )
         )
 
     def test_contas_impossiveis_geram_erros(self):
@@ -116,7 +128,10 @@ class Auditar(unittest.TestCase):
                         "nivel": "certo",
                         "fatos": [{"ano": 1915, "texto": "Casa com alguém."}],
                         "irmaos": [
-                            {"nome": "Irmão Curto", "anos": "10/08/1920 a 1990"}
+                            {
+                                "nome": "Irmão Curto",
+                                "anos": "10/08/1920 a 1990",
+                            }
                         ],
                     },
                     {
@@ -152,11 +167,16 @@ class Auditar(unittest.TestCase):
         avisos = "\n".join(r["avisos"])
         self.assertIn("morte (1910) antes do nascimento (1920)", erros)
         self.assertIn("fato em 1915 antes do nascimento (1920)", erros)
-        self.assertIn("nasceu em 1925, depois ou no mesmo ano do filho (1920)", erros)
         self.assertIn(
-            "morreu em 01/01/1918, antes do nascimento do filho (10/05/1920)", erros
+            "nasceu em 1925, depois ou no mesmo ano do filho (1920)", erros
         )
-        self.assertIn("citado em batismo-ruim (1910) antes de nascer (1920)", erros)
+        self.assertIn(
+            "morreu em 01/01/1918, antes do nascimento do filho (10/05/1920)",
+            erros,
+        )
+        self.assertIn(
+            "citado em batismo-ruim (1910) antes de nascer (1920)", erros
+        )
         self.assertIn("apenas 92 dias de diferença", avisos)
         self.assertIn("difere 10 anos de batismo-ruim", avisos)
 
@@ -190,9 +210,14 @@ class Auditar(unittest.TestCase):
             }
         )
         r = auditar.auditar(self.dados, hoje=2026)
-        self.assertTrue(any("mais de um ano antes do filho" in e for e in r["erros"]))
         self.assertTrue(
-            any("teria 60 anos no nascimento do filho" in a for a in r["avisos"])
+            any("mais de um ano antes do filho" in e for e in r["erros"])
+        )
+        self.assertTrue(
+            any(
+                "teria 60 anos no nascimento do filho" in a
+                for a in r["avisos"]
+            )
         )
 
     def test_implexo_invalido_e_sexo_trocado(self):
@@ -228,7 +253,12 @@ class Auditar(unittest.TestCase):
                         "mesmo_que": 4,
                         "nivel": "provavel",
                     },
-                    {"pos": 7, "nome": "Invalido", "mesmo_que": 99, "nivel": "familia"},
+                    {
+                        "pos": 7,
+                        "nome": "Invalido",
+                        "mesmo_que": 99,
+                        "nivel": "familia",
+                    },
                 ]
             }
         )
@@ -242,8 +272,18 @@ class Auditar(unittest.TestCase):
             pessoas={
                 "pessoas": [
                     {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
-                    {"pos": 2, "nome": "Pai", "anos": "1900 a 1970", "nivel": "certo"},
-                    {"pos": 3, "nome": "Mãe", "anos": "1902 a 1980", "nivel": "certo"},
+                    {
+                        "pos": 2,
+                        "nome": "Pai",
+                        "anos": "1900 a 1970",
+                        "nivel": "certo",
+                    },
+                    {
+                        "pos": 3,
+                        "nome": "Mãe",
+                        "anos": "1902 a 1980",
+                        "nivel": "certo",
+                    },
                     {
                         "pos": 4,
                         "nome": "Bento Jatobá",
@@ -268,7 +308,8 @@ class Auditar(unittest.TestCase):
         r = auditar.auditar(self.dados, hoje=2026)
         self.assertTrue(
             any(
-                "pos 12" in e and "acima de um ponteiro mesmo_que (posição 6)" in e
+                "pos 12" in e
+                and "acima de um ponteiro mesmo_que (posição 6)" in e
                 for e in r["erros"]
             )
         )
@@ -283,7 +324,9 @@ class Auditar(unittest.TestCase):
                         "nome": "Bento Aprox",
                         "nasc": {"ano": 1870, "texto": "por volta de 1870"},
                         "morte": {"ano": 1940},
-                        "fatos": [{"ano": 1868, "texto": "Batizado na matriz."}],
+                        "fatos": [
+                            {"ano": 1868, "texto": "Batizado na matriz."}
+                        ],
                         "nivel": "certo",
                     },
                     {
@@ -308,10 +351,13 @@ class Auditar(unittest.TestCase):
             },
         )
         r = auditar.auditar(self.dados, hoje=2026)
-        self.assertFalse(any("Bento Aprox" in e for e in r["erros"]), r["erros"])
+        self.assertFalse(
+            any("Bento Aprox" in e for e in r["erros"]), r["erros"]
+        )
         self.assertTrue(
             any(
-                "Rita Sem Ano" in e and "morte (1910) antes do nascimento (1920)" in e
+                "Rita Sem Ano" in e
+                and "morte (1910) antes do nascimento (1920)" in e
                 for e in r["erros"]
             )
         )

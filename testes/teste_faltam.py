@@ -23,7 +23,9 @@ LUGARES = [
 ]
 
 
-def ficha(pos, nome, nasc=None, morte=None, nivel="provado", lugar="ipe", **mais):
+def ficha(
+    pos, nome, nasc=None, morte=None, nivel="provado", lugar="ipe", **mais
+):
     return {
         "pos": pos,
         "nome": nome,
@@ -77,7 +79,8 @@ class Faltam(unittest.TestCase):
 
     def item(self, r, pos, fato):
         return next(
-            (i for i in r["papeis"] if (i["pos"], i["fato"]) == (pos, fato)), None
+            (i for i in r["papeis"] if (i["pos"], i["fato"]) == (pos, fato)),
+            None,
         )
 
     def bento(self, **mais):
@@ -97,7 +100,9 @@ class Faltam(unittest.TestCase):
         )  # só há o resumo do batismo
         gaspar = self.item(r, 18, "casamento")
         self.assertNotEqual(
-            gaspar["de"], 1926, "1926 é o casamento da filha, em que ele foi testemunha"
+            gaspar["de"],
+            1926,
+            "1926 é o casamento da filha, em que ele foi testemunha",
         )
 
     def test_gente_viva_nao_aparece_nem_a_que_pode_estar_viva(self):
@@ -113,7 +118,9 @@ class Faltam(unittest.TestCase):
         self.assertEqual(r["vivos"], 2)
         for nome in ("Clara", "Tomé", "1950"):
             self.assertNotIn(nome, texto)
-        self.assertIsNone(self.item(r, 3, "casamento"), "o marido dela pode estar vivo")
+        self.assertIsNone(
+            self.item(r, 3, "casamento"), "o marido dela pode estar vivo"
+        )
         self.assertIsNone(
             self.item(
                 self.le(
@@ -162,10 +169,15 @@ class Faltam(unittest.TestCase):
             ]
         )
         primeiro = r["papeis"][0]
-        self.assertEqual((primeiro["pos"], primeiro["fato"]), (2, "nascimento"))
         self.assertEqual(
-            (primeiro["peso"], self.item(r, 3, "nascimento")["peso"]), (7, 6)
-        )  # Tomé segura dois acima, e João ninguém; mas do lado dela faltam mais nomes
+            (primeiro["pos"], primeiro["fato"]), (2, "nascimento")
+        )
+        self.assertEqual(
+            (primeiro["peso"], self.item(r, 3, "nascimento")["peso"]),
+            (7, 6),
+            # Tomé segura dois acima, e João ninguém; mas do lado dela faltam
+            # mais nomes
+        )
         self.assertIn(
             "Tomé Jatobá (provável, com 2 acima)", " ".join(primeiro["porque"])
         )
@@ -173,16 +185,23 @@ class Faltam(unittest.TestCase):
             self.item(r, 8, "nascimento")["antes"], "Tomé Jatobá"
         )  # antes de subir por Caetano, confirme Tomé
 
-    def test_batismo_em_casa_ainda_deixa_o_registro_civil_que_diz_os_avos(self):
+    def test_batismo_em_casa_ainda_deixa_o_registro_civil_que_diz_os_avos(
+        self,
+    ):
         batismo = {
             "slug": "b",
             "titulo": "Batismo de Bento",
             "tipo": "batismo",
             "ano": 1901,
             "lido": "foto",
-            "papeis": [{"pos": 2, "papel": "o batizado"}, {"pos": 4, "papel": "pai"}],
+            "papeis": [
+                {"pos": 2, "papel": "o batizado"},
+                {"pos": 4, "papel": "pai"},
+            ],
         }
-        r = self.le([*self.bento(), ficha(4, "Tomé Jatobá", 1870, 1930)], [batismo])
+        r = self.le(
+            [*self.bento(), ficha(4, "Tomé Jatobá", 1870, 1930)], [batismo]
+        )
         i = self.item(r, 2, "nascimento")
         self.assertTrue(i["extra"])
         self.assertIn("os avós", i["frase"])
@@ -203,10 +222,13 @@ class Faltam(unittest.TestCase):
             "papeis": [{"pos": 2, "papel": "o falecido"}],
         }
         self.assertEqual(
-            self.item(self.le(self.bento(), [obito]), 2, "óbito")["situacao"], "indice"
+            self.item(self.le(self.bento(), [obito]), 2, "óbito")["situacao"],
+            "indice",
         )
         self.assertIsNone(
-            self.item(self.le(self.bento(), [{**obito, "lido": "foto"}]), 2, "óbito")
+            self.item(
+                self.le(self.bento(), [{**obito, "lido": "foto"}]), 2, "óbito"
+            )
         )
 
     def test_o_diario_muda_a_situacao(self):
@@ -224,10 +246,13 @@ class Faltam(unittest.TestCase):
                 resultado="não achei",
             ),
             "achado": busca(
-                procurei="nascimento de Bento Jatobá", resultado="achei, imagem 33"
+                procurei="nascimento de Bento Jatobá",
+                resultado="achei, imagem 33",
             ),
             "nunca": busca(
-                procurei="batismo de Rita Jatobá", anos="1901", resultado="não achei"
+                procurei="batismo de Rita Jatobá",
+                anos="1901",
+                resultado="não achei",
             ),
         }
         for esperado, b in casos.items():
@@ -295,9 +320,9 @@ class Faltam(unittest.TestCase):
             "metade",
         )
         self.assertEqual(
-            self.item(self.le(self.bento(), diario=[velha, nova]), 2, "nascimento")[
-                "situacao"
-            ],
+            self.item(
+                self.le(self.bento(), diario=[velha, nova]), 2, "nascimento"
+            )["situacao"],
             "zero",
         )  # a linha nova fecha a velha
 
@@ -325,7 +350,8 @@ class Faltam(unittest.TestCase):
             lido="imagem",
         )
         r = self.le(
-            [*self.bento(), ficha(4, "Tomé Jatobá", 1870, 1930)], indice=[linha]
+            [*self.bento(), ficha(4, "Tomé Jatobá", 1870, 1930)],
+            indice=[linha],
         )
         self.assertEqual(
             [p["papeis"]["nascimento"] for p in r["pessoas"]], ["tem", "nunca"]
@@ -338,7 +364,9 @@ class Faltam(unittest.TestCase):
             lido="imagem",
         )
         self.assertEqual(
-            self.le(self.bento(), indice=[viuva])["pessoas"][0]["papeis"]["óbito"],
+            self.le(self.bento(), indice=[viuva])["pessoas"][0]["papeis"][
+                "óbito"
+            ],
             "nunca",
             "ele só é citado no óbito dela",
         )
@@ -371,7 +399,10 @@ class Faltam(unittest.TestCase):
         def onde(**p):
             return self.item(
                 self.le(
-                    [ficha(1, "Clara Jatobá", vivo=True), ficha(2, "Bento Jatobá", **p)]
+                    [
+                        ficha(1, "Clara Jatobá", vivo=True),
+                        ficha(2, "Bento Jatobá", **p),
+                    ]
                 ),
                 2,
                 "nascimento",
@@ -383,9 +414,13 @@ class Faltam(unittest.TestCase):
             onde(nasc=1890, morte=1970, lugar="porto"),
         )
         self.assertTrue(
-            antigo["onde"].startswith("igreja (batismo). Guia: fontes/bahia.md")
+            antigo["onde"].startswith(
+                "igreja (batismo). Guia: fontes/bahia.md"
+            )
         )
-        self.assertTrue(novo["onde"].startswith("cartório (nascimento) e igreja"))
+        self.assertTrue(
+            novo["onde"].startswith("cartório (nascimento) e igreja")
+        )
         self.assertIn("Portugal", fora["onde"])
         self.assertEqual(
             [x["titulo"].split(" de ")[0] for x in (antigo, novo, fora)],
@@ -414,15 +449,20 @@ class Faltam(unittest.TestCase):
         )
         self.assertEqual([p["nome"] for p in r["pessoas"]].count("Ana Ipê"), 1)
         self.assertIsNone(
-            self.item(r, 5, "casamento"), "o par está marcado para não pesquisar"
+            self.item(r, 5, "casamento"),
+            "o par está marcado para não pesquisar",
         )
         self.assertNotIn(4, [p["pos"] for p in r["pessoas"]])
         self.assertEqual(
-            self.item(r, 2, "nascimento")["porque"], ["pode dizer 2 nomes que faltam"]
+            self.item(r, 2, "nascimento")["porque"],
+            ["pode dizer 2 nomes que faltam"],
         )  # os pais de Ana; os do pai, marcado, não contam
 
     def test_avos_de_quem_aparece_em_dois_lugares_sao_os_mesmos(self):
-        """Rita (3) e a mãe dela, que é a mesma Ana da posição 5. Os pais de Ana estão em 10 e 11, não em 14 e 15."""
+        """
+        Rita (3) e a mãe dela, que é a mesma Ana da posição 5. Os pais de
+        Ana estão em 10 e 11, não em 14 e 15.
+        """
         r = self.le(
             [
                 *self.bento(),
@@ -447,7 +487,10 @@ class Faltam(unittest.TestCase):
     def test_lista_de_nomes_casamento_so_com_os_dois_mortos(self):
         bento, rita = (
             nomes.linha(
-                "Bento Jatobá", nasceu="1870", morreu="1930", conjuge="Rita Curió"
+                "Bento Jatobá",
+                nasceu="1870",
+                morreu="1930",
+                conjuge="Rita Curió",
             ),
             nomes.linha("Rita Curió", nasceu="1880", conjuge="Bento Jatobá"),
         )
@@ -463,7 +506,9 @@ class Faltam(unittest.TestCase):
             titulos(bento, rita), ["Casamento de Bento Jatobá com Rita Curió"]
         )  # um papel só para os dois
         self.assertEqual(
-            titulos(bento, {**rita, "nasceu": "1960"}), [], "ela pode estar viva"
+            titulos(bento, {**rita, "nasceu": "1960"}),
+            [],
+            "ela pode estar viva",
         )
 
     def test_sem_arvore_usa_a_lista_de_nomes(self):
@@ -478,7 +523,9 @@ class Faltam(unittest.TestCase):
             nomes.linha("Rita Curió", nasceu="1880"),
             nomes.linha("Tomé Vivo", nasceu="1960"),
             nomes.linha("Sem Data"),
-            nomes.linha("Padre Ciro", nasceu="1850", morreu="1900", tipo="ligado"),
+            nomes.linha(
+                "Padre Ciro", nasceu="1850", morreu="1900", tipo="ligado"
+            ),
         ]
         r = faltam.da_lista(linhas, hoje=2026)
         self.assertEqual(
@@ -496,7 +543,10 @@ class Faltam(unittest.TestCase):
     def test_comando(self):
         self.assertIn("Comece por estes", roda("--dados", str(EXEMPLO)))
         self.assertIn(
-            "Joaquim Jequitibá (1899 a 1968): nascimento em casa; casamento em casa; óbito falta",
+            (
+                "Joaquim Jequitibá (1899 a 1968): nascimento em "
+                "casa; casamento em casa; óbito falta"
+            ),
             roda("--dados", str(EXEMPLO), "--todos"),
         )
         self.assertIn(
@@ -526,12 +576,16 @@ class Faltam(unittest.TestCase):
             mock.patch.object(faltam, "CASA", casa),
             mock.patch.object(buscas, "DIARIO", casa / "buscas.csv"),
             mock.patch.object(nomes, "LISTA", casa / "nomes.csv"),
-            mock.patch.object(nomes.ler, "__defaults__", (casa / "nomes.csv",)),
+            mock.patch.object(
+                nomes.ler, "__defaults__", (casa / "nomes.csv",)
+            ),
         ):
             s = roda("--dados", str(casa / "arvore" / "dados"))
         self.assertIn("Óbito de Bento Jatobá", s)
         self.assertEqual(
-            [x.name for x in casa.iterdir()], ["nomes.csv"], "o script não escreve nada"
+            [x.name for x in casa.iterdir()],
+            ["nomes.csv"],
+            "o script não escreve nada",
         )
 
 

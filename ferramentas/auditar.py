@@ -16,7 +16,7 @@ Uso:
 """
 
 import argparse
-import datetime
+import datetime as dt
 import json
 import re
 import sys
@@ -29,10 +29,14 @@ sys.path.insert(0, str(AQUI / "arvore"))
 import monta  # noqa: E402
 import nomes  # noqa: E402
 
-# Documento que o passo cita e que foi lido só em resumo ou índice (campo "lido" da ficha do documento).
+# Documento que o passo cita e que foi lido só em resumo ou índice (campo
+# "lido" da ficha do documento).
 LIDO_FRACO = {"resumo", "índice", "indice", "não lido", "nao lido"}
 POS_MORTE_OK = re.compile(
-    r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri|testament|heran[çc]a|vi[úu]v|missa|exequi|já falec)",
+    (
+        r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri|testament|"
+        r"heran[çc]a|vi[úu]v|missa|exequi|já falec)"
+    ),
     re.IGNORECASE,
 )
 TITULAR_NASC = re.compile(
@@ -43,7 +47,8 @@ TITULAR_OBITO = re.compile(
     r"^(?:[oa]\s+)?(?:falecid|defunt|mort|enterrad|sepultad)", re.IGNORECASE
 )
 APROX = re.compile(
-    r"(cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\?)", re.IGNORECASE
+    r"(cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\?)",
+    re.IGNORECASE,
 )
 
 
@@ -53,7 +58,7 @@ def data_exata(texto):
     if not m:
         return None
     try:
-        return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+        return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
     except ValueError:
         return None
 
@@ -61,7 +66,9 @@ def data_exata(texto):
 def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
     ano, aprox, dt = None, False, None
     if isinstance(bloco, dict):
-        ano = monta.ano_de(bloco.get("ano")) or monta.ano_de(bloco.get("texto"))
+        ano = monta.ano_de(bloco.get("ano")) or monta.ano_de(
+            bloco.get("texto")
+        )
         txt = str(bloco.get("texto") or "")
         aprox = bool(APROX.search(txt))
         dt = data_exata(txt)
@@ -79,13 +86,17 @@ def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
 def auditar(pasta_dados, hoje=None):
     """Retorna dicionário com erros, avisos e passos_fracos."""
     pasta = Path(pasta_dados)
-    hoje = hoje or datetime.date.today().year
+    hoje = hoje or dt.date.today().year
     avisos_leitura = []
-    bp = monta.le(pasta, "pessoas.json", "pessoas", avisos_leitura, obrigatorio=True)
+    bp = monta.le(
+        pasta, "pessoas.json", "pessoas", avisos_leitura, obrigatorio=True
+    )
     bd = monta.le(pasta, "documentos.json", "documentos", avisos_leitura)
     bf = monta.le(pasta, "familia.json", None, avisos_leitura)
 
-    fora = {q for q in monta.lista(bf.get("fora")) if isinstance(q, int) and q > 1}
+    fora = {
+        q for q in monta.lista(bf.get("fora")) if isinstance(q, int) and q > 1
+    }
 
     def e_fora(pos):
         while pos > 1:
@@ -106,7 +117,9 @@ def auditar(pasta_dados, hoje=None):
             pessoas[pos] = p
     docs = {
         d["slug"]: d
-        for d in monta.fichas(bd, "documentos", "documentos.json", avisos_leitura)
+        for d in monta.fichas(
+            bd, "documentos", "documentos.json", avisos_leitura
+        )
         if d.get("slug")
     }
 
@@ -141,15 +154,20 @@ def auditar(pasta_dados, hoje=None):
             or mq == pos
             or mq not in pessoas
         ):
-            erros.append(f"pos {pos} ({p.get('nome', '?')}): mesmo_que inválido ({mq})")
+            erros.append(
+                f"pos {pos} ({p.get('nome', '?')}): mesmo_que inválido ({mq})"
+            )
             continue
         if resolve(pos) is None:
-            erros.append(f"pos {pos} ({p.get('nome', '?')}): ciclo em mesmo_que")
+            erros.append(
+                f"pos {pos} ({p.get('nome', '?')}): ciclo em mesmo_que"
+            )
             continue
         alvo = resolve(pos)
         if p.get("sexo") and alvo.get("sexo") and p["sexo"] != alvo["sexo"]:
             erros.append(
-                f"pos {pos} ({p.get('nome', '?')}): sexo diferente da posição canônica {mq}"
+                f"pos {pos} ({p.get('nome', '?')}): sexo diferente "
+                f"da posição canônica {mq}"
             )
 
     ponteiros = {
@@ -165,7 +183,10 @@ def auditar(pasta_dados, hoje=None):
         while anc >= 1:
             if anc in ponteiros:
                 erros.append(
-                    f"pos {pos} ({pessoas[pos].get('nome', '?')}): está acima de um ponteiro mesmo_que (posição {anc}); mova os pais para a posição canônica {ponteiros[anc]}"
+                    f"pos {pos} ({pessoas[pos].get('nome', '?')}): "
+                    "está acima de um ponteiro mesmo_que (posição "
+                    f"{anc}); mova os pais para a posição canônica "
+                    f"{ponteiros[anc]}"
                 )
                 break
             anc >>= 1
@@ -177,8 +198,12 @@ def auditar(pasta_dados, hoje=None):
         if canon.get("vivo") is True:
             info[pos] = (None, False, None, None, False, None)
             continue
-        na, na_ap, nd = _ano_e_aprox(canon.get("nasc"), canon.get("anos"), "nasc")
-        ma, ma_ap, md = _ano_e_aprox(canon.get("morte"), canon.get("anos"), "morte")
+        na, na_ap, nd = _ano_e_aprox(
+            canon.get("nasc"), canon.get("anos"), "nasc"
+        )
+        ma, ma_ap, md = _ano_e_aprox(
+            canon.get("morte"), canon.get("anos"), "morte"
+        )
         info[pos] = (na, na_ap, nd, ma, ma_ap, md)
         if p.get("mesmo_que") is not None:
             continue
@@ -186,11 +211,14 @@ def auditar(pasta_dados, hoje=None):
         if na and ma:
             if ma < na or (nd and md and md < nd):
                 erros.append(
-                    f"pos {pos} ({nome}): morte ({ma}) antes do nascimento ({na})"
+                    f"pos {pos} ({nome}): morte ({ma}) antes do "
+                    f"nascimento ({na})"
                 )
             elif ma - na > 110:
                 avisos.append(
-                    f"pos {pos} ({nome}): idade muito alta ({ma - na} anos, {na} a {ma}); confira se não misturou dois homônimos"
+                    f"pos {pos} ({nome}): idade muito alta "
+                    f"({ma - na} anos, {na} a {ma}); confira se não "
+                    "misturou dois homônimos"
                 )
         if na and na > hoje:
             erros.append(f"pos {pos} ({nome}): nascimento no futuro ({na})")
@@ -209,11 +237,13 @@ def auditar(pasta_dados, hoje=None):
             margem_m = 5 if ma_ap else 0
             if na and fa < na - margem_n:
                 erros.append(
-                    f"pos {pos} ({nome}): fato em {fa} antes do nascimento ({na}): {ft[:60]}"
+                    f"pos {pos} ({nome}): fato em {fa} antes do "
+                    f"nascimento ({na}): {ft[:60]}"
                 )
             if ma and fa > ma + margem_m and not POS_MORTE_OK.search(ft):
                 avisos.append(
-                    f"pos {pos} ({nome}): fato em {fa} depois da morte ({ma}): {ft[:60]}"
+                    f"pos {pos} ({nome}): fato em {fa} depois da "
+                    f"morte ({ma}): {ft[:60]}"
                 )
 
         # Irmãos nascidos perto demais (quando há datas completas)
@@ -238,7 +268,10 @@ def auditar(pasta_dados, hoje=None):
             diff = (d2 - d1).days
             if 2 <= diff < 240:
                 avisos.append(
-                    f"pos {pos}: irmãos {n1} ({d1.strftime('%d/%m/%Y')}) e {n2} ({d2.strftime('%d/%m/%Y')}) com apenas {diff} dias de diferença"
+                    f"pos {pos}: irmãos {n1} ("
+                    f"{d1.strftime('%d/%m/%Y')}) e {n2} "
+                    f"({d2.strftime('%d/%m/%Y')}) com apenas {diff} "
+                    "dias de diferença"
                 )
 
     # 3. Relações filho -> pai / mãe
@@ -266,30 +299,48 @@ def auditar(pasta_dados, hoje=None):
                 folga = 5 if (f_na_ap or g_na_ap) else 0
                 if idade + folga <= 0:
                     erros.append(
-                        f"pos {gpos} ({gnome}, {papel} de {fnome}): nasceu em {g_na}, depois ou no mesmo ano do filho ({f_na})"
+                        f"pos {gpos} ({gnome}, {papel} de {fnome}): "
+                        f"nasceu em {g_na}, depois ou no mesmo ano "
+                        f"do filho ({f_na})"
                     )
                 elif idade + folga < 13:
                     erros.append(
-                        f"pos {gpos} ({gnome}, {papel} de {fnome}): teria apenas {idade} anos no nascimento do filho ({g_na} -> {f_na})"
+                        f"pos {gpos} ({gnome}, {papel} de {fnome}): "
+                        f"teria apenas {idade} anos no nascimento "
+                        f"do filho ({g_na} -> {f_na})"
                     )
                 elif papel == "pai" and idade + folga < 15:
                     avisos.append(
-                        f"pos {gpos} ({gnome}, pai de {fnome}): teria {idade} anos no nascimento do filho ({g_na} -> {f_na})"
+                        f"pos {gpos} ({gnome}, pai de {fnome}): "
+                        f"teria {idade} anos no nascimento do filho "
+                        f"({g_na} -> {f_na})"
                     )
                 elif papel == "mãe" and idade - folga > 55:
                     avisos.append(
-                        f"pos {gpos} ({gnome}, mãe de {fnome}): teria {idade} anos no nascimento do filho ({g_na} -> {f_na})"
+                        f"pos {gpos} ({gnome}, mãe de {fnome}): "
+                        f"teria {idade} anos no nascimento do filho "
+                        f"({g_na} -> {f_na})"
                     )
             if g_ma:
                 folga_m = 5 if (f_na_ap or g_ma_ap) else 0
                 if papel == "mãe":
-                    if g_md and f_nd and not (f_na_ap or g_ma_ap) and g_md < f_nd:
+                    if (
+                        g_md
+                        and f_nd
+                        and not (f_na_ap or g_ma_ap)
+                        and g_md < f_nd
+                    ):
                         erros.append(
-                            f"pos {gpos} ({gnome}, mãe de {fnome}): morreu em {g_md.strftime('%d/%m/%Y')}, antes do nascimento do filho ({f_nd.strftime('%d/%m/%Y')})"
+                            f"pos {gpos} ({gnome}, mãe de {fnome}): "
+                            f"morreu em {g_md.strftime('%d/%m/%Y')},"
+                            " antes do nascimento do filho "
+                            f"({f_nd.strftime('%d/%m/%Y')})"
                         )
                     elif g_ma < f_na - folga_m:
                         erros.append(
-                            f"pos {gpos} ({gnome}, mãe de {fnome}): morreu em {g_ma}, antes do nascimento do filho ({f_na})"
+                            f"pos {gpos} ({gnome}, mãe de {fnome}): "
+                            f"morreu em {g_ma}, antes do nascimento "
+                            f"do filho ({f_na})"
                         )
                 else:
                     if (
@@ -299,14 +350,20 @@ def auditar(pasta_dados, hoje=None):
                         and (f_nd - g_md).days > 310
                     ):
                         erros.append(
-                            f"pos {gpos} ({gnome}, pai de {fnome}): morreu em {g_md.strftime('%d/%m/%Y')}, mais de 10 meses antes do filho ({f_nd.strftime('%d/%m/%Y')})"
+                            f"pos {gpos} ({gnome}, pai de {fnome}): "
+                            f"morreu em {g_md.strftime('%d/%m/%Y')},"
+                            " mais de 10 meses antes do filho "
+                            f"({f_nd.strftime('%d/%m/%Y')})"
                         )
                     elif g_ma + 1 < f_na - folga_m:
                         erros.append(
-                            f"pos {gpos} ({gnome}, pai de {fnome}): morreu em {g_ma}, mais de um ano antes do filho ({f_na})"
+                            f"pos {gpos} ({gnome}, pai de {fnome}): "
+                            f"morreu em {g_ma}, mais de um ano "
+                            f"antes do filho ({f_na})"
                         )
 
-    # 4. Divergência de anos entre ficha e documento (régua de 5 anos de metodos/02-prova.md)
+    # 4. Divergência de anos entre ficha e documento (régua de 5 anos de
+    # metodos/02-prova.md)
     for slug, d in sorted(docs.items()):
         da = monta.ano_de(d.get("ano"))
         if not da:
@@ -333,7 +390,10 @@ def auditar(pasta_dados, hoje=None):
                 and abs(da - na) > 5
             ):
                 avisos.append(
-                    f"pos {pos} ({nome}): nascimento na ficha ({na}) difere {abs(da - na)} anos de {slug} ({da}); confira se não é registro tardio ou outra pessoa"
+                    f"pos {pos} ({nome}): nascimento na ficha "
+                    f"({na}) difere {abs(da - na)} anos de {slug} "
+                    f"({da}); confira se não é registro tardio ou "
+                    "outra pessoa"
                 )
             if (
                 tipo in ("óbito", "obito")
@@ -342,35 +402,53 @@ def auditar(pasta_dados, hoje=None):
                 and abs(da - ma) > 5
             ):
                 avisos.append(
-                    f"pos {pos} ({nome}): morte na ficha ({ma}) difere {abs(da - ma)} anos de {slug} ({da})"
+                    f"pos {pos} ({nome}): morte na ficha ({ma}) "
+                    f"difere {abs(da - ma)} anos de {slug} ({da})"
                 )
             folga_n = 5 if na_ap else 1
             folga_m = 5 if ma_ap else 1
             if na and da < na - folga_n:
                 erros.append(
-                    f"pos {pos} ({nome}): citado em {slug} ({da}) antes de nascer ({na})"
+                    f"pos {pos} ({nome}): citado em {slug} ({da}) "
+                    f"antes de nascer ({na})"
                 )
             if (
                 ma
                 and da > ma + folga_m
                 and tipo
-                not in ("óbito", "obito", "inventário", "inventario", "testamento")
+                not in (
+                    "óbito",
+                    "obito",
+                    "inventário",
+                    "inventario",
+                    "testamento",
+                )
                 and not POS_MORTE_OK.search(papel)
             ):
                 avisos.append(
-                    f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})"
+                    f"pos {pos} ({nome}): citado em {slug} ({da}) "
+                    f"como '{papel}' depois da morte ({ma})"
                 )
 
-    # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido de resumo ou índice
+    # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido
+    # de resumo ou índice
     for pos, p in sorted(pessoas.items()):
         if p.get("vivo") is True or p.get("nivel") not in ("provado", "certo"):
             continue
-        citados = [docs[s] for s in (p.get("passo") or {}).get("docs", []) if s in docs]
+        citados = [
+            docs[s]
+            for s in (p.get("passo") or {}).get("docs", [])
+            if s in docs
+        ]
         if citados and all(
             str(d.get("lido") or "").lower() in LIDO_FRACO for d in citados
         ):
             avisos.append(
-                f"pos {pos} ({p.get('nome', '?')}): nível {p['nivel']}, mas o passo se apoia só em documento lido de resumo ou índice ({', '.join(d['slug'] for d in citados)}); leia na imagem ou rebaixe para provável"
+                f"pos {pos} ({p.get('nome', '?')}): nível "
+                f"{p['nivel']}, mas o passo se apoia só em "
+                "documento lido de resumo ou índice "
+                f"({', '.join(d['slug'] for d in citados)}); leia "
+                "na imagem ou rebaixe para provável"
             )
 
     # 5. Passos fracos ordenados por quantos antepassados dependem deles
@@ -405,12 +483,17 @@ def auditar(pasta_dados, hoje=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("dados", help="pasta com pessoas.json")
-    ap.add_argument("--json", action="store_true", help="imprime o resultado em JSON")
     ap.add_argument(
-        "--estrito", action="store_true", help="sai com erro também se houver avisos"
+        "--json", action="store_true", help="imprime o resultado em JSON"
+    )
+    ap.add_argument(
+        "--estrito",
+        action="store_true",
+        help="sai com erro também se houver avisos",
     )
     args = ap.parse_args(argv)
     r = auditar(args.dados)
@@ -428,7 +511,11 @@ def main(argv=None):
         if r["passos_fracos"]:
             print(f"\nPASSOS FRACOS PRIORITÁRIOS ({len(r['passos_fracos'])}):")
             for x in r["passos_fracos"][:10]:
-                dep = f", segura {x['pendurados']} acima" if x["pendurados"] else ""
+                dep = (
+                    f", segura {x['pendurados']} acima"
+                    if x["pendurados"]
+                    else ""
+                )
                 print(f"  - pos {x['pos']} {x['nome']} [{x['nivel']}{dep}]")
         if not r["erros"] and not r["avisos"]:
             print("Nenhuma contradição cronológica encontrada.")
