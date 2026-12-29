@@ -31,6 +31,17 @@ class Grafias(unittest.TestCase):
     def test_nao_dobra_a_primeira_letra(self):
         self.assertFalse([v for v in grafias.variantes("Menezes") if v.startswith("mm")])
 
+    def test_h_do_comeco_cai(self):
+        for nome, espera in (("Horta", "orta"), ("Henriques", "enriques"), ("Honório", "onorio")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+
+    def test_h_a_mais_no_comeco_vai_no_fim_da_lista(self):
+        for nome, espera in (("Ermida", "hermida"), ("Orta", "horta"), ("Alencar", "halencar")):
+            self.assertEqual(espera, grafias.variantes(nome)[-1], nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
