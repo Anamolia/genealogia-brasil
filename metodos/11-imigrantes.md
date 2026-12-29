@@ -294,6 +294,33 @@ Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1876. O papel diz que 
 
 Testado em 28/12/2026 no FamilySearch, com dois casais de duas províncias do Vêneto. Os casamentos, de 1874 e 1875, abriram na imagem, e os óbitos deram mais uma geração em cada um. Um livro de anexos de 1874 também abriu. Dica de [pedronalis](https://github.com/pedronalis), no [PR 175](https://github.com/jotage0410/genealogia-brasil/pull/175).
 
+### Itália: subir gerações pelo casamento, no texto completo do FamilySearch
+Serve quando você já sabe o comune e o casal casou lá antes de vir. De um casamento dá para chegar aos avós e, às vezes, aos bisavós dos noivos.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), busque o casal com o nome do comune, na grafia italiana. No Brasil o sobrenome pode ter perdido letra dobrada ou trocado a vogal do fim.
+2. Abra o casamento e os proclamas na imagem. Eles dizem os pais dos dois.
+3. Busque o nascimento dos noivos **e dos irmãos**, agora pelos nomes dos pais. Nele o pai e a mãe podem vir com o nome do pai de cada um.
+4. Leia as palavrinhas: *di Simone* é filho de Simone; *del fu Simone* é filho do falecido Simone.
+5. Quem levou o bebê para registrar foi a avó? O papel pode dizer o nome dela, a idade e o pai dela.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1890. O casamento diz que a mãe dela é Clara Sabiá. O nascimento de uma irmã de Rita, em 1865, diz "Clara Sabiá del fu Simone": está ali o avô de Rita.
+
+*Engana* a idade, que muda vários anos de um papel para outro. Engana também o nome repetido: a criança nova podia receber o nome da irmã que morreu, então confira a data. E pode faltar o livro de um ano inteiro no filme.
+
+Testado em 28/12/2026, num comune do sul, com livros da segunda metade do século 19, tudo lido na imagem. Dica de [gabriellorencetti](https://github.com/gabriellorencetti), no [PR 164](https://github.com/jotage0410/genealogia-brasil/pull/164).
+
+### Itália: achar a vila pelos sobrenomes dos compadres
+Serve quando nenhum papel diz de onde a família veio. Muita gente da mesma vila vinha para o mesmo lugar e se chamava para padrinho. O [Italy Heritage](https://www.italyheritage.com/genealogy/surnames/regions/) lista os sobrenomes de cada município, com o número de assinantes da lista telefônica de meados dos anos 1990.
+
+1. Anote os sobrenomes dos padrinhos, das testemunhas e dos noivos que a pessoa acompanhou nos primeiros anos no Brasil.
+2. Escreva cada um como seria em italiano.
+3. Abra a região, a província e as páginas dos municípios. Veja onde vários desses sobrenomes aparecem juntos e em número alto.
+4. Procure a família no registro civil desse município e dos vizinhos.
+
+Exemplo inventado: a família é Curió, e os compadres são Jatobá, Imbuia e Sabiá. Só uma vila tem os três, com dezenas de assinantes cada. Comece por ela.
+
+*Engana* porque a lista é de um século depois, sobrenome comum está em toda parte e nem todo município tem página. **Dá direção, não prova.** Testado em 28/12/2026, com 93 páginas de duas províncias do sul: uma vila juntou quatro sobrenomes de compadres, mas a família procurada ainda não apareceu nela. Na nossa conferência, no mesmo dia, o site não respondeu: se acontecer com você, tente mais tarde. Dica de [gabriellorencetti](https://github.com/gabriellorencetti), no [PR 164](https://github.com/jotage0410/genealogia-brasil/pull/164).
+
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
 
