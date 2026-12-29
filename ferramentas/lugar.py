@@ -33,8 +33,74 @@ import re
 import sys
 import unicodedata
 import urllib.request
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import TypedDict
+
+Textos = Callable[[str], Sequence[str]]
+
+
+class Fato(TypedDict, total=False):
+    tipo: str
+    de: int
+    ate: int
+    nome: str
+    maes: list[str]
+    uf: str
+    duvida: bool
+
+
+class Municipio(TypedDict):
+    codigo: str
+    nome: str
+    uf: str
+    historia: str
+    lat: str
+    lon: str
+    fatos: list[Fato]
+    existe: bool
+
+
+class Achado(TypedDict, total=False):
+    codigo: str
+    como: str
+    nome: str
+    de: int | None
+    ate: int | None
+    lat: str
+    lon: str
+
+
+class Evento(TypedDict, total=False):
+    ano: int
+    tipo: str
+    nome: str
+    mae: str
+    frase: str
+    instalado: int | None
+    igreja: bool
+    de_que: str
+
+
+class Situacao(TypedDict, total=False):
+    codigo: str
+    hoje: str
+    uf: str
+    nivel: str
+    nomes: list[str]
+    nome: str
+    maes: list[str]
+    mae_uf: str
+    aviso: str
+    desde: int | None
+    antes_de: int | None
+    depois: Evento | None
+    frases: list[Evento]
+    no_ano: list[Evento]
+    entre: tuple[int, int] | None
+    acabou: bool | None
+    outro: str
+
 
 AQUI = Path(__file__).resolve().parent
 TABELA = AQUI / "lugares"
@@ -151,7 +217,7 @@ TROCAS_CHAVE = tuple(
 )
 
 
-def chave(nome):
+def chave(nome: str | None) -> str:
     """Normaliza grafias históricas como Nictheroy e Niterói."""
     return _chave(str(nome or ""))
 
@@ -177,7 +243,7 @@ def _chave(nome: str) -> str:
     return s
 
 
-def separa(texto, uf=""):
+def separa(texto: str, uf: str = "") -> tuple[str, str]:
     """Separa o nome do lugar da indicação do estado.
 
     Args:
@@ -192,7 +258,7 @@ def separa(texto, uf=""):
         r"(.+?)\s*(?:[,/(]|\s-|-\s|\s\u2013)\s*([^,/()]+?)\)?", t
     ) or re.fullmatch(r"(.+?) ([A-Z]{2})", t)
     if m:
-        fim = m[2].strip()
+        fim = str(m[2]).strip()
         achado = (
             fim.upper()
             if fim.upper() in UFS
@@ -200,15 +266,17 @@ def separa(texto, uf=""):
                 (s for s, n in UFS.items() if chave(n) == chave(fim)), ""
             )
         )
-        if achado is not None and achado != "":
-            return m[1].strip(" ,"), uf.upper() or achado
+        if achado:
+            return str(m[1]).strip(" ,"), uf.upper() or achado
     return t, uf.upper()
 
 
 # ---------- a tabela de 1872 a 2010 ----------
 
 
-def lista_de(texto, compostos=()):
+def lista_de(
+    texto: str, compostos: Sequence[str] = ()
+) -> tuple[list[str], str]:
     """Separa os lugares de uma lista preservando os nomes compostos."""
     texto, _, uf = (
         texto.partition(", ")
@@ -225,9 +293,11 @@ def lista_de(texto, compostos=()):
     ], uf
 
 
-def fatos(historia, nome, compostos=()):
+def fatos(
+    historia: str, nome: str, compostos: Sequence[str] = ()
+) -> list[Fato]:
     """Interpreta a coluna historia gerada por monta_tabela.py."""
-    r = []
+    r: list[Fato] = []
     for trecho in filter(None, historia.split(" | ")):
         duvida, parte = "(?)" in trecho, trecho.replace("(?)", "").strip()
         m = re.fullmatch(r"(\d{4})(?:-(\d{4}))?(?: (.+))?", parte)
@@ -251,21 +321,28 @@ def fatos(historia, nome, compostos=()):
 
 
 @functools.cache
-def tabela():
+def tabela() -> dict[str, Municipio]:
     with open(TABELA / "municipios.csv", encoding="utf-8", newline="") as f:
         linhas = list(csv.DictReader(f))
     compostos = [r["nome"] for r in linhas if " e " in r["nome"]]
-    todos = {
-        r["codigo"]: {**r, "fatos": fatos(r["historia"], r["nome"], compostos)}
+    todos: dict[str, Municipio] = {
+        r["codigo"]: {
+            "codigo": r["codigo"],
+            "uf": r["uf"],
+            "nome": r["nome"],
+            "lat": r["lat"],
+            "lon": r["lon"],
+            "historia": r["historia"],
+            "existe": bool(r["lat"]),
+            "fatos": fatos(r["historia"], r["nome"], compostos),
+        }
         for r in linhas
     }
-    for m in todos.values():
-        m["existe"] = bool(m["lat"])
     return todos
 
 
 @functools.cache
-def vilas():
+def vilas() -> dict[str, list[tuple[str, str, str, str]]]:
     """Agrupa as sedes de distrito por nome normalizado."""
     r = {}
     with open(TABELA / "distritos.csv", encoding="utf-8", newline="") as f:
@@ -277,7 +354,7 @@ def vilas():
 
 
 @functools.cache
-def indice():
+def indice() -> dict[str, list[tuple[str, str, str, int | None, int | None]]]:
     """Indexa os municípios por nome, com os nomes atuais primeiro."""
     r = {}
     for codigo, m in tabela().items():
@@ -297,7 +374,7 @@ def indice():
     return r
 
 
-def acha(nome, uf=""):
+def acha(nome: str, uf: str = "") -> list[Achado]:
     """Busca municípios e vilas pelos nomes atuais e históricos.
 
     Args:
@@ -321,8 +398,14 @@ def acha(nome, uf=""):
         ),
     ):
         k = chave(tentativa)
-        achados = [
-            dict(zip(("codigo", "como", "nome", "de", "ate"), x))
+        achados: list[Achado] = [
+            {
+                "codigo": x[0],
+                "como": x[1],
+                "nome": x[2],
+                "de": x[3],
+                "ate": x[4],
+            }
             for x in indice().get(k, [])
         ]
         achados += [
@@ -351,7 +434,7 @@ def acha(nome, uf=""):
     return []
 
 
-def mae(nome, filho, uf=""):
+def mae(nome: str, filho: Municipio, uf: str = "") -> Municipio | None:
     """Busca o município de origem no estado atual e no da época."""
     ufs = [uf] if uf else [filho["uf"], *ERA_DE.get(filho["uf"], ())]
     for u in ufs:
@@ -378,7 +461,7 @@ def mae(nome, filho, uf=""):
     return tabela()[do_estado[perto[0]]] if perto else None
 
 
-def pela_tabela(m, ano):
+def pela_tabela(m: Municipio, ano: int) -> Situacao:
     """Estima a situação do município no ano usando as tabelas locais."""
     fs, nomes = (
         m["fatos"],
@@ -462,7 +545,7 @@ def pela_tabela(m, ano):
 # ---------- o texto do IBGE, com distrito e dia ----------
 
 
-def baixa(codigo, tempo=15):
+def baixa(codigo: str, tempo: float = 15) -> dict[str, str]:
     """Consulta a formação administrativa do município.
 
     Args:
@@ -479,7 +562,13 @@ def baixa(codigo, tempo=15):
     """
     arquivo = GUARDA / f"{codigo}.json"
     if arquivo.exists():
-        return json.loads(arquivo.read_text("utf-8"))
+        salvo = json.loads(arquivo.read_text("utf-8"))
+        if isinstance(salvo, dict):
+            return {
+                k: v
+                for k, v in salvo.items()
+                if isinstance(k, str) and isinstance(v, str)
+            }
     pedido = urllib.request.Request(
         API + codigo[:6],
         headers={"User-Agent": "lugar.py (Python)", "Accept-Encoding": "gzip"},
@@ -495,8 +584,8 @@ def baixa(codigo, tempo=15):
         if isinstance(dados, dict)
         else {}
     )
-    d = {
-        k: d.get(k) or ""
+    campos = {
+        k: v if isinstance(d, dict) and isinstance(v := d.get(k), str) else ""
         for k in (
             "MUNICIPIO",
             "ESTADO",
@@ -504,15 +593,15 @@ def baixa(codigo, tempo=15):
             "HISTORICO",
         )
     }
-    if GUARDA.parent.is_dir() and any(d.values()):
+    if GUARDA.parent.is_dir() and any(campos.values()):
         GUARDA.mkdir(exist_ok=True)
         arquivo.write_text(
-            json.dumps(d, ensure_ascii=False, indent=1), "utf-8"
+            json.dumps(campos, ensure_ascii=False, indent=1), "utf-8"
         )
-    return d
+    return campos
 
 
-def paragrafos(dados):
+def paragrafos(dados: Mapping[str, str]) -> list[str]:
     """Separa a formação administrativa em linhas, uma por fato."""
     t = dados.get("FORMACAO_ADMINISTRATIVA") or ""
     if not t.strip():
@@ -549,7 +638,7 @@ def paragrafos(dados):
 DIA = r"\d{1,2}[ºo°]?\s*[-./]\s*(?:\d{1,2}|[IVXl1]+)\s*[-./]\s*(\d{4})\b"
 
 
-def anos(frase):
+def anos(frase: str) -> list[int]:
     """Todos os anos de uma frase, sem confundir com número de lei."""
     r = [int(m[1]) for m in re.finditer(DIA, frase)]
     r += [
@@ -644,7 +733,7 @@ TROCAS = [
 MUNICIPIO = re.compile(r"(?i)\b(?:o munic[ií]pio|a vila)\b")
 
 
-def limpa(nome):
+def limpa(nome: str) -> str:
     nome = re.sub(
         (
             r"^(?:vila|munic[ií]pio|distrito)\s+(?:d[aeo]s?\s+)(?=[A-ZÀ-"
@@ -664,7 +753,9 @@ def limpa(nome):
     )
 
 
-def trocas_de_nome(linhas, hoje):
+def trocas_de_nome(
+    linhas: Sequence[str], hoje: str
+) -> list[tuple[str, str, str, str]]:
     """Localiza mudanças de nome e identifica a grafia anterior e a nova."""
     r = []
     for linha in linhas:
@@ -711,7 +802,7 @@ def trocas_de_nome(linhas, hoje):
     return [x for x in r if x[2] and x[3]]
 
 
-def eventos(linhas, hoje):
+def eventos(linhas: Sequence[str], hoje: str) -> list[Evento]:
     """Extrai eventos datados e as frases que os documentam."""
     trocas, meus, r = trocas_de_nome(linhas, hoje), {chave(hoje)}, []
     for linha in linhas:  # os nomes que o próprio lugar já teve
@@ -945,9 +1036,9 @@ class _Estado(TypedDict, total=False):
     nome: str
     mae: str
     desde: int | None
-    frases: list[dict[str, object]]
-    depois: dict[str, object] | None
-    no_ano: list[dict[str, object]]
+    frases: list[Evento]
+    depois: Evento | None
+    no_ano: list[Evento]
     antes_de: int | None
 
 
@@ -955,7 +1046,7 @@ def _estado_inicial(hoje: str) -> _Estado:
     return {"nivel": "", "nome": hoje, "mae": "", "desde": None, "frases": []}
 
 
-def pelo_texto(evs, ano, hoje):
+def pelo_texto(evs: Sequence[Evento], ano: int, hoje: str) -> _Estado:
     """Reconstrói a situação do lugar incluindo os fatos do ano consultado."""
     est = _estado_inicial(hoje)
     for e in evs:
@@ -1013,10 +1104,10 @@ def pelo_texto(evs, ano, hoje):
             None,
         )
         est.update(
-            mae=prox["mae"] if prox else "",
-            antes_de=nasce["ano"] if nasce else None,
+            mae=prox["mae"] if prox is not None else "",
+            antes_de=nasce["ano"] if nasce is not None else None,
             nome=(nasce or {}).get("nome") or hoje,
-            frases=[nasce] if nasce else [],
+            frases=[nasce] if nasce is not None else [],
         )
     if est["nivel"] == "distrito" and not est["mae"]:
         est["mae"] = next(
@@ -1036,7 +1127,9 @@ def pelo_texto(evs, ano, hoje):
     return est
 
 
-def do_distrito(linhas, nome, municipio):
+def do_distrito(
+    linhas: Sequence[str], nome: str, municipio: str
+) -> list[Evento]:
     """Extrai os fatos do distrito no histórico do município atual."""
     trocas, meus, r = (
         [
@@ -1151,12 +1244,12 @@ def do_distrito(linhas, nome, municipio):
 # ---------- juntar as duas fontes ----------
 
 
-def nomes_de(texto):
+def nomes_de(texto: str) -> list[str]:
     """Separa municípios preservando nomes compostos como Passa e Fica."""
     return [texto] if chave(texto) in indice() else lista_de(texto)[0]
 
 
-def estado(codigo, ano, textos, vila=""):
+def estado(codigo: str, ano: int, textos: Textos, vila: str = "") -> Situacao:
     """Reconstrói a situação do lugar no ano a partir dos textos do IBGE."""
     m, linhas = tabela()[codigo], textos(codigo)
     if vila:
@@ -1190,16 +1283,14 @@ def estado(codigo, ano, textos, vila=""):
             },
         }
     evs, tab = eventos(linhas, m["nome"]), pela_tabela(m, ano)
-    x, r = (
-        pelo_texto(evs, ano, m["nome"]) if evs else None,
-        {
-            "codigo": codigo,
-            "hoje": m["nome"],
-            "uf": m["uf"],
-            "aviso": "",
-            "mae_uf": "",
-        },
-    )
+    x = pelo_texto(evs, ano, m["nome"]) if evs else None
+    r: Situacao = {
+        "codigo": codigo,
+        "hoje": m["nome"],
+        "uf": m["uf"],
+        "aviso": "",
+        "mae_uf": "",
+    }
     # Conferência do leitor: a história tem que acabar em município, com o
     # nome de hoje. Não acabou? Faltou um fato, ou o IBGE pôs ali o texto de
     # outra cidade
@@ -1210,7 +1301,7 @@ def estado(codigo, ano, textos, vila=""):
     )
     sabe = tab["nivel"] in ("município", "parte")
     if (
-        x
+        x is not None
         and (x["nivel"] or x["mae"])
         and (
             inteiro
@@ -1219,17 +1310,12 @@ def estado(codigo, ano, textos, vila=""):
         )
     ):
         r.update(
-            {
-                k: x.get(k)
-                for k in (
-                    "nivel",
-                    "desde",
-                    "antes_de",
-                    "depois",
-                    "frases",
-                    "no_ano",
-                )
-            },
+            nivel=x["nivel"],
+            desde=x.get("desde"),
+            antes_de=x.get("antes_de"),
+            depois=x.get("depois"),
+            frases=x["frases"],
+            no_ano=x["no_ano"],
             maes=nomes_de(x["mae"]) if x["mae"] else [],
             nomes=[x["nome"]],
         )
@@ -1256,7 +1342,7 @@ def estado(codigo, ano, textos, vila=""):
             tab["nivel"] == "município"
             and r["nivel"] == "município"
             and chave(x["nome"])
-            not in (chave(tab["nome"]), chave(tab.get("outro")))
+            not in (chave(tab["nome"]), chave(tab.get("outro", "")))
         ):
             r["nomes"] = [
                 tab["nome"],
@@ -1286,9 +1372,12 @@ def estado(codigo, ano, textos, vila=""):
     return r
 
 
-def sobe(codigo, ano, textos, vila=""):
+def sobe(
+    codigo: str, ano: int, textos: Textos, vila: str = ""
+) -> list[Situacao]:
     """Segue a origem do lugar até o município que o abrangia naquele ano."""
-    passos, vistos = [], set()
+    passos: list[Situacao] = []
+    vistos: set[str] = set()
     while len(passos) < 6:
         e = estado(codigo, ano, textos, vila)
         passos.append(e)
@@ -1313,7 +1402,7 @@ def sobe(codigo, ano, textos, vila=""):
     return passos
 
 
-def saiu_daqui(codigo):
+def saiu_daqui(codigo: str) -> list[tuple[int, str]]:
     """Identifica os municípios que se desmembraram deste território."""
     m, r = tabela()[codigo], []
     for x in tabela().values():
@@ -1343,14 +1432,14 @@ def saiu_daqui(codigo):
 # ---------- o que a pessoa lê ----------
 
 
-def e_lista(nomes):
+def e_lista(nomes: Iterable[str]) -> str:
     nomes = [n for n in nomes if n]
     return " e ".join(
         [", ".join(nomes[:-1]), nomes[-1]] if len(nomes) > 1 else nomes
     )
 
 
-def diz(e, ano):
+def diz(e: Situacao, ano: int) -> str:
     """Um estado em uma frase."""
     nome, outros = e["nomes"][0], list(e["nomes"][1:])
     chama = (
@@ -1361,40 +1450,42 @@ def diz(e, ano):
     maes = e_lista(e["maes"])
     if e["nivel"] == "município":
         inicio = e.get("desde")
-        desde = f" desde {inicio}" if inicio else ""
+        desde = f" desde {inicio}" if inicio is not None else ""
         return f"já era município{desde}{chama}."
     if e["nivel"] == "distrito":
         futuro = e.get("depois")
         vira = (
             f" Só virou município em {futuro['ano']}."
-            if futuro and futuro["tipo"] == "município"
+            if futuro is not None and futuro["tipo"] == "município"
             else ""
         )
         return f"era distrito{f' de {maes}' if maes else ''}{chama}.{vira}"
-    if e["nivel"] == "?":
+    if e["nivel"] == "?" and e["entre"] is not None:
         return (
             f"mudou de situação entre {e['entre'][0]} e "
             f"{e['entre'][1]}: pode ter sido município ou parte de "
             f"{maes}."
         )
-    if e.get("acabou"):
+    if e.get("acabou") is True:
         return f"já não era município. Era parte de {maes}."
     if maes:
         quando = (
-            f": isso só veio em {e['antes_de']}" if e.get("antes_de") else ""
+            f": isso só veio em {e['antes_de']}"
+            if e.get("antes_de") is not None
+            else ""
         )
         return (
             (
                 f"ainda não era distrito nem município{quando}. A terra "
                 f"era de {maes}."
             )
-            if e.get("antes_de") or not e.get("entre")
+            if e.get("antes_de") is not None or e.get("entre") is None
             else f"ainda não era município. Era parte de {maes}."
         )
     return "o IBGE não conta a quem pertencia nessa época."
 
 
-def onde(passos, ano):
+def onde(passos: Sequence[Situacao], ano: int) -> list[tuple[str, str]]:
     """Indica onde procurar o documento e quais nomes usar na consulta."""
     base, topo = passos[0], passos[-1]
     sede = (
@@ -1409,7 +1500,7 @@ def onde(passos, ano):
         (
             f["ano"]
             for f in base.get("frases") or []
-            if f and f.get("igreja") and f["ano"] <= ano
+            if f and f.get("igreja", False) and f["ano"] <= ano
         ),
         None,
     )
@@ -1445,7 +1536,7 @@ def onde(passos, ano):
         (
             "Igreja",
             f"a paróquia do lugar, que já existia em {igreja}"
-            if igreja
+            if igreja is not None
             else f"a paróquia do lugar, se já havia, ou a de {sede}",
         )
     )
@@ -1472,7 +1563,7 @@ def onde(passos, ano):
     return r
 
 
-def link(m):
+def link(m: Municipio) -> str:
     s = unicodedata.normalize("NFD", m["nome"].lower())
     return SITE.format(
         uf=m["uf"].lower(),
@@ -1486,7 +1577,7 @@ def link(m):
     )
 
 
-def conta_ano(a, ano, textos):
+def conta_ano(a: Achado, ano: int, textos: Textos) -> list[str]:
     passos, m = (
         sobe(
             a["codigo"], ano, textos, a["nome"] if a["como"] == "vila" else ""
@@ -1507,7 +1598,7 @@ def conta_ano(a, ano, textos):
                 "como ficou depois."
             )
         ]
-        if passos[0].get("no_ano")
+        if passos[0].get("no_ano", [])
         else []
     )
     r += [
@@ -1539,7 +1630,7 @@ def conta_ano(a, ano, textos):
     return r
 
 
-def conta_tudo(a, textos):
+def conta_tudo(a: Achado, textos: Textos) -> list[str]:
     m = tabela()[a["codigo"]]
     linhas = textos(a["codigo"])
     evs = (
@@ -1579,7 +1670,9 @@ def conta_tudo(a, textos):
                 "passa a cidade"
                 f"{', com o nome de ' + e['nome'] if e['nome'] else ''}"
             )
-        if e["tipo"] == "figura" and (visto or e["ano"] < 2):
+        if e["tipo"] == "figura" and (
+            (visto is not None and visto != "") or e["ano"] < 2
+        ):
             continue
         visto = e["tipo"] if e["tipo"] != "nome" else visto
         r.append(f"  {e['ano']}  {o}")
@@ -1609,7 +1702,7 @@ def conta_tudo(a, textos):
     return r
 
 
-def apresenta(x):
+def apresenta(x: Achado) -> str:
     """Um lugar achado pelo nome, em uma linha."""
     m = tabela()[x["codigo"]]
     if x["como"] == "vila":
@@ -1630,7 +1723,7 @@ def apresenta(x):
     )
 
 
-def escolhe(achados):
+def escolhe(achados: list[Achado]) -> tuple[list[Achado], list[Achado]]:
     """Prioriza municípios atuais e separa os homônimos a listar."""
     unicos = list(
         {
@@ -1644,7 +1737,7 @@ def escolhe(achados):
     return (unicos, []) if len(unicos) <= 3 and not hoje else ([], unicos)
 
 
-def sem_achar(nome, uf):
+def sem_achar(nome: str, uf: str) -> list[str]:
     nome, uf = separa(nome, uf)
     nomes = {
         chave(m["nome"]): f"{m['nome']} ({m['uf']})"
@@ -1678,7 +1771,7 @@ def sem_achar(nome, uf):
     )
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> None:
     a = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -1715,7 +1808,7 @@ def main(argv=None):
     falhou = []
 
     @functools.cache
-    def textos(codigo):
+    def textos(codigo: str) -> tuple[str, ...]:
         if o.so_tabela or not tabela()[codigo]["existe"]:
             return ()
         d = baixa(codigo)
