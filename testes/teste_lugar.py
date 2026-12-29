@@ -11,7 +11,7 @@ from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
-import lugar
+import lugar  # noqa: E402 - depende do caminho local definido acima
 
 VOTORANTIM, SOROCABA, ITUIUTABA, CAXIAS_DO_SUL, MECEJANA, PRAINHA, BREJOLANDIA, PRESIDENTE_PRUDENTE = "3557006", "3552205", "3134202", "4305108", "2399910", "1506005", "2904407", "3541406"
 TEXTO_VOTORANTIM = """Distrito criado com a denominação de Votorantim, pela Lei Estadual n.º 1.250, de 18-08-1911, subordinado ao município de Sorocaba.
@@ -46,6 +46,14 @@ class Constituicao(unittest.TestCase):
 
 
 class Nomes(unittest.TestCase):
+    def test_repetir_consulta_preserva_grafias_e_separa_nomes_distintos(self):
+        for _ in range(2):
+            self.assertEqual(lugar.chave("Nictheroy"), lugar.chave("Niterói"))
+            self.assertNotEqual(lugar.chave("Abaeté"), lugar.chave("Abaetetuba"))
+            self.assertEqual(lugar.chave(None), "")
+            self.assertEqual(lugar.lista_de("Pontes e Lacerda e Viana", ["Pontes e Lacerda"]), (["Pontes e Lacerda", "Viana"], ""))
+
+
     def test_grafia_antiga_e_nova_dao_a_mesma_chave(self):
         for velho, novo in (("Villa Platina", "Vila Platina"), ("Manhuassú", "Manhuaçu"), ("Nictheroy", "Niterói"), ("Goyaz", "Goiás"),
                             ("São Sebastião do Cahy", "São Sebastião do Caí"), ("Parahyba do Sul", "Paraíba do Sul"), ("Triumpho", "Triunfo"), ("Pão de Assucar", "Pão de Açúcar"), ("Iguassú", "Iguaçu")):

@@ -43,21 +43,29 @@ UFS = {"AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA": "B
        "SE": "Sergipe", "SP": "São Paulo", "TO": "Tocantins"}
 # De que estado era a terra antes de o estado existir: serve para achar o município-mãe do outro lado da divisa
 ERA_DE = {"TO": ("GO",), "MS": ("MT",), "RO": ("MT", "AM"), "RR": ("AM",), "AP": ("PA",), "DF": ("GO",), "PR": ("SP",), "AC": ("AM",), "AL": ("PE",)}
-MESES = {m: i for i, m in enumerate("janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
+MESES = {m: i for i, m in enumerate(["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], 1)}
 
 
 # ---------- nomes ----------
 
+TROCAS_CHAVE = tuple((re.compile(velho), novo) for velho, novo in ((r"mph", "nf"), (r"ph", "f"), (r"chr", "cr"), (r"cth?|pt|th", "t"), (r"rh", "r"), (r"y", "i"), (r"k", "c"), (r"w", "v"),
+                        (r"sc(?=[ei])|c(?=[ei])|z", "s"), (r"g(?=[ei])", "j"), (r"([b-df-hj-np-tv-z])\1", r"\1"),
+                        (r"(?<=[aeiou])h(?=[aeiou])", ""), (r"\bh", ""), (r"mn|gn(?=[aeiou])", "n")))
+
+
 def chave(nome):
     """O nome sem o que mudou com o tempo: Villa Platina = Vila Platina, Manhuassú = Manhuaçu, Nictheroy = Niterói."""
-    s = unicodedata.normalize("NFC", str(nome or "").lower()).replace("ç", "s")  # antes de tirar os acentos, senão o cedilha some junto
+    return _chave(str(nome or ""))
+
+
+@functools.lru_cache(maxsize=8192)
+def _chave(nome: str) -> str:
+    s = unicodedata.normalize("NFC", nome.lower()).replace("ç", "s")  # antes de tirar os acentos, senão o cedilha some junto
     s = unicodedata.normalize("NFD", s)
     s = re.sub(r"\([^)]*\)", " ", "".join(c for c in s if not unicodedata.combining(c)))
     s = " ".join(p for p in re.sub(r"[^a-z0-9]+", " ", s).split() if p not in ("de", "da", "do", "das", "dos", "d", "e"))
-    for velho, novo in ((r"mph", "nf"), (r"ph", "f"), (r"chr", "cr"), (r"cth?|pt|th", "t"), (r"rh", "r"), (r"y", "i"), (r"k", "c"), (r"w", "v"),
-                        (r"sc(?=[ei])|c(?=[ei])|z", "s"), (r"g(?=[ei])", "j"), (r"([b-df-hj-np-tv-z])\1", r"\1"),
-                        (r"(?<=[aeiou])h(?=[aeiou])", ""), (r"\bh", ""), (r"mn|gn(?=[aeiou])", "n")):
-        s = re.sub(velho, novo, s)
+    for padrao, novo in TROCAS_CHAVE:
+        s = padrao.sub(novo, s)
     return s
 
 
@@ -78,8 +86,9 @@ def separa(texto, uf=""):
 def lista_de(texto, compostos=()):
     """"São João Batista, Matinha e Viana" vira três nomes. A sigla no fim, quando há, é o estado daquela época."""
     texto, _, uf = texto.partition(", ") if re.search(r", [A-Z]{2}$", texto) and texto.count(",") == 1 else (texto, "", "")
-    for n in compostos:  # "Pontes e Lacerda" é uma cidade só
-        texto = texto.replace(n, n.replace(" e ", " \0 "))
+    if " e " in texto:
+        for n in compostos:  # "Pontes e Lacerda" é uma cidade só
+            texto = texto.replace(n, n.replace(" e ", " \0 "))
     return [x.replace("\0", "e").strip() for x in re.split(r", | e (?=[A-ZÀ-Ú])", texto) if x.strip()], uf
 
 
@@ -100,7 +109,7 @@ def fatos(historia, nome, compostos=()):
     return r
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def tabela():
     with open(TABELA / "municipios.csv", encoding="utf-8", newline="") as f:
         linhas = list(csv.DictReader(f))
@@ -111,7 +120,7 @@ def tabela():
     return todos
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def vilas():
     """As vilas de hoje, que são sedes de distrito: {chave: [(código do município, nome, lat, lon)]}."""
     r = {}
@@ -121,7 +130,7 @@ def vilas():
     return r
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def indice():
     """{chave do nome: [(código, "hoje" ou "antigo", nome, de, até)]}, com o nome de hoje primeiro."""
     r = {}
@@ -238,7 +247,7 @@ def anos(frase):
     r = [int(m[1]) for m in re.finditer(DIA, frase)]
     r += [int(m[1]) for m in re.finditer(r"\b(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])-(\d{4})\b", frase)]  # "0112-1961" no lugar de "01-12-1961"
     r += [int(m[1]) for m in re.finditer(r"\b(?:0[1-9]|[12]\d|3[01])-(?:0[1-9]|1[0-2])(\d{4})\b", frase)]  # "26-061894"
-    r += [int(m[1]) for m in re.finditer(r"(?i)\d{1,2}[ºo°]? de (?:%s) de (\d{4})\b" % "|".join(MESES), frase)]
+    r += [int(m[1]) for m in re.finditer(rf"(?i)\d{{1,2}}[ºo°]? de (?:{'|'.join(MESES)}) de (\d{{4}})\b", frase)]
     r += [int(m[1]) for m in re.finditer(r"(?i)\b(?:em|de|ano|período de|qüinqüênio|quinquênio)\s+(1[5-9]\d\d|20\d\d)\b", frase)]
     return [a for a in r if 1500 <= a <= HOJE]
 
@@ -263,7 +272,7 @@ MUNICIPIO = re.compile(r"(?i)\b(?:o munic[ií]pio|a vila)\b")
 
 
 def limpa(nome):
-    nome = re.sub(r"^(?:vila|munic[ií]pio|distrito)\s+(?:d[aeo]s?\s+)(?=[A-ZÀ-Ú])|^(?:d[aeo]s?|munic[ií]pio)\s+(?=[A-ZÀ-Ú])", "", nome.strip(" ,.'\"“”"), flags=re.I if nome[:1].islower() or nome.startswith("Munic") else 0)
+    nome = re.sub(r"^(?:vila|munic[ií]pio|distrito)\s+(?:d[aeo]s?\s+)(?=[A-ZÀ-Ú])|^(?:d[aeo]s?|munic[ií]pio)\s+(?=[A-ZÀ-Ú])", "", nome.strip(" ,.'\"“”"), flags=re.IGNORECASE if nome[:1].islower() or nome.startswith("Munic") else 0)
     nome = nome.strip(" ,.'\"“”")
     return "" if nome.lower() in ("município", "municipio", "distrito", "vila") else nome[:1].upper() + nome[1:]
 
@@ -361,7 +370,7 @@ def pelo_texto(evs, ano, hoje):
         elif est["nivel"] != "município":  # a sede de um município também é distrito: criar o distrito não rebaixa ninguém
             est.update(nivel="distrito", nome=e["nome"] or est["nome"], mae=e["mae"] or est["mae"], desde=e["ano"])
         est["frases"].append(e)
-    if not est["nivel"]:
+    if not est.get("nivel"):
         prox = next((e for e in evs if e["ano"] > ano and e["mae"]), None)
         nasce = next((e for e in evs if e["ano"] > ano and e["tipo"] in ("distrito", "município", "figura")), None)
         est.update(mae=prox["mae"] if prox else "", antes_de=nasce["ano"] if nasce else None, nome=(nasce or {}).get("nome") or hoje, frases=[nasce] if nasce else [])
@@ -607,7 +616,7 @@ def main(argv=None):
         print(f"{len(resto)} lugares com esse nome. Rode de novo com o estado, ou com o nome de hoje:")
     falhou = []
 
-    @functools.lru_cache(maxsize=None)
+    @functools.cache
     def textos(codigo):
         if o.so_tabela or not tabela()[codigo]["existe"]:
             return ()
@@ -633,6 +642,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     for saida in (sys.stdout, sys.stderr):  # o Windows usa outra letra por padrão, e o acento quebra
-        if hasattr(saida, "reconfigure"):
-            saida.reconfigure(encoding="utf-8", errors="replace")
+        if callable(configurar := getattr(saida, "reconfigure", None)):
+            configurar(encoding="utf-8", errors="replace")
     main()
