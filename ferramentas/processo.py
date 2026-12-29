@@ -11,6 +11,7 @@ Uso:
 J é o ramo da Justiça: 4 federal, 5 do trabalho, 6 eleitoral, 8 estadual.
 TR é o tribunal. Na do trabalho é a região; na estadual, o número do estado.
 """
+
 import re
 import sys
 
@@ -42,15 +43,20 @@ def montar(seq, ano, ramo, tribunal, vara):
 
 
 def conferir(numero):
-    m = re.fullmatch(r"(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})", numero.strip())
+    m = re.fullmatch(
+        r"(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})", numero.strip()
+    )
     if not m:
         raise ValueError("o formato é NNNNNNN-DD.AAAA.J.TR.OOOO")
     seq, dd, ano, ramo, tribunal, vara = m.groups()
-    return int(dd) == digito(seq, ano, ramo, tribunal, vara), montar(seq, ano, ramo, tribunal, vara)
+    return int(dd) == digito(seq, ano, ramo, tribunal, vara), montar(
+        seq, ano, ramo, tribunal, vara
+    )
 
 
 if __name__ == "__main__":
     from saida import acentos
+
     acentos()
     a = sys.argv[1:]
     try:

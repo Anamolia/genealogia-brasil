@@ -30,6 +30,7 @@ inicial, data final, interessado, parte, lugar, folhas, número do documento,
 observação. Elas NÃO são separadas aqui: o texto do PDF não marca onde acaba o
 interessado e começa a parte. Confira sempre no PDF.
 """
+
 import argparse
 import re
 import sys
@@ -103,8 +104,10 @@ def main():
     # Em algumas páginas o PDF entrega o texto coluna por coluna. Ali os nomes
     # de várias pessoas caem num processo só: linha muito longa é sinal disso.
     longas = sum(len(p) > 330 for _, p in processos)
-    print(f"{len(processos)} processos; {longas} linhas longas, a conferir no PDF",
-          file=sys.stderr)
+    print(
+        f"{len(processos)} processos; {longas} linhas longas, a conferir no PDF",
+        file=sys.stderr,
+    )
 
     if args.saida:
         with open(args.saida, "w", encoding="utf-8") as f:
@@ -121,5 +124,6 @@ def main():
 
 if __name__ == "__main__":
     from saida import acentos
+
     acentos()
     main()
