@@ -522,12 +522,12 @@ def _cita_vivo(pessoas, vivos_ids):
 
 
 def _escolher_raiz(pessoas, familias):
-    """Escolhe a pessoa mais jovem sem filhos cadastrados; empate pelo primeiro ID."""
+    """Escolhe a pessoa mais jovem sem filhos cadastrados; no empate, a que vem primeiro no arquivo."""
     folhas = [p for p in pessoas.values() if not any(familias.get(f, {}).get("chil") for f in p["fams"])]
     candidatos = folhas or list(pessoas.values())
     if not candidatos:
         return None
-    return max(candidatos, key=lambda p: ((p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999), p["id"]))["id"]
+    return max(candidatos, key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999)["id"]
 
 
 def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None):
@@ -778,6 +778,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
             if antigo.exists():
                 antigo.unlink()
         resumo["arvore_pessoas"] = len(fichas)
+        resumo["raiz"] = f"{pessoas[raiz]['nome']} ({raiz})"
 
     resumo["lugares_encontrados"] = sorted(resumo["lugares_encontrados"])
     return resumo
@@ -1157,6 +1158,8 @@ def main(argv=None):
             if r["backup"]:
                 print(f"  cópia antiga guardada em: {r['backup']}")
             print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
+            print(f"  a árvore parte de {r['raiz']}." + ("" if args.raiz else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
+                  "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
         if r["textos_retirados"]:
             print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
         if r["lugares_encontrados"]:
