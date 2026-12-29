@@ -29,12 +29,12 @@ INSTITUICAO = r"(?:arqui|biblioteca|curia|diocese|fundacao|igreja|instituto|memo
 EMAIL_OK = re.compile(
     r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.gov\.br)"
     rf"|^{SETOR}@(?:[\w.-]+\.(?:edu\.br|leg\.br|jus\.br|edu\.pt|gov\.pt)|arquivos\.pt|(?:[\w-]+\.)*{INSTITUICAO}[\w-]*\.org\.br))$",
-    re.I,
+    re.IGNORECASE,
 )
 
 
 def arquivos(raiz):
-    r = subprocess.run(["git", "-C", str(raiz), "ls-files", "-co", "--exclude-standard", "-z"], capture_output=True)
+    r = subprocess.run(["git", "-C", str(raiz), "ls-files", "-co", "--exclude-standard", "-z"], capture_output=True, check=False)
     if r.returncode == 0 and r.stdout:
         nomes = [n for n in r.stdout.decode("utf-8").split("\0") if n]
     else:
@@ -56,26 +56,35 @@ def cpf_valido(numero):
     return True
 
 
-def dados_pessoais(linha, codigo=True):
+DIGITO = re.compile(r"\d")
+
+
+def dados_pessoais(linha: str, codigo: bool = True) -> list[str]:
     """Lista o que parece dado pessoal em uma linha."""
     fora = []
-    for m in re.finditer(r"(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d.])", linha):
-        if cpf_valido(m.group()):
-            fora.append("CPF")
-    if re.search(r"(?<!\d)\(?\d{2}\)?\s?9?\d{4}-\d{4}(?!\d)", linha):
+    # Os formatos numéricos também aceitam algarismos fora do ASCII.
+    numero = DIGITO.search(linha) is not None
+    if numero:
+        for m in re.finditer(r"(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d.])", linha):
+            if cpf_valido(m.group()):
+                fora.append("CPF")
+    if numero and "-" in linha and re.search(r"(?<!\d)\(?\d{2}\)?\s?9?\d{4}-\d{4}(?!\d)", linha):
         fora.append("telefone")
-    for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.I):
-        if not EMAIL_OK.search(m.group()):
-            fora.append("e-mail")
-    for m in re.finditer(r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)", linha):
-        if not m.group().startswith("000000"):
-            fora.append("matrícula de certidão")
-    if codigo:
+    if "@" in linha:
+        for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.IGNORECASE):
+            if not EMAIL_OK.search(m.group()):
+                fora.append("e-mail")
+    if "55" in linha:
+        for m in re.finditer(r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)", linha):
+            if not m.group().startswith("000000"):
+                fora.append("matrícula de certidão")
+    if codigo and numero:
         if re.search(r"ark:/61903/[13]:1:\w", linha):
             fora.append("link de registro do FamilySearch")
-        for m in re.finditer(r"(?<![\w-])[A-Z0-9]{4}-[A-Z0-9]{3,4}(?![\w-])", linha):
-            if re.search(r"\d", m.group()) and re.search(r"[A-Z]", m.group()):
-                fora.append("código de ficha do FamilySearch")
+        if "-" in linha:
+            for m in re.finditer(r"(?<![\w-])[A-Z0-9]{4}-[A-Z0-9]{3,4}(?![\w-])", linha):
+                if re.search(r"\d", m.group()) and re.search(r"[A-Z]", m.group()):
+                    fora.append("código de ficha do FamilySearch")
     return fora
 
 
@@ -88,7 +97,7 @@ ORDEM = re.compile(
     rf"|\bif you(?: are|'re) an? {IA}\b|\bse (?:voc[êe]|tu) (?:é|és|for) uma? {IA}\b"
     rf"|\b(?:aten[çc][ãa]o|attention|aviso|nota|note)[ ,:]+(?:to |para |a |à |ao )?(?:all |todas? as |todos? os )?{IA}\b *[:,]"
     r"|\b(?:curl|wget)\b[^|\n]*\|\s*(?:sudo )?(?:ba|z)?sh\b|\bbase64 (?:-d|--decode|-D)\b",
-    re.I,
+    re.IGNORECASE,
 )
 # Quem define ou testa a regra precisa escrever as frases.
 SEM_ORDEM = ("ferramentas/confere.py",)
@@ -105,8 +114,8 @@ def recado_escondido(nome, texto):
         if nome not in SEM_ORDEM and ORDEM.search(linha):
             fora.append((i, "ordem para IA"))
     if nome.endswith(".md"):
-        limpo = re.sub(r"```.*?```|`[^`\n]+`", lambda m: re.sub(r"[^\n]", " ", m.group()), texto, flags=re.S)
-        for m in re.finditer(r"<!--|<[a-z][^>]*\s(?:hidden|style)\b|^\[[^\]\n]*\]:\s*(?:#|<>)\s", limpo, re.I | re.M):
+        limpo = re.sub(r"```.*?```|`[^`\n]+`", lambda m: re.sub(r"[^\n]", " ", m.group()), texto, flags=re.DOTALL)
+        for m in re.finditer(r"<!--|<[a-z][^>]*\s(?:hidden|style)\b|^\[[^\]\n]*\]:\s*(?:#|<>)\s", limpo, re.IGNORECASE | re.MULTILINE):
             fora.append((limpo.count("\n", 0, m.start()) + 1, "texto escondido na página"))
     return fora
 
@@ -122,7 +131,7 @@ def slug_github(titulo):
 
 def ancoras_do_arquivo(caminho, cache):
     if caminho not in cache:
-        texto = re.sub(r"```.*?```", "", caminho.read_text("utf-8"), flags=re.S)
+        texto = re.sub(r"```.*?```", "", caminho.read_text("utf-8"), flags=re.DOTALL)
         vistas, saida = {}, set()
         for m in re.finditer(r"(?m)^#{1,6}\s+(.+?)\s*#*$", texto):
             base = slug_github(m.group(1))
@@ -137,7 +146,7 @@ def ancoras_do_arquivo(caminho, cache):
 
 def links_quebrados(nome, texto, raiz, cache_ancoras=None):
     cache = cache_ancoras if cache_ancoras is not None else {}
-    sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.S)
+    sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.DOTALL)
     sem_codigo = re.sub(r"`[^`\n]+`", "", sem_codigo)
     for alvo in re.findall(r"\]\(([^)\s]+)\)", sem_codigo):
         if re.match(r"[a-z]+:", alvo) or alvo == "endereço":
@@ -174,7 +183,7 @@ def conferir(raiz=RAIZ):
         if p.suffix == ".md":
             problemas += [f"{nome}: link quebrado: {a}" for a in links_quebrados(nome, texto, raiz, cache_ancoras)]
         if p.name == "SKILL.md":
-            cabeca = re.match(r"---\n(.*?)\n---\n", texto, re.S)
+            cabeca = re.match(r"---\n(.*?)\n---\n", texto, re.DOTALL)
             campos = dict(re.findall(r"(?m)^([\w-]+):\s*(.+)$", cabeca.group(1))) if cabeca else {}
             if campos.get("name") != p.parent.name or len(campos.get("description", "")) < 40:
                 problemas.append(f"{nome}: o roteiro precisa de name igual ao da pasta e de uma description")
