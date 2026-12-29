@@ -11,6 +11,41 @@ Muita gente nasceu e só foi registrada décadas depois. Registro tardio erra ma
 
 Quando um avô não bate entre dois irmãos, peça o inteiro teor dos dois antes de mexer na árvore.
 
+## O que o escrivão era obrigado a escrever
+A lei dizia, item por item, o que entrava no livro. Serve para duas coisas: saber **que papel pedir** para achar um nome, e desconfiar quando falta algo que tinha de estar ali.
+
+**Nascimento**
+
+| Desde | Além do nome e da data, o livro tinha de trazer |
+|---|---|
+| 1º/01/1889 | de onde eram os pais, **o lugar onde eles casaram**, os quatro avós e se já tinha havido irmão com o mesmo nome, vivo ou morto ([Decreto 9.886, de 1888](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-9886-7-marco-1888-542304-publicacaooriginal-50566-pe.html), art. 58) |
+| 1º/05/1929 | o mesmo, e também o **cartório** onde os pais casaram ([Decreto 18.542, de 1928](https://www.planalto.gov.br/ccivil_03/decreto/1910-1929/d18542.htm), art. 68) |
+
+Não acha o casamento dos bisavós? O nascimento de qualquer filho deles deve dizer em que cidade foi.
+
+**Casamento**
+
+| Desde | O livro tinha de trazer |
+|---|---|
+| 24/05/1890 | idade, naturalidade e residência dos noivos, os pais deles, o parentesco entre os noivos e **os filhos que o casal já tinha, com a idade de cada um** ([Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), art. 29) |
+| 1º/01/1917 | a data de nascimento dos noivos, **a data de nascimento ou de morte dos pais**, o cônjuge anterior e quando aquele casamento acabou ([Código Civil de 1916](https://www.planalto.gov.br/ccivil_03/leis/l3071.htm), art. 195) |
+| 1º/05/1929 | o mesmo, o nome que a mulher passou a usar e **os filhos legitimados pelo casamento, com a idade** (Decreto 18.542, art. 81) |
+
+O casal casou só na igreja e foi ao cartório anos depois? Esse registro civil pode listar os filhos todos de uma vez.
+
+**Óbito**
+
+| Desde | O livro tinha de trazer |
+|---|---|
+| 1º/01/1889 | de onde era o morto, o cônjuge (vivo ou já morto), os pais e de onde eram, se havia testamento e **os filhos: quantos, nome e idade** (Decreto 9.886, art. 77) |
+| 1º/05/1929 | o mesmo, **o cartório do casamento** e se deixou bens e herdeiros menores, sinal de que pode haver inventário (Decreto 18.542, art. 91) |
+
+As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
+
+Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casamento "no cartório de Vila do Ipê" e cinco filhos, com idade. Dali saem a certidão de casamento e o ano em que cada filho nasceu.
+
+*Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
+
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026.
 
