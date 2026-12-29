@@ -45,6 +45,18 @@ def montar(seq, ano, ramo, tribunal, vara):
 
 
 def conferir(numero):
+    """Verifica os dígitos de um número de processo do CNJ.
+
+    Args:
+        numero: Número completo, com ou sem os separadores.
+
+    Returns:
+        Par com o resultado da verificação e o número formatado com os
+        dígitos esperados. A verificação não consulta o tribunal.
+
+    Raises:
+        ValueError: Formato inválido ou campo fora da faixa aceita.
+    """
     m = re.fullmatch(
         r"(\d{7})-?(\d{2})\.?(\d{4})\.?(\d)\.?(\d{2})\.?(\d{4})",
         numero.strip(),

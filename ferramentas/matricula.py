@@ -33,9 +33,18 @@ FICHA = (
 
 
 def digito(base30):
-    """
-    Calcula os dois dígitos verificadores (módulo 11, Provimento 3/2009 e
-    63/2017 do CNJ).
+    """Calcula os dois dígitos verificadores da matrícula civil.
+
+    Usa o módulo 11 dos Provimentos 3/2009 e 63/2017 do CNJ.
+
+    Args:
+        base30: Base da matrícula, com ou sem pontuação.
+
+    Returns:
+        Dois dígitos em texto, preservando o zero inicial.
+
+    Raises:
+        ValueError: A base não contém exatamente 30 algarismos.
     """
     b = re.sub(r"\D", "", str(base30))
     if len(b) != 30:
@@ -60,6 +69,17 @@ def conferir(matricula):
 
 
 def ler(matricula):
+    """Separa os campos da matrícula de registro civil.
+
+    Args:
+        matricula: Número completo, com ou sem pontuação.
+
+    Returns:
+        Campos identificados e avisos sobre o ano e os dígitos.
+
+    Raises:
+        ValueError: Tamanho, código de registro ou tipo de livro inválido.
+    """
     n = re.sub(r"\D", "", matricula)
     if len(n) != 32:
         raise ValueError(f"a matrícula tem 32 números; aqui há {len(n)}")

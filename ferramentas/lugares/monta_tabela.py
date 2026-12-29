@@ -1,35 +1,30 @@
 #!/usr/bin/env python3
-(
-    """Refaz municipios.csv e distritos.csv a partir dos arquivos """
-    """do IBGE. Só precisa rodar se o IBGE publicar dado novo.\n"""
-    """\n"""
-    """Baixe dois arquivos, no navegador, e ponha na mesma pasta:\n"""
-    """\n"""
-    """  municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf   """
-    """quem saiu de quem e o nome em cada censo, de 1872 a 2010\n"""
-    """    https://geoftp.ibge.gov.br/organizacao_do_territorio/es"""
-    """trutura_territorial/evolucao_da_divisao_territorial_do_bras"""
-    """il/evolucao_da_divisao_territorial_do_brasil_1872_2010/\n"""
-    """  Localidades_Brasil_shp.zip                               """
-    """onde fica cada sede e cada vila, em 2022\n"""
-    """    https://geoftp.ibge.gov.br/organizacao_do_territorio/es"""
-    """trutura_territorial/localidades/Localidades_do_Brasil/2022/\n"""
-    """\n"""
-    """Uso (precisa do pdftotext):\n"""
-    """  python3 ferramentas/lugares/monta_tabela.py PASTA\n"""
-    """\n"""
-    """Como ler a coluna "historia" de municipios.csv, na ordem """
-    """do tempo, separada por " | ":\n"""
-    """  de Prata              desmembrado de Prata\n"""
-    """  para Mantena          anexado a Mantena: deixou de ser """
-    """município\n"""
-    """  1911 Villa Platina    nome no censo ou na divisão de 1911\n"""
-    """  1940-2010             de 1940 a 2010, com o nome de hoje\n"""
-    """  1933 sede em Silves   era município, mas a sede ficava """
-    """em outro lugar\n"""
-    """  (?)                   o próprio IBGE avisa que as fontes """
-    """divergem ou que falta informação\n"""
-)
+"""Gera municipios.csv e distritos.csv a partir dos arquivos do IBGE.
+
+Só é preciso refazer as tabelas quando o IBGE publicar dados novos.
+Baixe os dois arquivos na mesma pasta:
+
+    municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf
+        Origem e nomes dos municípios nos censos de 1872 a 2010.
+        https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/evolucao_da_divisao_territorial_do_brasil/evolucao_da_divisao_territorial_do_brasil_1872_2010/
+    Localidades_Brasil_shp.zip
+        Localização das sedes e vilas em 2022.
+        https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/
+
+Com pdftotext disponível, execute:
+
+    python3 ferramentas/lugares/monta_tabela.py PASTA
+
+A coluna "historia" de municipios.csv usa " | " para separar os
+acontecimentos em ordem cronológica. Exemplos de leitura:
+
+    de Prata              desmembrado de Prata
+    para Mantena          anexado a Mantena, deixou de ser município
+    1911 Villa Platina    nome no censo ou na divisão de 1911
+    1940-2010             período em que usou o nome atual
+    1933 sede em Silves   município com sede em outro lugar
+    (?)                   fontes divergentes ou incompletas segundo o IBGE
+"""
 
 import csv
 import re
@@ -91,10 +86,7 @@ NOVOS = {
 
 
 def colunas(pagina):
-    """
-    Cada página tem até quatro colunas lado a lado. Devolve o texto de cada
-    uma, de cima para baixo.
-    """
+    """Separa as colunas de uma página na ordem de leitura."""
     linhas = pagina.splitlines()
     topo = next(
         (n for n, linha in enumerate(linhas) if CABECALHO in linha), None
@@ -121,9 +113,17 @@ def colunas(pagina):
 
 
 def genealogia(texto):
-    """
-    {código: (nome, [fatos])}. Fato é ("de", X), ("para", X), ("de volta",
-    X) ou (ano, ano, nome).
+    """Agrupa os fatos da divisão territorial por município.
+
+    Args:
+        texto: Texto do PDF com as colunas e quebras de página preservadas.
+
+    Returns:
+        Dicionário que associa cada código ao nome do município e à lista
+        de fatos. Cada fato contém o período e o nome ou um ato territorial.
+
+    Raises:
+        ValueError: Se um fato aparecer antes do primeiro código municipal.
     """
     todos, topo, atual, sobra = {}, None, None, None
     for pagina in texto.split("\f"):
@@ -232,9 +232,16 @@ def resumo(nome, fatos):
 
 
 def localidades(caminho):
-    """
-    Lê o .dbf de dentro do .zip, sem biblioteca: só as sedes de município e
-    as vilas, que são sedes de distrito.
+    """Lê os registros da primeira tabela DBF do arquivo do IBGE.
+
+    Args:
+        caminho: Caminho para o ZIP de localidades.
+
+    Yields:
+        Um dicionário por registro, com os campos decodificados como texto.
+
+    Raises:
+        zipfile.BadZipFile: Se o arquivo ZIP for inválido.
     """
     with zipfile.ZipFile(caminho) as z:
         b = z.read(next(n for n in z.namelist() if n.lower().endswith(".dbf")))
