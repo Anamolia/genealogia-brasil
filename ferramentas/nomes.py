@@ -17,6 +17,8 @@ Uso:
     python3 nomes.py formas "Firmina Bem-te-vi"
 """
 
+from __future__ import annotations
+
 import argparse
 import datetime as dt
 import json
@@ -24,7 +26,9 @@ import re
 import sys
 import unicodedata
 from collections import OrderedDict
+from collections.abc import Iterable, Iterator
 from pathlib import Path
+from typing import Any, TypedDict
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tabela_csv
@@ -191,7 +195,9 @@ vitoria victoria
 vitorino victorino
 """.strip().split("\n")
 ]
-GRUPO = {forma: i for i, g in enumerate(PRENOMES) for forma in g}
+GRUPO: dict[str, int] = {
+    forma: i for i, g in enumerate(PRENOMES) for forma in g
+}
 
 # Sobrenome ou devoção que meio Brasil tem: sozinho não aponta para ninguém.
 COMUNS = {
@@ -429,7 +435,26 @@ TITULOS = {
 # ---------- texto ----------
 
 
-def sem_acento(texto):
+Linha = dict[str, str]
+# As fichas JSON de entrada variam entre pessoas, documentos e lugares.
+Ficha = dict[str, Any]
+Sobrenomes = dict[str, dict[str, list[tuple[int, str, str]]]]
+
+
+class Ocorrencia(TypedDict):
+    pagina: int
+    forca: int
+    grau: int
+    inteiro: int
+    ini: int
+    fim: int
+    folha: Pagina
+    invertido: bool
+    escrito: str
+    por: str
+
+
+def sem_acento(texto: str) -> str:
     """Remove acentos e une palavras, preservando caixa e pontuação."""
     texto = re.sub(
         r"(\w)-\s*\n\s*(\w)", r"\1\2", texto
@@ -459,7 +484,7 @@ def sem_acento(texto):
     return re.sub(r"\s+", " ", texto)
 
 
-def limpo(texto):
+def limpo(texto: str) -> str:
     return sem_acento(texto or "").lower().strip()
 
 
@@ -470,10 +495,10 @@ PEDACO = re.compile(
 )
 
 
-def palavras(nome):
+def palavras(nome: str) -> list[str]:
     """Separa o nome e descarta títulos, partículas e comentários."""
     nome = re.sub(r"\(.*?\)|,.*", "", sem_acento(nome or ""))
-    p = [x for x in PEDACO.findall(nome) if re.match(r"\w", x)]
+    p: list[str] = [x for x in PEDACO.findall(nome) if re.match(r"\w", x)]
     if any(x[0].isupper() for x in p):
         p = [x for x in p if x[0].isupper()]
     p = [x.lower() for x in p if x.lower() not in PARTICULAS]
@@ -482,7 +507,7 @@ def palavras(nome):
     return p
 
 
-def cortes(palavra):
+def cortes(palavra: str) -> set[str]:
     """Gera a palavra original e versões com uma letra removida."""
     return {palavra} | {
         palavra[:i] + palavra[i + 1 :] for i in range(len(palavra))
@@ -494,7 +519,7 @@ def cortes(palavra):
 ABREVIADO = re.compile(r"([a-z]{3,})\.([a-z]{1,3})")
 
 
-def abrevia(escrito, sobrenome):
+def abrevia(escrito: str, sobrenome: str) -> bool:
     """Confere a ordem e o final das letras de uma abreviação."""
     m = ABREVIADO.fullmatch(escrito)
     if (
@@ -522,10 +547,10 @@ def iniciais(palavra: str) -> set[str]:
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
-    def __init__(self, vocabulario):
+    def __init__(self, vocabulario: set[str]) -> None:
         self.vocabulario = vocabulario
         self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
-        self.memoria = {}
+        self.memoria: dict[tuple[str, bool], dict[str, int]] = {}
         self.por_inicial: dict[str, list[str]] = {}
         self.por_corte = {}
         for v in vocabulario:
@@ -534,7 +559,7 @@ class Leitor:
                 for c in cortes(v):
                     self.por_corte.setdefault(c, []).append(v)
 
-    def formas(self, palavra, prenome=False):
+    def formas(self, palavra: str, prenome: bool = False) -> dict[str, int]:
         """Classifica as palavras encontradas pelo tipo de correspondência.
 
         O valor 0 indica igualdade, 1 indica variante ou abreviação e 2
@@ -591,32 +616,31 @@ class Leitor:
 # ---------- lista ----------
 
 
-def partes(campo):
+def partes(campo: str) -> list[str]:
     return [x.strip() for x in (campo or "").split("|") if x.strip()]
 
 
-def ano_de(valor):
+def ano_de(valor: object) -> int | None:
     m = re.search(r"\b(1[4-9]\d\d|20\d\d)\b", str(valor or ""))
     return int(m.group()) if m else None
 
 
-def ler(caminho=LISTA):
+def ler(caminho: str | Path = LISTA) -> list[Linha]:
     return tabela_csv.ler(caminho, COLUNAS, ("nome",), "nome")
 
 
-def gravar(linhas, caminho=LISTA):
+def gravar(linhas: list[Linha], caminho: str | Path = LISTA) -> None:
     tabela_csv.gravar(caminho, linhas, COLUNAS)
 
 
-def pode_estar_viva(nasceu, morreu):
+def pode_estar_viva(nasceu: object, morreu: object) -> bool:
+    ano = ano_de(nasceu)
     return (
-        not ano_de(morreu)
-        and ano_de(nasceu) is not None
-        and ano_de(nasceu) > HOJE - VIVO
+        ano_de(morreu) in (None, 0) and ano is not None and ano > HOJE - VIVO
     )
 
 
-def mesma(a, b):
+def mesma(a: Linha, b: Linha) -> bool:
     """É a mesma linha da lista? Pai e filho com o mesmo nome são duas."""
     if limpo(a["nome"]) != limpo(b["nome"]):
         return False
@@ -628,7 +652,7 @@ def mesma(a, b):
     return (a["tipo"] == "não é") == (b["tipo"] == "não é")
 
 
-def completar(velha, nova):
+def completar(velha: Linha, nova: Linha) -> bool:
     """Só preenche o que está vazio e soma formas. Não troca nem apaga."""
     mudou = False
     for c in ("outras_formas", "lugares"):
@@ -643,14 +667,14 @@ def completar(velha, nova):
     return mudou
 
 
-def linha(nome, **campos):
+def linha(nome: str, **campos: object) -> Linha:
     x = dict.fromkeys(COLUNAS, "")
     x.update({k: str(v) for k, v in campos.items() if v})
     x["nome"], x["tipo"] = nome.strip(), x["tipo"] or "família"
     return x
 
 
-def uma_pessoa(nome):
+def uma_pessoa(nome: str) -> bool:
     """Verifica se o nome identifica uma só pessoa."""
     return (
         nome.count(",") < 2
@@ -659,7 +683,7 @@ def uma_pessoa(nome):
     )
 
 
-def anos_do_resumo(texto):
+def anos_do_resumo(texto: str) -> tuple[int | None, int | None]:
     """Extrai os anos de nascimento e óbito do resumo da pessoa.
 
     Um casamento posterior ao nascimento não indica óbito. Um intervalo
@@ -701,7 +725,7 @@ def anos_do_resumo(texto):
     return None if outro else todos[0], morreu
 
 
-def da_arvore(pasta):
+def da_arvore(pasta: str | Path) -> tuple[list[Linha], int, list[str]]:
     """Lê as fichas da árvore para montar a lista de nomes.
 
     Args:
@@ -712,7 +736,7 @@ def da_arvore(pasta):
         nomes coletivos que ainda precisam ser separados.
     """
 
-    def abre(nome, vazio):
+    def abre(nome: str, vazio: Ficha) -> Ficha:
         p = Path(pasta) / nome
         return json.loads(p.read_text("utf-8")) if p.exists() else vazio
 
@@ -728,7 +752,7 @@ def da_arvore(pasta):
         for x in abre("lugares.json", {}).get("lugares", [])
     }
     familia = abre("familia.json", {})
-    ramos = {
+    ramos: dict[int, str] = {
         int(k): v.get("nome", "")
         for k, v in (familia.get("ramos") or {}).items()
     }
@@ -738,7 +762,7 @@ def da_arvore(pasta):
     gente = {p["pos"]: p for p in dados.get("pessoas", [])}
     linhas, vivos = [], 0
 
-    def e_fora(pos):
+    def e_fora(pos: int) -> bool:
         while pos > 1:
             if pos in fora:
                 return True
@@ -805,23 +829,27 @@ def da_arvore(pasta):
                 _monta.parece_viva_grupo(membros, docs, HOJE) is not None
             )
 
-    def viva(x, nasceu, morreu, geracao):
+    def viva(
+        x: Ficha, nasceu: int | None, morreu: int | str | None, geracao: int
+    ) -> bool:
         if x.get("vivo") is not None:
             return bool(x["vivo"])
         # "entre 1900 e 1950" vale 1950; "depois de 1900" vale como sem data
-        if nasceu:
+        if nasceu is not None and nasceu != 0:
             nasceu = _monta.nasceu_ate(
                 HOJE, nasceu, (x.get("nasc") or {}).get("texto"), x.get("anos")
             )
-        return not morreu and (
-            nasceu > HOJE - VIVO if nasceu else geracao <= 3
+        return morreu in (None, "", 0) and (
+            nasceu > HOJE - VIVO
+            if nasceu is not None and nasceu != 0
+            else geracao <= 3
         )
 
-    def anos(x):
+    def anos(x: Ficha) -> tuple[int | None, int | str | None]:
         n, m = x.get("nasc") or {}, x.get("morte") or {}
         nasceu, morreu = (
-            n.get("ano"),
-            m.get("ano") or ("sim" if m.get("texto") else None),
+            _monta.ano_de(n.get("ano")),
+            _monta.ano_de(m.get("ano")) or ("sim" if m.get("texto") else None),
         )
         texto = x.get("anos") or ""
         n_resumo, m_resumo = anos_do_resumo(texto)
@@ -829,7 +857,7 @@ def da_arvore(pasta):
             "sim" if _monta.tem_morte(texto) else None
         )
 
-    def nome_de(pos):
+    def nome_de(pos: int) -> str:
         p = gente.get(pos)
         if (
             not p
@@ -837,15 +865,15 @@ def da_arvore(pasta):
             or grupo_vivo.get(raiz_por_pos.get(pos, pos), False)
         ):
             return ""
-        return p["nome"]
+        return str(p["nome"])
 
-    def ramo_de(pos):
+    def ramo_de(pos: int) -> str:
         while pos > 7:
             pos //= 2
         if pos < 4:
             return ""
         return ramos.get(pos) or (
-            gente[pos]["nome"].split()[-1] if pos in gente else ""
+            str(gente[pos]["nome"]).split()[-1] if pos in gente else ""
         )
 
     grupos_ja_lancados = set()
@@ -903,7 +931,12 @@ def da_arvore(pasta):
                 )
             )
 
-        def desce_filhos(genitor, filhos, geracao_pai, pos=pos):
+        def desce_filhos(
+            genitor: Ficha,
+            filhos: Iterable[object] | None,
+            geracao_pai: int,
+            pos: int = pos,
+        ) -> None:
             nonlocal vivos
             for filho in filhos or []:
                 if not isinstance(filho, dict) or not filho.get("nome"):
@@ -1017,7 +1050,7 @@ def da_arvore(pasta):
 
 
 class Pessoa:
-    def __init__(self, dados):
+    def __init__(self, dados: Linha) -> None:
         self.dados = dados
         self.nome, self.tipo = dados["nome"], dados["tipo"]
         self.nasceu, self.morreu = (
@@ -1047,7 +1080,7 @@ class Pessoa:
             limpo(x) for c in ("pais", "conjuge") for x in partes(dados[c])
         }
 
-    def rotulo(self):
+    def rotulo(self) -> str:
         d = self.dados
         vida = (
             f"{d['nasceu'] or '?'} a {d['morreu'] or '?'}"
@@ -1065,11 +1098,15 @@ class Pessoa:
             if x
         )
 
-    def no_ano(self, ano):
+    def no_ano(self, ano: int | None) -> tuple[bool, str]:
         """O que o ano do papel diz: (pode ser?, aviso)."""
-        if not ano:
+        if ano is None or ano == 0:
             return True, ""
-        if self.nasceu and ano < self.nasceu - 2:
+        if (
+            self.nasceu is not None
+            and self.nasceu != 0
+            and ano < self.nasceu - 2
+        ):
             return (
                 False,
                 (
@@ -1077,7 +1114,11 @@ class Pessoa:
                     f"{self.nasceu}: deve ser outra"
                 ),
             )
-        if self.morreu and ano > self.morreu + 1:
+        if (
+            self.morreu is not None
+            and self.morreu != 0
+            and ano > self.morreu + 1
+        ):
             return (
                 True,
                 (
@@ -1085,7 +1126,11 @@ class Pessoa:
                     "falecida, ou ser outra"
                 ),
             )
-        if self.nasceu and ano < self.nasceu + 14:
+        if (
+            self.nasceu is not None
+            and self.nasceu != 0
+            and ano < self.nasceu + 14
+        ):
             return (
                 True,
                 (
@@ -1097,7 +1142,7 @@ class Pessoa:
 
 
 class Pagina:
-    def __init__(self, texto):
+    def __init__(self, texto: str) -> None:
         self.texto = sem_acento(texto)
         self.itens = [
             (m.group(), m.start(), m.end())
@@ -1110,16 +1155,16 @@ class Pagina:
             if re.fullmatch(r"1[5-9]\d\d|20[0-4]\d", x)
         ]
 
-    def trecho(self, i, j, antes=70, depois=90):
+    def trecho(self, i: int, j: int, antes: int = 70, depois: int = 90) -> str:
         a, b = self.itens[i][1], self.itens[j][2]
         return self.texto[max(0, a - antes) : b + depois].strip()
 
-    def ano_perto(self, i):
+    def ano_perto(self, i: int) -> int | None:
         """O ano mais novo escrito ali perto ou, se não há, na página."""
         perto = [a for k, a in self.anos if abs(k - i) <= 40]
         return max(perto or [a for _, a in self.anos], default=None)
 
-    def sobrenome(self, i):
+    def sobrenome(self, i: int) -> str:
         """Distingue sobrenomes de "mor.es" e "nat.al"."""
         return (
             ""
@@ -1127,7 +1172,7 @@ class Pagina:
             else self.baixo[i]
         )
 
-    def nome_a_partir(self, i, maximo=5):
+    def nome_a_partir(self, i: int, maximo: int = 5) -> list[int]:
         """Localiza as palavras do nome até a pontuação ou "filho de"."""
         saida, j = [i], i + 1
         while j < len(self.itens) and len(saida) <= maximo:
@@ -1149,7 +1194,11 @@ class Pagina:
         return saida
 
 
-def procurar(paginas_do_texto, pessoas, ano=None):
+def procurar(
+    paginas_do_texto: Iterable[tuple[int, str]],
+    pessoas: list[Pessoa],
+    ano: int | None = None,
+) -> tuple[dict[int, list[Ocorrencia]], Sobrenomes]:
     """Procura pessoas e sobrenomes nas páginas de um documento.
 
     Args:
@@ -1165,7 +1214,9 @@ def procurar(paginas_do_texto, pessoas, ano=None):
     leitor = Leitor(
         {w for _, f in folhas for w in f.baixo if re.match(r"[a-z]", w)}
     )
-    achados = OrderedDict((id(p), []) for p in pessoas)
+    achados: OrderedDict[int, list[Ocorrencia]] = OrderedDict(
+        (id(p), []) for p in pessoas
+    )
     soltos = {}
     por_nome = {}
     for p in pessoas:
@@ -1266,7 +1317,9 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                     and "." not in sobra
                 ):
                     forca -= 1  # termina em outro sobrenome
-                if forca < 1 or (not ano and not p.no_ano(f.ano_perto(i))[0]):
+                if forca < 1 or (
+                    ano in (None, 0) and not p.no_ano(f.ano_perto(i))[0]
+                ):
                     continue
                 fim = max([i, *achadas])
                 ini = min([i, *achadas])
@@ -1332,7 +1385,8 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                 comum = any(GRUPO.get(w) in MUITO_COMUNS for w in prenomes)
                 for c in certos:
                     if c["por"].startswith("só") or (
-                        not ano and not p.no_ano(f.ano_perto(c["ini"]))[0]
+                        ano in (None, 0)
+                        and not p.no_ano(f.ano_perto(c["ini"]))[0]
                     ):
                         continue
                     volta = 8 if comum else 25
@@ -1421,7 +1475,7 @@ def procurar(paginas_do_texto, pessoas, ano=None):
 # ---------- comandos ----------
 
 
-def abrir_lista(args):
+def abrir_lista(args: argparse.Namespace) -> list[Linha]:
     if not Path(args.lista).exists():
         sys.exit(
             f"Ainda não há lista em {args.lista}. Copie "
@@ -1431,7 +1485,7 @@ def abrir_lista(args):
     return ler(args.lista)
 
 
-def achar(linhas, nome):
+def achar(linhas: list[Linha], nome: str) -> list[Linha]:
     return [
         x
         for x in linhas
@@ -1440,7 +1494,7 @@ def achar(linhas, nome):
     ]
 
 
-def cmd_montar(args):
+def cmd_montar(args: argparse.Namespace) -> None:
     if not (Path(args.dados) / "pessoas.json").exists():
         sys.exit(f"Não achei pessoas.json em {args.dados}")
     novas, vivos, juntos = da_arvore(args.dados)
@@ -1470,7 +1524,7 @@ def cmd_montar(args):
             print(f"  {x}")
 
 
-def cmd_anotar(args):
+def cmd_anotar(args: argparse.Namespace) -> None:
     nova = linha(
         args.nome,
         outras_formas="|".join(args.forma),
@@ -1497,7 +1551,13 @@ def cmd_anotar(args):
             )
         if pode_estar_viva(args.nasceu, args.morreu):
             obito = ano_de(iguais[0]["morreu"]) if iguais else None
-            if not obito or obito < ano_de(args.nasceu):
+            nascimento = ano_de(args.nasceu)
+            if (
+                obito is None
+                or obito == 0
+                or nascimento is None
+                or obito < nascimento
+            ):
                 sys.exit(
                     f"{args.nome} nasceu há menos de {VIVO} anos e "
                     "não tem óbito compatível. Pode estar viva: "
@@ -1535,7 +1595,7 @@ def cmd_anotar(args):
         gravar(lista, args.lista)
 
 
-def arquivos_de_texto(caminhos):
+def arquivos_de_texto(caminhos: Iterable[str | Path]) -> Iterator[Path]:
     for c in map(Path, caminhos):
         if c.is_dir():
             yield from sorted(
@@ -1556,7 +1616,13 @@ GRAU = {
 }
 
 
-def mostrar(p, casos, ano, maximo, sinal="p."):
+def mostrar(
+    p: Pessoa,
+    casos: list[Ocorrencia],
+    ano: int | None,
+    maximo: int,
+    sinal: str = "p.",
+) -> None:
     casos = sorted(
         casos,
         key=lambda a: (-a["forca"], -a["inteiro"], a["grau"], a["pagina"]),
@@ -1590,7 +1656,7 @@ def mostrar(p, casos, ano, maximo, sinal="p."):
         print(f"      e mais {len(casos) - maximo} (use --max)")
 
 
-def cmd_texto(args):
+def cmd_texto(args: argparse.Namespace) -> None:
     lista = abrir_lista(args)
     pessoas = [Pessoa(x) for x in lista]
     alvo = {
@@ -1751,7 +1817,7 @@ def cmd_texto(args):
     )
 
 
-def cmd_quem(args):
+def cmd_quem(args: argparse.Namespace) -> None:
     pessoas = [Pessoa(x) for x in abrir_lista(args)]
     p = palavras(args.nome)
     if "," in args.nome:  # índice: "Jatobá, Bento"
@@ -1820,7 +1886,7 @@ def cmd_quem(args):
         )
 
 
-def abreviacoes(prenome):
+def abreviacoes(prenome: str) -> list[str]:
     return (
         [x for x in PRENOMES[GRUPO[prenome]] if x != prenome]
         if prenome in GRUPO
@@ -1828,7 +1894,7 @@ def abreviacoes(prenome):
     )
 
 
-def cmd_formas(args):
+def cmd_formas(args: argparse.Namespace) -> None:
     lista = abrir_lista(args)
     if args.nome:
         gente = [x for n in args.nome for x in achar(lista, n)] or [
@@ -1889,7 +1955,7 @@ def cmd_formas(args):
             )
 
 
-def main():
+def main() -> None:
     ap = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
