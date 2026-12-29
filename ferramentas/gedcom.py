@@ -1,29 +1,21 @@
 #!/usr/bin/env python3
-(
-    """Importa e exporta arquivos GEDCOM 5.5.1 / 7.0 sem instalar nada.\n"""
-    """\n"""
-    """  importar   lê um arquivo .ged e cria ou completa nomes.csv, """
-    """e/ou cria arvore/dados/\n"""
-    """  exportar   gera um arquivo .ged a partir de arvore/dados/ (com """
-    """opção --sem-vivos)\n"""
-    """\n"""
-    """Uso:\n"""
-    """  python3 ferramentas/gedcom.py importar familia.ged --para-nomes """
-    """minha-familia/nomes.csv\n"""
-    """  python3 ferramentas/gedcom.py importar familia.ged """
-    """--para-arvore minha-familia/arvore/dados --raiz @I1@\n"""
-    """  python3 ferramentas/gedcom.py exportar """
-    """minha-familia/arvore/dados minha-familia/familia.ged\n"""
-    """  python3 ferramentas/gedcom.py exportar """
-    """minha-familia/arvore/dados minha-familia/publica.ged --sem-vivos\n"""
-    """\n"""
-    """Gente viva (sem óbito e nascida há menos de 110 anos) não entra """
-    """em nomes.csv\n"""
-    """e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome """
-    """sai no GEDCOM.\n"""
-    """Nota ou fonte de falecido que cita alguém vivo do arquivo não é """
-    """importada.\n"""
-)
+"""Importa e exporta dados genealógicos em GEDCOM 5.5.1 e 7.0.
+
+O comando importar lê um arquivo .ged e cria ou completa a lista de nomes,
+a árvore ou ambas. O comando exportar grava a árvore em GEDCOM 5.5.1.
+
+Exemplos a partir da raiz do projeto:
+    python3 ferramentas/gedcom.py importar familia.ged --para-nomes nomes.csv
+    python3 ferramentas/gedcom.py importar familia.ged --para-arvore dados
+    python3 ferramentas/gedcom.py exportar dados familia.ged
+    python3 ferramentas/gedcom.py exportar dados publica.ged --sem-vivos
+
+Use --raiz @I1@ na importação para escolher a pessoa inicial da árvore.
+A lista de nomes exclui pessoas possivelmente vivas. Na árvore, ficam
+apenas nome e sexo dessas pessoas. A opção --sem-vivos oculta também
+os nomes na exportação. A importação ignora notas ou fontes de falecidos
+que mencionem pessoas vivas identificadas no arquivo.
+"""
 
 from __future__ import annotations
 
@@ -114,9 +106,7 @@ ANSEL_COMB = {
 
 
 def decodificar_gedcom(bruto):
-    """
-    Lê bytes de GEDCOM em UTF-8, UTF-8-SIG, UTF-16, CP1252 ou ANSEL básico.
-    """
+    """Decodifica GEDCOM em UTF-8, UTF-16, CP1252 ou ANSEL básico."""
     if bruto[:2] in (b"\xff\xfe", b"\xfe\xff"):
         return bruto.decode("utf-16", errors="replace")
     if bruto.startswith(b"\xef\xbb\xbf"):
@@ -155,12 +145,14 @@ def _limpar_nome_ged(valor):
 
 
 def parse_data_ged(texto):
-    """
-    Interpreta data GEDCOM (ex: '12 NOV 1899', 'ABT 1901', 'BET 1880 AND
-    1885') -> (ano, data_br, texto_pt).
+    """Interpreta uma data GEDCOM sem perder a indicação de incerteza.
 
-    Em intervalos BET ... AND ..., devolve o ano final para nunca subestimar
-    a idade de quem pode estar vivo.
+    Args:
+        texto: Data como "12 NOV 1899", "ABT 1901" ou "BET 1880 AND 1885".
+
+    Returns:
+        Uma tupla com ano, data brasileira e descrição em português. Para
+        intervalos, o ano final evita superestimar a idade da pessoa.
     """
     raw = " ".join((texto or "").strip().split())
     if not raw:
@@ -229,10 +221,7 @@ def _mes(nome):
 
 
 def _qualificador_antes(texto, inicio):
-    """
-    Retorna BEF/AFT/ABT somente se o qualificador vier colado antes da data
-    em 'texto'.
-    """
+    """Identifica BEF, AFT ou ABT imediatamente antes da data."""
     antes = texto[:inicio].lower()
     antes = re.sub(
         (
@@ -253,10 +242,7 @@ def _qualificador_antes(texto, inicio):
 
 
 def para_data_ged(data=None, ano=None, texto=None):
-    """
-    Converte data brasileira / texto do kit para formato GEDCOM, sem
-    fabricar data exata.
-    """
+    """Converte datas brasileiras em GEDCOM sem inventar precisão."""
     txt = str(texto or "")
     s = str(data or "").strip()
     # Quando o campo estruturado 'data' está preenchido, a data é exata:
@@ -311,10 +297,7 @@ def para_data_ged(data=None, ano=None, texto=None):
 
 
 def _anos_para_ged(texto_anos):
-    """
-    Extrai (data_nasc_ged, data_morte_ged, morreu_sem_data) do campo resumo
-    'anos'.
-    """
+    """Extrai nascimento, óbito e indicação de morte sem data do resumo."""
     t = str(texto_anos or "").strip()
     if not t:
         return "", "", False
@@ -421,9 +404,14 @@ _LINHA_GED = re.compile(
 
 
 def parse_gedcom(texto: str):
-    """
-    Converte o texto GEDCOM em dicionários (pessoas, familias, fontes),
-    resolvendo NOTE/SNOTE.
+    """Organiza registros GEDCOM e resolve referências a notas compartilhadas.
+
+    Args:
+        texto: Conteúdo do arquivo GEDCOM já decodificado.
+
+    Returns:
+        Uma tupla de dicionários de pessoas, famílias e fontes, indexados
+        pelos identificadores do arquivo.
     """
     raizes: list[_NoGed] = []
     pilha: list[_NoGed] = []
@@ -597,10 +585,7 @@ def parse_gedcom(texto: str):
 
 
 def _tem_obito_confirmado(morte):
-    """
-    Aceita DEAT/BURI apenas com Y, data ou lugar; recusa '1 DEAT N' ou tag
-    vazia.
-    """
+    """Exige Y, data ou lugar no registro de óbito ou sepultamento."""
     if not morte:
         return False
     if morte.get("val") == "N":
@@ -614,10 +599,7 @@ def _tem_obito_confirmado(morte):
 
 
 def _ano_com_limite_superior(ev):
-    """
-    Retorna o ano se ele puder limitar a idade para cima (descarta AFT/FROM,
-    que não têm teto).
-    """
+    """Retorna o ano limite ou None para datas abertas como AFT e FROM."""
     if not ev or not ev.get("ano"):
         return None
     if str(ev.get("texto") or "").lower().startswith("depois de "):
@@ -626,10 +608,7 @@ def _ano_com_limite_superior(ev):
 
 
 def _pai_ou_mae_morreu_antes_de(ano, p, pessoas, familias):
-    """
-    O óbito do pai ou da mãe limita o nascimento do filho. Sem data, ou
-    "depois de", não serve.
-    """
+    """Verifica se o óbito de um dos pais tem data limite anterior ao ano."""
     for fid in p["famc"]:
         fam = familias.get(fid) or {}
         for gid in (fam.get("husb"), fam.get("wife")):
@@ -643,10 +622,7 @@ def _pai_ou_mae_morreu_antes_de(ano, p, pessoas, familias):
 
 
 def _pessoa_viva(p, pessoas, familias, hoje):
-    """
-    Regra dos 110 anos: sem óbito confirmado e nascida há menos de 110 anos
-    (ou sem data recente).
-    """
+    """Aplica a regra dos 110 anos a pessoas sem óbito confirmado."""
     if _tem_obito_confirmado(p.get("morte")):
         return False
     nasc_ano = _ano_com_limite_superior(p.get("nasc"))
@@ -691,10 +667,7 @@ def _pessoa_viva(p, pessoas, familias, hoje):
 
 
 def _verbo_evento(ev, sexo):
-    """
-    Batismo não é nascimento e enterro não é morte: diz qual dos dois o
-    arquivo traz.
-    """
+    """Distingue batismo de nascimento e sepultamento de óbito."""
     verbo = {"CHR": "batizad", "BAPM": "batizad", "BURI": "foi sepultad"}.get(
         ev.get("tag")
     )
@@ -702,10 +675,7 @@ def _verbo_evento(ev, sexo):
 
 
 def _anos_resumo(p):
-    """
-    O texto embaixo do nome. Data em dúvida continua em dúvida: "cerca de
-    1859, morreu antes de 1921".
-    """
+    """Resume os anos de vida preservando aproximações e limites."""
     nasc, morte = p.get("nasc") or {}, p.get("morte") or {}
     n = nasc.get("ano")
     m = morte.get("ano") if _tem_obito_confirmado(morte) else None
@@ -773,12 +743,11 @@ def _texto_evento(ev, sexo=""):
 
 
 def _cita_vivo(pessoas, vivos_ids):
-    """
-    Devolve uma função que diz se um texto cita alguém vivo do arquivo.
+    """Cria uma função que identifica menções a pessoas possivelmente vivas.
 
-    Vale o nome inteiro, o primeiro nome com um sobrenome e o primeiro nome
-    sozinho quando nenhum falecido
-    tem o mesmo. Na dúvida diz que sim: a nota continua no GEDCOM original.
+    Considera nomes completos, prenomes com um sobrenome e prenomes
+    isolados que nenhum falecido compartilha. Em caso de dúvida, mantém
+    a nota apenas no GEDCOM original.
     """
 
     def partes(nome):
@@ -840,9 +809,9 @@ def _cita_vivo(pessoas, vivos_ids):
 
 
 def _escolher_raiz(pessoas, familias):
-    """
-    Escolhe a pessoa mais jovem sem filhos cadastrados; no empate, a que vem
-    primeiro no arquivo.
+    """Escolhe a pessoa mais jovem sem filhos cadastrados.
+
+    Em caso de empate, prevalece a primeira no arquivo.
     """
     folhas = [
         p
@@ -868,6 +837,25 @@ def importar(
     substituir=False,
     hoje=None,
 ):
+    """Importa um arquivo GEDCOM para a lista de nomes ou a árvore.
+
+    Args:
+        caminho_ged: Caminho do arquivo de origem.
+        para_nomes: Caminho do CSV a completar, se solicitado.
+        para_arvore: Pasta de dados da árvore a criar, se solicitada.
+        raiz_id: Identificador da pessoa inicial. Se omitido, usa a pessoa
+            mais jovem sem filhos cadastrados.
+        substituir: Permite substituir a árvore após criar uma cópia datada.
+        hoje: Ano usado na avaliação de privacidade.
+
+    Returns:
+        Um resumo com contagens, lugares encontrados e a cópia de segurança,
+        quando houver.
+
+    Raises:
+        ValueError: Não há pessoas, a raiz não existe ou a árvore de destino
+            já existe e a substituição não foi autorizada.
+    """
     hoje = hoje or dt.date.today().year
     texto = decodificar_gedcom(Path(caminho_ged).read_bytes())
     pessoas, familias, fontes = parse_gedcom(texto)
@@ -1276,9 +1264,7 @@ def importar(
 
 
 def _ged_linhas(nivel, tag, texto):
-    """
-    Formata um campo longo com CONT e CONC sem quebrar em espaço na borda.
-    """
+    """Divide um campo com CONT e CONC preservando espaços nas bordas."""
     partes = str(texto or "").replace("\r\n", "\n").split("\n")
     linhas = []
     for idx, pedaco in enumerate(partes):
@@ -1318,10 +1304,7 @@ def _ged_linhas(nivel, tag, texto):
 
 
 def _nome_ged(nome):
-    """
-    Marca o sobrenome com barras (/Sobrenome/), sem confundir sufixos como
-    Filho ou Neto.
-    """
+    """Delimita o sobrenome com barras sem incluir sufixos como Neto."""
     partes = str(nome or "").strip().split()
     if len(partes) <= 1:
         return nome
@@ -1342,10 +1325,7 @@ def _nome_ged(nome):
 
 
 def _fato_combina_conjuge(texto_fato, nome_outro, outros_nomes=()):
-    """
-    Confere se um fato 'Casa com ...' cita primeiro nome e sobrenome do
-    cônjuge.
-    """
+    """Verifica se o casamento cita prenome e sobrenome do cônjuge."""
     if not nome_outro:
         return True
     ft = nomes.limpo(texto_fato)
@@ -1364,7 +1344,21 @@ def _fato_combina_conjuge(texto_fato, nome_outro, outros_nomes=()):
 
 
 def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
-    """Exporta arvore/dados/*.json para GEDCOM 5.5.1 UTF-8."""
+    """Grava uma árvore em GEDCOM 5.5.1 com codificação UTF-8.
+
+    Args:
+        pasta_dados: Diretório com as fichas JSON da árvore.
+        saida_ged: Caminho do arquivo GEDCOM a gravar.
+        sem_vivos: Oculta também os nomes de pessoas possivelmente vivas.
+        hoje: Ano de referência para estimar idades.
+
+    Returns:
+        Um dicionário com as contagens de pessoas, famílias e fontes e os
+        avisos da montagem.
+
+    Raises:
+        ValueError: A página gerada não contém os dados para exportação.
+    """
     hoje = hoje or dt.date.today().year
     pasta = Path(pasta_dados)
     # Reusa exatamente a sanitização de vivos e 'fora' de monta.py
