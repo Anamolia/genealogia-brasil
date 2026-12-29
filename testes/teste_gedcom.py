@@ -95,6 +95,44 @@ class Gedcom(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.pasta = Path(self.tmp.name)
 
+    def test_continuacoes_e_prioridade_dos_eventos(self):
+        texto = """0 @N@ NOTE registro
+1 CONT
+1 CONC seguinte
+0 @I@ INDI
+1 BIRT
+2 PLAC Vila Ipê
+1 CHR
+2 DATE 1891
+1 BAPM
+2 DATE 1892
+1 DEAT N
+1 BURI Y
+1 NOTE @N@
+1 NOTE fim
+2 CONT outra
+2 CONC linha"""
+        pessoas, _, _ = gedcom.parse_gedcom(texto)
+        pessoa = pessoas["@I@"]
+        self.assertEqual(pessoa["notas"], ["registro\nseguinte", "fim\noutralinha"])
+        self.assertEqual(pessoa["nasc"]["ano"], 1891)
+        self.assertEqual(pessoa["nasc"]["lugar"], "")
+        self.assertEqual(pessoa["morte"]["tag"], "BURI")
+
+    def test_homonimos_na_protecao_de_notas(self):
+        pessoas = {
+            "1": {"nome": "Rita Curió", "outros_nomes": ["Rita Ipê Jatobá", "Clara Bem-te-vi"]},
+            "2": {"nome": "Rita Curió da Mata", "outros_nomes": ["Rita Ipê", "Rita Curió"]},
+        }
+        cita = gedcom._cita_vivo(pessoas, {"1"})
+        self.assertFalse(cita("Rita Curió da Mata"))
+        self.assertFalse(cita("Rita Curió"))
+        self.assertFalse(cita("Rita Ipê"))
+        self.assertTrue(cita("Rita Ipê Jatobá"))
+        self.assertTrue(cita("Rita Curió e Clara"))
+        self.assertTrue(cita("rita de curio"))
+        self.assertFalse(cita("Rita de outra família"))
+
     def test_parse_datas(self):
         self.assertEqual(gedcom.parse_data_ged("12 NOV 1899"), (1899, "12/11/1899", "12/11/1899"))
         self.assertEqual(gedcom.parse_data_ged("ABT 1901"), (1901, None, "por volta de 1901"))

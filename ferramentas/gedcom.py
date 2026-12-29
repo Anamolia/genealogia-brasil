@@ -14,6 +14,8 @@ Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
 Nota ou fonte de falecido que cita alguém vivo do arquivo não é importada.
 """
+from __future__ import annotations
+
 import argparse
 import datetime
 import json
@@ -22,6 +24,7 @@ import shutil
 import sys
 from collections import deque
 from pathlib import Path
+from typing import TypedDict
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
@@ -40,7 +43,9 @@ MESES_PT = [
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ]
 # "12 de março de 1890", "1º de maio de 1890" e "março de 1890"
-DATA_POR_EXTENSO = re.compile(rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b", re.I)
+DATA_POR_EXTENSO = re.compile(
+    rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b", re.IGNORECASE
+)
 NIVEL_ROTULO = {
     "provado": "Provado",
     "certo": "Certeza da família",
@@ -189,7 +194,7 @@ def para_data_ged(data=None, ano=None, texto=None):
             dia, mes, a = m.group(1), _mes(m.group(2)), int(m.group(3))
             if ano is None or a == ano:
                 return f"{_qualificador_antes(txt, m.start())}{f'{int(dia)} ' if dia else ''}{NUM_MES_GED[mes]} {a}"
-    m_ent = re.search(r"entre\s+(\d{4})\s+e\s+(\d{4})", txt, re.I)
+    m_ent = re.search(r"entre\s+(\d{4})\s+e\s+(\d{4})", txt, re.IGNORECASE)
     if m_ent:
         return f"BET {m_ent.group(1)} AND {m_ent.group(2)}"
     a = ano or monta.ano_de(txt)
@@ -261,24 +266,40 @@ def _anos_para_ged(texto_anos):
     return n_ged, m_ged, sem_data
 
 
-def parse_gedcom(texto):
+class _NoGed(TypedDict):
+    xref: str | None
+    tag: str
+    val: str
+    filhos: list[_NoGed]
+
+
+_LINHA_GED = re.compile(r"^(\d+)\s+(?:(@[^@]+@)\s+)?([A-Za-z0-9_]+)(?: (.*))?$")
+
+
+def parse_gedcom(texto: str):
     """Converte o texto GEDCOM em dicionários (pessoas, familias, fontes), resolvendo NOTE/SNOTE."""
-    raizes = []
-    pilha = []
+    raizes: list[_NoGed] = []
+    pilha: list[_NoGed] = []
+    partes: list[str] = []
     for raw in texto.splitlines():
-        linha = raw.rstrip("\r\n").lstrip()
+        linha = raw.lstrip()
         if not linha:
             continue
-        m = re.match(r"^(\d+)\s+(?:(@[^@]+@)\s+)?([A-Za-z0-9_]+)(?: (.*))?$", linha)
+        m = _LINHA_GED.match(linha)
         if not m:
             continue
-        nivel = int(m.group(1))
-        xref, tag, valor = m.group(2), m.group(3).upper(), (m.group(4) or "")
+        nivel = int(m[1])
+        xref, tag, valor = m[2], m[3].upper(), m[4] or ""
         if tag in ("CONT", "CONC") and pilha:
-            alvo = pilha[-1]
-            alvo["val"] = (alvo["val"] + "\n" + valor) if tag == "CONT" else (alvo["val"] + valor)
+            # Uma nota longa pode vir em milhares de linhas. Junte o texto uma só vez.
+            if tag == "CONT":
+                partes.append("\n")
+            partes.append(valor)
             continue
-        no = {"nivel": nivel, "xref": xref, "tag": tag, "val": valor, "filhos": []}
+        if partes:
+            pilha[-1]["val"] += "".join(partes)
+            partes.clear()
+        no: _NoGed = {"xref": xref, "tag": tag, "val": valor, "filhos": []}
         while len(pilha) > nivel:
             pilha.pop()
         if pilha:
@@ -286,11 +307,16 @@ def parse_gedcom(texto):
         else:
             raizes.append(no)
         pilha.append(no)
+    if partes:
+        pilha[-1]["val"] += "".join(partes)
 
-    def primeiro(no, tag):
-        return next((f for f in no["filhos"] if f["tag"] == tag), None)
+    def primeiro(no: _NoGed, tag: str) -> _NoGed | None:
+        for filho in no["filhos"]:
+            if filho["tag"] == tag:
+                return filho
+        return None
 
-    def todos(no, tag):
+    def todos(no: _NoGed, tag: str) -> list[_NoGed]:
         return [f for f in no["filhos"] if f["tag"] == tag]
 
     notas_globais = {}
@@ -317,11 +343,30 @@ def parse_gedcom(texto):
                 "nota": resolver_nota(nota["val"] if nota else ""),
             }
 
+    def ler_evento(pessoa: _NoGed, tags: tuple[str, ...]):
+        # Prefere o primeiro evento datado sem misturar o lugar de outro evento.
+        primeiro_evento = com_info = None
+        for t in tags:
+            for ev in todos(pessoa, t):
+                d_no = primeiro(ev, "DATE")
+                p_no = primeiro(ev, "PLAC")
+                ano, data_br, txt = parse_data_ged(d_no["val"] if d_no else "")
+                lugar = (p_no["val"] if p_no else "").strip()
+                valor = ev["val"].strip().upper()
+                evento = {"tag": t, "ano": ano, "data": data_br, "texto": txt, "lugar": lugar, "val": valor}
+                if ano is not None:
+                    return evento
+                if primeiro_evento is None:
+                    primeiro_evento = evento
+                if com_info is None and (valor == "Y" or (valor != "N" and (txt or lugar))):
+                    com_info = evento
+        return com_info or primeiro_evento
+
     pessoas = {}
     for r in raizes:
         if r["tag"] != "INDI" or not r["xref"]:
             continue
-        nomes_raw = [_limpar_nome_ged(n["val"]) for n in todos(r, "NAME") if _limpar_nome_ged(n["val"])]
+        nomes_raw = [nome for n in todos(r, "NAME") if (nome := _limpar_nome_ged(n["val"]))]
         nome = nomes_raw[0] if nomes_raw else r["xref"].strip("@")
         outros = nomes_raw[1:]
         sexo_no = primeiro(r, "SEX")
@@ -329,27 +374,8 @@ def parse_gedcom(texto):
         if sexo not in ("M", "F"):
             sexo = ""
 
-        def ler_evento(tags):
-            candidatos = []
-            for t in tags:
-                for ev in todos(r, t):
-                    d_no = primeiro(ev, "DATE")
-                    p_no = primeiro(ev, "PLAC")
-                    ano, data_br, txt = parse_data_ged(d_no["val"] if d_no else "")
-                    lugar = (p_no["val"] if p_no else "").strip()
-                    candidatos.append({"tag": t, "ano": ano, "data": data_br, "texto": txt, "lugar": lugar, "val": ev["val"].strip().upper()})
-            if not candidatos:
-                return None
-            # Prefere o primeiro evento com data; evita que um BIRT/DEAT vazio esconda CHR/BURI com data
-            # e não mistura o lugar de um evento com o tipo do outro.
-            com_data = next((c for c in candidatos if c["ano"] is not None), None)
-            if com_data:
-                return com_data
-            com_info = next((c for c in candidatos if c["val"] == "Y" or (c["val"] != "N" and (c["texto"] or c["lugar"]))), None)
-            return com_info or candidatos[0]
-
-        nasc = ler_evento(("BIRT", "CHR", "BAPM"))
-        morte = ler_evento(("DEAT", "BURI"))
+        nasc = ler_evento(r, ("BIRT", "CHR", "BAPM"))
+        morte = ler_evento(r, ("DEAT", "BURI"))
         notas = []
         for n in todos(r, "NOTE") + todos(r, "SNOTE"):
             txt_n = resolver_nota(n["val"])
@@ -383,10 +409,11 @@ def parse_gedcom(texto):
             d_no, p_no = primeiro(marr, "DATE"), primeiro(marr, "PLAC")
             ano, data_br, txt = parse_data_ged(d_no["val"] if d_no else "")
             cas = {"ano": ano, "data": data_br, "texto": txt, "lugar": (p_no["val"] if p_no else "").strip()}
+        marido, esposa = primeiro(r, "HUSB"), primeiro(r, "WIFE")
         familias[r["xref"]] = {
             "id": r["xref"],
-            "husb": (primeiro(r, "HUSB")["val"].strip() if primeiro(r, "HUSB") else ""),
-            "wife": (primeiro(r, "WIFE")["val"].strip() if primeiro(r, "WIFE") else ""),
+            "husb": marido["val"].strip() if marido else "",
+            "wife": esposa["val"].strip() if esposa else "",
             "chil": [c["val"].strip() for c in todos(r, "CHIL") if c["val"].strip()],
             "casamento": cas,
         }
@@ -467,7 +494,7 @@ def _anos_resumo(p):
     batismo = nasc.get("tag") in ("CHR", "BAPM")
     if n and m and not duvida and not batismo:
         return f"{'cerca de ' if cerca else ''}{n} a {m}"
-    if duvida and duvida.group(1) == "antes de" and duvida.group(2) != str(m):
+    if m is not None and duvida and duvida.group(1) == "antes de" and duvida.group(2) != str(m):
         m += 1  # "antes de 12/11/1921" pode ser em 1921: só com o ano, o certo é "antes de 1922"
     if batismo:
         inicio = f"{_verbo_evento(nasc, p['sexo'])} {'por volta de' if cerca else 'em'} {n}"
@@ -502,18 +529,25 @@ def _cita_vivo(pessoas, vivos_ids):
     def partes(nome):
         return [w for w in re.split(r"[\W_]+", monta.dobra(nome).lower()) if w]
 
-    mortos = {tuple(partes(n)) for i, p in pessoas.items() if i not in vivos_ids for n in (p["nome"], *p["outros_nomes"])}
-    primeiros_mortos = {m[0] for m in mortos if m}
-    vivos = {}
-    for i in vivos_ids:
-        for n in (pessoas[i]["nome"], *pessoas[i]["outros_nomes"]):
-            t = tuple(partes(n))
-            if t:
-                vivos.setdefault(t[0], set()).add(t)
-    por_inicio = {}
-    for m in mortos:
-        if m:
-            por_inicio.setdefault(m[0], set()).add(m)
+    # Para cada primeiro nome, teste uma vez por comprimento distinto,
+    # mesmo quando há centenas de homônimos. O índice fica só nesta importação.
+    vivos: dict[str, set[tuple[str, ...]]] = {}
+    mortos: dict[str, set[tuple[str, ...]]] = {}
+    sobrenomes: dict[str, set[str]] = {}
+    tamanhos: dict[str, set[int]] = {}
+    for identificador, pessoa in pessoas.items():
+        vivo = identificador in vivos_ids
+        indice = vivos if vivo else mortos
+        for nome in (pessoa["nome"], *pessoa["outros_nomes"]):
+            t = tuple(partes(nome))
+            if not t:
+                continue
+            indice.setdefault(t[0], set()).add(t)
+            if vivo:
+                sobrenomes.setdefault(t[0], set()).update(t[1:])
+            if len(t) > 1:
+                tamanhos.setdefault(t[0], set()).add(len(t))
+    ordem = {k: sorted(v, reverse=True) for k, v in tamanhos.items()}
 
     def cita(texto):
         achados = [(w.group().lower(), w.group()[0].isupper()) for w in re.finditer(r"[^\W_]+", monta.dobra(str(texto or "")))]
@@ -522,17 +556,22 @@ def _cita_vivo(pessoas, vivos_ids):
             candidatos = vivos.get(palavra)
             if not candidatos:
                 continue
-            cabe = lambda t: tuple(w[i:i + len(t)]) == t
-            do_morto = max((len(m) for m in por_inicio.get(palavra, ()) if len(m) > 1 and cabe(m)), default=0)
-            if any(len(t) > 1 and cabe(t) and len(t) > do_morto for t in candidatos):
-                return True
-            if do_morto:
-                continue
-            perto = {x for x in w[i + 1:i + 5] if len(x) > 1 and x not in monta.LIGACAO}
-            if any(perto & set(t[1:]) for t in candidatos):
-                return True
-            if maiuscula and palavra not in primeiros_mortos:
-                return True
+            falecidos = mortos.get(palavra)
+            # O nome completo mais longo prevalece. Em empate vale o falecido.
+            for tamanho in ordem.get(palavra, ()):
+                if i + tamanho > len(w):
+                    continue
+                trecho = tuple(w[i : i + tamanho])
+                if falecidos and trecho in falecidos:
+                    break
+                if trecho in candidatos:
+                    return True
+            else:
+                if maiuscula and not falecidos:
+                    return True
+                for x in w[i + 1 : i + 5]:
+                    if len(x) > 1 and x not in monta.LIGACAO and x in sobrenomes[palavra]:
+                        return True
         return False
     return cita
 
@@ -680,6 +719,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
         pos_por_id = {}
         fichas = []
         docs_usados = {}
+        # A fila em largura, com pai antes de mãe, já produz as posições em ordem.
         fila = deque([(1, raiz)])
         while fila:
             pos, pid = fila.popleft()
@@ -785,7 +825,6 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                     if fam_pais["wife"] and fam_pais["wife"] in pessoas:
                         fila.append((2 * pos + 1, fam_pais["wife"]))
 
-        fichas.sort(key=lambda x: x["pos"])
         pessoas_arq.write_text(json.dumps({"pessoas": fichas, "descartados": []}, ensure_ascii=False, indent=2) + "\n", "utf-8")
         # Trata os arquivos da árvore juntos: limpa documentos antigos e remove familia.json/historias.json
         # antigos (já salvos no backup) para não aplicar título, 'fora' ou histórias às posições da nova árvore.
@@ -870,7 +909,9 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
     pasta = Path(pasta_dados)
     # Reusa exatamente a sanitização de vivos e 'fora' de monta.py
     pagina, avisos, _ = monta.monta(pasta, pasta.parent / "fotos", sem_vivos=sem_vivos, hoje=hoje)
-    m = re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.S)
+    m = re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.DOTALL)
+    if m is None:
+        raise ValueError("A página da árvore não contém os dados para exportar.")
     pacote = json.loads(m.group(1))
     pessoas = {p["pos"]: p for p in pacote["pessoas"]}
     lugares = {l["slug"]: l for l in pacote["lugares"]}
@@ -942,7 +983,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             do_gen = []
             for f in gen.get("fatos") or []:
                 ft = f.get("texto") or ""
-                if not re.match(r"Casa\b", ft, re.I):
+                if not re.match(r"Casa\b", ft, re.IGNORECASE):
                     continue
                 if outro_nome and not _fato_combina_conjuge(ft, outro_nome, outro_outros):
                     continue
@@ -1034,7 +1075,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             n_res, m_res, morreu_sem_data = _anos_para_ged(p.get("anos"))
             nasc = p.get("nasc") or {}
             if nasc.get("ano") or nasc.get("texto") or nasc.get("lugar"):
-                tag = "CHR" if re.match(r"batizad", str(nasc.get("texto") or ""), re.I) else "BIRT"
+                tag = "CHR" if re.match(r"batizad", str(nasc.get("texto") or ""), re.IGNORECASE) else "BIRT"
                 out.append(f"1 {tag}")
                 dg = para_data_ged(None, nasc.get("ano"), nasc.get("texto"))
                 if dg:
@@ -1043,7 +1084,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
                 if lg:
                     out.append(f"2 PLAC {lg}")
             elif n_res:
-                tag_res = "CHR" if re.match(r"^\s*batizad[oa]\b", str(p.get("anos") or ""), re.I) else "BIRT"
+                tag_res = "CHR" if re.match(r"^\s*batizad[oa]\b", str(p.get("anos") or ""), re.IGNORECASE) else "BIRT"
                 out.append(f"1 {tag_res}")
                 out.append(f"2 DATE {n_res}")
 
@@ -1051,7 +1092,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             if morte.get("ano") or morte.get("texto") or morte.get("lugar"):
                 dg = para_data_ged(None, morte.get("ano"), morte.get("texto"))
                 lg = nome_lugar(morte.get("lugar"))
-                if re.match(r"(?:foi )?(?:sepultad|enterrad)", str(morte.get("texto") or ""), re.I):
+                if re.match(r"(?:foi )?(?:sepultad|enterrad)", str(morte.get("texto") or ""), re.IGNORECASE):
                     out += ["1 DEAT Y", "1 BURI"]
                 else:
                     out.append("1 DEAT" + (" Y" if not (dg or lg) else ""))
@@ -1075,8 +1116,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
                     notas_linhas.append(f"Pesa contra: {passo['contra']}")
                 if passo.get("falta"):
                     notas_linhas.append(f"Falta: {passo['falta']}")
-            for h in p.get("historia") or []:
-                notas_linhas.append(h)
+            notas_linhas.extend(p.get("historia") or [])
             if notas_linhas:
                 out.extend(_ged_linhas(1, "NOTE", "\n".join(notas_linhas)))
             slugs_p = set((p.get("passo") or {}).get("docs") or [])
@@ -1101,7 +1141,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         if not irm.get("vivo") and irm.get("anos"):
             n_ged, m_ged, sem_data = _anos_para_ged(irm["anos"])
             if n_ged:
-                tag_irm = "CHR" if re.match(r"^\s*batizad[oa]\b", str(irm.get("anos") or ""), re.I) else "BIRT"
+                tag_irm = "CHR" if re.match(r"^\s*batizad[oa]\b", str(irm.get("anos") or ""), re.IGNORECASE) else "BIRT"
                 out.append(f"1 {tag_irm}")
                 out.append(f"2 DATE {n_ged}")
             if m_ged or sem_data:
