@@ -13,17 +13,20 @@ O texto vem de pdf_texto.py, que separa as páginas. Achou? Abra a imagem da
 página antes de usar: a leitura automática troca letra e data.
 """
 
+from __future__ import annotations
+
 import argparse
 import re
 import sys
 import unicodedata
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grafias import expressao
 
 
-def limpar(texto):
+def limpar(texto: str) -> str:
     """Reúne letras e palavras partidas e normaliza o texto para a busca."""
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
     # letras separadas por um espaço só; dois espaços continuam separando
@@ -42,7 +45,7 @@ def limpar(texto):
     return re.sub(r"\s+", " ", texto).lower()
 
 
-def paginas(texto):
+def paginas(texto: str) -> list[tuple[int, str]]:
     """Separa o texto sem perder a numeração das páginas.
 
     Args:
@@ -58,9 +61,10 @@ def paginas(texto):
     return list(enumerate(texto.split("\f"), 1))
 
 
-def limpar_regex(padrao):
+def limpar_regex(padrao: str) -> str:
     """Normaliza acentos e caixa sem alterar escapes da expressão regular."""
-    saida, i = [], 0
+    saida: list[str] = []
+    i = 0
     while i < len(padrao):
         if padrao[i] == "\\" and i + 1 < len(padrao):
             saida.append(padrao[i : i + 2])
@@ -73,7 +77,12 @@ def limpar_regex(padrao):
     return "".join(saida)
 
 
-def procurar(texto, padroes, antes=80, depois=130):
+def procurar(
+    texto: str,
+    padroes: Mapping[str, re.Pattern[str]],
+    antes: int = 80,
+    depois: int = 130,
+) -> dict[str, list[tuple[int, str]]]:
     """Localiza os termos no texto normalizado de cada página.
 
     Args:
@@ -89,8 +98,15 @@ def procurar(texto, padroes, antes=80, depois=130):
     return _procurar_paginas(paginas(texto), padroes, antes, depois)
 
 
-def _procurar_paginas(partes, padroes, antes=80, depois=130):
-    achados = {termo: [] for termo in padroes}
+def _procurar_paginas(
+    partes: Iterable[tuple[int, str]],
+    padroes: Mapping[str, re.Pattern[str]],
+    antes: int = 80,
+    depois: int = 130,
+) -> dict[str, list[tuple[int, str]]]:
+    achados: dict[str, list[tuple[int, str]]] = {
+        termo: [] for termo in padroes
+    }
     for numero, texto in partes:
         corpo = limpar(texto)
         for termo, padrao in padroes.items():
@@ -104,7 +120,7 @@ def _procurar_paginas(partes, padroes, antes=80, depois=130):
     return achados
 
 
-def main():
+def main() -> None:
     """Mostra os trechos encontrados nos arquivos informados."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument(

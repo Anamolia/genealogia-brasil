@@ -15,12 +15,15 @@ Uso:
   python3 pdf_texto.py certidao.jpg certidao.txt
 """
 
+from __future__ import annotations
+
 import argparse
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -47,7 +50,7 @@ JXA = (
 )
 
 
-def rodar(comando, timeout=None):
+def rodar(comando: Sequence[str], timeout: float | None = None) -> None:
     """Executa um programa de extração e mostra os avisos do Swift.
 
     Args:
@@ -78,7 +81,7 @@ def rodar(comando, timeout=None):
         print("AVISO:", r.stderr.strip()[-300:])
 
 
-def contar_paginas_pdf(entrada):
+def contar_paginas_pdf(entrada: str | Path) -> int | None:
     """Consulta o total de páginas com pdfinfo, qpdf ou o próprio PDF.
 
     Args:
@@ -125,7 +128,13 @@ def contar_paginas_pdf(entrada):
     return max(contagens) if contagens else None
 
 
-def montar_comando_ocr(entrada, saida, args, mac, tmp=None):
+def montar_comando_ocr(
+    entrada: Path,
+    saida: Path,
+    args: argparse.Namespace,
+    mac: bool,
+    tmp: str | Path | None = None,
+) -> list[str]:
     """Prepara o comando de reconhecimento de texto sem executá-lo.
 
     Args:
@@ -206,7 +215,9 @@ def montar_comando_ocr(entrada, saida, args, mac, tmp=None):
     )
 
 
-def marcar_paginas(saida, pagina_inicial=1, de_ocrmypdf=False):
+def marcar_paginas(
+    saida: Path, pagina_inicial: int = 1, de_ocrmypdf: bool = False
+) -> None:
     """Regrava o arquivo com marcadores de página como "=== p12".
 
     Args:
@@ -239,7 +250,7 @@ def marcar_paginas(saida, pagina_inicial=1, de_ocrmypdf=False):
     saida.write_text("\n".join(blocos), "utf-8")
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> None:
     """Extrai o texto do documento conforme as opções do comando.
 
     Args:
