@@ -459,10 +459,7 @@ class Faltam(unittest.TestCase):
         )  # os pais de Ana; os do pai, marcado, não contam
 
     def test_avos_de_quem_aparece_em_dois_lugares_sao_os_mesmos(self):
-        """
-        Rita (3) e a mãe dela, que é a mesma Ana da posição 5. Os pais de
-        Ana estão em 10 e 11, não em 14 e 15.
-        """
+        """Conta os pais de Ana nas posições 10 e 11 uma única vez."""
         r = self.le(
             [
                 *self.bento(),

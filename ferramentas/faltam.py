@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
-(
-    """Que papel falta de cada pessoa da família, e por qual começar.\n"""
-    """\n"""
-    """Quem já morreu deixou três papéis que costumam dizer os pais: o """
-    """do nascimento (batismo ou registro), o do casamento\n"""
-    """e o do óbito. O script junta a árvore, o índice de papéis e o """
-    """diário de buscas e diz o que já está em casa, o que só\n"""
-    """foi visto em índice e o que falta. O papel que tira mais dúvida """
-    """de uma vez vem primeiro.\n"""
-    """\n"""
-    """  python3 ferramentas/faltam.py                           os dez """
-    """que mais ajudam agora\n"""
-    """  python3 ferramentas/faltam.py --todos                   uma """
-    """linha por pessoa, com os três papéis\n"""
-    """  python3 ferramentas/faltam.py --pessoa "Bento Jatobá"   tudo de """
-    """uma pessoa\n"""
-    """  python3 ferramentas/faltam.py --dados exemplo/arvore/dados\n"""
-    """\n"""
-    """Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Ainda """
-    """não há árvore? Usa minha-familia/nomes.csv. Não muda\n"""
-    """nenhum arquivo e não acessa a internet. Gente viva, ou que pode """
-    """estar viva, fica de fora.\n"""
-)
+"""Identifica quais documentos da família ainda vale a pena procurar.
+
+Compara registros de nascimento ou batismo, casamento e óbito com o
+índice de documentos e o diário de buscas. Distingue os documentos já
+guardados dos encontrados apenas em índices. Por padrão, mostra os dez
+que podem esclarecer mais dúvidas.
+
+    python3 ferramentas/faltam.py
+    python3 ferramentas/faltam.py --todos
+    python3 ferramentas/faltam.py --pessoa "Bento Jatobá"
+    python3 ferramentas/faltam.py --dados exemplo/arvore/dados
+
+Use --todos para ver uma linha por pessoa e --pessoa para consultar
+os detalhes individuais. A opção --dados indica a pasta da árvore.
+
+A consulta lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv.
+Na ausência da árvore, usa minha-familia/nomes.csv. Omite quem pode
+estar vivo, preserva os arquivos e funciona sem internet.
+"""
 
 import argparse
 import datetime as dt
@@ -161,10 +157,7 @@ ORDEM = {"indice": 0, "achado": 0, "metade": 1, "nunca": 2, "zero": 3}
 
 
 def ano(bloco, texto="", morte=False):
-    """
-    (ano, é aproximado?) do bloco nasc ou morte da ficha, ou do resumo "1901
-    a 1980".
-    """
+    """Extrai o ano da ficha ou do resumo e indica se é aproximado."""
     a, aprox, _ = auditar._ano_e_aprox(
         bloco, texto, "morte" if morte else "nasc"
     )
@@ -230,10 +223,7 @@ class Arvore:
         return any(pos >> i in self.fora for i in range(pos.bit_length()))
 
     def dono(self, pos):
-        """
-        A mesma pessoa pode estar em duas posições (mesmo_que). Vale a
-        primeira ficha, e é acima dela que estão os pais.
-        """
+        """Localiza a ficha principal quando a pessoa ocupa várias posições."""
         if pos not in self.p:
             filho = self.dono(pos >> 1) if pos > 1 else pos
             return (
@@ -277,10 +267,7 @@ class Arvore:
         }
 
     def caminho_fraco(self, pos):
-        """
-        O primeiro passo fraco entre a raiz e a pessoa. Antes de subir por
-        ela, é ele que falta provar.
-        """
+        """Localiza o primeiro vínculo incerto entre a raiz e a pessoa."""
         q = pos
         fracos = []
         while q > 1:
@@ -294,10 +281,7 @@ class Arvore:
 
 
 def filhos(a, pos):
-    """
-    Anos em que nasceram os filhos: o da linha e os irmãos dele que são dos
-    dois pais.
-    """
+    """Reúne os anos de nascimento dos filhos do casal."""
     f = a.p.get(pos >> 1) or {}
     if (pos >> 1) in a.vivas:  # da pessoa viva não se usa nem a data
         return []
@@ -321,10 +305,7 @@ def fatos_da_ficha(p):
 
 
 def janela(a, pos, fato):
-    """
-    (de, até, como sabe, lugar). como: "" quando está na ficha, ou a conta
-    que foi feita.
-    """
+    """Estima o período e o lugar do fato e indica como foram obtidos."""
     p, crias = a.p[pos], filhos(a, pos)
     nasc, n_aprox = ano(p.get("nasc"), p.get("anos"))
     n_lugar = (
@@ -491,10 +472,7 @@ def tem_nome(nomes_dela, texto):
 
 
 class PorNome:
-    """
-    As linhas de uma planilha em que um nome aparece, mesmo com outra
-    grafia. Rápido também com milhares de linhas.
-    """
+    """Indexa linhas da planilha pelo som dos nomes e aceita variantes."""
 
     def __init__(self, linhas, coluna):
         self.linhas, self.coluna, self.por_som = list(linhas), coluna, {}
@@ -517,10 +495,7 @@ class PorNome:
 
 
 def mais_novas(diario):
-    """
-    Uma linha por busca: a anotação mais nova. É a conta de buscas.ultimas,
-    feita por grupo para não demorar.
-    """
+    """Seleciona a última anotação por busca, em grupos menores."""
     grupos = {}
     for b in diario:
         grupos.setdefault(buscas.chave(b), []).append(b)
@@ -532,10 +507,7 @@ def perto(ano_do_papel, de, ate):
 
 
 def papeis(a, pos, fato, indice, de, ate):
-    """
-    [(descrição, lido na imagem?, é batismo?)] dos papéis em que a pessoa é
-    a dona.
-    """
+    """Lista os documentos da pessoa e indica leitura direta e batismo."""
     tipo, titular = FATOS[fato]
     r = [
         (
@@ -558,10 +530,7 @@ def papeis(a, pos, fato, indice, de, ate):
 
 
 def do_indice(nomes_dela, fato, indice, de, ate):
-    """
-    Os papéis de arquivos.csv. O dono é o primeiro nome da linha; no
-    casamento, os dois primeiros.
-    """
+    """Busca pelo primeiro nome do registro ou pelo casal no casamento."""
     r = []
     for x in indice:
         if not FATOS[fato][0].search(x["tipo"]) or not any(
@@ -589,7 +558,7 @@ def do_indice(nomes_dela, fato, indice, de, ate):
 
 
 def do_diario(fato, diario, de, ate):
-    """Das buscas com o nome da pessoa, as que procuravam este papel."""
+    """Filtra as buscas da pessoa pelo documento e pelo período."""
     r = []
     for b in diario:
         texto = nomes.limpo(
@@ -606,7 +575,7 @@ def do_diario(fato, diario, de, ate):
 
 
 def situacao(tem, procuras):
-    """(estado, frase). estado: tem, indice, achado, metade, zero ou nunca."""
+    """Resume o estado da pesquisa e a justificativa da classificação."""
     if any(imagem for _, imagem, _ in tem):
         return "tem", next(t for t, imagem, _ in tem if imagem)
     if tem:
@@ -662,10 +631,7 @@ def situacao(tem, procuras):
 
 
 def nomeados(a, pos, fato, de, ate, lugar, ja_tem_batismo=False):
-    """
-    As posições que o papel costuma nomear:
-    metodos/06-leitura-de-documentos.md.
-    """
+    """Identifica as posições que o documento costuma mencionar."""
     civil = no_brasil(lugar) is not None and (ate or 0) >= CIVIL
     if fato == "nascimento":
         return ([] if ja_tem_batismo else [2 * pos, 2 * pos + 1]) + (
@@ -677,10 +643,7 @@ def nomeados(a, pos, fato, de, ate, lugar, ja_tem_batismo=False):
 
 
 def resolve(a, posicoes):
-    """
-    (peso, [frases]). Confirmar um passo fraco vale mais, e vale mais ainda
-    se houver gente acima dele.
-    """
+    """Calcula e explica a prioridade de esclarecer vínculos incertos."""
     peso, confirma, descobre = 0, [], 0
     for q in posicoes:
         if a.e_fora(q):
@@ -725,9 +688,17 @@ def titulo(a, pos, fato, civil, lugar):
 
 
 def da_arvore(pasta, indice=(), diario=(), hoje=HOJE):
-    """
-    Lê a árvore e devolve {titulo, pessoas, vivos, papeis}. Cada papel diz a
-    situação, o porquê e onde procurar.
+    """Prioriza documentos que podem esclarecer vínculos na árvore.
+
+    Args:
+        pasta: Diretório com as fichas da árvore.
+        indice: Registros do índice de documentos.
+        diario: Anotações das buscas já realizadas.
+        hoje: Ano de referência para identificar quem pode estar vivo.
+
+    Returns:
+        Relatório com título, pessoas, contagem de vivos e documentos.
+        Cada documento informa a situação, o motivo e onde procurar.
     """
     a, itens, pessoas, casamentos = Arvore(pasta, hoje), [], [], {}
     indice, diario = (
@@ -835,9 +806,16 @@ def da_arvore(pasta, indice=(), diario=(), hoje=HOJE):
 
 
 def da_lista(linhas, indice=(), diario=(), hoje=HOJE):
-    """
-    Sem árvore ainda: a mesma conta com nomes.csv. Do mais novo para o mais
-    velho, porque não há posição.
+    """Prioriza documentos quando a família ainda não montou uma árvore.
+
+    Args:
+        linhas: Registros de nomes.csv.
+        indice: Registros do índice de documentos.
+        diario: Anotações das buscas já realizadas.
+        hoje: Ano de referência para identificar quem pode estar vivo.
+
+    Returns:
+        Relatório de pessoas e documentos sem posições na árvore.
     """
     itens, pessoas = [], []
     indice, diario = (

@@ -84,7 +84,16 @@ def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
 
 
 def auditar(pasta_dados, hoje=None):
-    """Retorna dicionário com erros, avisos e passos_fracos."""
+    """Localiza inconsistências e vínculos que merecem revisão.
+
+    Args:
+        pasta_dados: Diretório da árvore com pessoas.json.
+        hoje: Ano de referência. Por padrão, usa o ano atual.
+
+    Returns:
+        Dicionário com erros, avisos e passos_fracos. Cada passo fraco
+        indica quantos antepassados dependem daquele vínculo.
+    """
     pasta = Path(pasta_dados)
     hoje = hoje or dt.date.today().year
     avisos_leitura = []
