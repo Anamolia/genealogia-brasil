@@ -271,9 +271,21 @@ class Aparece(Base):
         for x in ("M.el", "Gequitiba", "Inácio Jequitibá"):
             self.assertIn(x, s)
 
+    def test_prenome_com_grafia_antiga(self):
+        for hoje, antiga in (("Inês", "Ignez"), ("Madalena", "Magdalena"), ("Raquel", "Rachel"), ("Escolástica", "Escholastica"), ("Bárbara", "Barbora"),
+                             ("Ezequiel", "Ezechiel"), ("Petronilha", "Petronilla"), ("Hermenegildo", "Ermenegildo"), ("Ildefonso", "Idelfonso")):
+            self.nomes("anotar", f"{hoje} Gameleira")
+            self.assertIn(f"{hoje} Gameleira", self.partes(f"compareceu {antiga} Gameleira").get("QUEM DA LISTA APARECE", ""), antiga)
+
     def test_joao_nao_e_joana(self):
         self.nomes("anotar", "Joana Gameleira")
         self.assertNotIn("Joana Gameleira", self.partes("compareceu João Gameleira").get("QUEM DA LISTA APARECE", ""))
+
+    def test_benedito_abreviado_e_benedita_separados(self):
+        self.nomes("anotar", "Benedito Gameleira")
+        for antiga in ("Bened.º", "Bened.to", "Benedicto"):
+            self.assertIn("Benedito Gameleira", self.partes(f"compareceu {antiga} Gameleira").get("QUEM DA LISTA APARECE", ""), antiga)
+        self.assertNotIn("Benedito Gameleira", self.partes("compareceu Bened.ª Gameleira").get("QUEM DA LISTA APARECE", ""))
 
 
 class Arquivos(Base):
