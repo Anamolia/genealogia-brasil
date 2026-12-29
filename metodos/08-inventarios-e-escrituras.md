@@ -16,6 +16,32 @@
 
 **Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal.
 
+### Em que folha está cada coisa
+Processo grande cansa, e a folha que prova a família pode estar no começo ou lá no fim. Comece por estas:
+
+| Onde olhar | O que traz |
+|---|---|
+| **Primeira folha**, o "rosto" | o morto e a lista dos filhos, com idade e estado civil |
+| **Declaração do inventariante**, logo depois | o dia da morte, a viúva, se houve testamento |
+| **Papéis juntados** | dote, dívida e procuração, com lugar e assinatura |
+| **Partilha** | quanto coube a cada filho, e em que terra |
+| **Tutela**, no fim | a idade dos menores, o tutor e o fiador, que pode ser o irmão mais velho |
+| **Contas do tutor**, às vezes anos depois | onde e com quem o menor vivia, a escola, a roupa |
+
+1. Não achou a lista dos filhos? Veja se as fotos começam no **verso** da folha 1. Se começam, falta justamente o rosto. Peça essa foto a quem fotografou.
+2. Junte a idade do menor com a data da folha: dá o ano em que ele nasceu, com um ano de folga.
+3. O genro entra no lugar da filha, e o neto no lugar do filho que já morreu. Os dois provam a filha e o filho que faltam na lista.
+4. Use também para **descartar** um pai. Achou o inventário do homem que seria o pai, e o seu antepassado não está na lista, nem os filhos dele? Procure outro pai. Antes, confira se a lista está inteira. Filho que morreu sem deixar filho também não aparece.
+
+Exemplo inventado: as fotos do processo de Simão Jatobá começam no verso da folha 1, e não há lista de filhos. Na folha 74, de 1866, o termo de tutela diz "Bento, de nove annos", e o fiador é "seu cunhado Gaspar Sabiá". São pelo menos dois filhos: Bento, nascido por volta de 1857, e uma irmã, casada com Gaspar.
+
+*Engana:* o inventário mostra a família para baixo. No que vi inteiro, os pais do morto e da viúva não aparecem em folha nenhuma. E no meio do processo pode vir a partilha de **outra** família, copiada por causa de uma dívida: veja de quem é o papel antes de anotar os nomes. Testado em dezembro de 2026, na imagem: um processo do século 19 com mais de cem fotos, visto inteiro, e outros cinco, vistos em parte. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 351](https://github.com/jotage0410/genealogia-brasil/pull/351).
+
+**O que a lei mandava escrever.** Ajuda a saber se vale insistir.
+- **No Império e antes:** as [Ordenações, livro 1, título 88, parágrafo 3](https://web.archive.org/web/2019/http://www1.ci.uc.pt/ihti/proj/filipinas/l1p207.htm), mandavam o juiz de órfãos ter um **livro** com o nome de cada órfão, de quem era filho, a idade, onde e com quem vivia e quem era o tutor. O inventário sumiu? Procure esse livro, que pode estar como "tutelas" ou "órfãos".
+- **De 1940 em diante:** o inventariante declarava o dia e o lugar da morte, e o nome, a idade, o estado civil e a residência de cada herdeiro ([Código de Processo Civil de 1939, art. 471](https://www.planalto.gov.br/ccivil_03/decreto-lei/1937-1946/del1608.htm)).
+- **Hoje:** tudo isso e o grau de parentesco ([art. 620](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm)). O código de 1973 já pedia.
+
 ### O tio que morreu solteiro
 Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinhos**. O inventário lista cada um, diz de quem é filho e às vezes dá a idade, o lugar onde mora e com quem casou. Serve quando o registro do seu antepassado não diz os pais.
 
