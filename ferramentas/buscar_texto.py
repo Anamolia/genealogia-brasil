@@ -24,6 +24,7 @@ from grafias import expressao
 
 
 def limpar(texto):
+    """Reúne letras e palavras partidas e normaliza o texto para a busca."""
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
     # letras separadas por um espaço só; dois espaços continuam separando
     # palavras
@@ -42,7 +43,15 @@ def limpar(texto):
 
 
 def paginas(texto):
-    """Páginas separadas por \\f, ou por linhas "=== p12"."""
+    """Separa o texto sem perder a numeração das páginas.
+
+    Args:
+        texto: Texto extraído do documento.
+
+    Returns:
+        Pares de número e conteúdo. Marcadores como "=== p12" indicam o
+        número original. Com quebras de página, a contagem começa em 1.
+    """
     if re.search(r"(?m)^=== p\d+\r?$", texto):
         partes = re.split(r"(?m)^=== p(\d+)\r?\n", texto)
         return [(int(n), t) for n, t in zip(partes[1::2], partes[2::2])]
@@ -50,10 +59,7 @@ def paginas(texto):
 
 
 def limpar_regex(padrao):
-    (
-        """Remove acentos e deixa minúscula preservando escapes como \\s,"""
-        """ \\d e \\w."""
-    )
+    """Normaliza acentos e caixa sem alterar escapes da expressão regular."""
     saida, i = [], 0
     while i < len(padrao):
         if padrao[i] == "\\" and i + 1 < len(padrao):
@@ -68,7 +74,18 @@ def limpar_regex(padrao):
 
 
 def procurar(texto, padroes, antes=80, depois=130):
-    """Devolve {termo: [(página, trecho)]}."""
+    """Localiza os termos no texto normalizado de cada página.
+
+    Args:
+        texto: Conteúdo do documento com os delimitadores de página.
+        padroes: Mapeamento de cada termo para sua expressão compilada.
+        antes: Máximo de caracteres de contexto antes de cada ocorrência.
+        depois: Máximo de caracteres de contexto depois de cada ocorrência.
+
+    Returns:
+        Dicionário que associa cada termo a uma lista de pares com a página
+        e o trecho normalizado. Termos ausentes recebem listas vazias.
+    """
     return _procurar_paginas(paginas(texto), padroes, antes, depois)
 
 
@@ -88,6 +105,7 @@ def _procurar_paginas(partes, padroes, antes=80, depois=130):
 
 
 def main():
+    """Mostra os trechos encontrados nos arquivos informados."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument(
         "arquivos_e_nomes", nargs="+", help="arquivos .txt e nomes a procurar"
