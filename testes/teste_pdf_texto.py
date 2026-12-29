@@ -12,7 +12,8 @@ import pdf_texto  # noqa: E402
 
 
 class PdfTexto(unittest.TestCase):
-    def setUp(self):
+    # O Python 3.9 ainda não tem typing.override.
+    def setUp(self):  # ty: ignore[missing-override-decorator]
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.pasta = Path(self.tmp.name)
@@ -29,11 +30,32 @@ class PdfTexto(unittest.TestCase):
             chamado.append((cmd, timeout))
             self.saida.write_text("pagina dez texto suficiente " * 5, "utf-8")
 
-        with mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/pdftotext" if x == "pdftotext" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--de", "10", "--ate", "20", "--timeout", "30"])
-        self.assertEqual(chamado[0][0][:7], ["pdftotext", "-enc", "UTF-8", "-f", "10", "-l", "20"])
+        with (
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: (
+                    "/usr/bin/pdftotext" if x == "pdftotext" else None
+                ),
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            pdf_texto.main(
+                [
+                    str(self.pdf),
+                    str(self.saida),
+                    "--de",
+                    "10",
+                    "--ate",
+                    "20",
+                    "--timeout",
+                    "30",
+                ]
+            )
+        self.assertEqual(
+            chamado[0][0][:7], ["pdftotext", "-enc", "UTF-8", "-f", "10", "-l", "20"]
+        )
         self.assertEqual(chamado[0][1], 30)
 
     def test_ocr_imagem_usa_tesseract_fora_do_mac(self):
@@ -43,10 +65,18 @@ class PdfTexto(unittest.TestCase):
             chamado.append(cmd)
             self.saida.write_text("Certidão de Bento Jatobá", "utf-8")
 
-        with mock.patch.object(pdf_texto.sys, "platform", "linux"), \
-             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/tesseract" if x == "tesseract" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
+        with (
+            mock.patch.object(pdf_texto.sys, "platform", "linux"),
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: (
+                    "/usr/bin/tesseract" if x == "tesseract" else None
+                ),
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
             pdf_texto.main([str(self.img), str(self.saida)])
         self.assertEqual(chamado[0][0], "tesseract")
         self.assertIn("-l", chamado[0])
@@ -59,11 +89,29 @@ class PdfTexto(unittest.TestCase):
             chamado.append(cmd)
             self.saida.write_text("texto lido", "utf-8")
 
-        with mock.patch.object(pdf_texto.sys, "platform", "darwin"), \
-             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/swift" if x == "swift" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--rapido", "--sem-cortar", "--de", "2", "--ate", "5"])
+        with (
+            mock.patch.object(pdf_texto.sys, "platform", "darwin"),
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: "/usr/bin/swift" if x == "swift" else None,
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            pdf_texto.main(
+                [
+                    str(self.pdf),
+                    str(self.saida),
+                    "--ocr",
+                    "--rapido",
+                    "--sem-cortar",
+                    "--de",
+                    "2",
+                    "--ate",
+                    "5",
+                ]
+            )
         cmd = chamado[0]
         self.assertEqual(cmd[0], "swift")
         for flag in ("rapido", "--sem-cortar", "--de", "2", "--ate", "5"):
@@ -76,11 +124,19 @@ class PdfTexto(unittest.TestCase):
             chamado.append(cmd)
             self.saida.write_text("texto lido", "utf-8")
 
-        with mock.patch.object(pdf_texto.sys, "platform", "linux"), \
-             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
-            pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--de", "3", "--ate", "8"])
+        with (
+            mock.patch.object(pdf_texto.sys, "platform", "linux"),
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            pdf_texto.main(
+                [str(self.pdf), str(self.saida), "--ocr", "--de", "3", "--ate", "8"]
+            )
         self.assertEqual(chamado[0][0], "ocrmypdf")
         self.assertIn("--pages", chamado[0])
         self.assertIn("3-8", chamado[0])
@@ -92,14 +148,27 @@ class PdfTexto(unittest.TestCase):
             pdf_texto.main([str(self.pdf), str(self.saida), "--de", "0"])
 
     def test_de_grava_marcadores_de_pagina_reais(self):
-        import buscar_texto  # noqa: E402
+        import buscar_texto
 
         def fake_rodar(cmd, timeout=None):
-            self.saida.write_text("pagina nove texto suficiente " * 4 + "\f" + "pagina dez Bento Jatobá " * 4, "utf-8")
+            self.saida.write_text(
+                "pagina nove texto suficiente " * 4
+                + "\f"
+                + "pagina dez Bento Jatobá " * 4,
+                "utf-8",
+            )
 
-        with mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/pdftotext" if x == "pdftotext" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
+        with (
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: (
+                    "/usr/bin/pdftotext" if x == "pdftotext" else None
+                ),
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
             pdf_texto.main([str(self.pdf), str(self.saida), "--de", "9", "--ate", "10"])
 
         conteudo = self.saida.read_text("utf-8")
@@ -110,7 +179,7 @@ class PdfTexto(unittest.TestCase):
         self.assertIn("Bento Jatobá", pags[10])
 
     def test_ocr_pdf_linux_com_de_sem_ate_usa_end(self):
-        import buscar_texto  # noqa: E402
+        import buscar_texto
 
         chamado = []
         self.pdf.write_bytes(b"%PDF-1.4\n1 0 obj << /Type /Pages /Count 15 >> endobj\n")
@@ -122,10 +191,16 @@ class PdfTexto(unittest.TestCase):
                 "utf-8",
             )
 
-        with mock.patch.object(pdf_texto.sys, "platform", "linux"), \
-             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
+        with (
+            mock.patch.object(pdf_texto.sys, "platform", "linux"),
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
             pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--de", "10"])
         self.assertIn("--pages", chamado[0])
         self.assertIn("10-15", chamado[0])
@@ -138,15 +213,23 @@ class PdfTexto(unittest.TestCase):
         self.assertIn("Rita Curió", pags[11])
 
     def test_ocr_pdf_ate_descarta_bloco_final_pulado(self):
-        import buscar_texto  # noqa: E402
+        import buscar_texto
 
         def fake_rodar(cmd, timeout=None):
-            self.saida.write_text("pagina um\fpagina dois\f[OCR skipped on page(s) 3-10]", "utf-8")
+            self.saida.write_text(
+                "pagina um\fpagina dois\f[OCR skipped on page(s) 3-10]", "utf-8"
+            )
 
-        with mock.patch.object(pdf_texto.sys, "platform", "linux"), \
-             mock.patch.object(pdf_texto.shutil, "which", side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None), \
-             mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar), \
-             contextlib.redirect_stdout(io.StringIO()):
+        with (
+            mock.patch.object(pdf_texto.sys, "platform", "linux"),
+            mock.patch.object(
+                pdf_texto.shutil,
+                "which",
+                side_effect=lambda x: "/usr/bin/ocrmypdf" if x == "ocrmypdf" else None,
+            ),
+            mock.patch.object(pdf_texto, "rodar", side_effect=fake_rodar),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
             pdf_texto.main([str(self.pdf), str(self.saida), "--ocr", "--ate", "2"])
         conteudo = self.saida.read_text("utf-8")
         self.assertNotIn("OCR skipped", conteudo)
