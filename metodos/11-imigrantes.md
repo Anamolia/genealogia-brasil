@@ -773,6 +773,16 @@ Se a certidão brasileira aponta uma vila na Ucrânia, procure o livro pelo luga
 
 **Controle em 29/12/2026.** A [consulta por 1 / 1 / 1](https://cdiak.archives.gov.ua/project_data/search.php?fond_search=1&opys_search=1&sprava_search=1) trouxe oito linhas. A unidade 1 remete ao DGS 116922006 e a 1а ao 116917715. A consulta à tabela foi gratuita, sem login nem código. O acesso às imagens não foi testado. A ausência na tabela não exclui a existência do livro no arquivo. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 349](https://github.com/jotage0410/genealogia-brasil/pull/349).
 
+### Galícia austríaca: o número no mapa é o da casa?
+
+Se o batismo traz a aldeia e o número da casa, abra a [mapoteca do Gesher Galicia](https://maps.geshergalicia.org/) e procure a aldeia. Leia a descrição antes de ampliar. No [mapa de Mikulice](https://maps.geshergalicia.org/cadastral/mikulice-1849/), a medição é de 1849 e a impressão de 1852. Há números de parcelas de terreno e de construção, mas nenhum número de casa.
+
+Para localizar uma casa nesse mapa, procure um cadastro da mesma época que associe a casa à parcela. Sem essa correspondência, use o mapa para reconhecer a aldeia e compare os números de casa entre os batismos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
+
+### Croácia: quando a paróquia mudou de nome
+
+Na [lista de livros do Arquivo Estatal Croata](https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga), use a busca da página para localizar `ZAPRUDJE`. A entrada fica em *Zagreb – Sv. Klara*. A palavra *ranije* indica o nome anterior. Anote também a forma *Zaprudje aliter Sv. Klara* para procurar no catálogo. Se o papel brasileiro diz apenas Zagreb, confira a paróquia e a religião antes de escolher o livro. Visto em 29/12/2026, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
+
 ### Hungria: aldeias alemãs do Bakony, em Veszprém
 Serve quando o papel do Brasil diz só "natural da Hungria" e você já tem uma pista da aldeia.
 
