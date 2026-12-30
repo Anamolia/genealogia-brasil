@@ -27,6 +27,7 @@ Quem testou e quando: [ednancosta](https://github.com/ednancosta), dezembro de 2
 | Biblioteca Britânica, projeto EAP627: [igreja de São João do Cariri](https://eap.bl.uk/collection/EAP627-1) | 54 volumes fotografados: batismo (1752 a 1928), casamento e óbito (1752 a 1931), crisma (1778 a 1816) e parentesco (1891 a 1917). Gente livre, liberta e escravizada | Grátis, sem conta; pode pedir verificação humana, e quem faz é você. Abra o livro pelo ano e folheie. A página é em inglês, os livros em português. Não há busca pelo nome de quem está no livro | abri um livro: a foto apareceu. Não procurei nome |
 | [Slave Societies Digital Archive — espelho do EAP627 (São João do Cariri)](https://archive.slavesocieties.org/) | Os mesmos livros de batismo, casamento e óbito (1752 a 1931) e também os inventários do Fórum Nivaldo Farias Brito (EAP853), em alta resolução (IIIF) | Grátis, sem login e sem verificação humana. Abrir Brazil → Paraíba → a paróquia; o id do volume fica na URL (`?id=NNNNNN`). O manifesto é `https://iiif.slavesocieties.org/manifest/ID.json` e a página sai em `https://images.slavesocieties.org/iiif/3/ID-0001.jpg/full/1200,/0/default.jpg`; recorte: `.../ID-0001.jpg/x,y,w,h/max/0/default.jpg`. Para achar o volume pelo título, o próprio site usa a busca `https://9x6n6cxjaa.execute-api.us-east-1.amazonaws.com/dev/?q=institution:'Paróquia de Nossa Senhora dos Milagres'&q.parser=structured&size=1000` | testado em 29/12/2026: abri o livro de casamentos de 1870–1876 e li uma página; com região no IIIF o tamanho tem de ser `max` (não `full`); o OCR não lê a letra cursiva; o antigo servidor de imagens `esss.library.vanderbilt.edu` está fora do ar. Dica de [joaoaab](https://github.com/joaoaab), no [PR 246](https://github.com/jotage0410/genealogia-brasil/pull/246) |
 | Biblioteca Britânica, projeto EAP627: [sesmarias](https://eap.bl.uk/collection/EAP627-3-1), do arquivo de João Pessoa | 11 volumes, de 1704 a 1824, com buracos | A ficha de cada volume cita alguns dos que pediram terra: leia antes de folhear. Compare com o Lyra Tavares, acima | abri um volume: 320 fotos. Não procurei nome |
+| Biblioteca Britânica, projeto EAP627: [registros de terra](https://eap.bl.uk/collection/EAP627-3-2), feitos depois da Lei de Terras de 1850 | 9 volumes, 2.896 fotos: Patos (1855 a 1856), João Pessoa (1854 a 1861), Sousa (1854 a 1856 e 1859), Cabaceiras (1855 a 1862), Guarabira (1856 a 1865) e Cuité (1855 a 1856) | Serve para saber quem tinha terra na paróquia e como a ganhou: quando veio de herança, pode dizer de quem. Abra o endereço, clique em "View archives from this collection" e escolha a paróquia. Pode pedir verificação humana, e quem faz é você. A página não fala em índice de nomes: conte com folhear | 29/12/2026: só li a página da coleção, não abri os livros. *Engana:* faltam muitas paróquias, como Piancó, e quem não declarou terra não aparece |
 | Biblioteca Britânica, projeto EAP627: [Instituto Histórico da Paraíba](https://eap.bl.uk/collection/EAP627-2) | Livros de notas (1799 a 1862), cartas de liberdade (1660 a 1665), libertações (1881 a 1884), papéis de tribunal (1816 a 1876) | Igual às outras | só li o catálogo |
 | [Hemeroteca Digital da Biblioteca Nacional (PB)](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais antigos da Paraíba (*A União*, *O Publicador*, *O Despertador*, *A Imprensa*). | Grátis, pode exibir código de verificação. | testado em 27/12/2026: página inicial `periodico.aspx` respondeu HTTP 200 com formulário ASP.NET (`__VIEWSTATE`), sem código de verificação na entrada; falta busca manual no navegador |
 | [Cartórios do Brasil / Registro Civil](https://transparencia.registrocivil.org.br/cartorios) | Localiza a serventia responsável por cada município da Paraíba para pedido de 2ª via. | Grátis para consultar; certidão é paga. | conferido |
@@ -71,6 +72,38 @@ O que foi visto: nascimentos de 1920 a 1923 e casamentos de 1900 a 1905 (filme 0
 Exemplo inventado: a família sabe que Bento Jatobá nasceu em 5 de março de 1921. A busca por "Bento", de 1920 a 1922, traz uma criança desse dia, filha de Simão Jatobá e Rita Curió, com os quatro avós.
 
 *Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 657](https://github.com/jotage0410/genealogia-brasil/pull/657).
+
+### Piancó e Coremas: qual filme abrir, e o livro que está fechado
+Serve para ir direto ao livro certo, sem depender da busca por nome. Abra a [lista de Piancó](https://www.familysearch.org/pt/records/images/search-results?page=1&place=3053287), com conta grátis, e escolha pelo filme.
+
+| Livro | Filme |
+|---|---|
+| Nascimentos, cartório | 004117015 (1889 a 1909) e 004117016 (1901 a 1929) |
+| Casamentos, cartório | 004117022 (1891 a 1936) |
+| Óbitos, cartório | 004117024 (1919 a 1989) e 004117025, item 5 (1989 a 2001) |
+| Batismos, igreja | 004815946, itens 16 a 20 (dezembro de 1854 a março de 1872), e 004815947 (1872 a 1913) |
+| Casamentos, crismas e óbitos, igreja | 004815950 (1884 a 1951) |
+
+1. **Coremas se chamava Curema** e era de Piancó. Os batismos da capela de Santa Rita do Curema estão nos livros de Piancó. No texto completo, busque `+Sobrenome +Curema`.
+2. No óbito de cartório, leia as "Observações": podem dizer com quem a pessoa vivia, os filhos e se deixou bens.
+3. O filme 004117023, item 9, está no site como óbito de 1890 a 1896, mas tem declarações de casamento de 1896, com os pais dos noivos, a idade e o parentesco entre eles.
+4. O item 9 do 004117016 (nascimentos de novembro de 1927 a novembro de 1929) aparece com 1 imagem, mas tem 216, e a primeira abre com aviso de restrição. Peça a certidão ao cartório.
+5. Imagem fechada? Veja se o índice por nome chega lá. No item 11 do mesmo filme, ele dá o nome, a data, os pais e o número do registro, que ajudam a pedir a certidão.
+
+Exemplo inventado: o óbito de Bento Jatobá diz, nas observações, que ele deixou bens e um filho maior, Simão. Dali se procura o inventário.
+
+*Engana:* os anos são os da lista do site, com falhas entre os livros. O item 19 do 004815946 está como 1849 a 1850, mas as folhas que abri são de 1861 a 1863. Na lista não apareceu casamento de igreja antes de 1884 nem batismo antes de dezembro de 1854. Testado em 29/12/2026: li na imagem óbitos, casamentos e batismos desses filmes, sem conferir todos os livros.
+
+### Pombal e Piancó: quem teve inventário entre 1783 e 1799
+Serve para saber que o inventário existe antes de escrever ao fórum. A [dissertação de Janice Correa da Silva](https://repositorio.ufpb.br/jspui/bitstream/tede/5985/1/arquivototal.pdf) (UFPB, 2013) usou inventários e testamentos do sertão do rio Piranhas guardados no Fórum Promotor Francisco Nelson da Nóbrega, em Pombal.
+
+1. Abra o PDF, grátis e sem conta, e busque o sobrenome.
+2. Veja a lista de documentos na página 118. Os quadros das páginas 136, 137 e 170 trazem, em parte dos casos, o inventariante e o tutor.
+3. Escreva ao fórum com o nome do falecido e o ano, e peça a folha dos herdeiros.
+
+Exemplo inventado: a lista traz o inventário de Bento Jatobá, de 1784, com Rita Curió como inventariante. O próximo passo é pedir a folha com os filhos.
+
+*Engana* porque são só os que a autora usou, menos de vinte: faltar ali não quer dizer que não exista. Testado em 30/12/2026: li a lista e os quadros. Não vi os inventários nem confirmei se continuam no fórum.
 
 ## Presencial
 - **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.
