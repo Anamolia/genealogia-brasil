@@ -86,15 +86,19 @@ Exemplo inventado: Bento Jatobá tinha sítio em Piranga. A busca deu zero, porq
 Serve para achar a família que foi para a lavoura em Minas e saber **para qual município ela seguiu**: é ali que se procuram o casamento e os filhos.
 
 1. Na [Base de Imigrantes](https://www.siaapm.cultura.mg.gov.br/modules/imigrantes/index.php), escreva só o sobrenome, sem filtro. A busca olha também os dependentes: o genro pode estar dentro da ficha da família da esposa.
+   **Os resultados aparecem no alto da página, acima do formulário**, em linhas como "SOBRENOME - livro Pag.: número". Embaixo o formulário volta vazio e parece que não veio nada: suba a página antes de achar que deu zero.
 2. Tente com letra dobrada e com letra simples, uma busca para cada. A base não junta as duas.
 3. Na ficha, abra a imagem do livro. As colunas da direita podem trazer o município, a estação de trem, o tipo de lavoura, a data de saída e o contratante. As fichas que abrimos não traziam nada disso.
 4. No lugar do contratante está "chamado de Fulano"? Busque o Fulano. Ele veio antes, e a página dele pode trazer a cidade de origem.
+5. Leve a idade de cada filho para o registro civil italiano (no FamilySearch, busca por sobrenome, nome do pai e sobrenome da mãe). O filho de 3 anos da lista deve ter nascido três anos antes, com os mesmos pais. Se bater, é a família certa, e o nascimento dá o comune onde ela vivia antes de embarcar.
 
 **Exemplo inventado:** a ficha de Bento Curió traz "Jatobo Simão, cunhado". Na foto se lê Jatobá, com destino a Vila do Cedro, "chamado de Pietro Curió". Pietro entrou um ano antes, e na página dele está a cidade italiana.
 
-*Engana:* o índice troca letra, então leia a foto. "Cunhado" não diz com quem ele era casado. O casal pode ter vindo em viagens separadas, a idade varia, e a coluna da naturalidade muitas vezes está vazia.
+*Engana:* o índice troca letra, então leia a foto. A lista também erra nome e sexo: uma filha pode sair como "filho" e a mãe com outro nome. "Cunhado" não diz com quem ele era casado. O casal pode ter vindo em viagens separadas, a idade varia, e a coluna da naturalidade muitas vezes está vazia.
 
 **O que testamos, em 28/12/2026:** três páginas, de 1891, 1896 e 1897. As de 1896 e 1897 tinham o município e a estação; a de 1891 só marcava o estado. Uma dizia quem chamou, e essa pessoa estava em outro livro, com a cidade de origem. Dica de [arthuraltino](https://github.com/arthuraltino), no [PR 124](https://github.com/jotage0410/genealogia-brasil/pull/124).
+
+**Testado de novo em 30/12/2026:** a busca de controle "Rossi" trouxe dezenas de fichas, todas no alto da página. Um sobrenome italiano trouxe o chefe, a mulher e três filhos; o nascimento do filho de 3 anos estava no índice italiano do FamilySearch, com os mesmos pais, num comune vizinho ao da filha mais velha. Na mesma lista, a filha saiu como "filho" e a mãe com outro nome. Um sobrenome conhecido da mesma região não apareceu com nenhuma grafia: zero não prova que a família não passou por Minas.
 
 ### Registro de Terras: do índice à foto da folha
 A declaração de 1855 e 1856 diz o lugar, os vizinhos e, às vezes, que a terra veio de herança.
