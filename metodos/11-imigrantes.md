@@ -1244,6 +1244,28 @@ Para localizar uma casa nesse mapa, procure um cadastro da mesma época que asso
 
 Na [lista de livros do Arquivo Estatal Croata](https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga), use a busca da página para localizar `ZAPRUDJE`. A entrada fica em *Zagreb – Sv. Klara*. A palavra *ranije* indica o nome anterior. Anote também a forma *Zaprudje aliter Sv. Klara* para procurar no catálogo. Se o papel brasileiro diz apenas Zagreb, confira a paróquia e a religião antes de escolher o livro. Visto em 29/12/2026, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
 
+### República Tcheca: a aldeia da Boêmia e os quatro avós
+Serve para quem aparece no Brasil como austríaco, alemão ou tcheco-eslovaco, às vezes as três coisas em papéis diferentes. A Boêmia foi do Império Austro-Húngaro até 1918, depois da Tchecoslováquia, e a parte de língua alemã passou à Alemanha em 1938. A pessoa não mudou: mudou o país.
+
+A coleção é "República Tcheca, Livros de Igreja, 1552-1981", no [FamilySearch](https://www.familysearch.org/pt/search/). A conta é grátis.
+
+1. Tire de um papel brasileiro o dia exato do nascimento e o nome dos pais. Processo de naturalização e carteira de estrangeiro costumam trazer os dois, e às vezes a aldeia.
+2. Na busca de registros, ponha o sobrenome, o primeiro nome do pai e o da mãe **na forma alemã** (Adalberto vira Adalbert, Venceslau vira Wenzel). No lugar, escreva `Tschechien`. No nascimento, uma faixa de anos.
+3. Confira na imagem o **dia** do nascimento. Nome igual não basta.
+4. Leia a linha inteira. O livro em alemão pode dar a casa, o ofício do pai e os pais do pai e da mãe, com aldeia, casa e ofício. São os quatro avós num papel só.
+5. **Leia também o que foi espremido na margem.** Ali entram notas de décadas depois: mudança de religião, casamento, declaração de morte.
+6. Repita a busca só com o sobrenome e os pais. Aparecem os irmãos, e às vezes um casamento da própria pessoa.
+
+**Exemplo inventado:** Bento Jatobá declara no Rio que nasceu em 3 de maio de 1890, filho de Carlos e Rosa. A busca por Jatobá, com Karl e Rosa como pais, traz um batismo com esse dia. A margem, escrita trinta anos depois, dá o dia e a igreja em que ele se casou.
+
+**Quando engana:**
+- A aldeia tem um nome alemão e outro tcheco, e há aldeias diferentes com nomes quase iguais. Confira o distrito, que vem depois de *Bez.* (*Bezirk*).
+- A letra é a alemã antiga. O índice troca nomes e às vezes deixa a mãe sem sobrenome.
+- "Declarado morto" (*für tot erklärt*) não prova a morte: é decisão de juiz sobre alguém sem notícia, e pode ter sido anulada (*aufgehoben*). Duas notas sobre o mesmo fato podem trazer anos diferentes.
+- Zero na busca não quer dizer que o batismo não existe: não testei quanto de cada paróquia está no índice.
+
+Testado em 30/12/2026, com uma família da Boêmia: vieram o batismo, um casamento e irmãos. As duas imagens que abri, o batismo e o casamento, apareceram em casa, só com a conta grátis.
+
 ### Hungria: aldeias alemãs do Bakony, em Veszprém
 Serve quando o papel do Brasil diz só "natural da Hungria" e você já tem uma pista da aldeia.
 
