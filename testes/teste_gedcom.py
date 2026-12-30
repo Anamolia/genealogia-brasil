@@ -811,5 +811,62 @@ class Privacidade(unittest.TestCase):
         self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
 
 
+class Ver(unittest.TestCase):
+    VER = """0 HEAD
+0 @I1@ INDI
+1 NAME Zelda /Ximbica/
+1 BIRT
+2 DATE 7 MAR 1987
+2 PLAC Cedro
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jathobá/
+1 SEX M
+1 BIRT
+2 DATE 1901
+1 DEAT
+2 DATE 1970
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Simão /Jatobá/
+1 DEAT Y
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I2@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I3@
+1 CHIL @I2@
+0 TRLR
+"""
+
+    def ver(self, *args):
+        saida = io.StringIO()
+        with tempfile.TemporaryDirectory() as t:
+            ged = Path(t) / "familia.ged"
+            ged.write_text(self.VER, "utf-8")
+            with contextlib.redirect_stdout(saida):
+                gedcom.main(["ver", str(ged), *args])
+            self.assertEqual([x.name for x in Path(t).iterdir()], ["familia.ged"], "ver não grava nada")
+        return saida.getvalue()
+
+    def test_ver_resume_e_da_o_codigo_sem_a_data_de_gente_viva(self):
+        s = self.ver()
+        self.assertIn("Pessoas: 3. Podem estar vivas: 1. Famílias: 2. Fontes: 0.", s)
+        self.assertIn("de 1901 a 1970", s)
+        self.assertIn('--raiz "@I1@"', s)
+        self.assertIn("@I1@  Zelda Ximbica (pode estar viva", s)
+        for dado in ("1987", "Cedro"):
+            self.assertNotIn(dado, s + self.ver("--nome", "Zelda"))
+        self.assertNotIn("Pais", self.ver("--nome", "Zelda"))
+
+    def test_ver_acha_pelo_nome_com_outra_grafia(self):
+        self.assertIn("@I2@  Bento Jathobá, 1901 a 1970. Pais: Simão Jatobá", self.ver("--nome", "Bento Jatobá"))
+        self.assertIn("2 com esse nome", self.ver("--nome", "jatoba"))
+        self.assertIn("Para ver: --max 2", self.ver("--nome", "jatoba", "--max", "1"))
+        self.assertIn("Ninguém", self.ver("--nome", "Curió"))
+
+
 if __name__ == "__main__":
     unittest.main()
