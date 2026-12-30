@@ -42,8 +42,8 @@ function recorta(d, r) {
 function doIrmao(d, i) {
   const g = q => 32 - Math.clz32(q), um = d.pessoas.find(p => p.pos === 1), x = um.irmaos[i], s = x.lado === 'mae' ? 3 : 2, o = s ^ 1, lado = q => q >> (g(q) - 2), fica = q => q > 1 && lado(q) === s;
   // quem vem pronto do monta.py tem a ficha inteira; quem vem de `outro_lado` só traz o nome, os anos e uma nota
-  const ficha = (y, pos) => y.vivo ? { pos, nome: y.nome, sexo: y.sexo, vivo: true, nivel: 'certo' }
-    : { pos, nome: y.nome, sexo: y.sexo, vivo: false, nivel: y.nivel || 'familia', titulo: null, outros_nomes: [], id: null, nasc: null, morte: null, anos: y.anos || null, historia: y.nota ? [y.nota] : [], fatos: [], irmaos: [], pares: [], irmaos_e_filhos: [], duvidas: [], alerta: null, ...(pos > 1 ? { passo: { filho_pos: pos >> 1, por_que: 'Está assim na memória da família.', contra: null, falta: 'Um papel que diga o parentesco.', docs: [] } } : {}) };
+  const ficha = (y, pos) => y.vivo && !d.familia?.com_vivos ? { pos, nome: y.nome, sexo: y.sexo, vivo: true, nivel: 'certo' }
+    : { pos, nome: y.nome, sexo: y.sexo, vivo: !!y.vivo, nivel: y.nivel || (y.vivo ? 'certo' : 'familia'), titulo: null, outros_nomes: [], id: null, nasc: null, morte: null, anos: y.anos || null, historia: y.nota ? [y.nota] : [], fatos: [], irmaos: [], pares: [], irmaos_e_filhos: [], duvidas: [], alerta: null, ...(pos > 1 ? { passo: { filho_pos: pos >> 1, por_que: 'Está assim na memória da família.', contra: null, falta: 'Um papel que diga o parentesco.', docs: [] } } : {}) };
   const novos = x.outro_lado.filter(y => Number.isInteger(y.pos) && y.pos > 1 && lado(y.pos) === o && y.nome).map(y => ficha(y, y.pos));
   // os irmãos dele: quem era a posição 1 e os outros filhos do pai ou da mãe em comum. Com outro pai ou outra mãe, é meio-irmão
   const par = d.pessoas.find(p => p.pos === o)?.nome, so = y => ({ nome: y.nome, sexo: y.sexo, vivo: y.vivo, anos: y.anos, nivel: y.nivel || 'certo' });
@@ -66,6 +66,9 @@ const DOCS = new Map(D.documentos.map(d => [d.slug, d]));
 const LUG = new Map(D.lugares.map(l => [l.slug, l]));
 const FAM = { titulo: 'Nossa família', ramos: {}, fora: [], nomes_curtos: {}, ...D.familia };
 const VIVOS = new Set(D.pessoas.filter(p => p.vivo).map(p => p.pos));
+/* Quem a página esconde por estar vivo. Com --com-vivos a ficha entra inteira, e este conjunto fica vazio:
+   VIVOS continua marcando quem está vivo, para o botão "Esconder vivos" e para a troca dos nomes. */
+const OCULTOS = FAM.com_vivos ? new Set() : VIVOS;
 const FORA = new Set(FAM.fora); // posições que a família escolheu não pesquisar: ficam em branco
 const ESCONDIDO = 'Pessoa viva';
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,7 +112,7 @@ const chato = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, 
 const TROCAS = (() => {
   const L = '\\p{L}', vivos = new Map(), mortos = new Set(), rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), lig = /^(d[aeo]s?|e)$/;
   const lim = x => new RegExp(`(?<!${L})${x}(?!${L})`, 'gu');
-  const poe = x => { if (!x?.nome) return; if (x.vivo) vivos.set(x.nome, x.sexo); else [x.nome, ...(x.outros_nomes || [])].forEach(n => mortos.add(n)); };
+  const poe = x => { if (!x?.nome) return; for (const n of [x.nome, ...(x.outros_nomes || [])]) x.vivo ? vivos.set(n, x.sexo) : mortos.add(n); };
   // sempre a família inteira: num recorte, o nome de quem ficou de fora ainda pode aparecer em cima dos filhos, dizendo com quem a pessoa os teve
   for (const p of INTEIRA.pessoas) { poe(p); for (const x of [...(p.irmaos || []), ...(p.pares || []), ...(p.irmaos_e_filhos || []), ...(p.conjuge || []), ...(p.filhos || [])]) { poe(x); [...(x.filhos || []), ...(x.irmaos || []), ...(x.outro_lado || [])].forEach(poe); } }
   const lugares = D.lugares.flatMap(l => [l.nome, l.regiao]).filter(Boolean); // uma cidade pode ter nome de gente
@@ -144,7 +147,10 @@ const primeiro = pos => {
   // dois primeiros nomes quando o primeiro é comum demais
   return /^(Maria|José|João|Anna|Ana|Antonio|Antônio|Antônia|Joanna|Manoel|Francisco)$/.test(n[0]) && n[1] && !/^d[aeo]s?$/.test(n[1]) ? n[0] + ' ' + n[1] : n[0];
 };
-const anos = p => !p ? '' : VIVOS.has(p.pos) ? (eMulher(p.pos) ? 'viva' : 'vivo') : (p.anos || '');
+const anos = p => !p ? '' : (!OCULTOS.has(p.pos) && p.anos) || (VIVOS.has(p.pos) ? (eMulher(p.pos) ? 'viva' : 'vivo') : '');
+/* Irmão, primo ou outro parente vivo: a página só mostra o nome, menos com --com-vivos */
+const omite = x => !!x.vivo && !FAM.com_vivos;
+const outrosNomes = pos => OCULTOS.has(pos) || (estado.esconder && VIVOS.has(pos)) ? [] : PES.get(pos)?.outros_nomes || [];
 const semRaiz = () => estado.esconder && VIVOS.has(1); // o nome de quem está na posição 1 não pode aparecer
 const daRaiz = () => semRaiz() ? '' : ' de ' + primeiro(1);
 const ateRaiz = () => semRaiz() ? 'o começo da árvore' : primeiro(1);
@@ -165,7 +171,7 @@ function parentesco(pos) {
 /* Caminho e elo mais fraco */
 const caminho = pos => { const r = []; for (; pos > 1; pos >>= 1) r.push(pos); return r; };
 function eloFraco(pos) {
-  const c = caminho(pos).filter(q => !VIVOS.has(q) && !firme(q));
+  const c = caminho(pos).filter(q => !OCULTOS.has(q) && !firme(q));
   if (!c.length) return null;
   const m = Math.min(...c.map(q => FORCA[nivel(q)]));
   return { pos: c.find(q => FORCA[nivel(q)] === m), todos: c };
@@ -175,7 +181,7 @@ const pendurados = pos => [...PES.keys()].filter(q => !ePista(q) && !acimaDePont
 
 /* Documentos de uma pessoa: os que a citam e os que os fatos dela citam */
 function docsDe(pos) {
-  const p = PES.get(pos); if (!p || VIVOS.has(pos)) return [];
+  const p = PES.get(pos); if (!p || OCULTOS.has(pos)) return [];
   const s = new Set();
   for (const d of DOCS.values()) if ((d.papeis || []).some(x => x.pos === pos)) s.add(d.slug);
   for (const k of passoDe(pos).docs || []) if (DOCS.has(k)) s.add(k);
@@ -328,5 +334,5 @@ const escondeDica = () => { dica.hidden = true; };
 function htmlDica(c) {
   if (c.tipo === 'falta') { const f = c.pos >> 1; return `<b>Falta descobrir</b><span>${c.dois ? 'os pais' : c.pos % 2 ? 'a mãe' : 'o pai'} de ${esc(nome(f))}</span>`; }
   const p = PES.get(c.pos);
-  return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !VIVOS.has(c.pos) ? `<span class="dn">${amostra(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}`;
+  return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !OCULTOS.has(c.pos) ? `<span class="dn">${amostra(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}`;
 }

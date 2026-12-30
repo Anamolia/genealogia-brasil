@@ -1,6 +1,6 @@
 // Abre a página num navegador de verdade e confere se tudo funciona, na tela grande e no celular.
 //
-//   node testes/testa.mjs                 monta o exemplo (com e sem os nomes dos vivos) e testa os dois
+//   node testes/testa.mjs                 monta o exemplo (comum, --sem-vivos e --com-vivos) e testa os três
 //   node testes/testa.mjs pagina.html     testa uma página já montada
 //   node testes/testa.mjs --telas PASTA   também guarda fotos das telas
 //
@@ -25,15 +25,15 @@ if (!paginas.length) {
   const cru = JSON.parse(fs.readFileSync(path.join(EXEMPLO, 'pessoas.json'), 'utf8')).pessoas, nomes = [];
   // um meio-irmão inventado, com o outro lado dele: é o que abre a opção "Família de..." na caixa do alto
   const meio = { nome: 'Davi Sabiá Cedro', sexo: 'M', vivo: true, lado: 'mae', par: 'Hugo Cedro', outro_lado: [{ pos: 2, nome: 'Hugo Cedro', sexo: 'M', vivo: true }, { pos: 4, nome: 'Abel Cedro', sexo: 'M', anos: '1925 a 1990', nota: 'Era ferreiro.' }, { pos: 5, nome: 'Rute Peroba', sexo: 'F', anos: '1930 a 2001' }] };
-  const um = cru.find(p => p.pos === 1); um.irmaos = [...(um.irmaos || []), meio];
-  const junta = x => { if (x.vivo) nomes.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
+  const um = cru.find(p => p.pos === 1); um.irmaos = [...(um.irmaos || []), meio]; um.outros_nomes = ['Beija-flor Inventada'];
+  const junta = x => { if (x.vivo) nomes.push(x.nome, ...(x.outros_nomes || [])); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
   const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
   // o exemplo, mais o botão para uma segunda árvore, que é o caso com mais botões no alto
   const dados = path.join(tmp, 'dados'), fam = path.join(dados, 'familia.json'); fs.cpSync(EXEMPLO, dados, { recursive: true });
   fs.writeFileSync(fam, JSON.stringify({ ...JSON.parse(fs.readFileSync(fam, 'utf8')), outra_arvore: { arquivo: 'outra.html', nome: 'Família de sangue' } }));
   { const f = path.join(dados, 'pessoas.json'), j = JSON.parse(fs.readFileSync(f, 'utf8')); j.pessoas = cru; fs.writeFileSync(f, JSON.stringify(j)); }
   for (const f of ['outra.html', 'outra-sem-vivos.html']) fs.writeFileSync(path.join(tmp, f), '<title>outra</title>');
-  for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']]]) {
+  for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']], ['com-vivos', ['--com-vivos']]]) {
     const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), dados, fotosDir, f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
     paginas.push(f); vivosDe[f] = nomes;
   }
@@ -216,6 +216,14 @@ async function testa(b, arq, [tela, width, height]) {
     abreBusca(); olha('busca'); for (const v of alvos) { bTxt.value = v; achaTudo(); if (rx.some(([, x]) => x.test(bLis.innerText))) r.add('busca por ' + v); } busca.close(); return [...r];
   }, [vivos, MODOS, n.abas]);
   ok(!sobras.length, `nome de gente viva à mostra: ${sobras.slice(0, 6).join('; ')}`); await p.evaluate(() => modo('leque')); await esp(300); await foto('escondidos');
+
+  // com --com-vivos, a ficha de quem está vivo entra inteira, e a pessoa conta como viva hoje
+  const inteira = await p.evaluate(() => {
+    if (!FAM.com_vivos) return null;
+    const { vidaDe, noAno, vidaIrm } = datas.confere(), hoje = new Date().getFullYear(), v = [...VIVOS], x = { pos: 1, i: 't9', nome: 'Irmã Teste', sexo: 'F', vivo: true, nivel: 'certo', anos: 'nasceu em 1990', nota: 'Mora perto.' };
+    return { hoje: v.length > 0 && v.every(q => noAno(vidaDe(q), hoje) === 'certo'), nivel: v.every(q => q === 1 || nivel(q) === 'certo'), irm: anosIrm(x) === 'nasceu em 1990' && noAno(vidaIrm(x), hoje) === 'certo' && htmlIrmao(x).includes('Mora perto'), nomes: !v.some(q => outrosNomes(q).length) };
+  });
+  ok(!inteira || Object.values(inteira).every(Boolean), `com-vivos: ${JSON.stringify(inteira)}`);
 
   // busca e painel de outro parceiro não vazam nome de irmão vivo com "Esconder vivos" ativo
   const vazaPar = await p.evaluate(() => {

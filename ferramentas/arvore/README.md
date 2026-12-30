@@ -52,6 +52,18 @@ A página protege quem está vivo:
 
 O botão **Esconder vivos** tira os nomes da tela. Mas eles continuam dentro do arquivo. Para mandar a página a alguém, use a opção abaixo.
 
+### Versão com os dados dos vivos
+
+```sh
+python3 ferramentas/arvore/monta.py minha-familia/arvore/dados --com-vivos
+```
+
+É o contrário de `--sem-vivos`, e só para um caso: a página que fica no computador de casa, para a própria família ver. A ficha de quem está vivo entra inteira, com datas, lugares, fatos, história e papéis. Sem esta opção, da geração dos pais aparece só o nome.
+
+Quem está vivo continua marcado como vivo. O botão **Esconder vivos** troca os nomes, mas as datas e os lugares continuam na tela. `--com-vivos` e `--sem-vivos` juntos dão erro.
+
+**Nunca ponha um arquivo feito assim em site aberto nem mande para fora da família.** Ele tem data e lugar de nascimento de gente viva. O programa avisa isso no fim da montagem, mas não tem como impedir. Para mandar a alguém, use `--sem-vivos`. Escrito por [armand1m](https://github.com/armand1m), no [PR 579](https://github.com/jotage0410/genealogia-brasil/pull/579).
+
 ### Versão sem os nomes dos vivos
 
 ```sh

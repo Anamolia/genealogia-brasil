@@ -4,12 +4,12 @@
 const IL = 86, IH = 42, IC = 8, IVAO = 16, GVAO = 18;
 
 const nomeIrm = x => estado.esconder && x.vivo ? ESCONDIDO : aspas(x.nome);
-const anosIrm = x => x.vivo ? (x.sexo === 'F' ? 'viva' : 'vivo') : x.anos || '';
+const anosIrm = x => (!omite(x) && x.anos) || (x.vivo ? (x.sexo === 'F' ? 'viva' : 'vivo') : '');
 const irmaosDe = pos => (PES.get(pos)?.irmaos || []).map((x, i) => ({ ...x, i, pos })).filter(x => x.nivel !== 'pista' || estado.pistas);
 /* Irmão só aparece com os pais à mostra: a linha sai do casal */
 const irmAberto = pos => estado.irmaos !== estado.irmX.has(pos) && !estado.fechados.has(pos);
 /* Pares: outras pessoas com quem o antepassado teve filhos. A chave é "12:p0". O irmão com `par` igual ao nome desce dessa pessoa. */
-const paresDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x, i) => ({ ...x, i: 'p' + i, pos, epar: true })).filter(x => x.nivel !== 'pista' || estado.pistas);
+const paresDe = pos => OCULTOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x, i) => ({ ...x, i: 'p' + i, pos, epar: true })).filter(x => x.nivel !== 'pista' || estado.pistas);
 /* Cônjuge e filhos da pessoa 1: ela à direita dos cônjuges, os filhos na linha de baixo */
 const descendentes = () => [['conjuge', 'c'], ['filhos', 'f']].flatMap(([campo, letra]) => (PES.get(1)?.[campo] || []).map((x, n) => ({ ...x, i: letra + n, pos: 1, desc: campo })));
 const relDesc = x => x.desc === 'filhos' ? (x.sexo === 'F' ? 'Filha' : 'Filho') : x.sexo === 'F' ? 'Esposa' : 'Marido';
@@ -226,8 +226,8 @@ const filhosVivos = pos => pos < 2 ? [] : irmaosDe(pos >> 1).filter(x => x.vivo 
 function htmlPar(x) {
   const N = NIVEIS[x.nivel], fs = filhosPar(x), lin = [['Teve filhos com', chipPessoa(x.pos)]];
   if (fs.length) lin.push([fs.length > 1 ? 'Filhos' : fs[0].sexo === 'F' ? 'Filha' : 'Filho', fs.map(y => botaoIrm(y, esc(anosIrm(y)))).join('')]);
-  for (const y of x.irmaos || []) lin.push([maiuscula(y.rel || 'irmão'), `<p class="parente">${esc(nomeIrm(y))}${y.nota && !y.vivo ? `<small>${T(maiuscula(y.nota))}</small>` : ''}</p>`]);
-  if (!x.vivo && x.outros_nomes?.length) lin.push(['Também aparece como', x.outros_nomes.map(T).join('<br>')]);
+  for (const y of x.irmaos || []) lin.push([maiuscula(y.rel || 'irmão'), `<p class="parente">${esc(nomeIrm(y))}${y.nota && !omite(y) ? `<small>${T(maiuscula(y.nota))}</small>` : ''}</p>`]);
+  if (!omite(x) && !(x.vivo && estado.esconder) && x.outros_nomes?.length) lin.push(['Também aparece como', x.outros_nomes.map(T).join('<br>')]);
   const ds = (x.docs || []).map(k => DOCS.get(k)).filter(Boolean), hs = HIST.filter(h => (x.hist || []).includes(h.slug));
   return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${T(maiuscula(anosIrm(x)))}</p>` : ''}
     <p class="par">${T(`Teve filhos com ${nome(x.pos)}`)}. Não é antepassado direto.</p></header><div class="corpo">
@@ -241,7 +241,7 @@ function htmlPar(x) {
 function htmlIrmao(x) {
   if (x.epar) return htmlPar(x);
   if (x.desc) return `<header class="pcab t0"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${esc(maiuscula(anosIrm(x)))}</p>` : ''}
-    <p class="par">${T(relDesc(x))} de ${T(nome(1))}.</p></header><div class="corpo">${x.vivo ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
+    <p class="par">${T(relDesc(x))} de ${T(nome(1))}.</p></header><div class="corpo">${omite(x) ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
     ${bloco('Família', `<dl class="fam"><div><dt>${relDesc(x)} de</dt><dd>${chipPessoa(1)}</dd></div></dl>`)}</div>`;
   const p = PES.get(x.pos), usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q)), lin = [];
   const par = x.par && [2 * x.pos, 2 * x.pos + 1].flatMap(paresDe).find(p => p.nome === x.par);
@@ -255,9 +255,9 @@ function htmlIrmao(x) {
   const N = NIVEIS[x.nivel], dito = { provavel: 'Encaixa e nada desmente, mas falta um registro que diga com todas as letras.', familia: 'A família conta. Falta achar um papel.', pista: N.diz }[x.nivel], tio = tioDe(x);
   return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${esc(maiuscula(anosIrm(x)))}</p>` : ''}
     <p class="par">${T(maiuscula(relIrm({ ...x, nivel: null })))} de ${T(nome(x.pos))}.${tio ? ' ' + T(maiuscula(tio) + daRaiz()) + '.' : ''}</p></header><div class="corpo">
-    ${x.vivo ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
+    ${omite(x) ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
     ${dito ? `<div class="nivel">${amostra(x.nivel, ramo(x.pos))}<div><h3>${N.rot}</h3><p>${T(dito)}</p></div></div>` : ''}
-    ${x.nota && !x.vivo ? bloco('O que se sabe', `<p>${T(maiuscula(x.nota.replace(/\.$/, '')))}.</p>`) : ''}
+    ${x.nota && !omite(x) ? bloco('O que se sabe', `<p>${T(maiuscula(x.nota.replace(/\.$/, '')))}.</p>`) : ''}
     ${bloco('Família', `<dl class="fam">${lin.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)}</div>`;
 }
 function abreIrmao(k) {
