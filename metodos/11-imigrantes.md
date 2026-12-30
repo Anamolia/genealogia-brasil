@@ -1234,6 +1234,20 @@ Se a certidão brasileira aponta uma vila na Ucrânia, procure o livro pelo luga
 
 **Controle em 29/12/2026.** A [consulta por 1 / 1 / 1](https://cdiak.archives.gov.ua/project_data/search.php?fond_search=1&opys_search=1&sprava_search=1) trouxe oito linhas. A unidade 1 remete ao DGS 116922006 e a 1а ao 116917715. A consulta à tabela foi gratuita, sem login nem código. O acesso às imagens não foi testado. A ausência na tabela não exclui a existência do livro no arquivo. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 349](https://github.com/jotage0410/genealogia-brasil/pull/349).
 
+### Galícia austríaca: família de rabino, no Meorei Galicia
+Serve para família judia que conta ter um rabino da Galícia entre os antepassados. O [Meorei Galicia](https://meoreigalicia.com/) é a edição digital da enciclopédia de rabinos da Galícia, do rabino Meir Wunder. Tem 7.829 verbetes, um mapa com 1.237 lugares, lista de comunidades e árvores de família. É grátis e em hebraico.
+
+1. Abra no navegador e ligue a tradução da página.
+2. Busque o sobrenome em letras hebraicas, que o tradutor também escreve para você, ou entre pelo **mapa** e pela lista de comunidades.
+3. No verbete, anote as cidades, as datas e os parentes citados.
+4. Leve cada nome ao registro da época. Para saber que livros existem, veja os outros trechos sobre a Galícia neste guia.
+
+Exemplo inventado: a família conta que Bento Curió era neto do rabino de uma vila galiciana. O verbete do rabino dá a vila, a época e o nome dos genros. Um deles pode ser o pai de Bento, e é o nascimento dele que se procura agora.
+
+*Engana* porque só traz rabinos e as famílias deles, e a filiação vem de livro, não de registro. O tradutor também estraga nome próprio. Trate como pista.
+
+Usado antes, em pesquisa própria, por quem deu a dica. Em 30/12/2026 a página abriu sem login, e os números são os que ela mostra; não foi feita busca de nome. Dica de [israelkitz](https://github.com/israelkitz), na issue [798](https://github.com/jotage0410/genealogia-brasil/issues/798).
+
 ### Galícia austríaca: o número no mapa é o da casa?
 
 Se o batismo traz a aldeia e o número da casa, abra a [mapoteca do Gesher Galicia](https://maps.geshergalicia.org/) e procure a aldeia. Leia a descrição antes de ampliar. No [mapa de Mikulice](https://maps.geshergalicia.org/cadastral/mikulice-1849/), a medição é de 1849 e a impressão de 1852. Há números de parcelas de terreno e de construção, mas nenhum número de casa.
