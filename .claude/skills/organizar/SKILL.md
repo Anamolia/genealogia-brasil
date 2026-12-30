@@ -46,3 +46,5 @@ Muitos arquivos? Faça em grupos, comece pelos que parecem certidão ou registro
 Conte: quantos papéis entraram, de quem são, o melhor achado, quem apareceu de surpresa, o que ficou ilegível e o que está repetido.
 
 "Que papéis eu tenho do Bento?": `python3 ferramentas/arquivos.py achar "Bento Jatobá"`.
+
+Um primo também pesquisa? `python3 ferramentas/juntar.py PASTA-DO-PRIMO --de "NOME"` mostra o que ele tem e você não. Leia a lista com a pessoa antes de rodar com `--fazer`.
