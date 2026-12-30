@@ -652,6 +652,41 @@ Serve quando um livro começado no século 19 anuncia no título um ano final na
 
 **Quando engana:** em capelas rurais muito pequenas ou livros mistos que receberam anotações tardias, um volume único pode mesmo chegar ao século 20; quem decide é sempre ler a data escrita na última folha. E o volume intermediário (`Livro 2`) pode ter se perdido na paróquia, fazendo a numeração pular do `Livro 1` para o `Livro 3`. Testado em 29/12/2026 numa matriz cearense com dois livros catalogados com o século trocado (`"1844–1952"`, que encerra em `04/11/1852`, e `"1848–1955"`, que encerra em `dez/1855`), localizando em outro microfilme da mesma paróquia os livros seguintes de `1852–1864` e `1895–1914`. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 661](https://github.com/jotage0410/genealogia-brasil/pull/661).
 
+### Busca sem resultado: anote o que foi lido, e não só que não achou
+Quando você lê um livro imagem por imagem e não acha o assento, "não achei" sozinho não diz até onde a busca vale. Meses depois, ou outra pessoa, acaba lendo o mesmo trecho de novo. Anote a busca sem resultado de um jeito que diga o que foi visto.
+
+Para cada trecho lido, anote:
+1. **O livro:** lugar, paróquia ou cartório, tipo de registro, e o número do grupo de imagens (DGS) com o item, se o filme tiver mais de um livro.
+2. **O intervalo de imagens lido:** da imagem tal à imagem tal, e o total de imagens do livro. Diga se leu uma por uma ou só por amostra.
+3. **O período coberto:** a data do primeiro e a do último assento lido. É o período que vale, e não o do título do catálogo.
+4. **O que atrapalhou a leitura:** imagens com cadeado, ilegíveis, repetidas ou fora de ordem, e saltos de data dentro do livro.
+5. **O que foi procurado:** o nome, com as grafias tentadas, e os pais ou o cônjuge, se ajudam a reconhecer.
+6. **A data da busca.** O acervo do site muda, e uma imagem fechada hoje pode abrir depois.
+
+Separe duas conclusões diferentes:
+- **O livro cobre a data, e o assento não está nele.** Aí vale procurar em outro livro, outra paróquia ou outro tipo de registro.
+- **O livro não cobre a data**, porque falta um trecho, porque a imagem não abriu ou porque o trecho está ilegível. Aí a busca não terminou, e o resultado é "não deu para ver", não "não está".
+
+Guarde isso no [diário de buscas](15-nomes-e-arquivos.md#o-diário-de-buscas): `python3 ferramentas/buscas.py anotar`, com o intervalo em `--li`, o que ficou de fora em `--falta` e o resultado.
+
+**Exemplo inventado:**
+
+```
+Busca sem resultado, 15/03/2026
+Livro: Vila do Ipê, batismos, Livro 3, DGS 000000000, item 2, 180 imagens
+Lido: imagens 40 a 52, uma por uma
+Período coberto: janeiro de 1884 a dezembro de 1886
+Atrapalhou: a imagem 43 é repetição da 42; da 47 para a 48 a data salta de março para setembro de 1885
+Procurado: Rita Curió, filha de Bento Jatobá e de Maria Imbuia, nascida por volta de 1885
+Conclusão: não deu para ver. Os meses de abril a agosto de 1885 faltam no livro.
+Próximo passo: procurar esses meses no livro anterior, que pode ter continuado depois.
+```
+
+**Por que evita retrabalho:** com o intervalo e o período anotados, quem voltar sabe o que já foi lido e o que ficou de fora. Sem isso, "não achei na Vila do Ipê" parece dizer que o livro inteiro foi lido, e a pessoa pode desistir de um trecho que ninguém viu.
+
+**Quando engana:** o período coberto sai das datas lidas, e uma folha solta de outro ano pode estar no meio. Livro desordenado pede [mapear os anos](#livro-desordenado-mapeie-os-anos-antes-de-ler) antes. E busca por nome que dá zero não é leitura do livro: o índice pode não ter lido aquele livro.
+
+Usado em 29/12/2026, em livros paroquiais de Minas Gerais lidos imagem por imagem: a anotação mostrou que um trecho sem o assento procurado tinha um salto de meses, e que a busca ali não tinha terminado.
 ## Erro 429 não é "não achei"
 Depois de muitas buscas automáticas no mesmo dia, o serviço pode responder **429**, com aviso de que o uso passou da licença do site. A busca não aconteceu: não anote como zero. Sessão vencida é outra coisa (401).
 
