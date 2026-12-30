@@ -161,6 +161,30 @@ class PelaIdade(unittest.TestCase):
             with self.subTest(pedido=pedido), self.assertRaisesRegex(SystemExit, "Não entendi"):
                 roda("idade", pedido)
 
+    def test_quanto_tempo_entre_duas_datas(self):
+        for a, b, certo in (("12/05/1880", "03/08/1950", "70 anos, 2 meses e 22 dias"), ("12/05/1880", "11/05/1950", "69 anos, 11 meses e 29 dias"), ("12/05/1880", "12/05/1950", "70 anos"),
+                            ("29/02/1880", "28/02/1881", "1 ano"), ("31/01/1880", "29/02/1880", "1 mês"), ("31/01/1880", "01/03/1880", "1 mês e 1 dia"), ("12/05/1880", "13/05/1880", "1 dia"), ("12/05/1880", "12/05/1880", "o mesmo dia")):
+            self.assertTrue(roda("quanto", a, b).endswith(f": {certo}.\n"), roda("quanto", a, b))
+
+    def test_quanto_com_data_por_extenso_ou_so_o_ano(self):
+        self.assertIn("70 anos, 2 meses e 22 dias", roda("quanto", "doze de maio de mil oitocentos e oitenta", "03/08/1950"))
+        self.assertIn("entre 69 e 70 anos", roda("quanto", "1880", "1950"))
+        self.assertIn("entre 0 e 1 ano.", roda("quanto", "1880", "1881"))
+        self.assertIn(" 70 anos.", roda("quanto", "maio de 1880", "20/08/1950"))
+
+    def test_quanto_recusa_ordem_trocada_e_data_que_nao_existe(self):
+        for a, b in (("03/08/1950", "12/05/1880"), ("30/02/1880", "1950"), ("ontem", "1950")):
+            with self.assertRaises(SystemExit):
+                roda("quanto", a, b)
+
+    def test_intervalo_nao_erra_em_nenhum_dia(self):
+        a = datetime.date(1880, 1, 31)
+        for n in range(1500):
+            b = a + datetime.timedelta(n)
+            anos, meses, dias = datas.intervalo(a, b)
+            self.assertTrue(0 <= meses < 12 and 0 <= dias < 31, (b, anos, meses, dias))
+            self.assertEqual(datas.recua(a, -anos, -meses) + datetime.timedelta(dias), b)
+
 
 class DiaDaSemana(unittest.TestCase):
     def test_o_exemplo_do_guia(self):
