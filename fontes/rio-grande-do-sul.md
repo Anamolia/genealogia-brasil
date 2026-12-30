@@ -272,6 +272,19 @@ Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão
 
 *Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
 
+### Santo Amaro do Sul: batismos de 1894 e 1895 que dizem os quatro avós
+Santo Amaro do Sul fica hoje em General Câmara, no vale do Jacuí. Em 1894 e 1895, quase todo batismo de filho legítimo dessa igreja traz os pais e os quatro avós. Serve para subir duas gerações de uma vez, e para achar os avós pelo batismo de um irmão.
+
+1. Com a conta grátis aberta, entre no [filme 004637153](https://www.familysearch.org/search/film/004637153). São 763 imagens, com vários livros.
+2. Digite o número da imagem no alto, à esquerda. O livro de janeiro de 1894 a setembro de 1895 acaba na 218; maio de 1894 está na 154. O livro seguinte começa na 223, em setembro de 1895; outubro de 1899 está na 309. Depois da 481 há batismos de 1860 e 1861.
+3. Feche o painel de baixo e leia a margem: o nome da criança está ali, em letra grande.
+4. No texto, o nome do pai costuma vir sublinhado. Os avós vêm logo depois, em "tendo por avós paternos".
+5. Não achou a criança? Procure os irmãos, e avance alguns anos: muita gente era batizada de um a oito anos depois de nascer.
+
+Exemplo inventado: Rita Curió nasceu em 1889 e só foi batizada em 1894. O assento diz os pais, Bento Jatobá e Ana Curió, e também os pais de Bento e os pais de Ana.
+
+*Engana* porque o índice do site é incompleto: em 1894 ele traz uns três nomes por imagem, e a página tem uns cinco. Zero no índice não vale. Filho natural costuma trazer só a mãe, e às vezes os avós maternos. Há imagens com cadeado e páginas que aparecem duas vezes. Testado em 30/12/2026: lidas na imagem as páginas de maio de 1894 a setembro de 1895. O livro seguinte só foi visto pelo índice, até outubro de 1899. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui).
+
 ### Rio Grande: batismos que dizem os quatro avós
 Os batismos da Matriz de São Pedro do Rio Grande abrem no FamilySearch, com conta grátis, e têm transcrição automática ao lado. Foram vistos livros de 1776 a 1896. Os que foram lidos trazem os quatro avós, e os do século 18 dizem até de que ilha dos Açores cada um veio. Servem também para gente da Colônia do Sacramento.
 
