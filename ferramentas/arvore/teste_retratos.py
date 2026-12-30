@@ -78,6 +78,14 @@ class Retratos(unittest.TestCase):
                 d, _ = self.faz(mais=mais)
                 self.assertEqual(sorted(d['retratos']), ['14', '4', '6'])
 
+    def test_mesma_pessoa_com_a_ficha_da_foto_fora_da_arvore(self):
+        rui = {'nome': 'Rui Curió', 'anos': '1880 a 1930', 'nivel': 'provado'}
+        (self.p / 'dados' / 'familia.json').write_text(json.dumps({'fora': [4]}), 'utf-8')
+        mais = [{'pos': 3, 'nome': 'Ana Curió', 'anos': '1910 a 1960', 'nivel': 'provado'}, {'pos': 7, 'nome': 'Eva Curió', 'anos': '1890 a 1960', 'nivel': 'provado'},
+                {'pos': 4, **rui, 'retrato': 'retrato-bento.jpg'}, {'pos': 6, **rui, 'mesmo_que': 4}, {'pos': 14, **rui, 'mesmo_que': 4}]
+        d, _ = self.faz(mais=mais)
+        self.assertEqual((sorted(d['retratos']), 4 in [p['pos'] for p in d['pessoas']]), (['14', '6'], False))
+
     def test_sobrinho_nao_deixa_rastro(self):
         d, avisos = self.faz({'irmaos': [{'nome': 'Rui Sabiá', 'anos': '1888 a 1930', 'filhos': [{'nome': 'Ivo Sabiá', 'anos': '1910 a 1960', 'retrato': 'retrato-bento.jpg'}]}]})
         self.assertNotIn('retrato-bento', json.dumps(d))

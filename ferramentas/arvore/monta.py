@@ -760,6 +760,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             for k in ('sexo', 'anos', 'nasc', 'morte', 'titulo', 'id'):
                 if not p.get(k) and canon.get(k):
                     p[k] = dict(canon[k]) if isinstance(canon[k], dict) else canon[k]
+            if pos == nova_canon.get(raiz_g) and not p.get('retrato') and canon.get('retrato'):  # a ficha com a foto ficou fora da árvore
+                p['retrato'] = canon['retrato']
             if not p.get('outros_nomes') and canon.get('outros_nomes'):
                 p['outros_nomes'] = list(canon['outros_nomes'])
         motivo = motivo_por_grupo.get(raiz_g)
