@@ -707,6 +707,20 @@ Testado em 28/12/2026 no FamilySearch, com dois casais de duas províncias do V�
 
 **Veio casado de pouco?** Na lista da Hospedaria, a mulher do filho pode estar anotada como nora do chefe da família. O casal pode ter casado pouco antes de embarcar. Procure no comune, nas semanas e nos meses antes da chegada: o casamento traz os pais dos dois. Exemplo inventado: a família de Bento Jatobá chega em julho, com a nora, e o casamento está no comune em junho. *Engana* porque eles podem ter casado anos antes. Testado em um caso só, com cerca de um mês entre o casamento e a chegada. Dica de [Takasss](https://github.com/Takasss), na issue [400](https://github.com/jotage0410/genealogia-brasil/issues/400).
 
+### Itália, sul: a margem do nascimento conta o casamento
+Serve quando você sabe o nome dos dois e mais ou menos quando nasceram, mas o livro de casamentos não aparece no Antenati, ou você não sabe o ano. O casamento pode estar anotado na margem do **nascimento** de cada um, décadas depois.
+
+1. Abra o livro de nascimentos: `https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO`. Não sabe o ano certo? Tente os vizinhos.
+2. Procure o índice nas últimas 10 a 30 imagens. Ele dá o número do ato. Não tem? Folheie.
+3. Leia a margem inteira do ato, e também a página ao lado, porque o registro pode ocupar duas. Procure a palavra *matrimonio*. Pode haver a data, o nome do cônjuge e o do sogro.
+4. Abra o nascimento do cônjuge e leia a margem dele.
+5. Compare a data, os dois nomes e os pais. Uma margem cita a outra? São dois registros dizendo o mesmo casal.
+6. Cada nascimento dá os pais. Recomece com eles.
+
+Exemplo inventado: na margem do nascimento de Bento Jatobá, de 1848, está que ele casou em 1873 com Rita Curió, filha de Simão. O nascimento de Rita, de 1854, dá Simão como pai e traz o mesmo casamento.
+
+*Engana* porque margem vazia não quer dizer solteiro, e a anotação pode não dizer onde foi. Nome igual é comum: confira o pai do cônjuge. Testado em 30/12/2026, com **um casal só**, num comune da Basilicata: as duas margens traziam o casamento, do começo dos anos 1870. Não sabemos se era costume em outras províncias. No mesmo comune havia índice no fim do livro em 1845, 1846, 1847, 1853, 1854 e 1855, e não achamos em 1819, 1840, 1841 e 1843. Dica de [helommr](https://github.com/helommr), na [issue 684](https://github.com/jotage0410/genealogia-brasil/issues/684).
+
 ### Itália, sul: os papéis do casamento trazem avós e bisavós
 O livro *Matrimoni, processetti* guarda o que os noivos entregavam para casar, um maço por casal. Serve para quem já achou um casamento no sul e quer subir, até para antes de 1809, quando o registro civil começou ali.
 
