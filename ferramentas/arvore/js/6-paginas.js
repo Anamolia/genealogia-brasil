@@ -1,6 +1,6 @@
 /* As páginas de leitura: Resumo, Documentos, Ano a ano e Dúvidas. As Histórias moram em 6c-historias.js e usam as peças daqui.
    Cada página se refaz inteira por PAGINAS[nome](); os filtros só mexem no que mudou. */
-const filtro = { ramo: 0, tipo: '', tramo: 0, pessoa: 0, dec: 0 };
+const filtro = { ramo: 0, tipo: '', tramo: 0, pessoa: 0, dec: 0, brasil: 0 };
 const PAGINAS = {};
 const dataNum = s => { const m = /^(?:(\d{1,2})\/)?(\d{1,2})\/(\d{4})$/.exec(s || ''); return m ? +m[3] * 10000 + +m[2] * 100 + +(m[1] || 0) : (parseInt(s, 10) || 9999) * 10000; };
 const ordemDocs = () => [...DOCS.values()].sort((a, b) => (a.ano || 9999) - (b.ano || 9999) || dataNum(a.data) - dataNum(b.data));
@@ -281,6 +281,23 @@ function eventos() {
   }
   return ev.sort((a, b) => a.ano - b.ano || dataNum(a.data) - dataNum(b.data));
 }
+/* O que mudou no Brasil e muda o papel que se procura. Cada um com o endereço da lei ou da fonte, vistos em 30/12/2026.
+   [ano, dia, título, o que isso diz para a pesquisa, endereço] */
+const LEGIN = 'https://www2.camara.leg.br/legin/fed/', BRASIL = [
+  [1850, '04/09/1850', 'A lei proíbe de novo o tráfico de africanos', 'Desta vez ele acaba, em poucos anos. Quem aparece como africano em um papel quase sempre chegou antes.', LEGIN + 'leimp/1824-1899/lei-581-4-setembro-1850-559820-norma-pl.html'],
+  [1850, '18/09/1850', 'Lei de Terras', 'Terra pública passa a ser vendida. O registro do vigário, feito nas paróquias nos anos seguintes, diz quem tinha terra e onde.', LEGIN + 'leimp/1824-1899/lei-601-18-setembro-1850-559842-norma-pl.html'],
+  [1871, '28/09/1871', 'Lei do Ventre Livre', 'Filho de mulher escravizada nasce livre. O batismo dele costuma citar a lei e o nome da mãe.', LEGIN + 'leimp/1824-1899/lei-2040-28-setembro-1871-538828-norma-pl.html'],
+  [1885, '28/09/1885', 'Lei dos Sexagenários', 'Manda matricular de novo os escravizados, com nome, idade e filiação.', LEGIN + 'leimp/1824-1899/lei-3270-28-setembro-1885-543466-norma-pl.html'],
+  [1888, '13/05/1888', 'Lei Áurea', 'Acaba a escravidão. Muita gente passa a aparecer nos papéis com sobrenome.', LEGIN + 'leimp/1824-1899/lei-3353-13-maio-1888-533138-norma-pl.html'],
+  [1889, '01/01/1889', 'Começa o registro civil em todo o país', 'Daqui para a frente, procure também no cartório. Antes, só na igreja, com poucas exceções.', LEGIN + 'decret/1824-1899/decreto-10044-22-setembro-1888-542833-publicacaooriginal-52347-pe.html'],
+  [1889, '15/11/1889', 'Proclamação da República', 'Em dezembro, um decreto torna brasileiro o estrangeiro que já morava aqui e não disser que não quer.', LEGIN + 'decret/1824-1899/decreto-58-a-14-dezembro-1889-516792-publicacaooriginal-1-pe.html'],
+  [1890, '24/01/1890', 'O casamento civil', 'Só ele passa a valer na lei. Casal que só casou na igreja depois disso pode aparecer como solteiro no cartório.', LEGIN + 'decret/1824-1899/decreto-181-24-janeiro-1890-507282-norma-pe.html'],
+  [1908, '18/06/1908', 'O navio Kasato Maru chega a Santos', 'Começa a imigração japonesa.', 'https://www.ndl.go.jp/brasil/pt/column/kasatomaru.html'],
+  [1918, '', 'Gripe espanhola', 'Muita morte junta, no fim do ano. O óbito às vezes diz só "gripe" ou "influenza".', 'https://revistapesquisa.fapesp.br/senhora-do-caos/'],
+  [1932, '24/02/1932', 'As mulheres ganham o direito de votar', 'O título de eleitora passa a ser mais um papel para procurar.', LEGIN + 'decret/1930-1939/decreto-21076-24-fevereiro-1932-507583-publicacaooriginal-1-pe.html'],
+  [1942, '', 'O cruzeiro toma o lugar do mil-réis', 'Um conto de réis vira mil cruzeiros.', 'https://www12.senado.leg.br/manualdecomunicacao/guia-de-economia/unidades-monetarias-brasileiras'],
+  [1977, '26/12/1977', 'Lei do Divórcio', 'Antes dela havia desquite: o casal se separava e não podia casar de novo.', LEGIN + 'lei/1970-1979/lei-6515-26-dezembro-1977-366540-publicacaooriginal-1-pl.html']
+].map(([ano, data, titulo, obs, link]) => ({ ano, data, titulo, obs, link, gente: [], brasil: true }));
 const pagTempo = PAGINAS.tempo = (() => {
   const sec = $('#aba-tempo'); let feito = -1, todos = [];
   /* Num fato da ficha, o lugar que a linha de baixo já diz sai do título, e a segunda frase vira letra miúda */
@@ -291,7 +308,9 @@ const pagTempo = PAGINAS.tempo = (() => {
     }
     const m = FRASE.exec(t); return m ? [t.slice(0, m.index), t.slice(m.index + m[0].length)] : [t, ''];
   }
+  const doBrasil = (e, k) => `<li class="tpE tpB" data-chave="${k}"><div><p class="tpT">${esc(e.titulo)}</p><p class="tpO">${esc(e.obs)}</p><p class="qm">${e.data ? `<span class="tpD">${esc(diaMes(e.data))}</span>` : ''}<span>No Brasil</span><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" aria-label="Ver a fonte: ${esc(e.titulo)}">Ver a fonte</a></p></div></li>`;
   function fato(e, k) {
+    if (e.brasil) return doBrasil(e, k);
     const dm = diaMes(e.data), t = `<span class="tpD">${esc(dm)}</span>`, [tit, obs] = escrito(e);
     return `<li class="tpE t${ramo(e.gente[0] || 0)}${e.doc ? '' : ' semP'}" data-chave="${k}"><div>${e.doc ? `<button type="button" class="tpT" data-doc="${esc(e.doc.slug)}">${T(tit)}</button>` : `<p class="tpT">${T(tit)}</p>`}${obs ? `<p class="tpO">${T(maiuscula(obs))}</p>` : ''}
       <p class="qm">${dm ? t : ''}${e.lugar && LUG.has(e.lugar) ? `<button type="button" data-lugar="${esc(e.lugar)}">${T(lugarNome(e.lugar))}</button>` : ''}${e.gente.map(q => `<button type="button" class="qmP t${ramo(q)}" data-abre="${q}">${T(nome(q))}</button>`).join('')}</p></div>${e.doc && foto(e.doc) ? `<button type="button" class="tpF" data-doc="${esc(e.doc.slug)}" tabindex="-1" aria-hidden="true">${pagina.papel(e.doc)}</button>` : ''}</li>`;
@@ -325,13 +344,15 @@ const pagTempo = PAGINAS.tempo = (() => {
   return function () {
     const novo = feito !== refeita || !$('.pg', sec); if (novo) { feito = refeita; todos = eventos(); } if (!todos.length) { sec.innerHTML = `<div class="pg">${pagina.cabeca('Ano a ano', 'Nenhum fato com ano anotado ainda.')}</div>`; return; }
     const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo || outrosLugares(q).some(o => ramo(o) === filtro.tramo)));
+    const noBrasil = BRASIL.filter(e => e.ano >= todos[0].ano && e.ano <= todos[todos.length - 1].ano), juntos = () => filtro.brasil ? [...ev, ...noBrasil].sort((a, b) => a.ano - b.ano || dataNum(a.data) - dataNum(b.data)) : ev;
     if (novo) sec.innerHTML = `<div class="pg tpP">${pagina.cabeca('Ano a ano', `De ${todos[0].ano} a ${todos[todos.length - 1].ano}, ${plu(todos.length, 'acontecimento', 'acontecimentos')}. O ponto cheio tem papel. O vazado ainda não. Para ver uma vida ao lado da outra, <a href="#" class="lk" data-ir="datas">abra as Datas</a>.`)}
-      ${RAMOS_SIM.length > 1 ? `<div class="filtrosP" role="group" aria-label="Filtrar por ramo"><div>${pagina.ramos(filtro.tramo, 'tramo')}</div></div>` : ''}<div class="tpG"></div></div>`;
-    const g = $('.tpG', sec), mexe = () => { g.innerHTML = `<ol class="tpL">${lista(ev, novo)}</ol>${regua(ev)}`; $$('[data-fr]', sec).forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr === filtro.tramo)); if (novo) return; const y = g.offsetTop - ($('.filtrosP', sec)?.offsetHeight || 0) - 12; if (sec.scrollTop > y) sec.scrollTop = Math.max(0, y); };
+      ${RAMOS_SIM.length > 1 || noBrasil.length ? `<div class="filtrosP" role="group" aria-label="O que mostrar"><div>${pagina.ramos(filtro.tramo, 'tramo')}${noBrasil.length ? `<button type="button" class="pil" data-brasil aria-pressed="${!!filtro.brasil}">No Brasil, nesses anos</button>` : ''}</div></div>` : ''}<div class="tpG"></div></div>`;
+    const g = $('.tpG', sec), mexe = () => { g.innerHTML = `<ol class="tpL">${lista(juntos(), novo)}</ol>${regua(ev)}`; $('[data-brasil]', sec)?.setAttribute('aria-pressed', !!filtro.brasil); $$('[data-fr]', sec).forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr === filtro.tramo)); if (novo) return; const y = g.offsetTop - ($('.filtrosP', sec)?.offsetHeight || 0) - 12; if (sec.scrollTop > y) sec.scrollTop = Math.max(0, y); };
     if (novo) { mexe(); aosPoucos(); pagina.prende(sec); pagina.estreia(sec); } else { arruma(); pagina.rearruma(g, mexe); avisa(plu(ev.length, 'acontecimento', 'acontecimentos') + '.'); }
     pagina.olha(sec); pagina.segue(sec, '[id^=dec-]', e => { const k = e ? e.id.slice(4) : ''; for (const b of $$('.tpR button', sec)) b.dataset.dec === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
   };
 })();
+$('#aba-tempo').addEventListener('click', e => { if (e.target.closest('[data-brasil]')) { filtro.brasil = +!filtro.brasil; pagTempo(); } });
 /* O dedo corre pela régua e a lista vai junto. O balão diz a década. */
 {
   const sec = $('#aba-tempo'); let vai = null;

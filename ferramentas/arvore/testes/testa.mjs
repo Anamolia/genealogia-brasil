@@ -456,6 +456,14 @@ async function testa(b, arq, [tela, width, height]) {
     aba('tempo'); await espera(60); for (const e of eventos()) if (/^(Nasce|Morre|Casa) (em|com)\b/.test(e.titulo)) r.push('Ano a ano: de quem é "' + e.titulo + '"?'); await espera(1500); if ($('#aba-tempo .longe')) r.push('Ano a ano: sobrou ano por arrumar'); return r;
   });
   ok(!numeros.length, `as contas: ${numeros.slice(0, 5)}`);
+  // Ano a ano: o que mudou no Brasil só entra quando se pede, dentro dos anos da família e em ordem
+  const bra = await p.evaluate(async () => {
+    aba('tempo'); await new Promise(f => setTimeout(f, 60)); const r = [], b = () => $('[data-brasil]'), l = () => $$('#aba-tempo .tpB'); if (!b()) return r; if (l().length || b().getAttribute('aria-pressed') !== 'false') r.push('começou ligado');
+    const antes = $$('#aba-tempo .tpE').length; b().click(); await new Promise(f => setTimeout(f, 60)); if (!l().length) r.push('não apareceu nada'); if (b().getAttribute('aria-pressed') !== 'true') r.push('o botão não ficou marcado');
+    if ($$('#aba-tempo .tpE').length !== antes + l().length) r.push('sumiu ou sobrou fato da família'); if (l().some(e => !$('a[href^="https://"]', e))) r.push('há um sem fonte'); if (document.documentElement.scrollWidth > innerWidth) r.push('passou da largura da tela');
+    b().click(); await new Promise(f => setTimeout(f, 60)); if (l().length) r.push('não saiu'); return r;
+  });
+  ok(!bra.length, `ano a ano, no Brasil: ${bra}`);
 
   // o papel tocado abre no começo, com a foto e o Fechar à vista, e a fila dele é a de onde se tocou
   if (n.docs) {
