@@ -143,8 +143,8 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     return !SEM.test(t) && (MORTE.test(t) || /\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}/.test(String(x.anos || '').replace(/\b(?:citad[oa]s?|entre)\b[^,;.]*/gi, '')) || VIDA_NA_NOTA.test(x.nota || ''));
   };
   const morreuAte = n => { // o último ano em que pode ter morrido
-    if (!n.morte?.ano) return +(/\d{4}\s*(?:a|até|-)\s*(\d{4})/.exec(n.anos || '') || [])[1] || null;
-    const { ate, apos } = limites(escrita(n.morte).replace(/^(?:morreu|faleceu|(?:foi )?(?:falecid|sepultad|enterrad)[oa])\s+/i, '')); return apos ? null : ate || n.morte.ano;
+    const t = escrita(n.morte), ano = n.morte?.ano || !SEM.test(t) && +(/(?<!\d)\d{4}(?!\d)/.exec(t) || [])[0]; if (!ano) return +(/\d{4}\s*(?:a|até|-)\s*(\d{4})/.exec(n.anos || '') || [])[1] || null;
+    const { ate, apos } = limites(t.replace(/^(?:morreu|faleceu|(?:foi )?(?:falecid|sepultad|enterrad)[oa])\s+/i, '')); return apos ? null : ate || ano; // de um antepassado, a data pode vir só no texto
   };
   const ateQuando = (n, v = new Set()) => { if (v.has(n)) return Infinity; v.add(n); return nascimentoDe({ nasc: n.nasc, anos: n.anos }).ano || Math.min(...n.unioes.map(u => (u.ano || Infinity) - 14), ...n.unioes.flatMap(u => u.filhos).map(f => ateQuando(GENTE.get(f), v) - 12)); }; // o último ano em que pode ter nascido
   function pareceVivo(x, g, n) { // a mesma regra do monta.py: 'sim' se foi dito, 'talvez' se não há notícia da morte e podia estar viva
