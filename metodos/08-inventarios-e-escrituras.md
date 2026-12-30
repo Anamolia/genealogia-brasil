@@ -164,5 +164,29 @@ Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e 
 
 **Meação de viúvo dá o nome de quem morreu.** Nos livros do Piauí, o viúvo pode declarar a meação "no inventário por falecimento de sua mulher", com o nome dela. Depois procure, no mesmo livro e no mesmo ano, quem declara "legítima materna" nas terras de mesmo nome: são candidatos a filhos. Netos aparecem como "herança da avó materna". Exemplo inventado: Bento Jatobá declara meação pela morte de Rita; três pessoas declaram legítima materna do mesmo ano na lagoa Curió. Testado em 29/12/2026, em um município: a meação deu o nome da falecida e apareceram vários herdeiros. *Engana* porque mesma terra e mesmo ano não provam o mesmo inventário, e já vi relatório digitado pôr "meação" onde o livro diz "compra". Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
+## Morte por acidente ou violência: os papéis além do óbito
+Serve quando a família conta que alguém morreu afogado, soterrado, numa briga ou de repente. O óbito costuma dar só a causa médica. O lugar, o que a pessoa fazia e quem estava junto ficam em outros papéis.
+
+1. **Leia o óbito na imagem.** Veja a causa, o lugar, quem declarou e quem atestou. A causa pode ser a consequência: uma infecção dias depois, e não o acidente. Atestado de polícia ou de legista, no lugar do médico da família, sugere que houve apuração.
+2. **Procure no jornal.** O da cidade e o da capital, nos dez dias seguintes **ao acidente**, que pode ser antes da morte. Busque o nome inteiro, o abreviado, o lugar e a palavra do caso: "desastre", "afogado", "sinistro". Veja [buscar em jornal](09-jornais.md#buscar-em-jornal).
+3. **Pergunte pelo processo.** Com nome, data e cidade, peça inquérito, exame de corpo de delito ou processo-crime daquele ano. O nome no índice pode ser o do **acusado**, e não o de quem morreu.
+
+**Onde perguntar.** Muda por estado, e às vezes o processo saiu do fórum há décadas:
+
+| Lugar | O que se sabe |
+|---|---|
+| Fórum da comarca | é o primeiro lugar. A comarca da época pode ser outra cidade: veja [desmembramentos](19-toponimia-e-desmembramentos.md) |
+| Rio Grande do Sul | O [guia do Arquivo Público](https://admin.apers.rs.gov.br/upload/arquivos/202003/17111649-guia-de-solicitacao-de-documentos.pdf) ensina a pedir. O processo criminal fica nas varas "cível e crime", e não nas de família |
+| São Paulo | O [Arquivo Histórico do Tribunal](https://www.tjsp.jus.br/PrimeiraInstancia/GestaoDocumental/ProcessosHistoricos2) tem mais de 40 mil processos. Para pesquisa de família, a página manda pedir na unidade onde o processo correu |
+| Outros estados | O arquivo público e o arquivo do tribunal, nos [guias por estado](../fontes/estados.md). Pergunte pelos dois fundos: o da **polícia** e o da **justiça** |
+
+As duas páginas foram lidas em 30/12/2026.
+
+Exemplo inventado: a família diz que Bento Jatobá morreu soterrado num poço em 1925. O óbito diz "tétano, no hospital". As duas coisas cabem juntas: o acidente foi dias antes. O jornal daquela semana e o inquérito diriam onde foi.
+
+*Engana* porque o jornal mal lido pela máquina dá zero falso, e muito acidente de roça nunca virou inquérito. O processo conta versões: o que uma testemunha disse não é fato provado. É papel duro de ler. Se a morte é recente, ou há parente próximo vivo, converse com a família antes de procurar e antes de contar.
+
+Os passos 1 e 2 foram testados em 28 e 29/12/2026, num caso do Paraná: o óbito trouxe uma causa diferente da história, mas que cabia nela, e o jornal deu zero pelo nome inteiro. **O passo 3 não foi testado.** Ideia de [almeidafb](https://github.com/almeidafb), na [issue 677](https://github.com/jotage0410/genealogia-brasil/issues/677).
+
 ## Padre na família
 Para se ordenar, o padre provava renda. Quase sempre há uma escritura em que um tio ou o pai dá terra a ele, e um processo em que a Igreja investigou pais e avós. Procure também entre sobrinhos e primos.
