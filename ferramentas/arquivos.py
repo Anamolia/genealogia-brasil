@@ -17,6 +17,7 @@ no Excel. O script nunca apaga e nunca escreve por cima. Arquivo de fora da
 pasta da família é copiado: o original fica onde estava.
 """
 import argparse
+import collections
 import csv
 import datetime
 import hashlib
@@ -100,7 +101,8 @@ def cmd_ver(args):
         return p.relative_to(casa).as_posix()
 
     # O .txt com o mesmo nome é a transcrição, não um papel a mais
-    papeis = [p for p in arquivos if not (p.suffix.lower() in (".txt", ".md") and any(q.stem == p.stem and q != p for q in arquivos if q.parent == p.parent))]
+    com_este_nome = collections.Counter((p.parent, p.stem) for p in arquivos)
+    papeis = [p for p in arquivos if not (p.suffix.lower() in (".txt", ".md") and com_este_nome[p.parent, p.stem] > 1)]
     listas = [
         ("NA ENTRADA, ESPERANDO: leia, dê nome e guarde", [nome(p) for p in entrada + soltos]),
         ("REPETIDOS: o conteúdo é igual. Pergunte antes de apagar", ["  =  ".join(nome(p) for p in g) for g in iguais(arquivos + entrada + soltos)]),
