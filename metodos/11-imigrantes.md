@@ -1355,6 +1355,8 @@ Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](http
 
 ### Escalas: o navio passou, mas quem desceu?
 
+**Nascimentos e óbitos a bordo de navios civis franceses, 1872 a 1949.** Quando a lista de passageiros estiver incompleta, consulte o projeto [Naître ou mourir en mer](https://girophares.archives-nationales.culture.gouv.fr/lensemble-des-saisies-du-projet-naitre-ou-mourir-en-mer-publiees-en-ligne). Na cota do período, abra a planilha, procure o vapor e confira a data e o nome na imagem do tomo. Por exemplo, para o vapor fictício Aurore, procure os atos da viagem e confira se algum cita os pais e a residência. Testei o índice e duas páginas manuscritas em 30/12/2026. O resumo pode alterar a grafia. A data de remessa do ato não indica o desembarque.
+
 **Nova Zelândia e Rio de Janeiro.** No [Papers Past](https://paperspast.natlib.govt.nz/newspapers), procure o navio e o período. Tente *Shipping* (movimento do porto). Na [notícia de 15 de junho de 1909](https://paperspast.natlib.govt.nz/newspapers/EP19090615.2.56), a leitura automática do itinerário do *Arawa* traz “Eio de Janeiro”.
 
 O [jornal de 22 de abril](https://paperspast.natlib.govt.nz/newspapers/NZTIM19090422.2.78) previa a saída de Wellington em 20 de maio. A notícia de 15 de junho confirma a partida naquela data. A [de 16 de junho](https://paperspast.natlib.govt.nz/newspapers/LT19090616.2.20) já relata a passagem pelo Rio a caminho de Londres. Volte aos jornais cariocas dos dias anteriores e procure a lista de passageiros.
