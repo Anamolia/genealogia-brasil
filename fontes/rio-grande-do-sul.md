@@ -599,6 +599,17 @@ Exemplo inventado: Rita Curió nasceu em Gravataí por volta de 1809. O título 
 
 *Engana* porque há folhas manchadas no pé, onde o nome da criança some, e as imagens 47, 56 e 82 não têm transcrição. Às vezes o registro começa em uma folha e termina na outra. Testado em 29/12/2026: li pela transcrição as imagens 9 a 114, e uma delas na imagem. Dica de [bruschu](https://github.com/bruschu).
 
+### Gravataí: óbitos até 1812, num livro que parece acabar em 1796
+Serve para não desistir de uma morte de 1797 a 1812 em Nossa Senhora dos Anjos, a antiga Aldeia dos Anjos. O livro é o item 2 do filme 004637145. Na lista de imagens do FamilySearch ele aparece como 1777 a 1796, mas vai até 1812. Na coleção de registros da igreja, o mesmo livro traz a data certa: "Óbitos 1777, Maio-1812, Maio". Grátis, com conta.
+
+1. Abra [o filme](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004637145) e escolha o item 2.
+2. Vá pelo número da imagem: maio de 1808 está na 272, e a última que abri, a 298, já é de junho de 1812.
+3. Leia o registro inteiro. Costuma trazer idade, causa, sacramentos e lugar do enterro. Às vezes há um testamento copiado. Quando a pessoa era escravizada, aparece também o nome de quem a escravizava.
+
+Exemplo inventado: Rita Curió morreu em Gravataí em 1808. O título diz que o livro acaba em 1796, mas ela pode estar perto da imagem 272.
+
+*Engana* porque depois de 1812 há um buraco: o item 3 é datado de 1833 em diante, e não pude conferir, porque o começo está fechado. Não olhei os itens 1 e 4, nem outros filmes. As imagens 299 e 300 têm cadeado. Testado em 30/12/2026: li na imagem as datas da 272 e da 298. Dica de [bruschu](https://github.com/bruschu).
+
 ### Habilitação de casamento: os papéis dos noivos, por município
 O processo pode ter o que a certidão não conta, como o batismo do noivo estrangeiro. O Arquivo Público gaúcho guarda, e o FamilySearch fotografou por município. Vimos na lista: Camaquã, 1890 a 1948; Caçapava do Sul, 1892; Bagé, 8º distrito, 1916 a 1922; Rio Grande, 1905 a 1920; e uma ficha de "diverso municípios", 1896 a 1924.
 
