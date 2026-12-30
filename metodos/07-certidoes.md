@@ -106,6 +106,7 @@ A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CER
 - No próprio cartório. A lista fica no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios).
 - O preço muda por estado e por ano. Veja a tabela do tribunal de justiça antes.
 - **Por e-mail, a busca antes da certidão.** Liste de três a cinco registros, com todas as grafias, e pergunte quais o cartório tem, se trazem os avós e quanto custam. O texto pronto está em `modelos/PEDIDO-CERTIDAO.md`. Em dezembro de 2026, cinco cartórios de São Paulo responderam com livro, folha e número antes de qualquer pagamento, e dois disseram também que o registro trazia os avós. O inteiro teor foi orçado entre R$ 95 e R$ 127. *Engana:* um cartório de Mato Grosso do Sul cobrava R$ 17,50 por busca. Pergunte primeiro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 317](https://github.com/jotage0410/genealogia-brasil/pull/317).
+- **Já tem a árvore?** `python3 ferramentas/pedido.py` diz de que cidades dá para pedir, e `--lugar "Campinas"` escreve o e-mail com os nomes, os anos e as grafias. Nada é enviado: quem confere e manda é você.
 
 Quem pede e paga é a pessoa. O Claude deixa o texto pronto.
 
