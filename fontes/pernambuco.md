@@ -147,8 +147,8 @@ O [recenseamento de 1920, volume de Pernambuco](https://archive.org/details/rece
 **Como conferir um município sem ler todas as linhas na imagem.** Serve para quando o texto automático é ruim e você quer saber quanto vale o zero. O Claude faz isso por você, se você pedir. Testado em 29 e 30/12/2026:
 
 1. **Baixe o livro.** Na [página do volume](https://archive.org/details/recenseamento1920pe), em "Download options", escolha PDF.
-2. **Separe as páginas do município em imagens:** `pdftoppm -f 9 -l 13 -r 300 -png -gray Pernambuco.pdf pagina`, por exemplo, separa Águas Belas. Neste volume, a página do PDF fica uma à frente da impressa: a 9 do PDF é a 8 do livro. Confira no cabeçalho, que traz o número e o município.
-3. **Leia cada página com outro programa**, o [tesseract](https://github.com/tesseract-ocr/tesseract), em dois modos: `OMP_THREAD_LIMIT=1 tesseract pagina-009.png saida -l por --psm 6`, e de novo com `--psm 4`. Você fica com três leituras, contando a do Internet Archive.
+2. **Separe as páginas do município em imagens:** `pdftoppm -f 7 -l 11 -r 300 -png -gray Pernambuco.pdf pagina`, por exemplo, separa as páginas 8 a 12 do livro, de Águas Belas. **O número da página do PDF não bate com o impresso, e a diferença muda no meio do volume:** a 7 do PDF é a 8 do livro, mas a 188 do PDF é a 187. Confira no cabeçalho, que traz o número e o município.
+3. **Leia cada página com outro programa**, o [tesseract](https://github.com/tesseract-ocr/tesseract), em dois modos: `OMP_THREAD_LIMIT=1 tesseract pagina-007.png saida -l por --psm 6`, e de novo com `--psm 4`. Você fica com três leituras, contando a do Internet Archive.
 4. **Procure o sobrenome nas três**, inclusive mal escrito.
 5. **Veja que linhas faltam.** Os estabelecimentos são numerados em sequência em cada município. Junte os números que as três leituras reconheceram: os que faltam são linhas para ler na imagem.
 6. **Abra a imagem** dessas linhas e de toda linha com nome parecido.
