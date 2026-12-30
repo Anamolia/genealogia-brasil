@@ -132,7 +132,7 @@ Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viú
 ## Lista de votantes: a idade e o pai, nos anos 1870
 Serve para achar o pai de um homem adulto e para ver se havia outro com o mesmo nome na paróquia. A [lei de 20 de outubro de 1875](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2675-20-outubro-1875-549763-publicacaooriginal-65281-pl.html) mandava pôr na lista idade, estado civil, profissão, se sabia ler, **filiação**, domicílio e renda, e publicar no jornal, se houvesse no município.
 
-1. Descubra a paróquia da família naquele ano. Ela pode ter mudado de nome.
+1. Descubra a paróquia da família naquele ano. Ela pode ter mudado de nome. Já tem árvore? `python3 ferramentas/naquele_ano.py 1876` diz quem estava vivo, com que idade e onde.
 2. Na Hemeroteca, abra a busca por local, escolha o estado e a década de 1870 e procure `"qualificados votantes"`. Tente também `"lista geral"` e o nome da paróquia, na grafia da época: `parochia`.
 3. A lista vem por quarteirão, um pedaço da paróquia, em ordem do primeiro nome. A ordem recomeça em cada um: olhe todos.
 4. Leia **até o fim**. "Continúa" quer dizer que o resto está em outra edição.
