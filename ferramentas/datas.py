@@ -305,6 +305,15 @@ def pelo_papel(t, base, usadas):
     return r
 
 
+def anno_passado(p, i):
+    """Onde termina "do anno proximo passado" ou "do proximo passado anno", que começa na palavra i. 0 se não for isso."""
+    k = i + 1
+    while k < len(p) and p[k][0] in PASSADO | {"anno", "ano"}:
+        k += 1
+    ditas = {x[0] for x in p[i + 1:k]}
+    return k - 1 if ditas & {"anno", "ano"} and ditas & {"proximo", "passado", "findo", "preterito"} and p[i][0] == "do" else 0
+
+
 def ler(texto, do_papel=None):
     """[{trecho, de, ate, como}] de cada data do texto, na ordem em que aparecem. `do_papel` é a data dele, se o texto não disser."""
     t, r, usadas = Texto(texto), [], set()
@@ -327,7 +336,8 @@ def ler(texto, do_papel=None):
         while k < len(p) - 1 and p[k][0] in ANO and k - i < 14:
             k += 1
         ano = p[k][0] if k < len(p) and isinstance(p[k][0], int) and 1400 <= p[k][0] <= 2100 else None
-        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if q not in usadas and isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia else None
+        passou = anno_passado(p, i + 1) if dia else 0  # "de abril do anno proximo passado"
+        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if q not in usadas and isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia and not passou else None
         if antes is not None:  # "No anno de mil oitocentos e setenta, aos vinte de março"
             ano, inicio, fim = p[antes][0], antes, i
         else:
@@ -345,7 +355,8 @@ def ler(texto, do_papel=None):
         elif dia:
             while k < len(p) and k - i < 9 and p[k][0] in ANO | MESMO:  # "de abril do mesmo anno"
                 fim, k = (k if p[k][0] in ("anno", "ano") else fim), k + 1
-            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde, "dia": dia, "mes": mes})
+            fim = passou or fim
+            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde, "dia": dia, "mes": mes, "passou": bool(passou)})
         if dia or ano:
             usadas |= set(range(inicio, fim + 1))
     r.sort(key=lambda x: x["onde"])
@@ -354,8 +365,8 @@ def ler(texto, do_papel=None):
         for x in r:
             if "mes" in x:  # o nascimento vem antes do batismo: dezembro, em papel de janeiro, é do ano anterior
                 depois = (x["mes"], x["dia"]) > (base.month, base.day)
-                x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - depois)
-                x["como"] = ("o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
+                x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - (x["passou"] or depois))
+                x["como"] = ("o ano é o anterior ao do papel" if x["passou"] else "o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
         r = sorted(r + pelo_papel(t, base, usadas), key=lambda x: x["onde"])
     return [{k: x[k] for k in ("trecho", "de", "ate", "como", "dia", "mes") if k in x} for x in r]
 
