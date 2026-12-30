@@ -400,7 +400,7 @@ def da_arvore(pasta):
     """Lê pessoas.json, documentos.json, lugares.json e familia.json. Devolve (linhas, vivos, juntos)."""
     def abre(nome, vazio):
         p = Path(pasta) / nome
-        return json.loads(p.read_text("utf-8")) if p.exists() else vazio
+        return json.loads(p.read_text("utf-8-sig")) if p.exists() else vazio  # com ou sem a marca de UTF-8, como monta.le
 
     _monta = regras_da_arvore()
     dados = abre("pessoas.json", {})
