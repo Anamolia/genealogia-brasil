@@ -235,6 +235,33 @@ class Comando(unittest.TestCase):
         self.assertIn("estado desconhecido", err.getvalue())
         self.assertIn("e o estado", "\n".join(lugar.sem_achar("Vila Inventada", "XX")))
 
+    def test_perto_mostra_os_vizinhos_do_mais_perto_ao_mais_longe(self):
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("usou a internet")):
+            s = roda("Votorantim, SP", "--perto", "25")
+        self.assertRegex(s, r"\n +\d+ km  Sorocaba \(SP\)")
+        self.assertNotIn("km  Votorantim", s)
+        km = [int(x) for x in re.findall(r"(\d+) km  ", s)]
+        self.assertEqual(km, sorted(km))
+        self.assertLessEqual(max(km), 25)
+        self.assertGreater(roda("Votorantim, SP", "--perto").count(" km  "), len(km), "sem número, vale 30")
+
+    def test_perto_com_o_ano_diz_quem_ainda_nao_era_municipio(self):
+        self.assertIn("Votorantim (SP), em 1930 era parte de Sorocaba", roda("Sorocaba, SP", "--perto", "25", "--ano", "1930"))
+
+    def test_perto_de_uma_vila_mostra_tambem_a_sede(self):
+        vila = next(l[0] for l in lugar.vilas().values() if len(l) == 1 and lugar.chave(l[0][1]) not in lugar.indice() and lugar.tabela()[l[0][0]]["existe"])
+        m = lugar.tabela()[vila[0]]
+        self.assertIn(f"{m['nome']} ({m['uf']})\n", roda(f"{vila[1]}, {m['uf']}", "--perto", "300"))
+
+    def test_perto_recusa_distancia_sem_sentido(self):
+        for ruim in ("0", "9999"):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                roda("Votorantim, SP", "--perto", ruim)
+
+    def test_distancia(self):
+        self.assertAlmostEqual(lugar.distancia((0, 0), (0, 1)), 111.2, delta=0.1)
+        self.assertEqual(lugar.distancia(("-23.5", "-47.4"), ("-23.5", "-47.4")), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
