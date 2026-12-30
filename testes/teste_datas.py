@@ -121,6 +121,16 @@ class PelaDataDoPapel(unittest.TestCase):
         # o escrivão às vezes escreve "de 1872 annos", e isto é o ano
         self.assertEqual([x["como"] for x in datas.ler("Aos vinte de maio de 1880, e mais o assento de 1872 annos")], [""])
 
+    def test_do_anno_passado(self):
+        for resto, quer in (("nascido a vinte e cinco de abril do anno proximo passado", "25/04/1879"), ("nascido aos dez de março do anno findo", "10/03/1879"), ("nascida a dous de abril do proximo passado anno", "02/04/1879"),
+                            ("nascido a vinte e oito de dezembro do anno passado", "28/12/1879")):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["como"]), (dia(quer), "o ano é o anterior ao do papel"))
+        self.assertEqual(self.segunda("nascido a dez de abril proximo passado")["de"], dia("10/04/1880"))  # aqui o passado é o mês
+        self.assertEqual(self.segunda("nascido a dez de abril do anno proximo passado", "Aos 20/05/1880 baptizei a Bento, ")["de"], dia("10/04/1879"))
+        self.assertEqual(datas.mostra(datas.ler("a dez de abril do anno proximo passado")[0]), "10 de abril, sem o ano")
+
     def test_papel_que_so_diz_do_dito_anno(self):
         self.assertIn("05/05/1880", roda("ler", "Aos cinco de maio do dito anno baptizei", "--do-papel", "20/05/1880"))
         self.assertIn("sem o ano", roda("ler", "Aos cinco de maio do dito anno baptizei"))
