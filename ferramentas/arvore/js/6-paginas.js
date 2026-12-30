@@ -124,7 +124,7 @@ PAGINAS.resumo = (() => {
     for (let g = Math.max(contas.fundo() - 1, ...lado.keys()); g >= Math.min(0, ...lado.keys()); g--) {
       const c = cs.filter(x => ger(x.pos) === g + 1).sort((a, b) => a.pos - b.pos), l = lado.get(g) || [], sim = c.filter(x => x.tipo === 'pessoa'), nao = c.length - sim.length, n = sim.length + l.length;
       const rot = g < 0 ? 'Mais novos' : g ? maiuscula(GRUPO[g] || `${g} gerações acima`) : semRaiz() ? ESCONDIDO : esc(primeiro(1));
-      const cachos = [0, ...RAMOS_SIM].map(r => { const a = c.filter(x => ramo(x.pos) === r).map(x => x.tipo === 'pessoa' ? `<i class="pt mor t${r}" data-abre="${x.pos}" data-t="pessoa"></i>` : `<i class="pt nao" data-abre="${x.pos >> 1}" data-t="falta" data-p="${x.pos}"></i>`), b = l.filter(x => (x.ramo ?? 0) === r).map(x => ponto(x)), m = b.length >> 1; return a.length + b.length ? `<span>${[...b.slice(0, m), ...a, ...b.slice(m)].join('')}</span>` : ''; }).join('');
+      const cachos = [0, ...RAMOS_SIM].map(r => { const a = c.filter(x => ramo(x.pos) === r).map(x => x.tipo === 'pessoa' ? `<i class="pt mor t${r}" data-abre="${x.pos}" data-t="pessoa"></i>` : `<i class="pt nao" data-abre="${x.pos >>> 1}" data-t="falta" data-p="${x.pos}"></i>`), b = l.filter(x => (x.ramo ?? 0) === r).map(x => ponto(x)), m = b.length >>> 1; return a.length + b.length ? `<span>${[...b.slice(0, m), ...a, ...b.slice(m)].join('')}</span>` : ''; }).join('');
       h += `<li style="--i:${g + 1}"><b>${rot}</b><div role="img" aria-label="${rot}: ${plu(n, 'pessoa', 'pessoas')}${nao ? `, ${plu(nao, 'lugar', 'lugares')} por descobrir` : ''}">${cachos}</div><small aria-hidden="true">${n}</small></li>`;
     }
     return `<ol class="copa">${h}</ol>`;

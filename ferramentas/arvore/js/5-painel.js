@@ -114,13 +114,13 @@ function htmlCaminho(n, pos) {
   const diz = !pior ? `Até ${alvo}, cada passo tem registro lido ou é certeza da família.` : passos === 1 ? '' : `${fr.length === 1 ? `De ${passos} passos até ${alvo}, um ainda não está provado` : `De ${passos} passos até ${alvo}, ${fr.length} ainda não estão provados. O mais fraco`}: ${T(pior.sub)} (${NIVEIS[pior.n].rot.toLowerCase()}).`;
   return `<div class="cartaoP"><h4>O caminho até ${alvo}</h4>${diz ? `<p>${diz}</p>` : ''}<ol class="caminhoP">${l.map((x, i) => { const m = noDe(x.id), a = !i; return `<li class="t${m.ramo ?? 0} k-${x.raiz ? 'fim' : x.vivo ? 'vivo' : x.n}"><button type="button" ${x.id[0] === 'p' ? `data-abre="${x.id.slice(1)}"` : endereco(m)}${a ? ' aria-current="true"' : ''}>${x.vivo || x.raiz ? '<i class="ponto"></i>' : selo(x.n, m.ramo ?? 0)}<span>${T(x.nome)}<small>${T(maiuscula([x.diz, x.vivo || x.raiz || FORCA[x.n] === 4 ? '' : NIVEIS[x.n].rot.toLowerCase()].filter(Boolean).join(', ')))}</small></span></button></li>`; }).join('')}</ol></div>`;
 }
-const passoFala = pos => `${nome(pos)}, ${pos % 2 ? 'mãe' : 'pai'} de ${nome(pos >> 1)}`;
+const passoFala = pos => `${nome(pos)}, ${pos % 2 ? 'mãe' : 'pai'} de ${nome(pos >>> 1)}`;
 function htmlSabemos(n, c, pos) {
   const raiz = pos === 1, k = pos ? nivel(pos) : n.nivel, ps = pos ? passoDe(pos) : c, par = !pos && /^\d+:p\d+$/.test(n.id) && +n.id.split(':')[0];
   const prova = (ps.docs || []).map(s => DOCS.get(s)).filter(Boolean), parte = (t, x) => x ? `<h5>${t}</h5><p>${T(x)}</p>` : '';
   const nivelH = raiz ? '' : `<div class="cartaoP nivelP t${n.ramo ?? 0}"><h4>${selo(k, n.ramo ?? 0)}${NIVEIS[k].rot}</h4><p>${T(ps.por_que || (pos ? NIVEIS : null)?.[k].diz || DE_LADO[k])}</p>${prova.length ? `<div class="provaP">${prova.slice(0, 3).map(miniDoc).join('')}</div>` : ''}
-    ${parte('O que pesa contra', ps.contra)}${par ? parte(`Por que não está como ${porSexo(n, 'pai', 'mãe')} de ${T(nome(par >> 1))}`, c.por_que_nao) : ''}${parte(k === 'certo' ? 'Papel para guardar' : 'O que falta', ps.falta)}
-    ${pos ? `<p class="passoP">Isto vale para o passo entre ${T(primeiro(pos))} e ${eMulher(pos >> 1) ? 'a filha' : 'o filho'}, ${T(nome(pos >> 1))}.</p>` : ''}</div>`;
+    ${parte('O que pesa contra', ps.contra)}${par ? parte(`Por que não está como ${porSexo(n, 'pai', 'mãe')} de ${T(nome(par >>> 1))}`, c.por_que_nao) : ''}${parte(k === 'certo' ? 'Papel para guardar' : 'O que falta', ps.falta)}
+    ${pos ? `<p class="passoP">Isto vale para o passo entre ${T(primeiro(pos))} e ${eMulher(pos >>> 1) ? 'a filha' : 'o filho'}, ${T(nome(pos >>> 1))}.</p>` : ''}</div>`;
   const duv = [c.alerta, ...(c.duvidas || [])].filter(Boolean);
   return bloco('Como sabemos', nivelH + (duv.length ? `<div class="cartaoP"><h4>${icone('duvidas')}O que ainda está em aberto</h4><ul>${duv.map(x => `<li>${T(x)}</li>`).join('')}</ul></div>` : '') + htmlCaminho(n, pos), 'sabP');
 }
@@ -158,7 +158,7 @@ function htmlFicha(n, pos = n.pos || 0) {
 }
 /* Quem falta descobrir também tem ficha: diz o que se anotou e de onde partir */
 function htmlFalta(pos, dois) {
-  const f = pos >> 1, p = PES.get(f), t = dois ? `Os pais de ${nome(f)}` : `${pos % 2 ? 'A mãe' : 'O pai'} de ${nome(f)}`, pista = [2 * f, 2 * f + 1].some(q => PES.has(q) && ePista(q)) && !estado.pistas;
+  const f = pos >>> 1, p = PES.get(f), t = dois ? `Os pais de ${nome(f)}` : `${pos % 2 ? 'A mãe' : 'O pai'} de ${nome(f)}`, pista = [2 * f, 2 * f + 1].some(q => PES.has(q) && ePista(q)) && !estado.pistas;
   return `<header class="pcab t${ramo(f)}"><div class="nomeP"><h2 tabindex="-1">${T(t)}</h2></div><p class="par">Falta descobrir.</p></header><div class="corpo">
     <div class="cartaoP"><h4>${selo('falta')}Ninguém sabe ainda</h4><p>Nenhum papel que lemos até agora resolve isso.${pista ? ' Mas há uma pista: ligue “Pistas” em Como mostrar para ver.' : ''}</p></div>
     ${adicionar ? `<div class="acoesF"><button type="button" data-poe data-de="p${f}"${dois ? '' : ` data-como="${pos % 2 ? 'mae' : 'pai'}"`}>${icone('mais')}<span>${dois ? 'Pôr parente' : pos % 2 ? 'Pôr a mãe' : 'Pôr o pai'}</span></button></div>` : ''}
@@ -311,7 +311,7 @@ function abrePessoa(pos, { traga = true, perto = false, espia = false } = {}) {
   }
 }
 function abreFalta(pos, dois) {
-  const f = pos >> 1; estado.sel = f; estado.irm = estado.gente = null; abrePainel(htmlFalta(pos, dois), f, { falta: [pos, !!dois] }); acende(atual(), 0); traz(atual(), f, false);
+  const f = pos >>> 1; estado.sel = f; estado.irm = estado.gente = null; abrePainel(htmlFalta(pos, dois), f, { falta: [pos, !!dois] }); acende(atual(), 0); traz(atual(), f, false);
 }
 function fechaPainel({ v = 0, anda = !!toque } = {}) {
   if (painel.hidden) return;
