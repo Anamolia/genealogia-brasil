@@ -190,6 +190,39 @@ Serve para achar batismo, casamento e óbito de quem nasceu, casou ou morreu no 
 
 Testado em 29/12/2026: catálogo de Eldorado lido inteiro, e o livro de 1871 a 1893 lido na imagem, assento por assento, de abril de 1891 a agosto de 1892. Nos livros de Jacupiranga, um óbito de 1934 e um casamento de 1948, de gente de Jacupiranga casada na capital, foram achados e lidos. Dica de [marproducoes](https://github.com/marproducoes).
 
+### Santana de Parnaíba: antes de 1722, peça à diocese
+
+Serve para não dar por perdido um batismo ou casamento antigo só porque ele não está na internet.
+
+O [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/346131) chama o conjunto de "Registros paroquiais, 1722-1933". Os batismos e os casamentos da lista começam em 1722. O catálogo diz que os originais estão no Arquivo Diocesano de Jundiaí.
+
+1. Veja no catálogo o livro do ano que você procura. Há livros separados para livres e para pessoas escravizadas.
+2. O ano é anterior a 1722? Pergunte ao Arquivo Diocesano de Jundiaí se o livro existe e como pedir.
+3. Procure também na [Revista da ASBRAP](https://www.asbrap.org.br). Um resumo do primeiro livro de casamentos da matriz, de 1662 a 1721, é citado como publicado no nº 2.
+
+**Exemplo inventado:** Bento Jatobá casou em Parnaíba em 1705. A busca dá zero, porque o catálogo começa depois. O caminho é o resumo publicado e o pedido à diocese.
+
+**Quando engana:** o catálogo não mostra tudo. Procure também em Imagens, pelo lugar. E resumo não é o assento: use como pista. Não confunda com Parnaíba, no Piauí.
+
+Lista do catálogo lida em 29/12/2026. Não pedimos nada à diocese nem abrimos a revista ou o livro de 1662. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 634](https://github.com/jotage0410/genealogia-brasil/pull/634).
+
+### Dispensas de casamento: comece pelo nome do noivo
+
+Serve quando os noivos eram parentes, ou quando o assento do casamento não diz o bastante. O processo pode trazer a árvore dos dois até o antepassado em comum.
+
+Parte das dispensas da Arquidiocese de São Paulo, de 1667 a 1920, está no [catálogo 245954](https://www.familysearch.org/pt/search/catalog/245954) do FamilySearch. Entram também lugares do Paraná e de Minas que antes eram desse bispado. Grátis, com conta.
+
+1. Abra o [guia do blog Genealogices](https://genealogices.wordpress.com/2025/04/20/pesquisa-de-dispensas-matrimoniais-na-arquidiocese-de-sp-instrumento-de-pesquisa/). Ele tem uma lista com o link de cada índice.
+2. Escolha a letra do **primeiro nome do noivo**. Nome muito comum, como Antonio, tem índice só dele.
+3. Olhe todos os índices daquela letra que cobrem o ano, porque os períodos se repetem de um para outro.
+4. Com a referência do índice, abra o processo. Para ler o parentesco, veja [dispensa de casamento](../metodos/06-leitura-de-documentos.md#parentesco-na-dispensa-de-casamento).
+
+**Exemplo inventado:** Olavo Jatobá casou com Rita Curió em 1885. Procure na letra O, em todos os índices que passam por 1885, e não em Jatobá nem em Rita.
+
+**Quando engana:** só parte das dispensas foi digitalizada, e nem todo casal precisou de uma. Zero ali não prova que os noivos não eram parentes.
+
+Lemos o guia do blog em 29/12/2026. Não abrimos os processos. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 634](https://github.com/jotage0410/genealogia-brasil/pull/634).
+
 ### Santa Cruz das Palmeiras e Casa Branca: a quem pedir
 
 Em 28/12/2026, o catálogo do FamilySearch só tinha livros de cartório dessas duas cidades. Para batismo, casamento ou óbito de igreja, o caminho é pedir:
