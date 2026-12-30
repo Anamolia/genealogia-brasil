@@ -415,6 +415,15 @@ Exemplo inventado: Bento Jatobá casou com a prima Rita Curió em 1816. A ficha 
 
 Exemplo inventado: o inventário de Bento Jatobá, de 1842, lista a viúva Rita Curió, João, de 12 anos, Ana, de 8, e o tio Manuel como tutor. *Engana* porque a busca mistura concelhos e não respeita aspas. Testado em 29/12/2026, em inventários de Monção. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [644](https://github.com/jotage0410/genealogia-brasil/issues/644).
 
+**Veio gente de concelho demais? Ponha o código do tribunal na busca.** Serve quando o nome é comum e a lista não acaba.
+1. Escreva o código e o nome juntos: `PT/ADVCT/JTJPTL João Jatobá`. `JTJPTL` é Ponte de Lima, `JTJVCT` é Viana do Castelo e `JTJMNC` é Monção. Outro concelho? Abra um inventário qualquer de lá e copie o começo do código.
+2. Use a grafia de hoje: Inácia, Luís, Joaquim. O batismo pode dizer Ignacia ou Luiz.
+3. Ainda vem muita gente? Limite os anos pelo endereço: `https://digitarq.arquivos.pt/api/docs/search?query=PT/ADVCT/JTJPTL João Jatobá&dateInitial=1850-01-01&dateFinal=1853-12-31&fromIndex=0`. Comece no ano da morte e vá até três anos depois.
+4. Abra a ficha e compare a freguesia, o viúvo ou a viúva e, se houver, o dia da morte com o óbito da igreja. Ela pode dizer também se houve testamento.
+5. Não tem foto? Peça ao arquivo o número de folhas e o orçamento, com o código completo do processo.
+
+Exemplo inventado: João Jatobá morreu em 1850. Só o nome traz gente do distrito todo. Com o código e os anos, sobra o "Inventário de menores por óbito de João Jatobá", de 1850, casado com Rita Curió, na freguesia certa. *Engana* porque o sobrenome pode vir pela metade ou em outra ordem: tente mais de uma forma. Quem não deixou menor pode não ter processo com esse título, mas há também "Inventário de maiores". Testado em 30/12/2026, em Ponte de Lima: cinco processos de 1845 a 1856 achados assim, um deles com o dia da morte igual ao do óbito. Nenhum tinha foto, e as cópias ainda não vieram. Dica de [armand1m](https://github.com/armand1m).
+
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
 
