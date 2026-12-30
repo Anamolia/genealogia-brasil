@@ -320,6 +320,17 @@ class Gedcom(unittest.TestCase):
         self.assertIn("Finado Aroeira", presentes)
         self.assertIn("CasadoCem Sabiá", presentes)
 
+    def test_faixa_de_anos_fora_do_padrao_vale_o_ano_final(self):
+        for ged in ("1910-1920", "1910 - 1920", "1910\u20131920", "BET 1910-1920", "ABT 1910-1920"):
+            with self.subTest(ged=ged):
+                ano, data, texto = gedcom.parse_data_ged(ged)
+                self.assertEqual((ano, data, texto), (1920, None, "entre 1910 e 1920"))
+                self.assertEqual(gedcom.para_data_ged(None, ano, texto), "BET 1910 AND 1920")
+        arq, csv_out = self.pasta / "faixa.ged", self.pasta / "nomes.csv"
+        arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Rita /Curió/\n1 BIRT\n2 DATE 1910-1920\n0 @I2@ INDI\n1 NAME Bento /Jatobá/\n1 BIRT\n2 DATE 1850-1860\n0 TRLR\n", "utf-8")
+        gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+        self.assertEqual({x["nome"] for x in nomes.ler(csv_out)}, {"Bento Jatobá"})  # Rita pode ter nascido em 1920
+
     def test_importar_olha_netos_de_quem_nao_tem_data(self):
         ged = """0 HEAD
 0 @I1@ INDI
