@@ -14,6 +14,7 @@ import arquivos  # noqa: E402
 import buscas  # noqa: E402
 import faltam  # noqa: E402
 import nomes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 EXEMPLO = RAIZ / "exemplo" / "arvore" / "dados"
 LUGARES = [{"slug": "ipe", "nome": "Vila do Ipê", "regiao": "Bahia"}, {"slug": "porto", "nome": "Porto", "regiao": "Portugal"}]
@@ -205,6 +206,47 @@ class Faltam(unittest.TestCase):
             s = roda("--dados", str(casa / "arvore" / "dados"))
         self.assertIn("Óbito de Bento Jatobá", s)
         self.assertEqual([x.name for x in casa.iterdir()], ["nomes.csv"], "o script não escreve nada")
+
+    def planilha(self, *args):
+        destino = self.dados / "falta.csv"
+        s = roda("--dados", str(self.dados), "--planilha", str(destino), *args)
+        return s, tabela_csv.ler(destino, faltam.PLANILHA, ("titulo",), "titulo")
+
+    def test_planilha_tem_um_papel_por_linha_e_ninguem_vivo(self):
+        r = self.le([ficha(1, "Zelda Ximbica", vivo=True), ficha(2, "Bento Jatobá", 1901, 1970)])
+        s, linhas = self.planilha()
+        self.assertIn(f"Gravei {len(r['papeis'])} papéis", s)
+        self.assertEqual([x["titulo"] for x in linhas], [i["titulo"] for i in r["papeis"]])
+        self.assertIn("1901", linhas[0]["quando"] + linhas[1]["quando"])
+        self.assertNotIn("Ximbica", (self.dados / "falta.csv").read_text("utf-8-sig"))
+
+    def test_planilha_guarda_o_que_a_familia_escreveu(self):
+        self.le(self.bento())
+        _, linhas = self.planilha()
+        obito = next(x for x in linhas if x["titulo"].startswith("Óbito"))
+        obito.update(quem="prima Rita", telefone="na agenda")
+        nascimento = next(x for x in linhas if "nascimento" in x["titulo"])
+        nascimento["anotacao"] = "pedi no cartório"
+        tabela_csv.gravar(self.dados / "falta.csv", linhas, faltam.PLANILHA)
+        # o registro de nascimento chegou: sai da lista, e a anotação dele não se perde
+        self.le(self.bento(), documentos=[{"slug": "n", "titulo": "Registro", "tipo": "nascimento", "ano": 1901, "lido": "imagem", "papeis": [{"pos": 2, "papel": "o registrado"}]}])
+        s, linhas = self.planilha()
+        self.assertIn("ficaram 1 que não faltam mais", s)
+        obito = next(x for x in linhas if x["titulo"].startswith("Óbito"))
+        self.assertEqual((obito["quem"], obito["telefone"]), ("prima Rita", "na agenda"))
+        self.assertEqual((linhas[-1]["anotacao"], linhas[-1]["situacao"]), ("pedi no cartório", "não falta mais, ou mudou de nome"))
+        self.assertEqual(len(self.planilha()[1]), len(linhas), "rodar de novo não duplica")
+
+    def test_planilha_nao_escreve_por_cima_de_outra(self):
+        self.le(self.bento())
+        outra = self.dados / "falta.csv"
+        outra.write_text("nome;telefone\nBento;1\n", "utf-8")
+        with self.assertRaises(SystemExit):
+            self.planilha()
+        self.assertIn("telefone", outra.read_text("utf-8"))
+        for args in (("--planilha",), ("--planilha", "x.txt"), ("--planilha", str(outra), "--pessoa", "Bento")):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                roda("--dados", str(self.dados), *args)
 
 
 if __name__ == "__main__":
