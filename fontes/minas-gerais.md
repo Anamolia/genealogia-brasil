@@ -194,6 +194,71 @@ Exemplo inventado: a busca por Bento Jatobá em Cataguases traz o casamento de 1
 
 *Engana* porque o índice deforma os nomes, e mais ainda o sobrenome estrangeiro: busque também pelos pais. Os casamentos de Leopoldina de junho de 1908 a 1915 não estão filmados. Testado em 29 e 30/12/2026: a busca trouxe registros de filmes com cadeado, e um batismo de 1885 em Leopoldina foi lido na imagem. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [645](https://github.com/jotage0410/genealogia-brasil/issues/645).
 
+### Triângulo Mineiro: os livros de Pratinha e de Araxá no FamilySearch
+Pratinha e Araxá ficam no Triângulo Mineiro. Os livros de igreja das duas estão no FamilySearch, em dois registros do catálogo. Serve para quem tem família dessa região e quer saber que livro existe, que anos cobre e se abre em casa.
+
+**Pratinha.** [Brazil, Minas Gerais, Pratinha, registros paroquiais, 1865-1946](https://www.familysearch.org/en/search/catalog/olib:1483230). Os originais estão no Arquivo Diocesano de Luz. O catálogo avisa: "Alguns volumes incluem anos fora de ordem." O número é o do grupo de imagens (DGS).
+
+| Livro | Anos no catálogo | DGS |
+|---|---|---|
+| Batismos, Livro 01 | 1865 a 1909 | 4324782 |
+| Batismos, Livro 02 | 1874 a 1892 | 4324803 |
+| Batismos, Livro 03 | 1886 a 1896 | 4324825 |
+| Batismos, Livro 04 | 1892 a 1920 | 4324839 |
+| Batismos, Livro 05 | 1896 a 1901 | 4324862 |
+| Batismos, Livro 06 | 1905 a 1913 | 4324877 |
+| Batismos, Livro 07 | 1913 a 1917 | 4324888 |
+| Batismos, Livro 08 | 1920 a 1933 | 4324910 |
+| Batismos, Livro 09 | 1924 a 1928 | 4324931 |
+| Batismos, Livro 10 | 1933 a 1937 | 4324943 |
+| Batismos, Livro 11 | 1937 a 1940 | 4324959 |
+| Batismos, Livro 12 | 1940 a 1944, 1946 | 4324968 |
+| Casamentos e óbitos, Livro 01 | 1890 a 1896 | 4324999 |
+| Casamentos, Livro 02 | 1914 a 1923 | 4324980 |
+| Casamentos, Livro 03 | 1924 a 1938 | 4324991 |
+| Óbitos, sem número | 1907 a 1914, 1923 a 1930 | 4325002 |
+
+O catálogo de Pratinha não tem livro de casamentos de 1897 a 1913, nem óbitos de 1897 a 1906 e de 1915 a 1922. Para esses anos, veja os livros de Araxá, de quem Pratinha foi distrito.
+
+**Araxá e Santa Juliana.** [Registros paroquiais, 1847-1926](https://www.familysearch.org/en/search/catalog/koha:255968). O título do catálogo põe Santa Juliana, e o resumo diz que inclui registros de Araxá. Os originais estão no Arquivo Arquidiocesano de Uberaba. O filme junta vários livros, cada um num item.
+
+| Filme | Item | Livro | DGS |
+|---|---|---|---|
+| 1284721 | itens 5 a 8 | Batismos 1851 a 1893 (desordenado) | 4005333 |
+| 1284722 | item 1 | Batismos 1849 a 1851, 1877 a 1880, 1894 a 1898 | 4001530 |
+| 1284722 | item 2 | Batismos 1898 a 1906, 1847 a 1849 | 4001530 |
+| 1284722 | itens 3 a 5 | Batismos 1906 a 1920 | 4001530 |
+| 1284722 | item 6 | Casamentos 1867 a 1888 (Araxá) | 4001530 |
+| 1284722 | itens 7 e 8 | Casamentos 1876 a 1896 | 4001530 |
+| 1284723 | itens 1 e 2 | Casamentos 1896 a 1917 | 4005334 |
+| 1284723 | itens 3 e 4 | Óbitos 1885 a 1919, 1926 | 4005334 |
+
+**Registro civil de Araxá.** [Registros civis, Araxá 1879-1933](https://www.familysearch.org/en/search/catalog/koha:560089). Nascimentos, casamentos e óbitos do cartório, alguns com índice. As imagens só abrem num [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator) ou numa biblioteca afiliada. O índice por nome da coleção [Minas Gerais, Registro Civil](https://www.familysearch.org/search/collection/3479702) pode mostrar o registro mesmo assim, como em [Cataguases](#cataguases-a-imagem-pede-um-centro-o-índice-abre-em-casa).
+
+| Filme | Item | Livro | DGS |
+|---|---|---|---|
+| 1615075 | itens 1 a 3 | Nascimentos 1889 a 1905 | 8159309 |
+| 1615075 | itens 5 a 12 | Nascimentos 1909 a 1922 | 8159309 |
+| 1615075 | item 4 | Casamentos 1909 a 1913 (livro fora de ordem) | 8159309 |
+| 1615076 | itens 1 a 8 | Nascimentos 1922 a 1931 | 8159310 |
+| 1615076 | itens 9 a 11 | Casamentos 1889 a 1909 | 8159310 |
+| 1615077 | item 1 | Nascimentos 1905 a 1909 (livro fora de ordem) | 8107174 |
+| 1615077 | itens 2 a 7 | Casamentos 1913 a 1932 | 8107174 |
+| 1615077 | itens 8 a 11 | Óbitos, fora de ordem: 1889 a 1897, 1879 a 1887, 1898 a 1905 | 8107174 |
+| 1615078 | | Óbitos 1905 a 1933 | 8159311 |
+
+**Como usar**
+1. Abra o registro do catálogo e escolha o livro pelo tipo e pelo ano.
+2. Antes de ler, veja as datas das primeiras imagens. No Livro 02 de batismos de Pratinha (DGS 4324803), a imagem 1 estava com "Imagem com restrição", e as primeiras imagens estavam fora de ordem, com uma repetida.
+3. Num filme com vários itens, confira de que paróquia é o livro. A série de Araxá e Santa Juliana mistura as duas.
+4. Livro que o catálogo chama de desordenado: [mapeie os anos antes de ler](../metodos/03-familysearch-buscar.md#livro-desordenado-mapeie-os-anos-antes-de-ler).
+
+**Quando engana**
+- Os anos do catálogo se sobrepõem: os Livros 01 e 02 de batismos de Pratinha cobrem anos parecidos. Não pare no primeiro livro do ano.
+- No livro de casamentos de Araxá de 1896 a 1917 (DGS 4005334, item 1), os assentos saltam de 26/02/1900 para 30/06/1900. Um casamento desses meses não está ali, e isso não quer dizer que não houve casamento.
+- O Livro 01 de casamentos e óbitos de Pratinha (DGS 4324999) e os batismos de 1933 a 1946 (DGS 4324943, 4324959 e 4324968) estavam com imagens restritas quando foram consultados. Imagem restrita se vê num centro do FamilySearch, se lá abrir.
+
+Catálogo conferido em 30/12/2026, pelos dados públicos dos três registros. As restrições e a ordem das imagens vêm de consultas feitas em 29/12/2026, com a conta aberta. Os livros que não foram abertos estão aqui só como aparecem no catálogo.
 ## Presencial
 
 **Arquivo Público Mineiro (APM)**, em Belo Horizonte ([arquivopublico.mg.gov.br](https://www.arquivopublico.mg.gov.br), página abriu em 27/12/2026). Guarda os fundos da Secretaria de Governo da Capitania e da Província, listas nominativas, registros de terras e processos criminais. Confira agendamento e regras de consulta na página oficial antes de viajar.
