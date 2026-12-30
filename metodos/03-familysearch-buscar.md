@@ -490,6 +490,20 @@ A conta de cima mede o índice. Esta mede a **transcrição**, o texto que a bus
 | parcial | leu na foto uma parte: alguns anos, só a margem, só os noivos | só dentro do que leu |
 | completa | leu na foto todas as folhas que abrem, com pais e testemunhas | quase: sobram as folhas fechadas |
 
+### Casamento em livro de duas colunas: o índice troca o noivo pelo de cima
+Em livros de casamento de catedrais e matrizes grandes diagramados em duas colunas estreitas, com três ou quatro casamentos por página, o leitor automático do FamilySearch às vezes salta da rubrica do assento de cima para o meio do assento de baixo e cola o nome do **noivo anterior** na noiva e nos quatro pais do casamento seguinte. A busca pelo nome do verdadeiro noivo — e até pelo nome do pai dele, cujo filho aparece indexado com outro nome — falha ou engana.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), deixe o nome do noivo e até o sobrenome da noiva totalmente em branco.
+2. Em **Nomes**, escreva apenas o primeiro nome da noiva com curinga no fim (por exemplo, `Clar*`), para contornar letra trocada no sobrenome dela.
+3. Em **Pai**, preencha `Nomes do pai` e `Sobrenomes do pai` com o nome do **pai da noiva**. Se vier muita coisa, junte o país ou o estado.
+4. Na lista, não descarte um casamento só porque o marido listado é um desconhecido: abra a ficha, confira os quatro pais e clique na **imagem original** (abrindo também a página seguinte quando o termo virar de folha).
+
+**Exemplo inventado:** na Matriz da Vila da Praia, você procura o casamento de Tibúrcio Sabiá com Clara Curió (filha de Gaspar Curió e Olívia Imbuia) por volta de 1930, e toda busca por `"Tibúrcio Sabiá"` dá zero. Buscando apenas `Clar*` com pai `Gaspar Curió`, aparece o casamento de `"Clara Maria Curió"` em 1929 dando como marido `"Tomé Ipê"` e como sogros `"Belmiro Sabiá"` e `"Lívia Jatobá"`. Abrindo a imagem original, Tomé Ipê era o noivo do casamento do alto da coluna, enquanto o terceiro assento traz com todas as letras o casamento de Tibúrcio Sabiá com Clara Curió, revelando os pais dos dois, as idades, a terra natal da noiva e as duas testemunhas.
+
+**Quando engana:** se o pai da noiva já tinha morrido e o pároco omitiu a filiação (como acontece às vezes com viúvas que casam de novo), a busca pelo pai da noiva não acha o termo; repita tentando só pela mãe da noiva ou procure no [índice do começo](#o-índice-no-começo-do-livro) ou [do fim do livro](#o-índice-no-fim-do-livro).
+
+Testado em 30/12/2026, num livro de casamentos em duas colunas de uma catedral brasileira (1927 a 1931): o índice automático havia substituído o nome inteiro do noivo pelo do noivo do assento superior e trocado letras dos nomes da noiva e da mãe dela; a busca pelo primeiro nome da noiva com curinga somado ao pai da noiva trouxe o registro em dois resultados, e a leitura das duas páginas manuscritas confirmou o noivo verdadeiro e destravou seus dois pais.
+
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
 2. Calcule a posição pela data e pule direto.
