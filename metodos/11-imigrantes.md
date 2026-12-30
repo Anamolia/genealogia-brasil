@@ -1118,6 +1118,22 @@ Antes da unificação alemã (1871), o registro no Brasil frequentemente diz ape
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
 
+### Alemanha: o porto de Bremen, com as partidas para o Brasil
+Serve para quem veio da Alemanha, da Polônia ou de outro país do leste **entre 1920 e 1939**, com algumas listas de 1907 a 1914. A lista de saída pode dizer a cidade onde a pessoa morava, que a lista de chegada daqui muitas vezes não diz.
+
+A [base de Bremen](https://public-juling.de/passagierlisten/) tem 738 mil passageiros. É grátis, sem conta, em alemão e inglês.
+
+1. Em **Familienname**, escreva o sobrenome e clique em *Suchen*. Marque *Soundex* para achar grafias parecidas.
+2. Cada linha diz o nome, o lugar de onde vinha, o dia, o navio e o porto de destino.
+3. Clique no navio. A lista traz idade, estado civil, última residência (*Bisheriger Wohnort*), nacionalidade e profissão. Veja quem viajou junto.
+4. O nome não veio, mas você sabe o mês da chegada? Abra [**Zielhäfen**](https://public-juling.de/passagierlisten/listen.php?submit_search=zielhaefen&lang=de) (portos de destino). Há Rio de Janeiro, Santos, São Francisco do Sul, Rio Grande, Porto Alegre, Paranaguá e outros. Abra a partida de duas a quatro semanas antes e leia a lista inteira.
+
+**Exemplo inventado:** Rita Curiowski desceu em Santos em maio de 1927, e o papel diz só "polonesa". Em Bremen, um navio saiu para Santos em abril. A lista traz "Curiowski, Rita, 22", com a aldeia onde morava.
+
+*Engana* porque quase tudo de antes de 1920 se perdeu. O próprio site conta que Bremen jogou fora as listas até 1907 e que outras queimaram na guerra. Do período de 1920 a 1939 restam 3.017 listas, de mais de 4.500. Zero não prova nada. *Wohnort* é onde a pessoa morava, e não onde nasceu. Há também brasileiros voltando de viagem. E criança dos anos 1930 pode estar viva: não pesquise.
+
+Testado em 30/12/2026: um sobrenome comum trouxe resultados de 1907 a 1928; o porto de Santos mostrou cerca de 240 partidas, de 1907 a 1938, a maioria de 1925 a 1935; e abrimos uma lista. Não comparamos com a chegada no Brasil. O prazo de duas a quatro semanas de viagem é estimativa nossa. Dica de [Avila237](https://github.com/Avila237).
+
 ### Alemanha: quando o código do lugar zera a busca no anuário
 
 Uma certidão brasileira diz a cidade e a profissão do imigrante? O anuário de endereços (*Adressbuch*) pode indicar em que rua procurar a família antes da partida.
