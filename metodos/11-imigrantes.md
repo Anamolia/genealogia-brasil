@@ -136,6 +136,20 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 
 **Formulário antigo (`portomondo/ricerca.asp`):** em 29/12/2026, o endereço `ciseionline.it/portomondo/ricerca.asp` devolveu "nenhum nominativo" até para um sobrenome muito comum (`Rossi`). Antes de anotar zero em qualquer buscador de embarque ou desembarque, faça o teste de controle com `Rossi` (Itália) ou `Silva` (Brasil e Portugal): veja o caminho 137 de [01-caminhos.md](01-caminhos.md).
 
+### "De Napoli" no papel brasileiro pode ser o sul inteiro da Itália
+Serve quando o batismo, o casamento ou o óbito diz "de Napoli", "napolitano" ou "natural de Nápoles", e na província de Nápoles não há ninguém.
+
+Até 1861 o sul da Itália era um país só, com capital em Nápoles. Quem saía de lá podia continuar dizendo que era "de Nápoles", mesmo sendo de uma vila longe da cidade.
+
+1. Leia como "do sul". Além de Nápoles, procure em Benevento, Avellino, Caserta e Salerno, e depois na Calábria, na Basilicata, na Puglia, no Molise e no Abruzzo.
+2. No FamilySearch, busque o nascimento com nome, ano e pais **na Itália toda**, sem escolher a província.
+3. Ache a família no navio, pelo [CISEI](#italianos-em-são-paulo-achar-pela-mulher-ou-pelo-filho-no-cisei). As idades dos pais e dos irmãos mostram se é ela.
+4. Com o comune na mão, leia o registro no [Portale Antenati](#itália-descobrir-o-comune-e-usar-o-portale-antenati).
+
+Exemplo inventado: o batismo de 1915 diz que a mãe, Rita Curió, era "de Napoli". Em Nápoles, nada. No índice de Avellino há uma Rita Curió de 1890, filha de Bento e de Ana. No CISEI, os três chegam juntos em 1891, com as idades certas.
+
+*Engana* de dois jeitos. Às vezes é mesmo a cidade. E Nápoles era também o porto: o padre pode ter escrito de onde o navio saiu. Nome igual não basta, confira os pais e os irmãos. Testado em 30/12/2026, com uma família: o batismo de 1919, no interior de São Paulo, dizia "de Napoli", e o nascimento estava na província de Benevento. Dica de [brurissi](https://github.com/brurissi), na [issue 691](https://github.com/jotage0410/genealogia-brasil/issues/691).
+
 ### O verso da certidão pode mostrar que um primo já juntou os papéis
 Serve antes de gastar com certidão. Uma correção mandada por juiz, anotada na certidão do imigrante, quer dizer que alguém da família já pediu o acerto, muitas vezes para a cidadania. Esse parente pode ter a certidão de fora, a negativa de naturalização e a árvore montada.
 
