@@ -153,7 +153,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Garfagnana, ao norte de Lucca? [Índice de nomes de 1852 a 1865](#itália-garfagnana-os-nascimentos-de-1852-a-1865-em-um-pdf-só). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
 | Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
@@ -663,6 +663,23 @@ Exemplo inventado: Bento Curiolo nasceu em 1870 e o comune não tem livro no por
 *Engana:* quem emigrou criança pode não estar no alistamento. O registro de saída pode faltar ou não dizer o país. E a ficha do arquivo diz que a série existe, não que a sua família está nela.
 
 O que testamos, em 29/12/2026: lemos a ficha do arquivo de um comune do norte sem livros no Antenati, com registro civil e cadastro de moradores desde 1866 e alistamento desde 1843, e o guia de Bolonha. **Ainda não recebemos resposta de nenhum pedido.** Dica de [Avila237](https://github.com/Avila237).
+
+### Itália: Garfagnana, os nascimentos de 1852 a 1865 em um PDF só
+Serve quando o papel do Brasil diz só "Itália", "Toscana" ou "Lucca" e a pista aponta para a Garfagnana, os vales ao norte de Lucca. Um índice com o nome de cada criança diz o comune, sem abrir livro por livro. Esses registros ficam no arquivo de **Massa**, e não no de Lucca, embora hoje a região seja da província de Lucca.
+
+1. Abra a página [Stato Civile](https://archiviodistatodimassa.cultura.gov.it/?page_id=490) do Archivio di Stato di Massa. É grátis e sem cadastro.
+2. Baixe o [PDF dos nascimentos](https://archiviodistatodimassa.cultura.gov.it/wp-content/uploads/2022/09/Stato-Civile-Garfagnana-NATI-1852-65.pdf), de 314 páginas. Não abriu? Use a [cópia de 2024 no Wayback Machine](https://web.archive.org/web/20240517073653/https://archiviodistatodimassa.cultura.gov.it/wp-content/uploads/2022/09/Stato-Civile-Garfagnana-NATI-1852-65.pdf).
+3. Procure o sobrenome com Ctrl+F, em todas as grafias. Cada linha traz comune, sobrenome, nomes, nome do pai, data e número do ato.
+4. Não achou a pessoa? Procure os irmãos: o mesmo sobrenome com o mesmo pai já mostra o comune da família.
+5. Anote ano, comune e número do ato e procure a imagem no [Portale Antenati](https://antenati.cultura.gov.it). O ato completo é que pode dizer a mãe.
+
+Comuni no PDF: Castiglione, Fosciandora, Gallicano, Giuncugnano, Minucciano, Molazzana, Piazza al Serchio, Pieve Fosciana, San Romano, Sillano, Trassilico, Vagli Sotto e Vergemoli. A mesma página tem casamentos e óbitos, e arquivos separados de Castelnuovo e de Careggine.
+
+**Exemplo inventado:** Bento Jatobini casou no Brasil como "natural da Itália", filho de Pietro. Ele não está no índice, mas há `JATOBINI | Maria Rosa | Pietro | 1856 | ato 12`. O comune dela é o primeiro lugar para procurar o dele.
+
+**Quando engana:** o índice não diz a mãe nem a localidade dentro do comune, então pai de mesmo nome é pista, não prova. Faltam anos inteiros em alguns comuni: conte as linhas do ano antes de concluir que a pessoa não nasceu lá. Quem nasceu antes de 1852 só aparece no livro da igreja.
+
+Testado em 30/12/2026: o PDF dos nascimentos foi pesquisado inteiro, voltou um irmão de quem se procurava, e vimos comune sem nenhuma linha em alguns anos. Os de casamentos e óbitos só foram vistos na lista. O endereço direto do PDF falhou nesse dia; por isso a cópia está no passo 2.
 
 ### Itália: em que província começar, pelo mapa de sobrenomes
 Serve quando a família só lembra do sobrenome, e para comparar grafias. O [Cognomix](https://www.cognomix.it/mappe-dei-cognomi-italiani/ROSSI) mostra quantas famílias de cada sobrenome há **hoje** em cada região e província.
