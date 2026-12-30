@@ -416,6 +416,22 @@ class Arquivos(Base):
         self.assertIn("quatro números", self.guarda(self.foto, "71"))
         self.assertTrue(self.foto.exists())
 
+    def test_achar_por_lugar_anos_e_tipo(self):
+        arquivos.gravar(self.casa, [{"arquivo": f"evidencias/{i}.jpg", "ano": ano, "tipo": tipo, "pessoas": quem, "lugar": lugar} for i, (ano, tipo, quem, lugar) in enumerate((
+            ("1871", "casamento", "Bento Jatobá|Rita Curió", "Vila do Ipê, BA"), ("c1885", "batismo", "Simão Jatobá", "Cedro"), ("sem-ano", "Batismo", "Ana Ipê", "Vila do Ipê"), ("1880-1890", "livro", "", "Vila do Ipê")))])
+        self.assertIn("3 papel(is): vila do ipe.", self.arquivos("achar", "--lugar", "vila do ipe"))
+        s = self.arquivos("achar", "--anos", "1884-1886")
+        self.assertIn("2 papel(is): 1884-1886.", s)
+        self.assertIn("Fora da conta: 1 sem ano", s)
+        self.assertIn("2 papel(is): batismo.", self.arquivos("achar", "--tipo", "batismo"))
+        s = self.arquivos("achar", "Bento Jathobá", "--anos", "1871")
+        self.assertIn("1 papel(is) de Bento Jathobá, 1871.", s)
+        self.assertIn("Nenhum papel de Bento Jatobá, 1900 no índice. Procure também", self.arquivos("achar", "Bento Jatobá", "--anos", "1900"))
+
+    def test_achar_sem_pedir_nada_ou_com_ano_errado(self):
+        self.assertIn("Diga um nome", self.arquivos("achar"))
+        self.assertIn("quatro números", self.arquivos("achar", "--anos", "71"))
+
 
 if __name__ == "__main__":
     unittest.main()
