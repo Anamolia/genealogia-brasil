@@ -41,6 +41,12 @@ python3 ferramentas/nomes.py texto minha-familia/livros/livro.txt
 
 Passa a família inteira pelo livro, com grafias e abreviações antigas, não só o ramo que levou até ele. Um livro de 200 páginas leva poucos segundos. Índice em tabela (`.tsv` ou `.csv`) é lido linha por linha.
 
+Se o texto é de assentos de batismo, casamento ou óbito, este separa **quem é quem** em cada um (pais, avós, padrinhos, noivos) e diz o que não achou:
+
+```bash
+python3 ferramentas/assento.py minha-familia/livros/livro.txt --csv minha-familia/livros/livro.csv
+```
+
 Para uma palavra ou frase:
 
 ```bash

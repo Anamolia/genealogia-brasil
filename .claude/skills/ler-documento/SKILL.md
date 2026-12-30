@@ -18,6 +18,7 @@ Leia `metodos/06-leitura-de-documentos.md`. Para certidão moderna, também `met
 4. Se o texto começa ou acaba no corte da página, peça ou abra a imagem vizinha.
 5. **Explique** em português de hoje, separado da transcrição.
 6. **Quem é quem**: uma tabela com nome e papel. Inclua padrinhos, testemunhas, padre, quem assinou "a rogo" e pessoas escravizadas, com nome.
+   Assento de igreja ou de cartório: `python3 ferramentas/assento.py ARQUIVO.txt --conferir` já separa os campos e diz quem está na lista. Confira cada nome na foto.
 7. **Datas**: `python3 ferramentas/datas.py ler ARQUIVO.txt` dá em número cada data por extenso (7br.º é setembro), "do corrente", dia de festa e o nascimento pela idade. Confira na foto: ele lê a transcrição. Papel com dia da semana? `datas.py semana` confere o ano.
 8. **Passe o texto pela lista de nomes inteira**: `python3 ferramentas/nomes.py texto ARQUIVO.txt --procurava "NOME"`. Apareceu alguém da família, **ou alguém de fora com sobrenome raro da família**? Os dois vão para `minha-familia/ACHADOS-DE-PASSAGEM.md`.
 9. Forma nova de um nome, padrinho, testemunha: ponha na lista na hora (`/nomes`), sem esperar pedido. Só gente viva fica de fora.
