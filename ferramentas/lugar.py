@@ -344,6 +344,10 @@ def eventos(linhas, hoje):
         for m in re.finditer(r"distrito de " + NOME + r",? (?:já denominado .+? )?(?i:figura|permanece|aparece|é transferido|foi transferido|deixa de pertencer|passou a pertencer|é desmembrado)(?:.{0,90}?(?:para o|para ser anexado ao|e anexado ao|ao|no)) (?:novo )?" + LUGAR + NOME + FIM, l):
             if chave(limpa(m[1])) in meus and limpa(m[2]):
                 r.append({"ano": min(anos(l)), "tipo": "figura", "nome": limpa(m[1]), "mae": limpa(m[2]), "frase": l})
+        # "transfere o distrito de X do município de Ubá para o de Viçosa"
+        m = re.search(r"transfer\w+ o distrito (?:de |já denominado )" + NOME + r" do munic[ií]pio de " + NOME + r" para o (?:munic[ií]pio )?de " + NOME + FIM, l)
+        if m and chave(limpa(m[1])) in meus:
+            r.append({"ano": ano, "tipo": "figura", "nome": limpa(m[1]), "mae": limpa(m[3]), "frase": l})
         r += [{"ano": ano, "tipo": "nome", "nome": b, "de_que": q, "mae": "", "frase": l} for frase, q, a, b in trocas if frase is l and chave(a) in meus and chave(b) in meus]
     ordem = {"nome": 1, "figura": 2}
     return [e for _, e in sorted(enumerate(r), key=lambda x: (x[1]["ano"], ordem.get(x[1]["tipo"], 0), x[0]))]

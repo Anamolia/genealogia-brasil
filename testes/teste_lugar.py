@@ -148,6 +148,16 @@ Pilões para Serraria, alterado pela lei estadual nº 80, de 13-10-1897.
 Pela lei estadual nº 1164, de 15-11-1938, o distrito de Pilões passou a denominar-se Entre Rios.""", "Serraria")
         self.assertEqual([lugar.pelo_texto(e, a, "Serraria")["nome"] for a in (1890, 1920, 1950)], ["Pilões", "Serraria", "Serraria"])
 
+    def test_distrito_transferido_de_um_municipio_para_outro(self):
+        texto = """Distrito criado com a denominação de São Sebastião do Erval, pela lei nº 147, de 1839, subordinado ao município de Ubá.
+Pela lei estadual nº 2, de 14-09-1891, veio confirmar a criação do distrito já denominado São Sebastião do Erval. Sob a mesma lei transfere o distrito já denominado São Sebastião do Erval do município de Ubá para o de Viçosa.
+Elevado à categoria de município com a denominação de São Sebastião do Erval, pelo decreto-lei estadual nº 148, de 17-12-1938, desmembrado de Viçosa."""
+        e = evs(texto, "São Sebastião do Erval")
+        self.assertEqual([lugar.pelo_texto(e, ano, "São Sebastião do Erval")["mae"] for ano in (1890, 1891, 1913)], ["Ubá", "Viçosa", "Viçosa"])
+        # a transferência de outro distrito não muda o lugar
+        outro = evs(texto.replace("denominado São Sebastião do Erval do município", "denominado Ipê do município"), "São Sebastião do Erval")
+        self.assertEqual(lugar.pelo_texto(outro, 1913, "São Sebastião do Erval")["mae"], "Ubá")
+
     def test_vila_antes_de_1938_era_municipio_e_depois_e_distrito(self):
         antes = evs("Elevado à categoria de vila com a denominação de Curió, pela Lei n.º 5, de 02-03-1880, desmembrado de Ipê.", "Curió")
         depois = evs("Elevado à categoria de vila com a denominação de Curió, pelo Decreto n.º 5, de 02-03-1940.", "Curió")
