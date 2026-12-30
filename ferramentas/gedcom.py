@@ -96,7 +96,7 @@ def _limpar_nome_ged(valor):
 def parse_data_ged(texto):
     """Interpreta data GEDCOM (ex: '12 NOV 1899', 'ABT 1901', 'BET 1880 AND 1885') -> (ano, data_br, texto_pt).
 
-    Em intervalos BET ... AND ..., devolve o ano final para nunca subestimar a idade de quem pode estar vivo.
+    Em intervalos BET ... AND ... e em faixas como "1910-1920", devolve o ano final para nunca subestimar a idade de quem pode estar vivo.
     """
     raw = " ".join((texto or "").strip().split())
     if not raw:
@@ -105,6 +105,11 @@ def parse_data_ged(texto):
     m_bet = re.match(r"^(?:BET\s+.*?(\d{4}).*?AND|FROM\s+.*?(\d{4}).*?TO)\s+.*?(\d{4})", up)
     if m_bet:
         a1, a2 = int(m_bet.group(1) or m_bet.group(2)), int(m_bet.group(3))
+        return max(a1, a2), None, f"entre {a1} e {a2}"
+    # Fora do padrão, como a pessoa digitou: "1910-1920", "BET 1910-1920", "ABT 1910 - 1920"
+    m_faixa = re.match(r"^(?:(?:BET|ABT|EST|CAL)\s+)?(\d{4})\s*[-\u2013]\s*(\d{4})$", up)
+    if m_faixa:
+        a1, a2 = int(m_faixa.group(1)), int(m_faixa.group(2))
         return max(a1, a2), None, f"entre {a1} e {a2}"
     m = re.match(r"^(ABT|EST|CAL|BEF|AFT|FROM)\s+(.+)$", up)
     pref, resto = (m.group(1), m.group(2)) if m else ("", up)
