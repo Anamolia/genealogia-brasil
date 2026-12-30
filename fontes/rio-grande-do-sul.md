@@ -260,6 +260,20 @@ Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySear
 
 *Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
+### Ivoti: óbitos de 1868 a 1942, pela lista de nomes de cada página
+Serve quando a busca por nome não acha uma morte na antiga Bom Jardim, hoje Ivoti, porque a máquina leu o sobrenome errado. É o livro católico de São Pedro Apóstolo, com 93 imagens. Grátis, com conta.
+
+1. Abra [a coleção](https://www.familysearch.org/pt/search/collection/2177295), clique em **Ver todas as imagens** e escolha Ivoti, São Pedro Apóstolo, "Óbitos 1868, Nov-1942, Dez". Vá pelo número da imagem: 1881 está na 16; o começo de 1889 está na 24; 1894, nas 32 e 33; 1900, na 37.
+2. Embaixo da imagem, abra a aba **Índice de imagens**. Ela mostra os nomes que a máquina leu naquela página.
+3. Passe de página em página. Procure pelo primeiro nome, pela idade, pelo ano e pelo nome do pai, e não só pelo sobrenome.
+4. Achou algo parecido? Leia na imagem. O registro costuma dizer dia, idade, causa e pais ou cônjuge.
+
+Exemplo inventado: Bento Jatobá, morto em 1892, está na lista como "Bento Jalola". A busca por Jatobá não o mostra. O pai e a idade mostram.
+
+O mesmo caminho serve para outros livros do FamilySearch que tenham essa aba.
+
+*Engana* porque a lista pula registros e erra datas. Há registro lançado fora de ordem, com mais de um ano de atraso. Se o nome não está na lista, olhe a imagem antes de passar. Testado em 30/12/2026, nas imagens 24 a 37: apareceram dois óbitos que a busca por nome não mostrava, e os dois foram lidos na imagem. Dica de [bruschu](https://github.com/bruschu).
+
 ### Santa Cruz do Sul: batismos que dizem os quatro avós
 Serve para colono alemão que não aparece no livro da aldeia de origem. O batismo do filho, feito aqui, pode dar o nome dos avós que ficaram na Alemanha.
 
