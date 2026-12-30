@@ -1005,6 +1005,25 @@ Exemplo inventado: Bento Jatobá morreu em 1840, filho de Moisés. No censo de 1
 
 *Engana* porque a aldeia no censo tem a grafia da época. Nome igual é pista: confira na imagem. Testado em 27 e 28/12/2026: dois óbitos do índice, conferidos na imagem, listas de 1808 de três comunas e quatro aldeias do censo. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [265](https://github.com/jotage0410/genealogia-brasil/issues/265).
 
+### França: Alsácia do norte (Bas-Rhin), e a foto que o índice diz não ter
+Serve para família que chegou como "francesa" ou "alemã" e veio do norte da Alsácia. O site do [arquivo do departamento](https://archives67.alsace.eu) tem uma barreira contra robôs, e só a pessoa abre. Muitos dos mesmos livros estão no FamilySearch, com conta grátis.
+
+**A ordem que funcionou:**
+1. **O nascimento de um filho em cidade grande.** O operário e o artesão saíam da aldeia antes de emigrar. O registro do filho pode dizer onde o pai nasceu.
+2. **O livro da aldeia.** No catálogo do FamilySearch, busque a aldeia em **Lugar**. Ele separa os filmes por tipo e por ano.
+3. **As tabelas de dez anos** (*tables décennales*). São listas de nomes que dão o dia do registro. Comece por elas, e não pelo livro.
+4. **O casamento civil.** Traz o dia em que cada noivo nasceu e os pais dos dois. No livro sem tabela, procure a lista de nomes na última página de cada ano.
+5. **O casamento dos pais**, do mesmo jeito.
+6. **Antes de 1793, a igreja.** Veja se o filme da paróquia tem um índice de batismos escrito à mão. O casamento em latim pode dizer a aldeia de quem veio de fora.
+
+**O índice diz que não há imagem?** Olhe se ele mostra o campo **ID da imagem externa**, como `001234567_00605`. O primeiro número é o filme, e o segundo é a imagem. Abra `https://www.familysearch.org/pt/search/film/001234567?i=604`. No endereço, o `i` é sempre **um a menos** que a imagem.
+
+**Exemplo inventado:** Bento Jatobier chegou em 1872. O nascimento do filho, na cidade, diz que ele era padeiro e nascera em Vogelheim. A tabela de dez anos de Vogelheim dá o dia. O casamento dos pais, em 1835, dá os quatro avós.
+
+*Engana* porque nem todo filme abre em casa: se aparecer o cadeado, só num centro do FamilySearch. Livros da aldeia podem estar em alemão, francês ou latim, conforme o ano. Nome igual na mesma aldeia é comum: confira os pais e o ofício.
+
+Testado em 30/12/2026, com uma família, do nascimento do filho até o casamento dos avós na igreja, tudo lido na imagem. O campo do ID apareceu num índice do sul da Alsácia, e o filme abriu. Dica de [Avila237](https://github.com/Avila237).
+
 ### França: o casamento pelo nome da mulher
 Serve quando a busca pelo marido dá zero. O sobrenome dele pode ter saído errado no índice. No FamilySearch, ponha só o nome e o sobrenome dela e a década. Exemplo inventado: Bento Jatobá virou "Jacoba", mas a busca por Rita Curió, de 1840 a 1850, traz o casamento. A foto fica no arquivo do departamento. No [Loiret](https://www.archives-loiret.fr), o site pede verificação humana, que é a pessoa quem faz. *Engana:* o mesmo casamento pode vir duas vezes, em duas comunas, e uma delas pode ser só a proclama. Testado em 28/12/2026, com um casal, só no índice. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [270](https://github.com/jotage0410/genealogia-brasil/issues/270).
 
