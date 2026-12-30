@@ -230,6 +230,15 @@ class QuemEQuem(ComArquivos):
             Path(arq).write_text(Path(arq).read_text("utf-8").replace("@A@ INDI\n", f"@A@ INDI\n1 _FSFTID {c}\n"), "utf-8")
         self.assertIn(f"código do FamilySearch: na sua, {x}; na outra, {y}. Uma das fichas pode ter sido unida", self.roda(b, com=a))
 
+    def test_faixa_de_anos_nao_e_codigo(self):
+        a = "A|Bento /Jatobá/|M|1850-1860||1910|", ""
+        b = "B|Rita /Curió/|F|1850-1860||1920|", ""
+        self.assertEqual(self.pares(a, b), ({}, set()))
+        codigo = "ABCD" + "-123"  # inventado, e escrito depois da data
+        arq = Path(self.grava("c.ged", *a))
+        arq.write_text(arq.read_text("utf-8").replace("2 DATE 1850-1860\n", f"2 DATE 1850-1860\n1 _FSFTID {codigo}\n"), "utf-8")
+        self.assertEqual(comparar.Arvore(arq, 2026).p["@A@"]["codigo"], codigo)
+
     def test_a_outra_tem_a_pessoa_duas_vezes(self):
         a = "A|Bento /Jatobá/|M|1850||1910|", ""
         b = "B|Bento /Jatobá/|M|1850||1910|\nC|Bento /Jatobá/|M|1850||1910|", ""
