@@ -400,7 +400,16 @@
     }
    ],
    "duvidas": [],
-   "alerta": null
+   "alerta": null,
+   "retrato": {
+    "foto": "1930_retrato_joaquim-e-benedita.png",
+    "corte": [
+     0.17,
+     0.143,
+     0.32
+    ],
+    "por": "A legenda do retrato diz quem é."
+   }
   },
   {
    "pos": 9,
@@ -458,7 +467,16 @@
     }
    ],
    "duvidas": [],
-   "alerta": null
+   "alerta": null,
+   "retrato": {
+    "foto": "1930_retrato_joaquim-e-benedita.png",
+    "corte": [
+     0.518,
+     0.105,
+     0.32
+    ],
+    "por": "A legenda do retrato diz quem é."
+   }
   },
   {
    "pos": 11,

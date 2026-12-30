@@ -166,6 +166,7 @@ O que cada campo quer dizer:
 - `irmaos_e_filhos`: outros parentes que só aparecem na ficha. Campos: `nome`, `relacao` e `nota`.
 - `alerta`: um recado curto que aparece no alto da ficha.
 - `mesmo_que`: número da posição canônica quando a mesma pessoa aparece em dois ramos (implexo, como casamento entre primos). A ascendência fica na posição canônica, sem precisar duplicar os pais nem as gerações acima, e cada posição mantém a prova do seu próprio `passo`. Se os dois galhos já vieram preenchidos sem `mesmo_que`, o `monta.py` também reconhece sozinho quem é a mesma pessoa falecida (pelo mesmo código `id`, ou pelo mesmo nome completo com datas compatíveis e mesmo cônjuge ou pais) e recolhe a cópia repetida num atalho para o ramo aberto. Ele avisa quem juntou. Sem data dos dois lados, nome igual não basta. Juntou quem não devia? Use `pessoas_distintas`, no `familia.json`.
+- `retrato`: a foto da pessoa. Vale para antepassado, irmão e outro casamento. Veja [Retrato de cada pessoa](#retrato-de-cada-pessoa).
 - `descartados`: quem já foi procurado e não era da família. Evita refazer a mesma busca.
 
 ### documentos.json
@@ -329,6 +330,20 @@ Exemplo inventado: Rita Curió nasceu de Serafina Imbuia e foi criada por Bento 
 Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Antes de mostrar a alguém, pergunte à família: essa história pode ainda não ter sido contada.
 
 Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](https://github.com/jotage0410/genealogia-brasil/issues/68).
+
+## Retrato de cada pessoa
+
+O retrato aparece no cartão da vista Árvore, na ficha, na dica do mouse e no cartão do leque.
+
+```json
+"retrato": { "foto": "1930_retrato_joaquim-e-benedita.png", "corte": [0.17, 0.143, 0.32], "por": "A legenda do retrato diz quem é." }
+```
+
+- `foto`: o nome do arquivo na pasta de fotos.
+- `corte`: o pedaço da foto, em `[x, y, largura]`, de 0 a 1. A altura sai sozinha, no formato 3 por 4. Só vale em foto que já aparece na página como documento, e por isso não aumenta o arquivo. Sem `corte`, vale a foto inteira, já recortada antes.
+- `por`: quem diz que é aquela pessoa. Quem é quem vem da legenda ou da família, nunca do rosto.
+
+**De quem está vivo o retrato não entra, nem com `--com-vivos`.** A foto vai inteira para dentro da página: num grupo com gente viva ou sem nome, recorte antes e guarde só o rosto de quem interessa. O programa recusa o `corte` em foto que não é documento, e avisa.
 
 ## Tamanho do arquivo
 

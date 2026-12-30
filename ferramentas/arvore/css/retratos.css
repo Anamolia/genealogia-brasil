@@ -1,0 +1,12 @@
+/* Retrato de cada pessoa (js/6f-retratos.js) */
+.ret{pointer-events:none}
+.ret .fundo,.irm .ret .fundo,.irm:hover .ret .fundo{fill:var(--papel);stroke:var(--f);stroke-width:.9;stroke-dasharray:none}
+.retP{display:flex;align-items:flex-end;gap:14px;margin:0 0 14px}
+.retP button{flex:none;line-height:0}
+.retF{display:block;width:108px;height:144px;object-fit:cover;border:1px solid var(--moldura);background:var(--claro);flex:none}
+.retP button:hover .retF{border-color:var(--azul);outline:2px solid var(--azul)}
+.retP figcaption{font-size:14px;line-height:1.35;color:var(--cinza)}.retP figcaption>*{display:block}.retP figcaption .lk{margin-top:4px;width:max-content;max-width:100%}
+.retD{float:left;width:54px;height:72px;object-fit:cover;margin:2px 11px 1px 0;border:1px solid var(--branco)}
+#dica:has(.retD){min-height:92px}
+.retC{float:left;width:60px;height:80px;object-fit:cover;margin:0 13px 4px 0;border:1px solid var(--moldura)}
+#lequeCartao:has(.retC) .ac{clear:both;padding-top:4px}

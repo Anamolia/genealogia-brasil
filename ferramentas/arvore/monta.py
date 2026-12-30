@@ -419,6 +419,62 @@ def parece_viva_grupo(membros, docs, hoje):
     return 'nenhuma data, e é de uma geração recente' if min(ger(pos) for pos in posicoes) <= 3 else None
 
 
+def casas_com_retrato(pessoas):
+    """Quem pode ter retrato, com uma chave: a posição, ou "posição:número" para irmão e "posição:p número" para outro casamento."""
+    for p in pessoas:
+        yield str(p['pos']), p
+        for campo, letra in (('irmaos', ''), ('pares', 'p')):
+            for i, x in enumerate(p.get(campo) or []):
+                yield f'{p["pos"]}:{letra}{i}', x
+
+
+def tira_retratos(pessoas, visiveis, fotos, avisos):
+    """Tira o campo "retrato" das fichas já limpas e devolve ({chave: retrato}, {foto: arquivo}).
+
+    `visiveis` são as fotos dos documentos que a página já mostra. O corte só vale nelas: a foto de um retrato vai
+    inteira para dentro do arquivo, e um grupo cortado só na tela levaria junto quem não devia aparecer."""
+    out, novas = {}, {}
+    for chave, x in casas_com_retrato(pessoas):
+        r = x.pop('retrato', None)
+        if not r:
+            continue
+        de = f'{chave} {x["nome"]}: o retrato não entrou,'
+        if x.get('vivo'):  # nem com --com-vivos
+            avisos.append(f'{de} a pessoa está viva')
+            continue
+        r = {'foto': r} if isinstance(r, str) else r if isinstance(r, dict) else {}
+        nome = pathlib.Path(str(r.get('foto') or '')).name
+        f, c = fotos / nome, r.get('corte')
+        if not nome or not f.is_file():
+            avisos.append(f'{de} não achei a foto {nome}')
+        elif not mime(f.read_bytes()[:16]):
+            avisos.append(f'{de} a foto não é JPG, PNG nem WebP: {nome}')
+        elif c is not None and not (isinstance(c, list) and len(c) == 3 and all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in c) and min(c[:2]) >= 0 and c[1] < 1 and 0 < c[2] <= 1 - c[0] + 1e-6):
+            avisos.append(f'{de} o corte precisa ser [x, y, largura], em frações da foto, de 0 a 1')
+        elif c is not None and nome not in visiveis:
+            avisos.append(f'{de} o corte só vale em foto de documento que já está na página. {nome} iria inteira para dentro do arquivo: recorte antes e use o recorte')
+        else:
+            out[chave] = {'foto': nome, **({'corte': c} if c is not None else {}), **({'por': str(r['por'])} if r.get('por') else {})}
+            if nome not in visiveis:
+                novas[nome] = f
+
+    def limpa(x):  # sobrinho, cônjuge e outros parentes ainda não têm onde mostrar o retrato
+        for k in ('irmaos', 'pares', 'irmaos_e_filhos', 'outro_lado', *DESCENDENTES):
+            for y in lista(x.get(k)):
+                if isinstance(y, dict):
+                    if y.pop('retrato', None):
+                        avisos.append(f'{x.get("pos") or x.get("nome")}: o retrato de {y.get("nome")} não entrou. Só vale na ficha de antepassado, de irmão ou de outro casamento')
+                    limpa(y)
+    for p in pessoas:
+        limpa(p)
+    for p in pessoas:  # a mesma pessoa em dois lugares da árvore: o retrato aparece nos dois
+        a, b = str(p['pos']), str(p.get('mesmo_que') or p['pos'])
+        if a in out or b in out:
+            out.setdefault(a, out.get(b))
+            out.setdefault(b, out.get(a))
+    return out, novas
+
+
 def parente(x, geracao, hoje, tratados, com_vivos=False):
     """Irmão, tio, sobrinho ou outro par. Se está vivo, ou pode estar, ficam só o nome, o sexo e o lugar na família."""
     x = dict(x)
@@ -676,6 +732,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             if len(ok) < len(lista(p.get(k))):
                 avisos.append(f'{pos}: em "{k}", {len(lista(p.get(k))) - len(ok)} sem nome, pulado')
             p[k] = [parente(x, ger(pos), hoje, tratados, com_vivos) for x in ok]
+            avisos.extend(f'{pos}: {x["nome"]}: o retrato não entrou, a pessoa está viva' for x, y in zip(ok, p[k]) if x.get('retrato') and y['vivo'] and not com_vivos)
             for x in p[k]:
                 if k != 'irmaos_e_filhos' and x.get('nivel') not in NIVEIS:
                     if x.get('nivel'):
@@ -710,6 +767,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             nomes_vivos.update({n: p.get('sexo') or canon.get('sexo') for n in nomes_grupo})
             if not com_vivos:
                 ficha_viva = {'pos': pos, 'nome': p['nome'], 'sexo': p.get('sexo') or canon.get('sexo'), 'vivo': True, 'nivel': 'certo'}
+                if p.get('retrato'):
+                    avisos.append(f'{pos} {p["nome"]}: o retrato não entrou, a pessoa está viva')
                 if p.get('mesmo_que'):
                     ficha_viva['mesmo_que'] = p['mesmo_que']
                 elif p.get('irmaos'):
@@ -882,6 +941,9 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
         else:
             arqs[d['foto']] = f
 
+    retratos, soltas = tira_retratos(pessoas, set(arqs), fotos, avisos)
+    foto_era = {d['slug']: d['foto'] for d in docs}
+
     esc = None
     if sem_vivos:
         esc = Esconde(nomes_vivos, nomes_mortos, {str(l[k]) for l in lugares for k in ('nome', 'regiao') if l.get(k)})
@@ -890,6 +952,10 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
         pessoas, docs, historias, arqs = tira_vivos(esc, pessoas, docs, historias, arqs, avisos)
         lugares, descartados, familia = esc.tudo(lugares, ('slug', 'nome', 'regiao')), esc.tudo(descartados), esc.tudo(familia)
         novos = {d['_era']: d['slug'] for d in docs}
+        foto_nova = {foto_era[d['_era']]: d['foto'] for d in docs if d.get('foto')}  # o nome do arquivo também pode dizer quem é
+        foto_nova.update({n: f'retrato-{i}' for i, n in enumerate(sorted(soltas), 1)})
+        soltas = {foto_nova[n]: f for n, f in soltas.items()}
+        retratos = {k: {**r, 'foto': foto_nova[r['foto']], **({'por': esc.texto(r['por'])} if r.get('por') else {})} for k, r in retratos.items() if r['foto'] in foto_nova}
         for x in descartados:
             x['docs'] = [novos[k] for k in lista(x.get('docs')) if k in novos]
         for n in sorted(esc.ambiguos):
@@ -897,6 +963,10 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             t = esc.fixos.sub(' ', dobra(t)) if esc.fixos else dobra(t)
             if re.search(Esconde.ANTES + re.escape(n) + Esconde.DEPOIS, t):
                 avisos.append(f'os textos citam "{n}" sem sobrenome. Há gente viva e falecida com esse primeiro nome: confira quem é')
+    for chave, x in casas_com_retrato(pessoas):
+        if chave in retratos:
+            x['retrato'] = retratos[chave]
+    arqs = {**arqs, **soltas}
     for d in docs:
         d.pop('_vivo', None)
         d.pop('_nasc', None)

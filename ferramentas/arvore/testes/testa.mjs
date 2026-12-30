@@ -258,6 +258,14 @@ async function testa(b, arq, [tela, width, height]) {
   });
   ok(band === 'Itália,Alemanha,Polônia,,,,1,true', `bandeira do país de nascimento: ${band}`);
 
+  // retrato: no cartão e na ficha, já recortado; quem está vivo não tem
+  const ret = await p.evaluate(() => {
+    const com = [...PES.keys()].filter(q => PES.get(q).retrato); if (!com.length) return null;
+    modo('arvore'); abrePessoa(com[0]); const f = $('.retF', painel), r = [com.some(q => VIVOS.has(q)), !!f && f.src.startsWith('data:image/jpeg') && f.naturalHeight > f.naturalWidth];
+    arvore.desenha(); const l = $$(`#svgArvore .cel[data-pos="${com[0]}"] .ret image`); r.push(l.length > 0 && l.every(e => e.getAttribute('href')?.startsWith('data:image/jpeg'))); fechaPainel(); return r.join();
+  });
+  ok(ret === null || ret === 'false,true,true', `retrato: ${ret}`);
+
   // a janela muda de tamanho sem quebrar
   for (const [w, h] of [[1100, 700], [768, 1024], [360, 640], [844, 390], [width, height]]) {
     await p.setViewportSize({ width: w, height: h }); await esp(120);

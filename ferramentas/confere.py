@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
 # Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
 IMAGEM_OK = ("docs/",)
-IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png"}
+IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png", "exemplo/arvore/fotos/1930_retrato_joaquim-e-benedita.png"}
 # Desenho do mapa: letras e números que parecem código de ficha.
 SEM_CODIGO = ("ferramentas/arvore/js/1a-geo.js",)
 # E-mail de setor passa; e-mail de gente, não. Fora do governo, a parte antes do @ precisa ser nome de setor.

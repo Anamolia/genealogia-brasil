@@ -101,6 +101,29 @@
    "lido": "foto"
   },
   {
+   "slug": "retrato-1930-joaquim-e-benedita",
+   "titulo": "Retrato de Joaquim e Benedita",
+   "data": null,
+   "ano": 1930,
+   "tipo": "retrato",
+   "lugar": null,
+   "foto": "1930_retrato_joaquim-e-benedita.png",
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. É um desenho. A legenda embaixo diz quem são os dois.",
+   "papeis": [
+    {
+     "pos": 8,
+     "papel": "à esquerda"
+    },
+    {
+     "pos": 9,
+     "papel": "à direita"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
    "slug": "jornal-1925-evaristo",
    "titulo": "Notícia da nomeação de Evaristo Sabiá",
    "data": "02/08/1925",
