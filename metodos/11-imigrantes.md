@@ -1088,6 +1088,24 @@ Vale também para quem já achou o registro no índice do FamilySearch e viu "im
 
 Testado em 28/12/2026: a lista inteira, com um sobrenome que apareceu, e uma paróquia, com páginas de batismo, casamento e enterro. As datas bateram com o índice do FamilySearch. Dica de [bruschu](https://github.com/bruschu), no [PR 93](https://github.com/jotage0410/genealogia-brasil/pull/93).
 
+### Alemanha: o navio que ninguém anotou, pelo dia da chegada
+Serve quando você sabe o dia em que a família chegou a São Leopoldo (RS), entre 1825 e 1830, mas o livro não diz o navio. Dá os navios mais prováveis, não a prova.
+
+Rodrigo Trespach fez três listas de imigrantes, em PDF, grátis e sem conta. Elas trazem o dia da chegada e o navio:
+
+- [Alzey-Worms](https://www.auswanderung-rlp.de/fileadmin/Rheinhessenportal/Themenportale/Auswanderung/Bilder/Auswanderungslisten/Deutsche_Einwandererliste_im_Suedbrasilien_aus_dem_Landkreis_Alzey-Worms.pdf)
+- [Mainz-Bingen](https://www.auswanderung-rlp.de/fileadmin/Rheinhessenportal/Themenportale/Auswanderung/Aufsaetze/Deutsche_Einwandererliste_im_Suedbrasilien_aus_dem_Landkreis_Mainz-Bingen.pdf)
+- [Bad Kreuznach](https://www.auswanderung-rlp.de/fileadmin/Rheinhessenportal/Themenportale/Auswanderung/Aufsaetze/Deutsche_Einwandererliste_im_Suedbrasilien_aus_dem_Landkreis_Bad_Kreuznachalt.pdf)
+
+1. Ache o dia da chegada no [livro de entrada da colônia](../fontes/rio-grande-do-sul.md#chegada-a-são-leopoldo-quem-veio-no-mesmo-grupo).
+2. Nas três listas, procure esse dia com Ctrl+F, no formato `04.02.1827`.
+3. Anote o navio e a aldeia de cada família que aparecer.
+4. Volte ao livro de entrada e veja o número de cada uma. Quem é da mesma aldeia que a sua família, ou está perto dela na folha, pesa mais.
+
+Exemplo inventado: a família Curió chegou em 04/02/1827, sem navio. As listas mostram outras famílias desse dia no Brodtrae e no Creole. Os vizinhos de aldeia vieram no Creole: é o primeiro a conferir.
+
+*Engana* porque um só dia junta gente de navios diferentes, e na folha elas se misturam: perto do vizinho não é prova. As listas são parciais. A de Bad Kreuznach tem só 34 famílias. Testado em 30/12/2026, com o dia 04.02.1827: a data aparece 22 vezes nas três listas, com dois navios principais. Conferi parte dessas famílias na imagem do livro de entrada, e os dois navios apareceram misturados na folha. Dica de [bruschu](https://github.com/bruschu).
+
 ### Alemanha: Mosela e Sarre, listas de quem emigrou
 Serve quando a família católica veio do vale do Mosela, do Hunsrück ou dos arredores de St. Wendel, no Sarre. São duas listas grátis, sem login e em alemão. Elas dão a aldeia, a idade e os filhos.
 
