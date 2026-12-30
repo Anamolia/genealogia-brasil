@@ -160,6 +160,18 @@ Exemplo inventado: a certidão de 1969 do casamento de Bento Jatobá diz que ele
 
 Testado em 29/12/2026: li, na imagem, duas certidões de um mesmo casamento de 1950, tiradas em 1969 e em 2009. Elas dão sobrenomes diferentes para o pai do noivo e folhas diferentes para o mesmo termo. O inteiro teor **ainda não foi pedido**, então não sei qual das duas está certa. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 427](https://github.com/jotage0410/genealogia-brasil/pull/427).
 
+**O pai casou mais de uma vez? Confira se a avó materna não é a sogra do outro casamento.** Em registro feito muitos anos depois, quem fala é o pai, já velho, e às vezes já viúvo de duas mulheres. O nome da primeira sogra pode entrar no lugar do nome da segunda.
+
+1. Monte a lista dos casamentos do pai, com os pais de cada noiva.
+2. Compare a avó materna do papel com as duas sogras. É o nome da primeira num filho da segunda? Desconfie.
+3. Procure o batismo de um filho ou de uma filha de cada casal de avós. É papel feito na hora, por outra pessoa.
+4. Procure o casamento dos pais da criança. Ele costuma trazer os pais da noiva e resolve.
+5. Os irmãos trazem a mesma avó? Veja quem declarou, a data e as testemunhas. Se foi o mesmo pai, no mesmo dia, é **uma** fonte repetida, e não três que concordam.
+
+Exemplo inventado: Bento Jatobá ficou viúvo de Clara, filha de Joana Sabiá, e casou com Rita, filha de Ana Curió. Em 1932, já com mais de 70 anos, registrou os filhos de Rita e deu Joana Sabiá como avó materna de todos. O batismo de Clara mostra que Joana era a mãe dela, e não de Rita.
+
+*Engana* porque o papel pode estar certo e a árvore, errada. Também pode haver duas mulheres de mesmo nome. Até achar o casamento, guarde os dois nomes e não escolha. É o que vimos em 29/12/2026, em um caso do Ceará: a avó da certidão tardia tem o nome da mulher do primeiro sogro, lido num batismo da época. O casamento que decide **ainda não foi lido**, então isto é um alerta, não uma regra. Dica de [cassianoliveira](https://github.com/cassianoliveira), no [PR 509](https://github.com/jotage0410/genealogia-brasil/pull/509).
+
 ## Pai em branco no nascimento
 Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia quem era o pai. Muitas vezes era a regra do cartório:
 
