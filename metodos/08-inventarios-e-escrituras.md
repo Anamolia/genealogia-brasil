@@ -42,6 +42,25 @@ Exemplo inventado: as fotos do processo de Simão Jatobá começam no verso da f
 - **De 1940 em diante:** o inventariante declarava o dia e o lugar da morte, e o nome, a idade, o estado civil e a residência de cada herdeiro ([Código de Processo Civil de 1939, art. 471](https://www.planalto.gov.br/ccivil_03/decreto-lei/1937-1946/del1608.htm)).
 - **Hoje:** tudo isso e o grau de parentesco ([art. 620](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm)). O código de 1973 já pedia.
 
+### Listar os processos de uma comarca, ano a ano
+Serve quando a busca geral dá zero, ou milhares de folhas, e você só sabe a cidade e a época. Dá para passar os inventários, testamentos e partilhas um por um, e depois buscar o sobrenome dentro de um filme só.
+
+1. Em [Imagens](https://www.familysearch.org/pt/records/images/), com a conta grátis, escolha a cidade que era **sede da comarca** e os anos.
+2. Cada linha é um processo, com a data, o tipo e quantas imagens tem. O número azul é o do filme.
+3. Abra e leia a capa. Ela costuma trazer o morto, o inventariante e a data.
+4. Para buscar dentro do filme, abra o [texto completo](https://www.familysearch.org/pt/search/full-text), preencha **Número do grupo de imagens (DGS)** e escreva o começo do sobrenome com asterisco: `+Jatob*`.
+5. Deu zero? Antes de aceitar, busque no mesmo filme uma palavra que com certeza está lá, como o nome da cidade.
+
+Exemplo inventado: a busca por Bento Jatobá em Minas traz milhares de folhas. Com o número do filme, `+Jatob*` traz três. Uma é o inventário do sogro dele, com a lista dos genros.
+
+*Engana:*
+- A primeira folha pode vir com "Imagem com restrição" e o resto abrir. Tente as miniaturas de baixo antes de desistir.
+- A lista mostra no máximo 2.000 processos. Passou disso? Divida por anos.
+- O asterisco não pode ser a primeira letra. Várias grafias juntas, sem o `+`, dão uma tela que parece zero.
+- A data do catálogo pode estar errada, e a transcrição erra sobrenome.
+
+Testado em 30/12/2026, em Ubá, Minas Gerais: 318 processos de 1855 a 1867, em 55 filmes. As capas foram lidas pela transcrição automática. Num volume de 1.174 imagens, o começo do sobrenome com asterisco trouxe 10 folhas. Dica de [nicolasbicalho](https://github.com/nicolasbicalho), na issue [834](https://github.com/jotage0410/genealogia-brasil/issues/834).
+
 ### O casamento copiado dentro do inventário do sogro
 Serve para achar os pais de um genro, de uma nora ou de um neto quando o livro de casamento não abre. O marido que pedia a herança da mulher juntava a certidão do casamento.
 
