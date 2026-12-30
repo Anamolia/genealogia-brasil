@@ -35,6 +35,7 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 - `python3 ferramentas/links.py --pessoa "NOME"` dá o endereço de cada busca que falta, já preenchido do jeito dos guias. Abra um por vez.
 - **Todo papel aberto passa pela lista inteira**, não só pelo nome deste ramo.
 - Busque pelos pais, sem o nome do filho.
+- Que irmão falta achar, e de que ano? `python3 ferramentas/filhos.py` mostra os buracos entre os filhos de cada casal.
 - Antes de aceitar zero, busque algo que você sabe que existe naquele livro. Se também der zero, a busca não valeu.
 - Erro do site não é "não achei". Anote separado e tente depois.
 - Abra a imagem de tudo o que sustenta uma conclusão.
