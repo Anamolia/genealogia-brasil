@@ -179,6 +179,13 @@ class DiaDaSemana(unittest.TestCase):
         self.assertEqual(datas.ler("Domingos Jatobá, aos doze de fevereiro de 1789")[0]["como"], "")  # Domingos é nome
         self.assertEqual(datas.ler("a segunda filha, aos doze de fevereiro de 1789")[0]["como"], "")
 
+    def test_dia_da_semana_abreviado(self):
+        for escrito in ("2.ª feira", "2ª feira", "segunda fr.ª", "2.ª fr.ª"):
+            with self.subTest(escrito=escrito):
+                self.assertIn("mas o papel diz segunda-feira", datas.ler(f"{escrito}, doze de fevereiro de 1789")[0]["como"])
+                self.assertIn("1781, 1787, 1798", roda("semana", escrito, "12/02", "--de", "1780", "--ate", "1800"))
+        self.assertEqual(datas.ler("a 2.ª filha, aos doze de fevereiro de 1789")[0]["como"], "")
+
     def test_calendario_antigo(self):
         self.assertEqual(datas.juliano(4, 10, 1582), dia("14/10/1582"))
         self.assertEqual(datas.dia_da_semana(dia("04/10/1582")), "quinta-feira")  # e o dia seguinte foi sexta, 15
