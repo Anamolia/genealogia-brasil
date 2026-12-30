@@ -27,6 +27,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from buscar_texto import ler_texto  # noqa: E402
+
 SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 # Como o escrivão abreviava. O ponto e a letrinha do alto já saíram: "Janr.º" chega como "janro". 7bro é setembro, e não julho
@@ -372,7 +375,7 @@ def mostra(x):
 
 def cmd_ler(o):
     arquivo = Path(o.texto) if len(o.texto) < 260 and "\n" not in o.texto else None
-    texto = arquivo.read_text("utf-8-sig", errors="replace") if arquivo and arquivo.is_file() else o.texto
+    texto = ler_texto(arquivo) if arquivo and arquivo.is_file() else o.texto
     papel = ler(o.do_papel)[:1] if o.do_papel else []
     if o.do_papel and not (papel and papel[0]["de"] and papel[0]["de"] == papel[0]["ate"]):
         sys.exit(f"Não entendi \"{o.do_papel}\". Escreva a data do papel assim: 20/05/1880")
