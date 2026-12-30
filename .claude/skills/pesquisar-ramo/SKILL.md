@@ -20,6 +20,7 @@ Alvo: $ARGUMENTS
 
 1. **Já existe?** Procure na árvore coletiva se outro parente montou esse pedaço (`/ja-existe`).
 2. **De que cidade era?** `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA` diz de que município o lugar era naquele ano e com que nome. Muita cidade de hoje era distrito de outra, e o livro ficou lá. Pesquise pelos dois nomes.
+   A família mudou de cidade ou veio de fora? `python3 ferramentas/mudancas.py` diz entre que anos, pelo que já está na árvore.
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
 5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
