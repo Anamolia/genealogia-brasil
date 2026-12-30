@@ -5,6 +5,7 @@
 - [estados.md](estados.md): arquivo público de cada estado, com o que já foi conferido.
 - [acre.md](acre.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Fichas de seringueiros da Revolução Acreana, que dizem de que cidade do Nordeste cada um saiu.
 - [alagoas.md](alagoas.md): guia curto. Livros de igreja de Viçosa e de Capela e cartórios de Viçosa, de Quebrangulo e de Limoeiro de Anadia, com o que abre, o que está fechado e o que falta. Ensina também a pedir documento ao Arquivo Público.
+- [amapa.md](amapa.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). As listas de 1769 e 1778 das famílias que vieram de Mazagão, no Marrocos, com nome, idade e parentesco, e os donos de terra de 1920.
 - [bahia.md](bahia.md): o guia mais completo, porque foi onde este método nasceu. Serve de exemplo para os outros.
 - [ceara.md](ceara.md): guia curto, montado pelo Claude. Mostra que dá para começar com pouco.
 - [distrito-federal.md](distrito-federal.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Quem morava ali antes de Brasília: a que município de Goiás cada fazenda pertencia, e onde estão os livros de igreja desde 1749.
