@@ -98,6 +98,18 @@ Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcri�
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
 - **Varrer um resultado grande de uma vez: `&count=100`.** O texto completo mostra 20 resultados por página. Acrescentando `&count=100` ao fim do endereço dos resultados, ele carrega até cem de uma vez. Um resultado de 76 itens, que vinha em quatro páginas, vira uma leitura só, e some o risco de pular uma página sem perceber. Para passar de cem, vá de `&offset=100`, `&offset=200`. *Engana:* acima de cem ele não passa, e a página fica pesada — espere o carregamento acabar antes de ler, senão você lê um zero falso. Testado em 29/12/2026, num resultado de 76 itens. Dica de [araujogbs](https://github.com/araujogbs), no [PR 200](https://github.com/jotage0410/genealogia-brasil/pull/200).
 
+### Só a pessoa tem a conta aberta? Ela copia a lista e cola na conversa
+Serve quando o Claude não abre o site e quem pesquisa ia mandar print. O print mostra poucos resultados por vez e corta os pais. O texto copiado traz a lista toda.
+
+1. Dê a ela o endereço da busca pronto, com `&count=100` no fim.
+2. Peça para esperar a lista carregar, apertar Ctrl+A e Ctrl+C na página, e colar na conversa. Para um registro do texto completo, é igual, com a aba **Transcrição** aberta.
+3. Leia todos os resultados, um por um: nome, ano, lugar, pais e cônjuge.
+4. Anote no diário quantos vieram e quantos foram lidos.
+
+Exemplo inventado: a busca pelos filhos de Bento Jatobá e Rita Curió dá 41 resultados. Colados, dá para ler todos e ver que só um tem a mãe certa.
+
+*Engana* porque passou de cem resultados e falta a página seguinte. A lista traz gente que pode estar viva: não guarde nem copie esses dados. E o que se lê assim é **só índice** ou **transcrição automática**, nunca a imagem. Testado em 30/12/2026, com listas de 41 e de 47 resultados e com folhas inteiras de transcrição: vieram com os pais e as datas.
+
 ### Criança sem nome no índice
 
 Em alguns livros antigos de batismo o índice guarda a criança como `UNKNOWN`, às vezes com o ano errado, e o pai só pelo sobrenome. A busca pelo nome da criança não acha, e a ficha dela fica sem fonte.
