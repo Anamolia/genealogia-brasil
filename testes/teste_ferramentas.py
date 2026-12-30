@@ -88,6 +88,25 @@ class Grafias(unittest.TestCase):
                 if "*" not in busca:
                     self.assertEqual(len(busca), len(buscar_texto.limpar(nome)), f"{nome}: {busca}")
 
+    def test_linha_com_ou(self):
+        linha = grafias.linha_ou("Menezes", "Bento")
+        self.assertTrue(linha.startswith('"Bento Menezes" OR "Bento '), linha)
+        self.assertIn('"Bento Meneses"', linha)
+        self.assertEqual(linha.count(" OR "), 7)
+        self.assertEqual(grafias.linha_ou("Jatobá", quantas=1), '"Jatobá"')
+        formas = grafias.linha_ou("Moraes", duas=True, quantas=30).split(" OR ")
+        self.assertEqual(len(formas), len(set(formas)))
+
+    def test_ou_imprime_so_a_linha(self):
+        saida, velho = io.StringIO(), sys.argv
+        sys.argv = ["grafias.py", "Menezes", "--ou", "--max", "3"]
+        try:
+            with contextlib.redirect_stdout(saida):
+                grafias.main()
+        finally:
+            sys.argv = velho
+        self.assertEqual((saida.getvalue().count("\n"), saida.getvalue().count('"')), (1, 6))
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
