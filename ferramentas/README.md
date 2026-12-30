@@ -12,6 +12,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
 | `provas.py` | Em que papel está escrito cada passo de filho para pai ou mãe, com as cópias contadas uma vez só: o que já pode subir de nível, o que falta conferir e **quanto vale o caminho até um antepassado** |
 | `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
+| `janela.py` | Em que **anos procurar** o nascimento e a morte de quem não tem data, com todas as pistas da árvore cruzadas |
 | `links.py` | O **endereço pronto** de cada busca, para o papel que falta de cada pessoa: pelo nome, só pelos pais, pelo cônjuge, na folha inteira. `--pagina` faz uma página com um botão por busca. Ainda sem árvore? `--nome` |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |

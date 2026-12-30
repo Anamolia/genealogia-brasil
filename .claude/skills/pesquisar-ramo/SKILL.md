@@ -41,6 +41,7 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 
 - Antes de abrir um livro, `python3 ferramentas/buscas.py ver`. Depois de ler, `anotar`, com a parte lida e a que faltou. Diga "não está no livro" só se leu tudo.
 - A data não bate? Até uns 5 anos não descarta. Veja `metodos/02-prova.md`.
+- Não tem data nenhuma? `python3 ferramentas/janela.py --pessoa "NOME"` cruza idade escrita, filhos, pais e padrinhos e diz em que anos procurar. É período de busca, e não vai para a ficha.
 
 ## A cada achado
 
