@@ -158,7 +158,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
 | Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar). [E se a diocese não está no FamilySearch?](#espanha-a-diocese-não-está-no-familysearch) |
-| Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo |
+| Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo. Chegou entre 1882 e 1960? [Buscador do CEMLA](#argentina-o-buscador-do-cemla-de-1882-a-1960) |
 | Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre. Século 20: [certidão, edital e aviso fúnebre](#uruguai-parente-do-século-20-que-o-índice-não-tem) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Mosela e Sarre: [listas de quem emigrou](#alemanha-mosela-e-sarre-listas-de-quem-emigrou). Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
@@ -889,6 +889,24 @@ Os números são do inventário do CEMLA até 1991, na revista [Altreitalie, nº
 **Exemplo inventado:** Bento Imbuia teria chegado em 1894, e a busca dá zero. Rossi também dá zero naquele ano. Não anote "não passou pela Argentina": anote "ano sem lista" e procure o casamento na igreja.
 
 *Engana* o homônimo: nas fichas antigas aparece só "italiana", sem a cidade. Sem outro papel, é pista. O buscador do CEMLA parte dos mesmos livros, então não deve preencher os buracos, mas isso não testamos, porque ele pede CAPTCHA. Testado em 29/12/2026, sem login: Rossi, Ferrari e García deram zero em 1894. Dica de [Avila237](https://github.com/Avila237).
+
+### Argentina: o buscador do CEMLA, de 1882 a 1960
+Serve para procurar quem desembarcou em Buenos Aires quando a [consulta do Archivo](#argentina-quanto-vale-o-zero-na-lista-de-desembarque) está fora do ar, ou depois de 1937, onde ela para. O CEMLA é um centro de estudos de migração. A busca é grátis, sem cadastro, e pede CAPTCHA: quem faz é você, no navegador.
+
+1. Abra o [buscador](https://cemla.com/buscador/) e ponha o sobrenome em "Apellido". O nome e os anos são opcionais.
+2. Teste a grafia espanhola e a italiana, uma por vez.
+3. Anote navio, data, porto de saída, idade e profissão.
+4. Procure quem veio no mesmo navio e dia, com o mesmo sobrenome: costuma ser a família.
+
+Exemplo inventado: Bento Curiolo não está na Hospedaria de São Paulo. No CEMLA, ele chega em 1889, vindo de Gênova, com 30 anos. A idade e a profissão batem com o casamento dele em Campinas.
+
+**O que não esperar**, segundo as [perguntas frequentes do CEMLA](https://cemla.com/faqs/), lidas em 30/12/2026:
+
+- O lugar de nascimento só começou a ser anotado, e em parte, a partir de 1925. Antes disso, a ficha não diz a vila.
+- O nome dos pais não era perguntado.
+- Parte das listas de 1882 a 1932 se estragou, e as de 1870 a 1881 não foram achadas.
+
+*Engana* porque é cópia digitada: nome e idade vêm com erro, e a busca não mostra a lista original. Zero em ano com lista perdida não diz nada: veja a [tabela de anos](#argentina-quanto-vale-o-zero-na-lista-de-desembarque). Usado por quem deu a dica; nós só lemos as regras, sem fazer busca, por causa do CAPTCHA. Dica de [israelkitz](https://github.com/israelkitz), na issue [887](https://github.com/jotage0410/genealogia-brasil/issues/887).
 
 ### Uruguai: parente do século 20 que o índice não tem
 Serve para achar os pais, a data da morte ou a cidade de um uruguaio já falecido, quando o FamilySearch não ajuda. Comece pelo que é grátis.
