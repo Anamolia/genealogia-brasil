@@ -4,6 +4,45 @@ Pegue um ramo parado e passe por cada linha. Marque na proposta: **feito**, **fa
 
 Tudo aqui foi usado numa pesquisa real.
 
+## Achar pelo assunto
+Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta todos eles, e os antigos que têm a ver, pelo que você procura. O mesmo caminho pode estar em mais de uma linha. No navegador, `Ctrl+F` e o número com ponto (`131.`) leva até ele.
+
+| O que você procura | Caminhos |
+|---|---|
+| **Óbito** que não aparece, ou sem data | 46, 47, 51, 55, 56, 76, 93, 112, 115, 118, 131, 139, 146, 147 |
+| **Casamento** que não aparece | 7, 36, 113, 115, 118, 119, 132, 140, 143, 147, 151 |
+| **Nascimento ou batismo** que não aparece | 57, 58, 111, 133, 138, 141, 153 |
+| Não sei quem são **os pais** | 10, 11, 14, 42, 45, 88, 111, 124, 125, 148, 149 |
+| **Viúvo**, viúva, segundo casamento | 7, 149 |
+| **Padrinho**, testemunha, compadre, vizinho | 13, 34, 37, 43, 84, 86, 88, 121, 139, 145 |
+| **Mulher** que muda de nome | 9, 44, 60 |
+| Dois com **o mesmo nome** | 29, 38, 39, 59, 85, 86, 87, 110, 135 |
+| **Nome escrito errado** ou trocado | 5, 43, 54, 82, 85, 116, 133, 144, 148, 153 |
+| **Data ou idade** que não bate | 32, 57, 66, 91, 104, 129, 146 |
+| De que **cidade** ele era | 45, 48, 80, 100, 103, 107, 114, 132, 136, 142 |
+| A **busca deu zero** no FamilySearch | 15, 16, 80, 81, 82, 83, 111, 126, 137, 153 |
+| Livro **sem índice**, fora de ordem ou com ano errado | 17, 74, 90, 119, 122, 128, 130, 143, 144, 150 |
+| Livro **fechado** ou imagem que não abre | 46, 75, 96, 99, 101, 126, 138 |
+| Anos **sem livro** nenhum | 2, 72, 90, 130, 136 |
+| **Imigrante**, qualquer país | 95, 114, 116, 117, 137, 152 |
+| Veio de **Portugal**, Açores ou Madeira | 76, 96, 97, 98, 105 |
+| Veio da **Itália** | 121, 151 |
+| Veio da **Espanha** | 106, 123 |
+| **Pessoa escravizada** ou liberta | 78, 89, 114 |
+| Antepassado **indígena** | 108 |
+| **Cristão-novo**, Inquisição | 102, 109 |
+| **Padre** na família | 27, 73 |
+| **Jornal**, diário oficial, almanaque | 22, 23, 24, 50, 92, 100, 110, 120, 125, 127 |
+| **Terra**, inventário, escritura | 21, 25, 37, 55, 65, 136, 145 |
+| **Livro, tese** ou folheto sobre a família | 26, 61, 62, 64, 68, 114, 127 |
+| Nome de **rua**, homenagem | 49, 120 |
+| **Ficha da árvore coletiva**: repetida, errada, filho que falta | 3, 19, 58, 70, 77, 78, 118, 134 |
+| Árvore ou **site de outra pessoa** | 28, 135 |
+| **Pedir** a cartório, cúria ou arquivo | 33, 69, 79, 90, 106, 152 |
+| **Já tentei tudo** | 72, 92, 93, 94, 124 |
+
+Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar escrito com outras palavras. Ideia de [almeidafb](https://github.com/almeidafb), na [issue 676](https://github.com/jotage0410/genealogia-brasil/issues/676).
+
 ## A. Antes de procurar
 1. Ver até que ano vão os livros da cidade, no Catálogo e em Imagens do FamilySearch. Se o livro não existe no site, nenhuma grafia resolve.
 2. Anotar os buracos, os anos sem livro. Quem nasceu no buraco se prova por outro papel: casamento, óbito, irmãos, filhos.
@@ -179,4 +218,4 @@ Tudo aqui foi usado numa pesquisa real.
 152. Vai gastar com certidão de imigrante? Ler antes o verso da que você já tem: uma correção mandada por juiz mostra que outro ramo pode já ter juntado os papéis. Perguntar na família, sem pesquisar o processo. Passo a passo em [imigrantes](11-imigrantes.md#o-verso-da-certidão-pode-mostrar-que-um-primo-já-juntou-os-papéis). Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [663](https://github.com/jotage0410/genealogia-brasil/issues/663).
 153. O sobrenome dá zero, mas você sabe a paróquia? Buscar dentro do filme só pelo primeiro nome do pai, com `*` no sobrenome, e ler a lista olhando o nome da mãe. Passo a passo em [FamilySearch](03-familysearch-buscar.md#não-se-engane). Dica de [stormofsteel](https://github.com/stormofsteel), na issue [669](https://github.com/jotage0410/genealogia-brasil/issues/669).
 
-Descobriu outro? Entra aqui, com o próximo número.
+Descobriu outro? Entra aqui, com o próximo número. Ponha o número também na tabela [Achar pelo assunto](#achar-pelo-assunto).
