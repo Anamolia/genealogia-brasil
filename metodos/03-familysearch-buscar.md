@@ -364,6 +364,20 @@ O catálogo (`/search/catalog`, campo Lugar) e a busca de Imagens (`/records/ima
 
 **Quando engana:** livro listado no catálogo pode estar sem imagem on-line, ou só abrir num centro do FamilySearch. E nenhum dos dois mostra o que a paróquia ou o cartório nunca deixou filmar. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245).
 
+### O catálogo dá zero até para cidade grande? Pergunte direto
+Às vezes a página do Catálogo mostra "Resultados da pesquisa (0)" para qualquer lugar, até para cidade que com certeza tem livro. É a página que falhou, e não o acervo. Dá para fazer a mesma pergunta pelo endereço que ela usa por trás.
+
+1. Entre na sua conta do FamilySearch e abra uma nova aba no mesmo navegador.
+2. Cole `https://www.familysearch.org/service/search/catalog/v3/search?count=50&q.keywords=CIDADE`, com o nome no lugar de CIDADE.
+3. A resposta vem em texto corrido. Em cada item, `title` é o nome do conjunto, e `identifier` acaba no número dele, como `koha:123` ou `olib:123`.
+4. Abra `https://www.familysearch.org/pt/search/catalog/NÚMERO`, com esse número, para ver a ficha e se há imagem.
+
+Exemplo inventado: a página dá zero para Vila do Curió. O endereço direto traz um livro de famílias da região e os registros de uma paróquia.
+
+*Engana* porque a busca é por palavra e mistura cidades de nome parecido, como Serro, em Minas, e Serro Ventoso, em Portugal: confira o estado no título. Zero aqui também não prova que o livro não existe. É um endereço interno do site, que pode mudar sem aviso, e fora da conta pode falhar. Faça uma pergunta por vez, na mão.
+
+Testado em 30/12/2026, com a conta aberta: a página deu zero para várias cidades de Minas, e a busca por palavra respondeu sempre. A busca por lugar, no mesmo endereço, ora respondeu, ora deu zero para a mesma cidade. Dica de [isabellamirand21-arch](https://github.com/isabellamirand21-arch), na issue [709](https://github.com/jotage0410/genealogia-brasil/issues/709).
+
 ### O registro pode estar na ficha de um parente
 O índice às vezes grava o ano ou um nome errado, e aí nenhuma busca por nome, lugar e década acha o registro. Mas alguém pode ter anexado esse registro a uma ficha da árvore coletiva.
 
