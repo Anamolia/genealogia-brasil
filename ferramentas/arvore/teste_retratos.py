@@ -96,6 +96,13 @@ class Retratos(unittest.TestCase):
         self.assertIn('retrato-1', d['fotos'])
         self.assertNotIn('Clara', json.dumps(d, ensure_ascii=False))
 
+    def test_sem_vivos_avisa_quando_a_legenda_tem_primeiro_nome_de_viva_e_de_falecida(self):
+        outra = [{'pos': 3, 'nome': 'Clara Curió', 'sexo': 'F', 'anos': '1910 a 1960', 'nivel': 'provado'}]
+        for por, avisa in (('Clara reconheceu quem é.', True), ('A legenda diz quem é.', False)):
+            with self.subTest(por=por):
+                _, avisos = self.faz({'retrato': {'foto': 'retrato-bento.jpg', 'por': por}}, mais=outra, sem_vivos=True)
+                self.assertEqual(any('confira quem é' in a for a in avisos), avisa)
+
     def test_sem_vivos_a_foto_que_mostra_gente_viva_leva_o_recorte_junto(self):
         d, _ = self.faz({'retrato': {'foto': 'casal.jpg', 'corte': [0, 0, .5]}}, papeis=[{'pos': 2, 'papel': 'na foto'}, {'pos': 1, 'papel': 'na foto'}], sem_vivos=True)
         self.assertEqual((d['retratos'], d['fotos']), ({}, {}))

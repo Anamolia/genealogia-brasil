@@ -41,12 +41,13 @@ function recorta(d, r) {
 }
 function doIrmao(d, i) {
   const g = q => 32 - Math.clz32(q), um = d.pessoas.find(p => p.pos === 1), x = um.irmaos[i], s = x.lado === 'mae' ? 3 : 2, o = s ^ 1, lado = q => q >> (g(q) - 2), fica = q => q > 1 && lado(q) === s;
+  const comRet = y => y.retrato ? { retrato: y.retrato } : {};
   // quem vem pronto do monta.py tem a ficha inteira; quem vem de `outro_lado` só traz o nome, os anos e uma nota
   const ficha = (y, pos) => y.vivo && !d.familia?.com_vivos ? { pos, nome: y.nome, sexo: y.sexo, vivo: true, nivel: 'certo' }
-    : { pos, nome: y.nome, sexo: y.sexo, vivo: !!y.vivo, nivel: y.nivel || (y.vivo ? 'certo' : 'familia'), titulo: null, outros_nomes: [], id: null, nasc: null, morte: null, anos: y.anos || null, historia: y.nota ? [y.nota] : [], fatos: [], irmaos: [], pares: [], irmaos_e_filhos: [], duvidas: [], alerta: null, ...(pos > 1 ? { passo: { filho_pos: pos >> 1, por_que: 'Está assim na memória da família.', contra: null, falta: 'Um papel que diga o parentesco.', docs: [] } } : {}) };
+    : { pos, nome: y.nome, sexo: y.sexo, vivo: !!y.vivo, nivel: y.nivel || (y.vivo ? 'certo' : 'familia'), ...comRet(y), titulo: null, outros_nomes: [], id: null, nasc: null, morte: null, anos: y.anos || null, historia: y.nota ? [y.nota] : [], fatos: [], irmaos: [], pares: [], irmaos_e_filhos: [], duvidas: [], alerta: null, ...(pos > 1 ? { passo: { filho_pos: pos >> 1, por_que: 'Está assim na memória da família.', contra: null, falta: 'Um papel que diga o parentesco.', docs: [] } } : {}) };
   const novos = x.outro_lado.filter(y => Number.isInteger(y.pos) && y.pos > 1 && lado(y.pos) === o && y.nome).map(y => ficha(y, y.pos));
   // os irmãos dele: quem era a posição 1 e os outros filhos do pai ou da mãe em comum. Com outro pai ou outra mãe, é meio-irmão
-  const par = d.pessoas.find(p => p.pos === o)?.nome, so = y => ({ nome: y.nome, sexo: y.sexo, vivo: y.vivo, anos: y.anos, nivel: y.nivel || 'certo' });
+  const par = d.pessoas.find(p => p.pos === o)?.nome, so = y => ({ nome: y.nome, sexo: y.sexo, vivo: y.vivo, anos: y.anos, nivel: y.nivel || 'certo', ...comRet(y) });
   const meio = (y, c) => c === x.par ? so(y) : { ...so(y), lado: x.lado, ...(c ? { par: c } : {}) };
   const raiz = { ...ficha(x, 1), irmaos: [meio(um, par), ...um.irmaos.filter((y, j) => j !== i && (!y.lado || y.lado === x.lado)).map(y => meio(y, y.lado ? y.par : par))] };
   // no pai ou na mãe em comum, o par dele vira o casal: sai da lista de pares, e entra quem era o casal na família inteira

@@ -967,7 +967,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
         for x in descartados:
             x['docs'] = [novos[k] for k in lista(x.get('docs')) if k in novos]
         for n in sorted(esc.ambiguos):
-            t = json.dumps([[{k: v for k, v in p.items() if k not in ('nome', 'outros_nomes')} for p in pessoas], docs, historias, descartados], ensure_ascii=False)
+            t = json.dumps([[{k: v for k, v in p.items() if k not in ('nome', 'outros_nomes')} for p in pessoas], docs, historias, descartados, [r.get('por') for r in retratos.values()]], ensure_ascii=False)
             t = esc.fixos.sub(' ', dobra(t)) if esc.fixos else dobra(t)
             if re.search(Esconde.ANTES + re.escape(n) + Esconde.DEPOIS, t):
                 avisos.append(f'os textos citam "{n}" sem sobrenome. Há gente viva e falecida com esse primeiro nome: confira quem é')

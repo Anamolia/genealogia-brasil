@@ -104,6 +104,14 @@ test('família de um meio-irmão: ele embaixo, o lado em comum como estava e o o
   assert.deepEqual(r.familia.fora, [13]); assert.deepEqual(r.familia.nomes_curtos, { 14: 'Vô Tião' });
 });
 
+test('família de um meio-irmão: o retrato dele e o dos irmãos vão junto', () => {
+  const d = dados(), [caio, , davi] = d.pessoas[0].irmaos, r1 = { foto: 'davi.jpg' }, r2 = { foto: 'caio.jpg', corte: [.1, .1, .4] };
+  Object.assign(davi, { vivo: false, anos: '1950 a 1990', retrato: r1 }); Object.assign(caio, { vivo: false, anos: '1940 a 2000', retrato: r2 });
+  const raiz = doIrmao(d, 2).pessoas[0];
+  assert.deepEqual([raiz.nome, raiz.retrato], ['Davi Imbuia Cedro', r1]);
+  assert.deepEqual(raiz.irmaos.map(x => [x.nome, x.retrato]), [['Rita Imbuia Jatobá', undefined], ['Caio Imbuia Jatobá', r2]]);
+});
+
 test('família de um meio-irmão: os irmãos dele, e nada do lado que não é dele', () => {
   const r = doIrmao(dados(), 2);
   assert.deepEqual(r.pessoas[0].irmaos.map(x => [x.nome, x.lado, x.par]), [['Rita Imbuia Jatobá', 'mae', 'Bento Jatobá'], ['Caio Imbuia Jatobá', 'mae', 'Bento Jatobá']]);
