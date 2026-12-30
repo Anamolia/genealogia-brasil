@@ -66,6 +66,36 @@ Exemplo inventado: Rita Curió foi batizada em Brejinho em 1892. Quem procura no
 
 *Engana* o vigário com o mesmo sobrenome da família: ele assina todas as páginas e enche a busca. Visto em 28/12/2026. No livro chamado "Natal" foram abertas três páginas, e o óbito em Santo Antônio foi visto só no catálogo.
 
+### Caicó: os livros antigos estão em "Diocese de Caicó"
+Os livros de igreja mais antigos do Seridó não aparecem quando se procura pela cidade. Serve para ler na imagem casamentos e batismos de antes de 1850. No FamilySearch, [Imagens, Diocese de Caicó](https://www.familysearch.org/pt/records/images/search-results?place=10307492), havia 123 volumes da paróquia de Sant'Ana. Entre eles, casamentos de 1788 a 1809 e batismos de 1803 a 1805.
+
+1. Com a conta grátis aberta, vá em **Pesquisa**, **Imagens**. No lugar, escreva "Diocese de Caicó". Com "Caicó, Rio Grande do Norte" vieram só 25 livros, nenhum tão antigo.
+2. Ponha o ano na data e abra o livro.
+3. As primeiras imagens são capas com cadeado. Clique em uma página sem cadeado.
+4. Clique em **Transcrição** para achar a data e os nomes. Depois confira na imagem.
+
+**Exemplo inventado:** Bento Jatobá casou com Rita Curió em 1791. Abra o livro de 1788 a 1809 e avance pelas datas da transcrição até chegar ao ano.
+
+**Quando engana:**
+- Pela lista da coleção, o livro abre na capa e responde "Image Restricted". Parece fechado, mas as outras páginas abrem.
+- A transcrição erra muitos nomes. Não achar nela não quer dizer que o assento não existe.
+
+Testado em 30/12/2026: um casamento de 1791 e um batismo de 1803, achados assim e lidos na imagem.
+
+### Seridó: livros de famílias que copiam os assentos
+[Velhas Famílias do Seridó](https://archive.org/details/velhas-familias-do-serido), de Olavo de Medeiros Filho, 1981, no Internet Archive, grátis. Traz doze famílias do Rio Grande do Norte e da Paraíba, de 1700 a cerca de 1850, com cópia de batismos, casamentos, óbitos e trechos de inventários. Serve para subir de um casamento de 1820 ou 1830 até quem povoou a região, e para conferir assento difícil de ler.
+
+1. Abra a página do livro e escolha **Full text**.
+2. Procure o casal pelo nome da mulher, que se repete menos que o do homem.
+3. Cada pessoa tem um código, como N 6 ou BN 38. O livro manda de um capítulo para outro por ele.
+4. Procure depois o assento na imagem, no livro da freguesia.
+
+**Exemplo inventado:** Bento Jatobá casou com Rita Curió em 1828. Procure "Rita Curió": o verbete dá os pais dela e copia o casamento.
+
+**Quando engana:** o texto é automático e erra letras. Nomes iguais se repetem em toda geração. E a cópia nem sempre é igual ao assento: de seis comparados com a imagem em 30/12/2026, um tinha outro dia e outro tinha outro nome, João no livro e José na imagem.
+
+Sobre a mesma região, também no Internet Archive: [Famílias Seridoenses](https://archive.org/details/familias-seridoenses), de José Augusto, e [Outras Famílias do Seridó](https://archive.org/details/outras-familias-do-serido-macedo), sobre famílias mestiças. Destes dois, o texto baixa inteiro, mas não comparei com os assentos.
+
 ## Falta escrever
 - Arquivo público do estado, cartórios, dioceses e jornais.
 - As outras cidades. É do Rio Grande do Norte? Uma linha já ajuda.
