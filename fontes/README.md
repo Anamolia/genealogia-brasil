@@ -2,6 +2,7 @@
 
 - [nacional.md](nacional.md): fontes que valem para o país todo.
 - [lista.md](lista.md): **tudo o que usamos**, um por um: arquivos, índices, livros, teses, almanaques e jornais. É aqui que entra o que você descobrir.
+- [europa.md](europa.md): arquivos, índices e jornais de 30 países da Europa, para quem descobriu de onde a família veio. Lista de [israelkitz](https://github.com/israelkitz).
 - [estados.md](estados.md): arquivo público de cada estado, com o que já foi conferido.
 - [acre.md](acre.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Fichas de seringueiros da Revolução Acreana, que dizem de que cidade do Nordeste cada um saiu.
 - [alagoas.md](alagoas.md): guia curto. Livros de igreja de Viçosa e de Capela e cartórios de Viçosa, de Quebrangulo e de Limoeiro de Anadia, com o que abre, o que está fechado e o que falta. Ensina também a pedir documento ao Arquivo Público.
