@@ -152,7 +152,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Ou [a freguesia dos irmãos](#portugal-o-batismo-não-está-na-terra-dos-pais-siga-os-irmãos). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
@@ -236,6 +236,19 @@ Serve quando é preciso ler o livro da freguesia, e os endereços antigos não a
 Exemplo inventado: em 1863, Bento Jatobá e Rita Curió batizam um filho na Ribeira, "naturaes de Cedro, e nesta recebidos". O casamento está na Ribeira, e não em Cedro.
 
 *Engana* porque um ano pode estar num caderno à parte, com outro número na série. O mesmo nome de criança se repete muito: confira pais e avós. Testado em dezembro de 2026, em livros de 1849 a 1896 lidos na imagem. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [554](https://github.com/jotage0410/genealogia-brasil/issues/554).
+
+### Portugal: o batismo não está na terra dos pais? Siga os irmãos
+Serve quando se sabe a data de nascimento, mas a pessoa não está na freguesia onde os pais casaram, nem na do pai, nem na da mãe. Família de jornaleiro ou caseiro mudava de freguesia a cada poucos anos.
+
+1. Liste os irmãos com o ano de nascimento.
+2. Anote a freguesia de batismo de cada um que nasceu em Portugal.
+3. Pegue o irmão **mais próximo em idade**, abra o [livro da freguesia dele](#portugal-livro-do-minho-folheado-no-novo-digitarq) no ano da pessoa e leia mês a mês, pelos nomes da margem.
+4. Não deu? Tente o irmão do outro lado: um antes, um depois.
+5. Achou o nome? Confira os pais e os avós no texto.
+
+Exemplo inventado: Bento Jatobá nasceu em dezembro de 1885. Os pais casaram em Cedro, em 1881, e moravam em Vilar em 1882, mas ele não está em nenhuma das duas. O irmão de 1888 foi batizado na Ribeira. É lá que está o Bento, com os mesmos pais e avós.
+
+*Engana* porque a família pode ter mudado de novo entre um filho e outro, e porque há assento sem nome na margem. José, Maria e Joaquim se repetem muito no mesmo ano: só valem com pais e avós batendo. Testado em 30/12/2026, no concelho de Fafe, com as imagens do Arquivo Distrital de Braga: três freguesias da família não tinham o batismo, e ele estava na do irmão nascido três anos depois, com a data que a pessoa dizia no Brasil. Dica de [FarmaciaAnalitica](https://github.com/FarmaciaAnalitica), na issue [889](https://github.com/jotage0410/genealogia-brasil/issues/889).
 
 ### Portugal: o rapaz que fugiu do serviço militar
 Quem não se apresentava ganhava um processo no tribunal da comarca. A ficha no [Digitarq](https://digitarq.arquivos.pt) traz o nome, a profissão, o pai, a mãe, a freguesia e, às vezes, "ausente no Brasil". Serve para quem saiu moço, sem passaporte, e aqui só aparece como "natural de Portugal".
