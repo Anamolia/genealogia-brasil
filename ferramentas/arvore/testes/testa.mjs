@@ -74,7 +74,7 @@ async function testa(b, arq, [tela, width, height]) {
   for (const m of MODOS) {
     await p.click(`[data-modo=${m}]`); await esp(500); await foto(m); await cabe(m);
     ok(await p.evaluate(m => estado.modo === m && $(m === 'leque' ? '#svgLeque' : m === 'arvore' ? '#svgArvore' : m === 'datas' ? '#palcoDatas' : '#palcoMapa').getBoundingClientRect().height > 200, m), `${m}: a vista não apareceu`);
-    const ruins = await p.evaluate(async l => { const r = []; for (const q of l) { abrePessoa(q); const h = $('h2', painel); if (painel.hidden || !h || !h.textContent.includes(nome(q)) || estado.sel !== q) r.push(q); await new Promise(f => setTimeout(f, 5)); } return r; }, n.pessoas);
+    const ruins = await p.evaluate(async l => { const r = []; for (const q of l) { abrePessoa(q); const h = $('h2', painel); if (painel.hidden || !h || !h.textContent.includes(aspas(nome(q))) || estado.sel !== q) r.push(q); await new Promise(f => setTimeout(f, 5)); } return r; }, n.pessoas);
     ok(!ruins.length, `${m}: pessoas que não abriram: ${ruins}`);
     ok(await p.evaluate(() => $$('*', painel).every(e => e.scrollWidth <= innerWidth)), `${m}: o painel passa da tela`);
   }
@@ -197,14 +197,17 @@ async function testa(b, arq, [tela, width, height]) {
   // esconder os vivos: nenhum nome pode sobrar em nenhum canto da tela
   const vivos = vivosDe[arq] || await p.evaluate(() => { const r = [], v = x => { if (x.vivo) r.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(v); }; D.pessoas.forEach(v); return r; });
   if (n.sem) ok(await p.evaluate(() => !$('#bVivos').offsetWidth), 'o botão de esconder vivos devia sumir'); else { await p.click('#bVivos'); await esp(200); }
-  const sobras = await p.evaluate(async ([vivos, modos, abas]) => {
-    const mortos = D.pessoas.filter(x => !x.vivo).map(x => x.nome.split(' ')[0]), alvos = [...new Set(vivos.flatMap(v => [v, ...(mortos.includes(v.split(' ')[0]) ? [] : [v.split(' ')[0]])]))].filter(v => v !== 'Pessoa' && v !== 'Pessoa viva'), r = new Set();
+  const { sobras, alvos, mortosRx } = await p.evaluate(async ([vivos, modos, abas]) => {
+    // nome de falecido não conta, nem quando tem dentro o de um vivo: "João Otávio Sabiá" e "Otávio Sabiá"
+    const cheios = new Set(), junta = x => { if (!x.vivo) [x.nome, ...(x.outros_nomes || [])].forEach(n => n && cheios.add(aspas(n))); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'conjuge', 'outro_lado']) (x[k] || []).forEach(junta); }; D.pessoas.forEach(junta);
+    const deMortos = new RegExp(`(?<!\\p{L})(?:${[...cheios].filter(n => n.includes(' ')).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '$^'})(?!\\p{L})`, 'gu');
+    const mortos = [...cheios].flatMap(n => n.split(' ')), alvos = [...new Set(vivos.flatMap(v => [v, ...(mortos.includes(v.split(' ')[0]) ? [] : [v.split(' ')[0]])]))].filter(v => v !== 'Pessoa' && v !== 'Pessoa viva' && !mortos.includes(v)), r = new Set();
     const rx = alvos.map(v => [v, new RegExp(`(?<!\\p{L})${v}(?!\\p{L})`, 'u')]);
     const olha = onde => {
       if (rx.some(([, x]) => x.test(document.title))) r.add(onde + ', título da janela');
       for (const e of $$('body *')) {
         if (/^(SCRIPT|STYLE)$/.test(e.tagName)) continue;
-        const t = [...e.childNodes].filter(x => x.nodeType === 3).map(x => x.data).join(' ') + ' ' + ['aria-label', 'title', 'alt', 'placeholder'].map(k => e.getAttribute(k) || '').join(' ');
+        const t = ([...e.childNodes].filter(x => x.nodeType === 3).map(x => x.data).join(' ') + ' ' + ['aria-label', 'title', 'alt', 'placeholder'].map(k => e.getAttribute(k) || '').join(' ')).replace(deMortos, ' ');
         for (const [v, x] of rx) if (x.test(t)) r.add(`${onde} (${e.closest('[id]')?.id || e.tagName}): ${v}`);
       }
     };
@@ -213,7 +216,7 @@ async function testa(b, arq, [tela, width, height]) {
     aba('arvore'); for (const m of modos) { modo(m); await espera(400); olha(m); for (const q of PES.keys()) { abrePessoa(q); olha(`${m}, pessoa ${q}`); } fechaPainel(); }
     for (const d of D.documentos) { vaiDoc(d.slug); olha('documento ' + d.slug); } if (visor.open) visor.close();
     for (const l of D.lugares) { vaiLugar(l.slug); olha('lugar ' + l.slug); } fechaPainel();
-    abreBusca(); olha('busca'); for (const v of alvos) { bTxt.value = v; achaTudo(); if (rx.some(([, x]) => x.test(bLis.innerText))) r.add('busca por ' + v); } busca.close(); return [...r];
+    abreBusca(); olha('busca'); for (const v of alvos) { bTxt.value = v; achaTudo(); if (rx.some(([, x]) => x.test(bLis.innerText.replace(deMortos, ' ')))) r.add('busca por ' + v); } busca.close(); return { sobras: [...r], alvos, mortosRx: deMortos.source };
   }, [vivos, MODOS, n.abas]);
   ok(!sobras.length, `nome de gente viva à mostra: ${sobras.slice(0, 6).join('; ')}`); await p.evaluate(() => modo('leque')); await esp(300); await foto('escondidos');
 
@@ -224,6 +227,14 @@ async function testa(b, arq, [tela, width, height]) {
     return { hoje: v.length > 0 && v.every(q => noAno(vidaDe(q), hoje) === 'certo'), nivel: v.every(q => q === 1 || nivel(q) === 'certo'), irm: anosIrm(x) === 'nasceu em 1990' && noAno(vidaIrm(x), hoje) === 'certo' && htmlIrmao(x).includes('Mora perto'), nomes: !v.some(q => outrosNomes(q).length) };
   });
   ok(!inteira || Object.values(inteira).every(Boolean), `com-vivos: ${JSON.stringify(inteira)}`);
+
+  // o título com o nome de alguém vivo vira o padrão, e volta quando os vivos voltam
+  if (!n.sem) ok(await p.evaluate(() => {
+    const v = [...PES.values()].find(x => x.vivo && x.nome.includes(' ')), antes = FAM.titulo; if (!v) return true;
+    const ve = () => [document.title, $('#bInicio').textContent].join('|'); FAM.titulo = 'Família de ' + v.nome; botoes(); const a = ve();
+    estado.esconder = false; botoes(); const b = ve(); estado.esconder = true; FAM.titulo = antes; botoes();
+    return a === 'Nossa família|Nossa família' && b === `Família de ${v.nome}|Família de ${v.nome}`;
+  }), 'o título mostrou o nome de quem está vivo');
 
   // busca e painel de outro parceiro não vazam nome de irmão vivo com "Esconder vivos" ativo
   const vazaPar = await p.evaluate(() => {
@@ -266,8 +277,9 @@ async function testa(b, arq, [tela, width, height]) {
   // um lado só, ou a família de um meio-irmão: a caixa do alto troca a árvore, o título muda e nada passa da tela. Depois volta para a família inteira
   const inteiro = await p.evaluate(() => ({ lados: RECORTES, tit: $('#bInicio').textContent, n: PES.size }));
   ok(inteiro.lados.length === await p.evaluate(() => $$('#sRecorte option').length - 1), 'a caixa de escolha não tem todas as opções');
+  const escolhe = async r => { await p.selectOption('#sRecorte', r); await p.waitForFunction(r => RECORTE === r, r).catch(() => {}); await esp(900); }; // a escolha recarrega a página, e a máquina pode estar lenta
   for (const r of inteiro.lados) {
-    await p.selectOption('#sRecorte', r); await esp(900);
+    await escolhe(r);
     const v = await p.evaluate(() => ({ r: RECORTE, sel: $('#sRecorte').value, tit: $('#bInicio').textContent, n: PES.size, desce: (PES.get(1)?.filhos || []).length + (PES.get(1)?.irmaos || []).length, outro: [...PES.keys()].some(q => !INTEIRA.pessoas.some(x => x.nome === PES.get(q).nome)) }));
     ok(v.r === r && v.sel === r, `escolha ${r}: não ficou guardada`);
     ok(v.n > 1 && v.desce > 0 && (r[0] === 'i' ? v.outro : v.n < inteiro.n && !v.outro), `escolha ${r}: o recorte não trouxe as pessoas certas`);
@@ -275,10 +287,10 @@ async function testa(b, arq, [tela, width, height]) {
     for (const m of MODOS) { await p.evaluate(m => modo(m), m); await esp(300); await cabe(`escolha ${r}, ${m}`); ok(await p.evaluate(m => !palcoDe(JEITOS[m]).hidden && palcoDe(JEITOS[m]).childElementCount > 0, m), `escolha ${r}: a vista ${m} ficou vazia`); }
     for (const a of await p.evaluate(() => $$('#abas [data-aba]').filter(b => b.offsetWidth && b.dataset.aba !== 'arvore').map(b => b.dataset.aba))) { await p.evaluate(a => aba(a), a); await esp(150); ok(await paginaAberta(a), `escolha ${r}: a aba ${a} ficou vazia`); }
     await p.evaluate(() => { aba('arvore'); modo('arvore'); }); await esp(300);
-    if (vivos.length) { await p.evaluate(() => $('#bVivos').click()); await esp(300); const t = await p.evaluate(() => $('.topo').innerText + ' ' + $$('#sRecorte option').map(o => o.textContent).join(' ') + ' ' + $('#svgArvore').textContent); ok(!vivos.some(n => t.includes(n)), `escolha ${r}: nome de gente viva à mostra com os vivos escondidos`); await p.evaluate(() => $('#bVivos').click()); await esp(200); }
+    if (vivos.length) { await p.evaluate(() => $('#bVivos').click()); await esp(300); const t = await p.evaluate(() => [$('.topo').innerText, ...$$('#sRecorte option').map(o => o.textContent), ...$$('#svgArvore *').filter(e => !e.childElementCount).map(e => e.textContent)].join(' ')); ok(!vivos.some(n => alvos.includes(n) && t.replace(new RegExp(mortosRx, 'gu'), ' ').includes(n)), `escolha ${r}: nome de gente viva à mostra com os vivos escondidos`); await p.evaluate(() => $('#bVivos').click()); await esp(200); }
     await foto('escolha-' + r);
   }
-  if (inteiro.lados.length) { await p.selectOption('#sRecorte', ''); await esp(900); ok(await p.evaluate(n => !RECORTE && PES.size === n, inteiro.n), 'não voltou para a família inteira'); }
+  if (inteiro.lados.length) { await escolhe(''); ok(await p.evaluate(n => !RECORTE && PES.size === n, inteiro.n), 'não voltou para a família inteira'); }
   ok(!erros.length, `erros no console: ${erros.slice(0, 4).join(' | ')}`); await c.close();
 }
 

@@ -17,6 +17,9 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
+  // o título pode ter o nome de quem está vivo: escondido, vira o título padrão
+  const tit = estado.esconder && troca(FAM.titulo) !== aspas(FAM.titulo) ? 'Nossa família' : FAM.titulo;
+  if ($('#bInicio').textContent !== tit) { $('#bInicio').textContent = document.title = tit; ajustaTitulo(); }
   caixaRecorte();
   $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos'; $('#bVivos').setAttribute('aria-label', $('#bVivos span').textContent); $('#bVivos').title = $('#bVivos span').textContent;
 }
@@ -167,7 +170,6 @@ function caixaRecorte() {
   const s = $('#sRecorte'), nomes = { 2: 'Só o lado do pai', 3: 'Só o lado da mãe' }, diz = r => r[0] === 'i' ? troca('Família de ' + IRMAOS_R.find(q => 'i' + q.i === r).x.nome) : nomes[r];
   s.innerHTML = `<option value="">Família inteira</option>${RECORTES.map(r => `<option value="${r}">${esc(diz(r))}</option>`).join('')}`;
   s.value = RECORTE; s.hidden = false; document.body.classList.add('recortes');
-  if (RECORTE) { $('#bInicio').textContent = troca(FAM.titulo); document.title = troca(FAM.titulo); }
 }
 $('#sRecorte').addEventListener('change', e => { guarda.poe('recorte', e.target.value); location.reload(); });
 if (FAM.outra_arvore) { const a = $('#aOutra'), t = FAM.outra_arvore.nome; a.href = encodeURIComponent(FAM.outra_arvore.arquivo); a.title = 'Abrir a outra árvore: ' + t; a.setAttribute('aria-label', a.title); $('span', a).textContent = t; a.hidden = false; }

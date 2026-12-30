@@ -182,6 +182,15 @@ class Exemplo(Base):
         self.assertNotIn('07/10/1958', [x['data'] for x in d['documentos']])
         self.assertTrue(any('não entrou nesta versão' in a for a in avisos))
 
+    def test_titulo_com_nome_de_vivo_vira_o_padrao(self):
+        pessoas = {'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Sabiá', 'anos': '1900 a 1950', 'nivel': 'certo'}]}
+        for titulo, espera in (('Família de Clara Sabiá', 'Nossa família'), ('Família de Otávio Sabiá', 'Família de Otávio Sabiá')):
+            self.grava(pessoas=pessoas, familia={'titulo': titulo})
+            pagina, d, _, _ = self.monta(sem_vivos=True)
+            self.assertEqual(d['familia']['titulo'], espera)
+            self.assertIn(f'<title>{espera}</title>', pagina)
+            self.assertNotIn('Clara', pagina.split('<style>')[0])
+
     def test_sem_vivos_guarda_as_ligacoes(self):
         _, d, _, _ = self.monta(True)
         slugs = {x['slug'] for x in d['documentos']}
