@@ -1259,6 +1259,20 @@ Exemplo inventado: Bento Jatobá, da casa 12, casa em 1850. Em 1853 há o batism
 
 Dica de [BWismek](https://github.com/BWismek), na [issue 29](https://github.com/jotage0410/genealogia-brasil/issues/29), que leu livros de três paróquias, de 1818 a 1892, em 27/12/2026.
 
+### Hungria, Áustria e vizinhos: a aldeia no mapa antigo
+Serve quando o papel do Brasil cita uma aldeia que não existe mais no mapa, ou que mudou de nome e de país. O [Arcanum Maps](https://maps.arcanum.com/en/) põe os mapas militares do Império Habsburgo em cima do mapa de hoje: o [primeiro levantamento](https://maps.arcanum.com/en/browse/country/firstsurvey/) é de 1763 a 1787, o segundo, de 1806 a 1869, e o terceiro, de 1869 a 1887. Pega a Hungria, a Áustria, o Trentino e outras partes do antigo império.
+
+1. Escolha o levantamento mais perto da época da família.
+2. Busque a aldeia. Não achou? Busque uma cidade vizinha e ande pelo mapa.
+3. Compare com o mapa de hoje e anote os dois nomes, o antigo e o atual.
+4. Procure a igreja mais próxima no mapa: a aldeia pequena costumava ser da paróquia do lado.
+
+Exemplo inventado: Bento Jatobá veio de uma vila do Reino da Hungria que nenhum mapa mostra. No levantamento antigo ela aparece com nome alemão, ao lado de uma cidade que hoje fica na Romênia. É nessa cidade que se procura o livro.
+
+*Engana* porque é mapa, sem nome de pessoa. A mesma vila pode estar em alemão, húngaro ou italiano, conforme o levantamento. De graça dá para navegar, mas a imagem nítida é paga: o próprio site avisa que o [acesso completo pede assinatura](https://maps.arcanum.com/en/map/secondsurvey-tirol/).
+
+Quem deu a dica achou ali o mapa antigo da cidade dos antepassados. As datas dos levantamentos foram vistas em 30/12/2026, na busca; o site recusou programa, então abra no navegador. Dica de [israelkitz](https://github.com/israelkitz), na issue [764](https://github.com/jotage0410/genealogia-brasil/issues/764).
+
 ### Japão
 A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, porto de Santos) e deixou documentação detalhada tanto no Brasil quanto no Japão.
 
