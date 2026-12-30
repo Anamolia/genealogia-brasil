@@ -69,7 +69,10 @@ const familia = (() => {
   }
 
   /* Irmãos: os inteiros em volta da pessoa, na ordem em que nasceram; os meios, do lado do pai ou da mãe que têm em comum */
-  function grupos(n) {
+  function grupos(n) { // quem é parente, mas não irmão, fica num grupo à parte, antes dos irmãos
+    const r = irmaosDe(n), q = n.outros.filter(ve); if (q.length) (r.faixa || r.esq)[r.faixa ? 'push' : 'unshift']({ q, tit: q.length > 1 ? 'Outros parentes' : esc(maiuscula(noDe(q[0]).deQuem.rel)), tipo: 'outro' }); return r;
+  }
+  function irmaosDe(n) {
     const l = irmaosDo(n.id).filter(x => ve(x.id)), so = m => l.filter(x => x.meio === m).map(x => x.id), inteiros = so(null), pai = so('pai'), mae = so('mae');
     const u = n.pais.length ? unioesDe(n.pais[0]).find(x => x.filhos.includes(n.id)) : null, eu = u ? u.filhos.indexOf(n.id) : -1, onde = q => { const i = u ? u.filhos.indexOf(q) : -1; return i < 0 ? 1e3 : i; };
     const palavra = (q, resto = '') => { const f = q.every(x => noDe(x).sexo === 'F'); return (q.length > 1 ? `${q.length} ${f ? 'irmãs' : 'irmãos'}` : f ? 'Irmã' : 'Irmão') + resto; }, parte = (q, de) => q.length > 1 ? `${q.length} só por parte de ${de}` : 'Só por parte de ' + de;
@@ -90,8 +93,8 @@ const familia = (() => {
   }
   /* No celular, dentro da folha da pessoa, em duas colunas: quatro à vista, dois dos meios-irmãos, e um botão que abre os outros ali mesmo. Um só de fora não vale um botão. */
   const htmlFaixa = (l, mais) => l.length ? `<div class="faixaI" role="group" aria-label="Irmãos">${l.map(({ q, tit, tipo }, i) => {
-    const k = 'irm:' + tipo, max = i ? 2 : 4, corta = esconde(q, k, max + 1), f = q.every(x => noDe(x).sexo === 'F');
-    return `<div class="gi" data-tipo="${tipo}"><h3>${tit}</h3>${i ? '' : mais}<div class="gl">${(corta ? q.slice(0, max) : q).map(x => cartao(x, { cl: 'irm' })).join('')}</div>${corta ? `<button type="button" class="maisI" data-abrir="${k}">Ver ${f ? 'as' : 'os'} ${q.length} ${f ? 'irmãs' : 'irmãos'}</button>` : ''}</div>`;
+    const k = 'irm:' + tipo, max = i ? 2 : 4, corta = esconde(q, k, max + 1), f = q.every(x => noDe(x).sexo === 'F'), nomes = tipo === 'outro' ? 'parentes' : f ? 'irmãs' : 'irmãos';
+    return `<div class="gi" data-tipo="${tipo}"><h3>${tit}</h3>${i ? '' : mais}<div class="gl">${(corta ? q.slice(0, max) : q).map(x => cartao(x, { cl: 'irm' })).join('')}</div>${corta ? `<button type="button" class="maisI" data-abrir="${k}">Ver ${nomes === 'irmãs' ? 'as' : 'os'} ${q.length} ${nomes}</button>` : ''}</div>`;
   }).join('')}</div>` : '';
 
   /* A ficha desta pessoa está aberta ao lado: ela já diz o resto, e o cartão do meio fica menor */
