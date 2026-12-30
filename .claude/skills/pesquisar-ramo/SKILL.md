@@ -40,6 +40,7 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 - Abra a imagem de tudo o que sustenta uma conclusão.
 
 - Antes de abrir um livro, `python3 ferramentas/buscas.py ver`. Depois de ler, `anotar`, com a parte lida e a que faltou. Diga "não está no livro" só se leu tudo.
+- Livro sem índice, só em imagem? `python3 ferramentas/pagina.py DIA IMAGEM=DATA IMAGEM=DATA` diz qual imagem abrir agora.
 - A data não bate? Até uns 5 anos não descarta. Veja `metodos/02-prova.md`.
 
 ## A cada achado

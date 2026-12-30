@@ -50,3 +50,13 @@ python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê
 O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. Em outros sistemas, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
+
+## Um livro só em imagem, sem índice
+
+Abra uma imagem perto do começo e outra perto do fim, leia a data de cada uma e pergunte qual abrir agora:
+
+```bash
+python3 ferramentas/pagina.py 12/11/1899 --imagens 312 5=03/02/1895 290=20/07/1903
+```
+
+Leia a data da imagem que ele mandou, acrescente no fim e rode de novo. Em geral, três ou quatro imagens bastam. Ele avisa quando as datas voltam para trás: o livro pode estar [fora de ordem](../metodos/01-caminhos.md).
