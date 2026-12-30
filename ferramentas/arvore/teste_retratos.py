@@ -20,10 +20,10 @@ class Retratos(unittest.TestCase):
     def tearDown(self):
         self.t.cleanup()
 
-    def faz(self, pai=None, eu=None, papeis=None, sem_vivos=False, com_vivos=False, mais=()):
+    def faz(self, pai=None, eu=None, papeis=None, sem_vivos=False, com_vivos=False, mais=(), foto='casal.jpg'):
         pessoas = [{'pos': 1, 'nome': 'Clara Sabiá', 'sexo': 'F', 'vivo': True, **(eu or {})},
                    {'pos': 2, 'nome': 'Bento Sabiá', 'sexo': 'M', 'morte': {'texto': '1950', 'ano': 1950}, 'nivel': 'provado', **(pai or {})}, *mais]
-        docs = [{'slug': 'casal', 'titulo': 'Retrato do casal', 'tipo': 'foto', 'foto': 'casal.jpg', 'papeis': papeis or [{'pos': 2, 'papel': 'na foto'}]}]
+        docs = [{'slug': 'casal', 'titulo': 'Retrato do casal', 'tipo': 'foto', 'foto': foto, 'papeis': papeis or [{'pos': 2, 'papel': 'na foto'}]}]
         (self.p / 'dados' / 'pessoas.json').write_text(json.dumps({'pessoas': pessoas}), 'utf-8')
         (self.p / 'dados' / 'documentos.json').write_text(json.dumps({'documentos': docs}), 'utf-8')
         h, avisos, _ = m.monta(self.p / 'dados', self.p / 'fotos', sem_vivos, hoje=2026, com_vivos=com_vivos)
@@ -69,6 +69,15 @@ class Retratos(unittest.TestCase):
         d, _ = self.faz(mais=mais)
         self.assertEqual(sorted(d['retratos']), ['4', '6'])
 
+    def test_mesma_pessoa_em_tres_lugares(self):
+        rui = {'nome': 'Rui Curió', 'anos': '1880 a 1930', 'nivel': 'provado'}
+        for dona in (4, 6, 14):
+            with self.subTest(dona=dona):
+                mais = [{'pos': 3, 'nome': 'Ana Curió', 'anos': '1910 a 1960', 'nivel': 'provado'}, {'pos': 7, 'nome': 'Eva Curió', 'anos': '1890 a 1960', 'nivel': 'provado'},
+                        *({'pos': q, **rui, **({'mesmo_que': 4} if q != 4 else {}), **({'retrato': 'retrato-bento.jpg'} if q == dona else {})} for q in (4, 6, 14))]
+                d, _ = self.faz(mais=mais)
+                self.assertEqual(sorted(d['retratos']), ['14', '4', '6'])
+
     def test_sobrinho_nao_deixa_rastro(self):
         d, avisos = self.faz({'irmaos': [{'nome': 'Rui Sabiá', 'anos': '1888 a 1930', 'filhos': [{'nome': 'Ivo Sabiá', 'anos': '1910 a 1960', 'retrato': 'retrato-bento.jpg'}]}]})
         self.assertNotIn('retrato-bento', json.dumps(d))
@@ -90,6 +99,16 @@ class Retratos(unittest.TestCase):
     def test_sem_vivos_a_foto_que_mostra_gente_viva_leva_o_recorte_junto(self):
         d, _ = self.faz({'retrato': {'foto': 'casal.jpg', 'corte': [0, 0, .5]}}, papeis=[{'pos': 2, 'papel': 'na foto'}, {'pos': 1, 'papel': 'na foto'}], sem_vivos=True)
         self.assertEqual((d['retratos'], d['fotos']), ({}, {}))
+
+    def test_a_mesma_foto_escrita_de_outro_jeito_continua_presa_ao_documento(self):
+        (self.p / 'fotos' / 'copia.jpg').write_bytes((self.p / 'fotos' / 'casal.jpg').read_bytes())
+        com_viva = [{'pos': 2, 'papel': 'na foto'}, {'pos': 1, 'papel': 'na foto'}]
+        for doc, ret in (('./casal.jpg', 'casal.jpg'), ('casal.jpg', './casal.jpg'), ('fotos/casal.jpg', 'casal.jpg'), ('casal.jpg', 'copia.jpg')):
+            with self.subTest(doc=doc, ret=ret):
+                d, _ = self.faz({'retrato': ret}, papeis=com_viva, sem_vivos=True, foto=doc)
+                self.assertEqual((d['retratos'], d['fotos']), ({}, {}))
+                d, _ = self.faz({'retrato': {'foto': ret, 'corte': [0, 0, .5]}}, foto=doc)
+                self.assertEqual((d['retratos']['2']['foto'], list(d['fotos'])), (doc, [doc]))
 
 
 if __name__ == '__main__':

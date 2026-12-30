@@ -10,7 +10,7 @@ saida = arvore.html, também ao lado da pasta dos dados. Com --sem-vivos, a saí
 Não altera os dados. O que vier fora do formato é pulado e avisado na tela.
 De quem está vivo, só o nome e o sexo entram na página. Com --sem-vivos, nem o nome.
 """
-import argparse, base64, datetime, html, json, pathlib, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, base64, datetime, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile, unicodedata
 
 AQUI = pathlib.Path(__file__).resolve().parent
 TETO = 15 * 1024 * 1024  # tamanho máximo do arquivo, antes de encolher as fotos
@@ -428,12 +428,16 @@ def casas_com_retrato(pessoas):
                 yield f'{p["pos"]}:{letra}{i}', x
 
 
-def tira_retratos(pessoas, visiveis, fotos, avisos):
+def tira_retratos(pessoas, arqs, fotos, avisos):
     """Tira o campo "retrato" das fichas já limpas e devolve ({chave: retrato}, {foto: arquivo}).
 
-    `visiveis` são as fotos dos documentos que a página já mostra. O corte só vale nelas: a foto de um retrato vai
-    inteira para dentro do arquivo, e um grupo cortado só na tela levaria junto quem não devia aparecer."""
+    `arqs` são as fotos dos documentos que a página já mostra. O corte só vale nelas: a foto de um retrato vai
+    inteira para dentro do arquivo, e um grupo cortado só na tela levaria junto quem não devia aparecer.
+    Quem diz se é a mesma foto é o conteúdo, não o nome: com "./" na frente ou copiada com outro nome, ela continua
+    presa ao documento, e sai junto com ele na versão sem os vivos."""
     out, novas = {}, {}
+    marca = lambda f: hashlib.sha256(f.read_bytes()).digest()
+    do_documento = {marca(f): k for k, f in arqs.items()} if any(x.get('retrato') for _, x in casas_com_retrato(pessoas)) else {}
     for chave, x in casas_com_retrato(pessoas):
         r = x.pop('retrato', None)
         if not r:
@@ -451,11 +455,12 @@ def tira_retratos(pessoas, visiveis, fotos, avisos):
             avisos.append(f'{de} a foto não é JPG, PNG nem WebP: {nome}')
         elif c is not None and not (isinstance(c, list) and len(c) == 3 and all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in c) and min(c[:2]) >= 0 and c[1] < 1 and 0 < c[2] <= 1 - c[0] + 1e-6):
             avisos.append(f'{de} o corte precisa ser [x, y, largura], em frações da foto, de 0 a 1')
-        elif c is not None and nome not in visiveis:
+        elif c is not None and marca(f) not in do_documento:
             avisos.append(f'{de} o corte só vale em foto de documento que já está na página. {nome} iria inteira para dentro do arquivo: recorte antes e use o recorte')
         else:
-            out[chave] = {'foto': nome, **({'corte': c} if c is not None else {}), **({'por': str(r['por'])} if r.get('por') else {})}
-            if nome not in visiveis:
+            dona = do_documento.get(marca(f))
+            out[chave] = {'foto': dona or nome, **({'corte': c} if c is not None else {}), **({'por': str(r['por'])} if r.get('por') else {})}
+            if not dona:
                 novas[nome] = f
 
     def limpa(x):  # sobrinho, cônjuge e outros parentes ainda não têm onde mostrar o retrato
@@ -467,11 +472,14 @@ def tira_retratos(pessoas, visiveis, fotos, avisos):
                     limpa(y)
     for p in pessoas:
         limpa(p)
-    for p in pessoas:  # a mesma pessoa em dois lugares da árvore: o retrato aparece nos dois
-        a, b = str(p['pos']), str(p.get('mesmo_que') or p['pos'])
-        if a in out or b in out:
-            out.setdefault(a, out.get(b))
-            out.setdefault(b, out.get(a))
+    # a mesma pessoa em mais de um lugar da árvore: o retrato aparece em todos, esteja em qual ficha estiver
+    grupo, achado = {str(p['pos']): str(p.get('mesmo_que') or p['pos']) for p in pessoas}, {}
+    for pos, g in grupo.items():
+        if pos in out and (pos == g or g not in achado):
+            achado[g] = out[pos]
+    for pos, g in grupo.items():
+        if g in achado:
+            out.setdefault(pos, achado[g])
     return out, novas
 
 
@@ -941,7 +949,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
         else:
             arqs[d['foto']] = f
 
-    retratos, soltas = tira_retratos(pessoas, set(arqs), fotos, avisos)
+    retratos, soltas = tira_retratos(pessoas, arqs, fotos, avisos)
     foto_era = {d['slug']: d['foto'] for d in docs}
 
     esc = None
