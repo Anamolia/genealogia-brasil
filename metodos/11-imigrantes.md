@@ -268,6 +268,27 @@ Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do sécul
 
 **Olhe também os livros curtos e de data estranha da mesma paróquia.** O padre que veio depois pode ter lançado os batismos atrasados em outro livro. Em Águas Santas, na Maia, os batismos param em janeiro de 1830. Os que faltaram, de 1830 a 1834, estão num [livro de 50 fotos](https://digitarq.arquivos.pt/documentDetails/87efee76fe3a4f6b968ed916cda6cddd) que o catálogo data só de "1803-06-05" (`PT/ADPRT/PRQ/PMAI01/001/0009`). Leia inteiro, porque os anos estão misturados. Só entrou quem mandou refazer o registro, então não achar não prova nada. O livro foi lido inteiro em 28/12/2026. Dica de [moreiralud](https://github.com/moreiralud), na issue [121](https://github.com/jotage0410/genealogia-brasil/issues/121).
 
+### Portugal: enjeitado da Roda do Porto, pelo nome da ama
+Serve quando o papel diz "enjeitado da Roda, criado por Fulana, de tal lugar". Enjeitado, ou exposto, é a criança deixada na Roda, a casa que recebia bebês. A do Porto atendia muitas freguesias em volta, e os livros dela estão no [Digitarq](https://digitarq.arquivos.pt), com imagem e sem login.
+
+| Livros | O que trazem |
+|---|---|
+| **Entradas**, de 1683 a 1955 | dia e hora, idade, roupa, batismo, padrinhos e o bilhete que veio com a criança |
+| **Saídas**, de 1689 a 1930 | a ama que levou a criança, o marido e o ofício dele, o lugar, os pagamentos e o fim, com a morte ou a entrega |
+
+1. Calcule os anos do nascimento. No Digitarq, busque `Roda Livro Saídas` e abra os livros desses anos. A referência é `PT/ADPRT/ACD/CRPRT/AE`.
+2. As primeiras imagens são um índice das **amas**, pelo primeiro nome, com freguesia e folha. Procure a ama, não a criança.
+3. A folha não é o número da imagem: a diferença foi de 3 a 25 e muda ao longo do livro. Abra uma, leia o número no canto e acerte.
+4. Confira o marido, o lugar e a freguesia.
+5. O assento cita o livro e a folha das **Entradas**. Abra lá para ler o bilhete.
+6. O número do arquivo não é o do livro. De 1730 a 1779, nas Entradas some 1 ao número do livro, e nas Saídas some 102: o livro 28 de Saídas é o `003/0130`.
+
+Exemplo inventado: Rosa Jatobá casou como enjeitada, criada por Luzia, mulher de Bento Pitanga. O índice leva a Luzia, a folha dela leva à menina, e a menina leva ao bilhete da entrada.
+
+*Engana:* há muitas amas com o mesmo nome na mesma freguesia, e só o marido e o lugar separam. A criança pode ter um nome na Roda e outro, mais comprido, no casamento. "Cria no L.º 40 f. 100", na margem, manda para outra criança da mesma ama, e uma dessas notas levou à ama errada. Sem o nome da ama, sobra ler freguesia por freguesia. Abra devagar: muitos pedidos seguidos fazem o site recusar por um tempo.
+
+Testado em 30/12/2026: índice do livro 28 de Saídas, de 1740, lido inteiro, e parte de outros da década de 1770. O caminho da ama até o bilhete funcionou, em um caso. As datas de 1683 e 1955 batem com o [artigo sobre a digitalização](https://publicacoes.bad.pt/revistas/index.php/congressosbad/article/view/3155/2848), visto no mesmo dia. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [790](https://github.com/jotage0410/genealogia-brasil/issues/790).
+
 ### Portugal: Évora, do índice ao livro e os enterros da Misericórdia
 Serve quando você sabe que a pessoa é da cidade de Évora, mas não a freguesia, ou quando falta o óbito. Para abrir um livro pelo tombo.pt, veja o [passo a passo geral](#portugal-chegar-na-foto-do-livro-da-igreja).
 
