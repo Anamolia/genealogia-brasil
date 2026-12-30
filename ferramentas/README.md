@@ -21,6 +21,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
+| `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
 | `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, `pagina` faz disso uma página com botão de copiar, e `feito` anota no diário o que entrou. Dado que mudou depois volta para a fila. Nada é enviado sozinho |
