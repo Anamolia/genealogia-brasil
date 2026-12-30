@@ -77,6 +77,7 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 5. Mancha no meio do sobrenome: anote só o que se vê. Só depois compare com outros papéis.
 6. Leia até as assinaturas. As correções vêm no fim.
 7. Confira o ano pelos vizinhos da folha. O padre também erra.
+8. Passe a data para número. `python3 ferramentas/datas.py ler "a cinco do corrente" --do-papel 20/05/1880` resolve data por extenso, mês abreviado, festa da igreja e idade ("de dois mezes").
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
 
@@ -105,7 +106,7 @@ Serve quando o ano está manchado, ou quando a cópia datilografada e o manuscri
 
 1. Anote o dia, o mês e o dia da semana: "segunda feira, doze de fevereiro".
 2. Liste os anos possíveis: o da cópia, o que a letra parece dizer e os vizinhos.
-3. Calcule o dia da semana em cada ano: `python3 -c "import datetime; print(datetime.date(1787, 2, 12).weekday())"`. O 0 é segunda e o 6 é domingo.
+3. Veja em que anos aquele dia caiu ali: `python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1800`.
 4. Fica o ano que bate. Depois confira pelos vizinhos da folha.
 
 Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 12 de fevereiro. A cópia diz 1789, e a letra pode ser 1787. Em 1789 o dia 12 caiu numa quinta. Em 1787, numa segunda. O ano é 1787.
