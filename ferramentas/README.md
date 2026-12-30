@@ -28,6 +28,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
+| `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes |
 
 ## Um livro em PDF, do começo ao fim
 
