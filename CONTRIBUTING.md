@@ -4,6 +4,8 @@ Toda ajuda vale: arquivo, livro, jornal ou índice que você usou, método novo,
 
 **Descobriu algo que não está na [lista](fontes/lista.md) nem nos [caminhos](metodos/01-caminhos.md)? É para entrar.** Pode ser curto, mas explique: quem lê não viu a sua pesquisa.
 
+Para saber se já está, escreva a ideia com as suas palavras: `python3 ferramentas/caminhos.py "óbito sem data"`.
+
 ## A regra de ouro
 **Nenhum dado de família.** Nem da sua, nem de outra, nem de gente que morreu há 200 anos. Sem nome, código de ficha, link de registro, foto de documento, matrícula de certidão. Exemplo é sempre inventado, e tem que parecer inventado: por aqui usamos árvores e passarinhos (Bento Jatobá, Rita Curió).
 
