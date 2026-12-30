@@ -1211,6 +1211,17 @@ O [Poznan Project](https://poznan-project.psnc.pl/) reúne casamentos da Grande 
 
 **Controle em 29/12/2026.** Na [tabela de Gniezno](https://poznan-project.psnc.pl/page.php?page=content_gniezno), *św. Piotra* tem 379 entradas de 1808 a 1833. A indicação *Komplet* vale para esse intervalo. Veja *św. Trójcy* depois da incorporação. Tabela e formulário consultados gratuitamente, sem login nem código. Não foi feita busca nominal. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 350](https://github.com/jotage0410/genealogia-brasil/pull/350).
 
+**Só sabe o nome de solteira da mãe?** A busca por sobrenome do Poznan Project acha o nome também entre os pais dos noivos. Serve quando um papel daqui ou da Polônia russa diz só "viúva de Fulano, nascida Tal, natural de Posen": os casamentos dos filhos dela aparecem e, neles, o nome do marido.
+
+1. Escreva o sobrenome de solteira na busca simples (*Wyszukiwanie proste*). O site aceita grafia parecida: o padrão é 80%.
+2. Leia, em cada resultado, as linhas *ojciec* (pai) e *matka* (mãe) dos dois noivos. O sobrenome achado vem marcado com a porcentagem.
+3. Apareceu o aviso de resultados demais? Abra a busca avançada e estreite pelo período e pelo lugar, em *Rozwiń*. Ali há também uma caixa para procurar o sobrenome das mães (*Przeszukaj również nazwiska matek*).
+4. Anote paróquia, número e ano. *Akt oryginalny* leva à imagem, quando o arquivo tem.
+
+**Exemplo inventado.** Rita Curió morreu viúva de um Jatobá, e o papel não diz o primeiro nome dele. A busca por Curió traz o casamento de Bento Jatobá, "ojciec: Tomé Jatobá, matka: Rita Curió".
+
+**Controle em 30/12/2026.** Na busca simples, grátis e sem login, um sobrenome raro trouxe 1 casamento exato e 94 de grafia parecida, vários deles achados pelo nome da mãe; um sobrenome comum trouxe 209 exatos e o aviso de resultados demais. A caixa das mães, na busca avançada, não foi testada. *Engana:* nem todo termo traz os pais, o índice cobre cerca de três quartos dos casamentos de 1800 a 1899, e a grafia parecida mistura sobrenomes diferentes.
+
 ### Polônia e Ucrânia: que império era
 Entre 1795 e 1918 a Polônia não existia como país independente: seu território estava dividido entre os impérios **Austro-Húngaro (Galícia)**, **Russo** e **Prussiano**. Por isso, imigrantes poloneses e ucranianos que entraram no Paraná, em Santa Catarina e no Rio Grande do Sul frequentemente aparecem nas listas de navio e certidões como **"austríacos"**, **"russos"** ou **"alemães"**.
 
