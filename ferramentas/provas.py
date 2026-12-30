@@ -124,15 +124,19 @@ def esconde(pasta, a):
 
     def parentes(y):
         anota(y, y["vivo"])
-        for z in (*monta.lista(y.get("filhos")), *monta.lista(y.get("irmaos"))):
+        for z in (z for k in monta.DENTRO for z in monta.lista(y.get(k))):
             parentes(z)
 
     for x in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "pessoas", "", []):
         q = x["pos"] if isinstance(x.get("pos"), int) and not isinstance(x["pos"], bool) and x["pos"] > 0 else 1
         # o ramo que a família deixou de fora também conta
         anota(x, a.dono(q) in a.vivas if a.p.get(q, {}).get("nome") == x.get("nome") else x.get("vivo") is True or monta.parece_viva_grupo([{**x, "pos": q}], a.docs, a.hoje))
-        for y in (y for k in ("irmaos", "pares", "irmaos_e_filhos", *monta.DESCENDENTES) for y in monta.lista(x.get(k)) if isinstance(y, dict) and y.get("nome")):
-            parentes(monta.parente(y, monta.ger(q), a.hoje, []))
+        for y in (y for k in monta.DE_LADO for y in monta.fichas_de(x, k)):
+            parentes(monta.parente(y, monta.ger(q), a.hoje, [], vivos))
+    de_lado, falecidos = monta.quem_vive(pasta, a.hoje)  # e os de parentes.json e anotados.json
+    for n, sexo in de_lado.items():
+        anota({"nome": n, "sexo": sexo}, True)
+    mortos |= falecidos
     for d in a.docs:  # quem só aparece no papel: vale a data dele
         ano = monta.ano_de(d.get("ano"))
         for x in donos(d):
