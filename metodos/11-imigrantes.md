@@ -1222,6 +1222,20 @@ Entre 1795 e 1918 a Polônia não existia como país independente: seu territór
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. Na Geneteka já buscamos com nome. Nos outros, ainda não: se você fizer, conte o que deu.
 
+### Europa Central e Oriental: onde a família morava, no Archival.name
+Serve quando a busca por nascimento e casamento parou. O [Archival.name](https://archival.name/) junta índices de registros de moradia, de endereço e de registro civil de arquivos da Europa Central e Oriental, dos séculos 19 e 20.
+
+1. Busque o sobrenome, em mais de uma grafia, e a localidade.
+2. A busca é grátis, mas a ficha completa só aparece com uma conta gratuita, que é a pessoa quem cria.
+3. Anote o endereço, quem morava junto e a referência do arquivo.
+4. Com a referência, procure o papel original.
+
+Exemplo inventado: a busca por Jatobá numa cidade traz a transcrição de um registro de moradia, com o número da casa. Na mesma casa está um irmão que ninguém conhecia.
+
+*Engana* porque é transcrição, e não o papel. Ela não cobre todos os países nem todos os anos por igual, e zero não prova nada. Por ter registros do século 20, pode citar gente viva: use só com quem já morreu.
+
+Quem deu a dica achou ali parentes distantes em cidades que não conhecia. Em 30/12/2026 o site recusou programa: abra no navegador. Dica de [israelkitz](https://github.com/israelkitz), na issue [777](https://github.com/jotage0410/genealogia-brasil/issues/777).
+
 ### Ucrânia: da referência do arquivo de Kyiv ao filme do FamilySearch
 
 Se a certidão brasileira aponta uma vila na Ucrânia, procure o livro pelo lugar e pelo ano. Quando já tiver a referência do arquivo, dá para procurar o número do filme sem saber como o nome foi escrito.
