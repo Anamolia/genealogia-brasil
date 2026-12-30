@@ -182,6 +182,8 @@ Exemplo inventado: Rita, filha de Bento Curió, nasceu por volta de 1895. No ín
 
 *Engana* porque nem toda paróquia tem essa série, e a que vimos ia só de 1880 a 1911. Nome composto fica depois: "Rita Aparecida" vem depois de todas as "Rita". Não estar no índice não prova que não nasceu ali. Testado em 29/12/2026 numa freguesia de Vila Nova de Gaia: lemos 1894, 1895 e 1896, com dezenas de nomes, e a pessoa procurada não estava. Dica de [armand1m](https://github.com/armand1m).
 
+**Leia a margem até o fim.** O batismo português pode ter notas escritas décadas depois, com o casamento e a morte. Anote o número e o ano e abra esses livros. Exemplo inventado: o batismo de Bento Jatobá, de 1870, tem na margem o casamento em 1895 e a morte em 1948. *Engana:* margem vazia não quer dizer que a pessoa não casou nem morreu ali. Testado em 29/12/2026 em livros da Póvoa de Varzim, de 1863 a 1898: havia mortes de 1946 e 1959. No Brasil é parecido: veja o [caminho 115](01-caminhos.md). Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
+
 ### Portugal: buscar o batismo pelo sobrenome do pai
 Serve para achar o batismo sem folhear, quando o arquivo já fez uma ficha para cada criança. Vimos isso no Arquivo Distrital de Aveiro. Ajuda também quando o FamilySearch não mostra o livro da freguesia.
 
@@ -249,6 +251,18 @@ Exemplo inventado: Bento Jatobá some dos livros da freguesia em 1702. No volume
 *Engana* porque só entra quem a Misericórdia enterrou, e quase só adultos. Não achar não prova que a pessoa estava viva, menos ainda uma criança.
 
 Testado em 28/12/2026, na imagem: um batismo da Sé achado pelo índice; batismos e casamentos do fim do século 17 e começo do 18 na Sé, em outras freguesias da cidade e em aldeias; e dois volumes da Misericórdia, lidos pela margem, em que a pessoa procurada não apareceu. Os volumes 0014 e 0015 abriram sem login; os outros, só vimos no catálogo. As listas de livros foram conferidas de novo em 29/12/2026. Dica de [JvChaveiro](https://github.com/JvChaveiro), no [PR 447](https://github.com/jotage0410/genealogia-brasil/pull/447).
+
+### Portugal: Olivença, a vila que hoje é da Espanha
+Olivença foi de Portugal até 1801. No FamilySearch, os livros de igreja estão em **Portalegre, Portugal**, e não na Espanha. Serve para a família de militar português que veio para o Sul do Brasil e dizia ser do Alentejo.
+
+1. Na coleção "Portugal, Portalegre, Registros Paroquiais, 1532-1928", com conta grátis, siga Portalegre, **Olivença** e a freguesia.
+2. **Olhe as duas paróquias da vila.** Santa Maria do Castelo, a Matriz, tem batismos até 1797 e casamentos também. Santa Maria Madalena tem batismos até 1796 e casamentos até 1786. Irmãos podem estar um em cada.
+3. Na Matriz, os batismos de 1785 a 1790 (filme 005440818) e de 1790 a 1797 (005440819) têm busca de texto. Procure pelos nomes dos **avós**.
+4. Na Madalena, os batismos de 1792 a 1796 (005444454) não têm transcrição. Folheie pela margem, onde está o nome da criança: são 153 imagens.
+
+**Exemplo inventado:** o batismo de Rita Curió, de 1789, está na Matriz. O de Bento, irmão dela, de 1794, não está. Ele aparece na Madalena, com os mesmos quatro avós.
+
+**Quando engana:** a transcrição da Matriz erra muito, e a busca na Madalena dá zero até para nome que está no livro. Zero, ali, não prova nada. Testado em 29/12/2026: o livro da Matriz de 1790 a 1797 foi folheado de outubro de 1790 ao fim, e o da Madalena, em cerca de um terço. Os dois trazem os quatro avós, com a terra de cada um. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
 
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.

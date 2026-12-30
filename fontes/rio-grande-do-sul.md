@@ -312,6 +312,17 @@ Exemplo inventado: o óbito de Bento Curió, de 1747, diz que ele era de Pedro M
 
 *Engana* porque a busca às vezes responde "Inclua o sobrenome para evitar esta mensagem" mesmo com sobrenome, e mostra "(0)" enquanto carrega. Nenhum dos dois é zero: espere e tente de novo. Testado em 29/12/2026: um batismo de 1761 e um óbito de 1754 lidos na imagem; não há número de imagem conferido fora dos anos da tabela. Dica de [henriquedpl](https://github.com/henriquedpl).
 
+### Rio Grande: livros do cartório que a busca por nome não alcança
+Serve para o casamento ou o nascimento no cartório de Rio Grande que não vem na busca do FamilySearch.
+
+1. Com conta grátis, abra o filme em Imagens. O [004092670](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004092670) tem dez livros de casamentos, de 1900 a 1914. O [004092654](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004092654) tem nascimentos, de 1890 a 1897.
+2. Abra o livro do ano e vá às **últimas imagens**. Alguns têm índice à mão, por letra do primeiro nome.
+3. Sem índice, folheie pela data.
+
+Exemplo inventado: Bento Jatobá casou por volta de 1910. No fim do livro daquele ano, a letra B dá a folha.
+
+*Engana* porque nem todo livro tem índice: vimos nos itens 8 e 9 dos casamentos e no item 3 (1892) dos nascimentos; os itens 1, 2 e 4 dos nascimentos não têm. O filme de nascimentos está catalogado na coleção do Rio de Janeiro e não tem transcrição, então a busca de texto dá zero para qualquer nome. Testado em 29/12/2026: só esses livros foram abertos. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
+
 ### Três Forquilhas: livro luterano com cópia em português
 Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
 
@@ -585,6 +596,23 @@ Exemplo inventado: Bento Jatobá casou em Santiago em 1915. Abra as caixas que t
 *Engana:* os processos não estão em ordem de data, e a caixa que abri (D a F, grupo 100994972) tem 1.316 imagens, muitas com cadeado. Não há texto automático: a busca de texto nela volta zero. Testado em 29/12/2026: li a lista das caixas (1896 a 1948) e abri três processos, de noivos com sobrenome em E e em F.
 
 Na mesma lista estão os livros de casamento. No de julho de 1922 a janeiro de 1926 (grupo 004101294, item 1), as últimas imagens são um índice pelo **primeiro** nome do noivo, uma letra por página, com a folha. Li as letras D, E, G e J. Dica de [brunoomf1](https://github.com/brunoomf1), no [PR 547](https://github.com/jotage0410/genealogia-brasil/pull/547).
+
+**Santa Maria:** em Imagens, o lugar ["Santa Maria da Boca do Monte"](https://www.familysearch.org/pt/records/images/search-results?place=10980636) tem habilitações de cerca de 1890 a 1942, em caixas. Não há índice, nem ordem de nome ou de data.
+
+1. A coluna **Volume** diz a caixa e a letra, que é a do **sobrenome do noivo**. Exemplo inventado: Bento Jatobá e Rita Curió estão na letra J.
+2. **Conte as caixas em todas as páginas.** A lista mostra 50 linhas por vez, e Santa Maria tinha 104 resultados. Ponha `&page=2` e `&page=3` no fim do endereço. A letra P, por exemplo, tem nove caixas, e quatro só aparecem na página 2.
+3. Abra a caixa em miniaturas e diminua até caber 11 por linha. Procure pelo desenho da capa e abra só as da sua época:
+
+| Anos, mais ou menos | Como é a capa |
+|---|---|
+| 1892 a 1901 | Não tem: começa pelo pedido escrito à mão, com selo |
+| 1901 a 1908 | "Habilitação" à mão, no alto, e "Autuação" em letra gótica |
+| 1909 a 1917 | "Habilitação" impresso, grande, no meio, e "Contrahentes" ao lado dos nomes |
+| 1919 em diante | "Juizo da Provedoria e de Casamentos" |
+
+Exemplo inventado: para o casamento de Bento Jatobá, em 1912, bastam as capas com "Habilitação" impresso no meio, em vez das mil imagens da caixa.
+
+*Engana* porque os anos das capas são aproximados, e processo sem capa ou imagem com cadeado escapam. Em cinco caixas, a busca de texto por um sobrenome comum deu zero. E nem todo processo traz certidão de nascimento: às vezes a idade foi só jurada por testemunhas. Testado em 29/12/2026: seis caixas da letra P, cerca de 7.200 miniaturas; o processo procurado, de 1913, estava na sexta. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
 
 ### Porto Alegre: qual livro de batismo abrir, 1844 a 1858
 Serve para não procurar a criança no livro errado, nem concluir que o livro não existe. A Matriz (Madre de Deus) e o Rosário tinham livros separados para crianças livres e para escravizadas, e o título no FamilySearch não avisa.
