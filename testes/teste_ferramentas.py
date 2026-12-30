@@ -156,6 +156,37 @@ class Busca(unittest.TestCase):
             finally:
                 sys.argv = velho
 
+    def roda(self, *args):
+        saida, velho = io.StringIO(), sys.argv
+        sys.argv = ["buscar_texto.py", *map(str, args)]
+        try:
+            with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(saida):
+                buscar_texto.main()
+        except SystemExit:
+            pass
+        finally:
+            sys.argv = velho
+        return saida.getvalue()
+
+    def test_pasta_inteira(self):
+        with tempfile.TemporaryDirectory() as t:
+            livros = Path(t) / "livros"
+            (livros / "antigos").mkdir(parents=True)
+            for nome in ("a.txt", "antigos/b.TXT", "nomes.txt", "leia.md"):
+                (livros / nome).write_text("o tenente Bento Jatobá", "utf-8")
+            pasta = f"{livros.as_posix()}/"
+            s = self.roda(pasta, "Jatobá")
+            self.assertEqual((s.count("==="), s.count("Jatobá: 1"), "leia.md" in s), (3, 3, False))
+            self.assertEqual(self.roda(pasta, livros / "a.txt", "Jatobá").count("==="), 3, "o mesmo livro não conta duas vezes")
+            self.assertEqual(self.roda(pasta, "--lista", livros / "nomes.txt").count("==="), 2, "a lista de nomes não é livro")
+            # o PowerShell e o cmd passam o asterisco sem abrir
+            self.assertEqual(self.roda(f"{livros.as_posix()}/a*.txt", "Jatobá").count("==="), 1)
+
+    def test_pasta_sem_texto_avisa(self):
+        with tempfile.TemporaryDirectory() as t:
+            for pedido in (f"{Path(t).as_posix()}/", f"{Path(t).as_posix()}/*.txt"):
+                self.assertIn("não há texto em", self.roda(pedido, "Jatobá"))
+
 
 class Certidao(unittest.TestCase):
     def test_le(self):
