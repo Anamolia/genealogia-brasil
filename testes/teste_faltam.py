@@ -138,6 +138,9 @@ class Faltam(unittest.TestCase):
         self.assertEqual([x["titulo"].split(" de ")[0] for x in (antigo, novo, fora)], ["Batismo", "Registro", "Nascimento ou batismo"])
         self.assertEqual((novo["peso"], antigo["peso"], fora["peso"]), (6, 2, 2))  # só o registro civil do Brasil promete os quatro avós
         self.assertEqual([faltam.no_brasil({"regiao": r}) for r in ("SP", "Bahia, Brasil", "Brasil", "", "Portugal")], ["sao-paulo", "bahia", "", "", None])
+        # o apelido do estado, como sai da lista de nomes, também é Brasil
+        for apelido in set(faltam.UFS.values()):
+            self.assertEqual(faltam.no_brasil({"regiao": apelido}), apelido)
 
     def test_posicao_fora_e_pessoa_em_dois_lugares(self):
         r = self.le([*self.bento(), ficha(5, "Ana Ipê", 1875, 1940), ficha(3, "Rita Curió", 1903, 1980), {"pos": 7, "nome": "Ana Ipê", "mesmo_que": 5}], fora=[4])

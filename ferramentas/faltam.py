@@ -164,7 +164,7 @@ def janela(a, pos, fato):
 
 def no_brasil(lugar):
     """O apelido do estado, "" quando não se sabe, None quando é outro país."""
-    r = arquivos.apelido((lugar or {}).get("regiao", "").split(",")[0]).replace("brasil", "")
+    r = arquivos.apelido((lugar or {}).get("regiao", "").split(",")[0].replace("-", " ")).replace("brasil", "")
     return UFS.get(r, r) if not r or r in UFS or r in UFS.values() else None
 
 
