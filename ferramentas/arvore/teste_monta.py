@@ -3,7 +3,7 @@
 
   python3 teste_monta.py
 """
-import contextlib, datetime, io, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+import base64, contextlib, datetime, io, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unittest, zlib
 
 AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
@@ -797,6 +797,63 @@ class SemNomes(Base):
         self.assertIn(d['documentos'][1]['foto'], d['fotos'])
         self.assertNotIn('carta-de-clara', pagina)
         self.assertTrue(any('foto não entrou' in a for a in avisos))
+
+
+class FotoLimpa(Base):
+    """O que o celular guarda junto com a foto (lugar, hora, aparelho) não vai para a página."""
+
+    def exif(self, vira=6):
+        # um EXIF de verdade: o lado da foto, o aparelho e um bloco de GPS
+        etiquetas = struct.pack('>HHIHH', 0x112, 3, 1, vira, 0) + struct.pack('>HHI4s', 0x10F, 2, 4, b'FON\0') + struct.pack('>HHII', 0x8825, 4, 1, 50)
+        return struct.pack('>2sHIH', b'MM', 42, 8, 3) + etiquetas + b'\0' * 4 + b'LATITUDE-SECRETA'
+
+    def jpeg(self, vira=6):
+        parte = lambda marca, dados: b'\xff' + bytes([marca]) + (len(dados) + 2).to_bytes(2, 'big') + dados
+        return b'\xff\xd8' + parte(0xE0, b'JFIF\0\1\1\0\0\1\0\1\0\0') + parte(0xE1, b'Exif\0\0' + self.exif(vira)) + parte(0xE1, b'http://ns.adobe.com/xap/1.0/\0APARELHO') + parte(0xE2, b'ICC_PROFILE\0\1\1COR') + \
+            parte(0xFE, b'COMENTARIO') + parte(0xDB, b'\0' * 65) + parte(0xDA, b'\1\1\0\0\x3f\0') + b'IMAGEM\xff\x00\xff\xd0MAIS' + b'\xff\xd9' + b'VIDEO-ESCONDIDO'
+
+    def png(self):
+        parte = lambda tipo, dados: len(dados).to_bytes(4, 'big') + tipo + dados + zlib.crc32(tipo + dados).to_bytes(4, 'big')
+        return b'\x89PNG\r\n\x1a\n' + parte(b'IHDR', b'\0' * 13) + parte(b'tEXt', b'Autor\0APARELHO') + parte(b'eXIf', self.exif()) + parte(b'IDAT', b'IMAGEM') + parte(b'IEND', b'')
+
+    def webp(self):
+        parte = lambda tipo, dados: tipo + struct.pack('<I', len(dados)) + dados + b'\0' * (len(dados) % 2)
+        corpo = b'WEBP' + parte(b'VP8X', bytes([12]) + b'\0' * 9) + parte(b'VP8 ', b'IMAGEM') + parte(b'EXIF', self.exif()) + parte(b'XMP ', b'APARELHO')
+        return b'RIFF' + struct.pack('<I', len(corpo)) + corpo
+
+    def test_sai_o_rastro_e_fica_a_imagem(self):
+        for b in (self.jpeg(), self.png(), self.webp()):
+            with self.subTest(monta.mime(b)):
+                limpa = monta.sem_rastro(b)
+                for x in (b'SECRETA', b'APARELHO', b'FON', b'COMENTARIO', b'VIDEO'):
+                    self.assertNotIn(x, limpa)
+                self.assertIn(b'IMAGEM', limpa)
+                self.assertEqual(monta.mime(limpa), monta.mime(b))
+                self.assertEqual(monta.sem_rastro(limpa), limpa, 'a segunda vez não muda nada')
+
+    def test_fica_a_cor_e_o_lado_em_que_a_foto_esta_virada(self):
+        limpa = monta.sem_rastro(self.jpeg(6))
+        self.assertIn(b'ICC_PROFILE\0\1\1COR', limpa)
+        self.assertEqual(monta.orientacao(limpa[limpa.index(b'Exif\0\0') + 6:]), 6)
+        self.assertNotIn(b'Exif', monta.sem_rastro(self.jpeg(1)), 'foto em pé não precisa de aviso')
+        w = monta.sem_rastro(self.webp())
+        self.assertEqual((w[20], int.from_bytes(w[4:8], 'little')), (8, len(w) - 8))
+
+    def test_foto_estranha_passa_como_veio(self):
+        for b in (b'', b'\xff\xd8', b'\xff\xd8lixo que nao e marca', PNG, b'RIFF\0\0\0\0WEBPxx', self.jpeg()[:60], self.png()[:50], self.webp()[:50], b'GIF89a'):
+            with self.subTest(b[:12]):
+                self.assertIsInstance(monta.sem_rastro(b), bytes)
+        self.assertEqual(monta.sem_rastro(b'\xff\xd8lixo que nao e marca'), b'\xff\xd8lixo que nao e marca')
+
+    def test_na_pagina_e_no_arquivo_da_pessoa(self):
+        (self.fotos / 'a.jpg').write_bytes(self.jpeg())
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Bento Jatobá', 'nivel': 'certo', 'anos': '1840 a 1901'}]}, documentos={'documentos': [{'slug': 'x', 'titulo': 'Retrato', 'tipo': 'foto', 'ano': 1890, 'foto': 'a.jpg', 'papeis': []}]})
+        _, d, _, conta = self.monta()
+        self.assertEqual(conta['fotos'], 1)
+        dentro = base64.b64decode(next(iter(d['fotos'].values())).split(',')[1])
+        self.assertNotIn(b'SECRETA', dentro)
+        self.assertIn(b'IMAGEM', dentro)
+        self.assertEqual((self.fotos / 'a.jpg').read_bytes(), self.jpeg(), 'o arquivo da pessoa não muda')
 
 
 class SemPrograma(Base):

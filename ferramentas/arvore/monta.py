@@ -10,7 +10,7 @@ saida = arvore.html, também ao lado da pasta dos dados. Com --sem-vivos, a saí
 Não altera os dados. O que vier fora do formato é pulado e avisado na tela.
 De quem está vivo, só o nome, o sexo e o lugar na família entram na página. Com --sem-vivos, nem o nome.
 """
-import argparse, base64, datetime, html, json, pathlib, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, base64, datetime, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zlib
 
 AQUI = pathlib.Path(__file__).resolve().parent
 TETO = 15 * 1024 * 1024  # tamanho máximo do arquivo, antes de encolher as fotos
@@ -1801,6 +1801,97 @@ def mime(b):
     return 'image/png' if b[:4] == b'\x89PNG' else 'image/webp' if b[8:12] == b'WEBP' else 'image/jpeg' if b[:2] == b'\xff\xd8' else None
 
 
+def orientacao(tiff):
+    """Para que lado a foto do celular está virada (1 a 8), tirado do bloco EXIF. 1 é a posição normal."""
+    try:
+        e = {b'II': '<', b'MM': '>'}[tiff[:2]]
+        inicio = struct.unpack_from(e + 'I', tiff, 4)[0]
+        for i in range(struct.unpack_from(e + 'H', tiff, inicio)[0]):
+            etiqueta, tipo, _, valor = struct.unpack_from(e + 'HHIH', tiff, inicio + 2 + 12 * i)
+            if etiqueta == 0x112 and tipo == 3:
+                return valor if 1 <= valor <= 8 else 1
+    except (KeyError, struct.error):
+        pass
+    return 1
+
+
+def so_orientacao(tiff):
+    """Um EXIF novo, que só diz para que lado virar a foto. Vazio quando não precisa."""
+    n = orientacao(tiff)
+    return b'' if n == 1 else struct.pack('>2sHIHHHIHHI', b'MM', 42, 8, 1, 0x112, 3, 1, n, 0, 0)
+
+
+def jpeg_limpo(b):
+    # Entre uma marca e outra vêm o tamanho e o conteúdo. APP1 é EXIF ou XMP, APP13 é legenda, e FE é comentário.
+    fora, i, vira = [b[:2]], 2, b''
+    while i + 4 <= len(b):
+        if b[i] != 0xFF:
+            return b  # estrutura que não conheço: melhor a foto inteira que uma foto quebrada
+        marca = b[i + 1]
+        if marca == 0xFF:
+            i += 1
+            continue
+        if marca == 0xD9:
+            break
+        fim = i + 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+        pedaco = b[i:fim]
+        if marca == 0xE1 and pedaco[4:10] == b'Exif\0\0':
+            vira = vira or so_orientacao(pedaco[10:])
+        if not (0xE0 <= marca <= 0xEF or marca == 0xFE) or marca in (0xE0, 0xEE) or marca == 0xE2 and pedaco[4:15] == b'ICC_PROFILE':
+            fora.append(pedaco)  # fica o que desenha a foto e a cor dela
+        i = fim
+        if marca == 0xDA:  # daqui até a próxima marca é a imagem
+            m = re.compile(rb'\xff[^\x00\xd0-\xd7\xff]').search(b, i)
+            fora.append(b[i:m.start() if m else len(b)])
+            i = m.start() if m else len(b)
+    if vira:
+        fora.insert(2 if len(fora) > 1 and fora[1][1] == 0xE0 else 1, b'\xff\xe1' + (len(vira) + 8).to_bytes(2, 'big') + b'Exif\0\0' + vira)
+    return b''.join(fora) + b'\xff\xd9'  # o que vem depois do fim (vídeo da foto viva, outra foto maior) também sai
+
+
+def png_limpo(b):
+    fora, i = [b[:8]], 8
+    while i + 12 <= len(b):
+        n, tipo = struct.unpack_from('>I4s', b, i)
+        if tipo == b'eXIf':
+            vira = so_orientacao(b[i + 8:i + 8 + n])
+            if vira:
+                fora.append(len(vira).to_bytes(4, 'big') + tipo + vira + zlib.crc32(tipo + vira).to_bytes(4, 'big'))
+        elif tipo not in (b'tEXt', b'zTXt', b'iTXt', b'tIME'):
+            fora.append(b[i:i + 12 + n])
+        i += 12 + n
+        if tipo == b'IEND':
+            return b''.join(fora)
+    return b
+
+
+def webp_limpo(b):
+    fora, i, vira = [], 12, b''
+    while i + 8 <= len(b):
+        tipo, n = struct.unpack_from('<4sI', b, i)
+        pedaco = b[i:i + 8 + n + n % 2]
+        if tipo == b'EXIF':
+            dados = pedaco[8:8 + n]
+            vira = so_orientacao(dados[6:] if dados[:6] == b'Exif\0\0' else dados)
+        elif tipo != b'XMP ':
+            fora.append(pedaco)
+        i += 8 + n + n % 2
+    if not fora or i != len(b):
+        return b
+    if fora[0][:4] == b'VP8X':  # este bloco avisa o que vem depois: 8 é EXIF, 4 é XMP
+        fora[0] = fora[0][:8] + bytes([fora[0][8] & ~12 | (8 if vira else 0)]) + fora[0][9:]
+        if vira:
+            fora.append(b'EXIF' + struct.pack('<I', len(vira)) + vira)
+    corpo = b'WEBP' + b''.join(fora)
+    return b'RIFF' + struct.pack('<I', len(corpo)) + corpo
+
+
+def sem_rastro(b):
+    """A foto do celular guarda o lugar, a hora e o aparelho. Sai tudo, menos o lado em que ela está virada. A imagem não muda."""
+    limpa = {'image/jpeg': jpeg_limpo, 'image/png': png_limpo, 'image/webp': webp_limpo}.get(mime(b))
+    return limpa(b) if limpa else b
+
+
 def redimensionador():
     """Primeiro programa disponível para reduzir fotos: sips (Mac), magick/convert (ImageMagick) ou ffmpeg."""
     # No Windows, "convert" no PATH costuma ser o utilitário de disco System32\convert.exe.
@@ -1830,6 +1921,7 @@ def embute(arqs, lado=None, q=None, programa=None):
                 r = subprocess.run(cmd, capture_output=True)
                 if r.returncode == 0 and s.is_file() and s.stat().st_size < len(b):
                     b = s.read_bytes()
+            b = sem_rastro(b)
             out[nome] = f'data:{mime(b)};base64,' + base64.b64encode(b).decode()
     return out
 
