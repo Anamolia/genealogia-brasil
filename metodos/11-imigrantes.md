@@ -1244,6 +1244,20 @@ Para localizar uma casa nesse mapa, procure um cadastro da mesma época que asso
 
 Na [lista de livros do Arquivo Estatal Croata](https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga), use a busca da página para localizar `ZAPRUDJE`. A entrada fica em *Zagreb – Sv. Klara*. A palavra *ranije* indica o nome anterior. Anote também a forma *Zaprudje aliter Sv. Klara* para procurar no catálogo. Se o papel brasileiro diz apenas Zagreb, confira a paróquia e a religião antes de escolher o livro. Visto em 29/12/2026, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
 
+### Europa Central e Oriental: ofício e endereço, no Genealogy Indexer
+Serve para saber em que cidade a pessoa vivia, com que ofício e em que rua. O [Genealogy Indexer](https://genealogyindexer.org/) lê o texto de anuários de endereços e de comércio, listas militares, livros de memória de comunidades judaicas e relatórios de escola. Em 30/12/2026 a página anunciava 2,2 milhões de páginas de 3.724 anuários. É grátis e sem cadastro.
+
+1. Escreva o sobrenome e escolha o lugar na lista. Há, entre outros, Hungria, Galícia, Polônia, Romênia, Áustria e Alemanha.
+2. Muito resultado? Junte a cidade ou o ofício, na língua de lá.
+3. Deu zero? Troque **Regular Match** por **OCR-Adjusted**, que tolera erro de leitura, ou por **D-M Soundex**, que busca pelo som.
+4. Clique no nome da fonte, acima do resultado, para abrir a página do livro.
+
+Exemplo inventado: Simão Curió era alfaiate e veio da Hungria. Um anuário de 1898 dá a rua dele em Budapeste, e a rua diz em que distrito está o registro civil.
+
+*Engana* porque a leitura automática erra letras, e zero não prova nada. O anuário lista mais comerciante, profissional e chefe de família da cidade: camponês e mulher aparecem pouco. O link da fonte às vezes quebra, porque o livro está em outro site.
+
+Quem deu a dica achou ali o comércio e a profissão de parentes na Hungria e na Áustria. As opções e os números foram lidos na página em 30/12/2026, sem buscar nome. Dica de [israelkitz](https://github.com/israelkitz), na issue [771](https://github.com/jotage0410/genealogia-brasil/issues/771).
+
 ### Hungria: aldeias alemãs do Bakony, em Veszprém
 Serve quando o papel do Brasil diz só "natural da Hungria" e você já tem uma pista da aldeia.
 
