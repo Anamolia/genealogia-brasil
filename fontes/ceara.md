@@ -171,6 +171,18 @@ Exemplo inventado: "Bento Jatobá" como pai traz o casamento de um filho em 1945
 
 *Engana:* pela lista da coleção, o livro de casamentos de 1911 a 1917 deu "Imagem com restrição" na primeira imagem, mas as páginas dele abriram pelos resultados da busca por texto, na mesma conta. Tente os dois caminhos antes de anotar "fechado". Os casamentos vistos de 1902 a 1911 não trazem os pais dos noivos. O índice às vezes guarda a criança sem nome e com o ano errado: leia a imagem. Testado em 29/12/2026, com conta grátis: as imagens abriram em casa, e a busca por um pai trouxe casamentos e batismos de vários filhos. Dica de [IgorCifer](https://github.com/IgorCifer).
 
+## Várzea Alegre: casamentos de 1902 a 1917 em livro de batismo
+Serve para quem procura um casamento em Várzea Alegre, ou no antigo povoado do Junco, e acha que o livro não existe. Os livros com título de casamento vistos na busca vão de 1882 a 1902 e recomeçam em 1917. Muitos casamentos desse intervalo estão em dois livros que o FamilySearch chama de "Registros de Batismo": 1902 a 1905 e 1909 a 1917.
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis, e ponha "Várzea Alegre, Ceará" como lugar.
+2. Escreva o primeiro nome do noivo ou da noiva e a palavra "compareceram", as duas com o sinal de mais: `+Bento +compareceram`. Ela é comum nos termos de casamento desses livros e ajuda a separar dos batismos.
+3. Abra também os resultados chamados "Registros de Batismo" e confira na imagem.
+4. A família era do Junco? É a cidade de [Granjeiro](https://cidades.ibge.gov.br/brasil/ce/granjeiro/historico), que ganhou esse nome em 1938. A capela aparece nos livros da igreja de Várzea Alegre. O cartório era o de São Pedro do Cariri, hoje [Caririaçu](https://cidades.ibge.gov.br/brasil/ce/caririacu/historico): procure lá os nascimentos de 1889 a 1922.
+
+Exemplo inventado: Bento Jatobá casou em 1910 na capela do Junco. O termo está no livro de batismo de 1909 a 1917.
+
+*Engana* porque a leitura automática erra muito nesses dois livros: zero não prova nada. E o título não cobre todos os anos que estão dentro: há termos de 1907 no livro de 1902 a 1905, e de 1902 no de 1909 a 1917. Testado em 30/12/2026: mais de 20 páginas de casamento abertas pela transcrição, com termos de 1902 a 1916. O casamento procurado não apareceu, e não se sabe se todos os anos estão completos. Do cartório de Caririaçu, um registro foi lido na imagem. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [864](https://github.com/jotage0410/genealogia-brasil/issues/864).
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
