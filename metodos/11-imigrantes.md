@@ -1353,6 +1353,20 @@ Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líba
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
 
+### Europa: em que arquivo está o papel
+Serve quando você sabe a cidade ou a região, mas não que arquivo guarda os papéis de lá. O [Archives Portal Europe](https://www.archivesportaleurope.net/) junta os catálogos de arquivos de [mais de 30 países](https://digitalorientalist.com/2024/01/30/archives-portal-europe-an-invaluable-tool-for-digital-archival-research/), grátis e sem cadastro. Ele mostra a descrição do papel e leva ao site do arquivo.
+
+1. Busque o nome da cidade, na língua de lá. Depois tente o sobrenome, se for raro.
+2. Filtre pelo país ou pelo arquivo.
+3. Abra a ficha e anote o nome do arquivo, o fundo e a cota, que é o código do papel.
+4. Siga para o site do arquivo. Sem imagem? Peça a cópia com esses três dados.
+
+Exemplo inventado: a família de Rita Curió veio de uma vila da Espanha. A busca pela vila mostra um fundo de processos guardado no arquivo da província, com a cota para pedir.
+
+*Engana* porque é catálogo, não busca de certidão: a maioria dos livros de igreja e de cartório não está ali por nome. Muita ficha não tem imagem, e nem todo arquivo participa.
+
+Quem deu a dica achou ali registros de parentes, entre eles o prontuário de um paciente que morreu na Alemanha durante a Segunda Guerra. Em 30/12/2026 o site recusou programa: abra no navegador. Dica de [israelkitz](https://github.com/israelkitz), na issue [778](https://github.com/jotage0410/genealogia-brasil/issues/778).
+
 ### Escalas: o navio passou, mas quem desceu?
 
 **Nova Zelândia e Rio de Janeiro.** No [Papers Past](https://paperspast.natlib.govt.nz/newspapers), procure o navio e o período. Tente *Shipping* (movimento do porto). Na [notícia de 15 de junho de 1909](https://paperspast.natlib.govt.nz/newspapers/EP19090615.2.56), a leitura automática do itinerário do *Arawa* traz “Eio de Janeiro”.
