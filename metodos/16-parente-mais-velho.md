@@ -20,6 +20,7 @@ O mais velho de cada lado da família. Se não há mais avó nem tia: primo do p
 - Mostre uma foto ou a árvore e pergunte quem falta.
 - Pergunte a mais de uma pessoa, em separado.
 - Áudio é melhor que texto. Peça licença para guardar.
+- Já tem árvore? `python3 ferramentas/perguntas.py --para "tia Zilda"` escreve a mensagem com o que falta nela. Leia e mude antes de mandar.
 - Não lembrar também é resposta. Assunto que dói, deixe quieto.
 
 ## Três perguntas para fazer logo
