@@ -70,10 +70,17 @@ class Arvore:
         self.lugares = {x.get("slug"): x for x in monta.fichas(monta.le(pasta, "lugares.json", "lugares", avisos), "lugares", "lugares.json", avisos)}
         self.p = {x["pos"]: x for x in monta.fichas(monta.le(pasta, "pessoas.json", "pessoas", avisos, obrigatorio=True), "pessoas", "pessoas.json", avisos)
                   if isinstance(x.get("pos"), int) and not isinstance(x["pos"], bool) and x["pos"] >= 1 and not self.e_fora(x["pos"])}
+        citam, self.papeis_de = {}, {}  # {posição: papéis}, como está escrito, e com quem aparece em dois ramos em uma posição só
+        for d in self.docs:
+            for q in sorted({x["pos"] for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int)}):
+                citam.setdefault(q, []).append(d)
         grupos = {}
         for pos in self.p:
             grupos.setdefault(self.dono(pos), []).append(self.p[pos])
-        self.vivas = {d for d, g in grupos.items() if any(x.get("vivo") is True for x in g) or monta.parece_viva_grupo(g, self.docs, hoje)}
+        self.vivas = {d for d, g in grupos.items() if any(x.get("vivo") is True for x in g) or monta.parece_viva_grupo(g, [d for x in g for d in citam.get(x["pos"], ())], hoje)}
+        for d in self.docs:
+            for q in sorted({self.dono(x["pos"]) for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int)}):
+                self.papeis_de.setdefault(q, []).append(d)
         self.fracos = {x["pos"]: x for x in auditar.auditar(pasta, hoje)["passos_fracos"]}
 
     def e_fora(self, pos):
@@ -228,7 +235,7 @@ def papeis(a, pos, fato, indice, de, ate):
     """[(descrição, lido na imagem?, é batismo?)] dos papéis em que a pessoa é a dona."""
     tipo, titular = FATOS[fato]
     r = []
-    for d in a.docs:
+    for d in a.papeis_de.get(pos, ()):
         if tipo.search(str(d.get("tipo") or "")) and any(isinstance(x, dict) and isinstance(x.get("pos"), int) and a.dono(x["pos"]) == pos and titular.match(str(x.get("papel") or "")) for x in monta.lista(d.get("papeis"))):
             r.append((d.get("titulo") or d.get("slug"), not SO_INDICE.search(str(d.get("lido") or "")), "batis" in str(d.get("tipo")).lower()))
     dela = a.nomes(pos)
