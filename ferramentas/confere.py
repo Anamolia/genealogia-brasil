@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
+TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".ps1", ".tsv", ".csv", ""}
 # Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
 IMAGEM_OK = ("docs/",)
 IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png"}
@@ -97,8 +97,8 @@ SEM_ORDEM = ("ferramentas/confere.py",)
 def recado_escondido(nome, texto):
     """Lista (linha, tipo) do que pode ser recado plantado para IA."""
     fora = []
-    if nome.endswith(".csv"):
-        texto = texto.removeprefix("\ufeff")  # o Excel precisa dessa marca no começo
+    if nome.endswith((".csv", ".ps1")):
+        texto = texto.removeprefix("\ufeff")  # o Excel e o PowerShell do Windows precisam dessa marca no começo
     for i, linha in enumerate(texto.split("\n"), 1):
         if INVISIVEL.search(linha):
             fora.append((i, "letra invisível"))
