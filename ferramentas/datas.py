@@ -69,8 +69,8 @@ class Texto:
         soltas = []
         for m in re.finditer(r"[a-z0-9]+(?:[.:][a-z0-9]{1,4}(?![a-z0-9]))?", liso):
             junto = re.sub(r"[.:]", "", m.group())
-            # "8.bro" e "1:872" são uma palavra só; "dias.de" são duas
-            inteira = junto == m.group() or junto in MES or som(junto) in NUM or re.fullmatch(r"1\d{3}", junto)
+            # "8.bro", "1:872", "2.ª" e "fr.ª" (feira) são uma palavra só; "dias.de" são duas
+            inteira = junto == m.group() or junto in MES or som(junto) in NUM or re.fullmatch(r"1\d{3}|[2-6]a|fra", junto)
             soltas += [(junto, m.start(), m.end())] if inteira else [(p.group(), m.start() + p.start(), m.start() + p.end()) for p in re.finditer(r"[a-z0-9]+", m.group())]
         self.p, i = [], 0
         while i < len(soltas):
