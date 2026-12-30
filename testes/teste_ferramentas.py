@@ -211,6 +211,34 @@ class Indice(unittest.TestCase):
             self.assertEqual(len(r), 2)
             self.assertIn("RITA CURIO VILA INVENTADA", r[0][1])
 
+    def roda(self, texto, *args):
+        saida, velho = io.StringIO(), sys.argv
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "indice.txt").write_text(texto, "utf-8")
+            sys.argv = ["indice_apeb.py", str(Path(t) / "indice.txt"), *args]
+            try:
+                with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(io.StringIO()):
+                    indice_apeb.main()
+            finally:
+                sys.argv = velho
+        return saida.getvalue()
+
+    def test_anos_filtra_e_separa_o_que_nao_tem_data(self):
+        texto = self.PAGINA + "\n1855 TRIBUNAL DA RELACAO INVENTARIO 5 12 22\nGASPAR SABIA VILA INVENTADA 9 1"
+        so_1850 = self.roda(texto, "--anos", "1845-1855")
+        antes, _, depois = so_1850.partition("SEM ANO LEGÍVEL")
+        self.assertIn("BENTO JATOBA", antes)
+        self.assertNotIn("SIMAO IMBUIA", so_1850)
+        self.assertIn("GASPAR SABIA", depois, "1855 é o número do processo, e não a data")
+        self.assertIn("SIMAO IMBUIA", self.roda(texto, "--anos", "1860"))
+        self.assertEqual(self.roda(texto, "--busca", "IMBUIA", "--anos", "1840-1850"), "")
+
+    def test_sem_anos_continua_como_era(self):
+        self.assertEqual(self.roda(self.PAGINA, "--busca", "VILA").count("\n"), 2)
+        for ruim in ("50", "1870-1850", "antes"):
+            with self.assertRaises(SystemExit):
+                self.roda(self.PAGINA, "--anos", ruim)
+
 
 class Confere(unittest.TestCase):
     def test_acha_dado_pessoal(self):
