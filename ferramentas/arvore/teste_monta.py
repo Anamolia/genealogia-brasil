@@ -671,6 +671,22 @@ class Familia(Casa):
                              'Zulmira Jequitibá': ['tia-avó', 2], 'Genival Andiroba': ['marido da tia-avó', 2], 'Marcos Andiroba': ['primo do pai', 1], 'Sofia Andiroba': ['prima de segundo grau', 0], 'Durval Guabiroba': ['irmão da mulher do tio-avô', 2],
                              'Mateus Sapucaia': ['marido', 0], 'Alice Jequitibá Sapucaia': ['filha', -1], 'Alípio Jequitibá': ['tio-bisavô', 3], 'Eulália Pitanga': ['mulher do trisavô', 4]})
 
+    def test_parentesco_entre_duas_pessoas(self):
+        self.exemplo()
+        pares = [('Zulmira Jequitibá', 'Marina Sabiá Jequitibá'), ('Marina Sabiá Jequitibá', 'Zulmira Jequitibá'), ('Genival Andiroba', 'Marina Sabiá Jequitibá'), ('Zulmira Jequitibá', 'Otávio Jequitibá'), ('Dalva Ipê', 'Otávio Jequitibá'), ('Dalva Ipê', 'Zulmira Jequitibá'), ('Dalva Ipê', 'Benedita Jatobá')]
+        r = self.js("const id = n => [...GENTE.values()].find(x => x.nome === n).id; return " + json.dumps(pares, ensure_ascii=False) + ".map(([a, b]) => { const r = entre(id(b), id(a)); return r && [r.t, r.comum.map(nomeDe)]; });")
+        casal = ['Joaquim Jequitibá', 'Benedita Jatobá']
+        self.assertEqual([(x[0], sorted(x[1])) for x in r], [('tia-avó', sorted(casal)), ('sobrinha-neta', sorted(casal)), ('marido da tia-avó', []), ('irmã', sorted(casal)), ('mulher', []), ('mulher do irmão', []), ('mulher do filho', [])])
+
+    def test_o_caminho_vai_de_um_ao_outro(self):
+        self.exemplo()
+        r = self.js("""const l = [...GENTE.values()].filter(n => !n.mesmo), ruins = []; let n = 0;
+          const perto = (a, b) => paisDe(a).includes(b) || paisDe(b).includes(a) || unioesDe(a).some(u => u.par === b) || irmaosDo(a).some(x => x.id === b); // irmãos sem os pais na árvore ficam lado a lado
+          for (const a of l) for (const b of l) { const r = entre(a.id, b.id); if (!r) continue; n++; if (!r.t || r.via[0] !== a.id || r.via.at(-1) !== b.id || r.via.some((x, i) => i && !perto(r.via[i - 1], x))) ruins.push([a.nome, b.nome, r.t, r.via]); }
+          return { n, ruins: ruins.slice(0, 5) };""")
+        self.assertGreater(r['n'], 500)
+        self.assertEqual(r['ruins'], [])
+
     def test_casamentos_em_ordem(self):
         self.exemplo()
         r = self.js("const v = id => unioesDe(id).map(u => [u.ordem, u.par && nomeDe(u.par), u.ano, u.filhos.length]); return [v('4:1'), v('p16'), v('p4'), v('p9'), unioesDe('p4')[0].texto, irmaosDo('p8').map(x => [nomeDe(x.id), x.meio])];")

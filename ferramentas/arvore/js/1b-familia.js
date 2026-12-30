@@ -15,7 +15,7 @@
    Quem desenha ouve document.addEventListener('gente', ...). refDe(id) dá o endereço que se escreve no arquivo, e achaRef(texto) faz o contrário. */
 const GENTE = new Map();
 let ANOTADOS = [];
-const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe } = (() => {
+const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe } = (() => {
   const igual = new Map(), geracao = new Map(), memoRel = new Map(), crus = new Map(), fichas = l => (Array.isArray(l) ? l : l ? [l] : []).filter(x => x && x.nome);
   const C = id => { const v = new Set(); while (igual.has(id) && !v.has(id)) { v.add(id); id = igual.get(id); } return id; };
   const ePos = id => /^p\d+$/.test(id), dentro = (id, i) => ePos(id) ? `${id.slice(1)}:${i}` : `${id}/${i}`, soma = (l, x) => { if (x && !l.includes(x)) l.push(x); };
@@ -233,6 +233,20 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     }
     return r ? r.t : 'parente por casamento';
   }
+  /* O que b é de a, sejam quem forem: { t: "tia-avó", via: [a ... b], comum: [os antepassados que os dois têm] }. null quando nem um casamento liga os dois direto. */
+  function entre(a, b) {
+    const x = noDe(a), y = noDe(b); if (!x || !y || x === y) return null;
+    const via = s => [...s.cima, ...s.baixo.slice(1)].filter(Boolean), s = sangue(x.id, y.id);
+    if (s) { // o casal de cima: os pais que o último de cada lado têm em comum
+      const p = s.cima.at(-2), q = s.baixo[1], casal = p && q ? GENTE.get(p).pais.filter(k => GENTE.get(q).pais.includes(k)) : [];
+      return { t: graus(s), via: via(s), comum: casal.length ? casal : s.u && s.d ? s.cima.slice(-1).filter(Boolean) : [] };
+    }
+    let r = null; const tenta = (peso, t, l) => { if (!r || peso < r.peso) r = { peso, t, via: l, comum: [] }; };
+    for (const u of y.unioes) if (u.par === x.id) return { t: conjuge(y.id, u), via: [x.id, y.id], comum: [] };
+      else { const q = u.par && sangue(x.id, u.par); if (q) tenta(q.u + q.d, `${conjuge(y.id, u)} ${dO(u.par, graus(q))}`, [...via(q), y.id]); }
+    for (const u of x.unioes) { const q = u.par && sangue(u.par, y.id); if (q) tenta(q.u + q.d, q.u === 1 && !q.d ? g2(y.id, 'sogro', 'sogra') : q.u === 1 && q.d === 1 ? g2(y.id, 'cunhado', 'cunhada') : !q.u && q.d === 1 ? g2(y.id, 'enteado', 'enteada') : `${graus(q)} ${dO(u.par, conjuge(u.par, u))}`, [x.id, ...via(q)]); }
+    return r;
+  }
   function caminhoAte(id) { // de quem está na posição 1 até a pessoa, passando por pais, filhos e casamentos
     const fim = noDe(id)?.id, de = new Map([['p1', null]]); if (!fim) return [];
     for (const q of de.keys()) { if (q === fim) break; const n = GENTE.get(q); for (const v of [...n.pais, ...n.unioes.flatMap(u => u.filhos), ...n.soltos, ...n.unioes.map(u => u.par)]) if (v && !de.has(v)) de.set(v, q); }
@@ -299,5 +313,5 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     document.dispatchEvent(new Event('gente')); return { gente: [...GENTE.values()].filter(n => !n.mesmo).length, perdidos };
   }
   religa();
-  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe };
+  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe };
 })();

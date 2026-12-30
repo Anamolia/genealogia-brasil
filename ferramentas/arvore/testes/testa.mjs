@@ -270,6 +270,16 @@ async function testa(b, arq, [tela, width, height]) {
     const d = D.documentos.find(d => !foto(d) && d.transcricao); if (d) { vaiDoc(d.slug); if (!visor.innerText.replace(/\s+/g, ' ').toLowerCase().includes(d.transcricao.replace(/\s+/g, ' ').slice(0, 30).toLowerCase())) r.push('documento sem foto não mostra a transcrição'); visor.close(); } return r;
   });
   ok(!fic.length, `ficha: ${fic}`);
+  // o parentesco de uma pessoa com outra, na ficha
+  const par = await p.evaluate(async () => {
+    const r = [], q = [...GENTE.values()].find(n => n.pos > 3 && n.nome && !n.mesmo && !n.vivo && entre('p1', n.id)), v = [...GENTE.values()].find(n => n.vivo && n.pos !== 1 && !n.mesmo && n.nome !== ESCONDIDO); if (!q) return r;
+    abrePessoa(1); const c = $('[data-entre]', painel), poe = t => { c.value = t; c.dispatchEvent(new Event('input', { bubbles: true })); }; if (!c) return ['falta o campo'];
+    poe('zzzz'); if (!/Ninguém com esse nome/.test($('[data-entre-lista]', painel).textContent)) r.push('nome que não há não avisou');
+    poe(q.nome); const b = $(`[data-entre-com="${CSS.escape(q.id)}"]`, painel); if (!b) return [...r, 'a lista não trouxe ' + q.nome]; b.click(); const t = $('.ditoP', painel)?.textContent || ''; if (!t.includes(entre(q.id, 'p1').t)) r.push('resposta: ' + t);
+    if (v && !D.meta?.sem_vivos) { const era = estado.esconder; estado.esconder = true; if (achaEntre('p1', v.nome).includes(`data-entre-com="${v.id}"`)) r.push('com os vivos escondidos, a lista entregou um nome'); estado.esconder = era; }
+    fechaPainel(); return r;
+  });
+  ok(!par.length, `parentesco com outra pessoa: ${par}`);
   // no celular a ficha tem três alturas, e o dedo a leva de uma para a outra
   if (cel) {
     await p.evaluate(() => { modo('leque'); abrePessoa(1); }); await esp(300); let marcado = ''; const alturas = [await p.evaluate(() => painel.dataset.altura)];

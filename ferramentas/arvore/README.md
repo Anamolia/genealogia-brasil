@@ -16,6 +16,8 @@ A busca acha por nome, por parentesco ("bisavó", "vó Dalva"), por papel e por 
 
 No computador, a tecla Ctrl (ou ⌘) com K abre a busca, as setas andam de pessoa em pessoa e Esc fecha. O **Voltar** do celular e do navegador fecha o que está aberto, uma coisa por vez, antes de sair da página.
 
+Na ficha de cada um, **Parentesco com outra pessoa** responde o que ela é de qualquer outra: escreva um nome, e a página diz o grau, quem os dois têm em comum e o caminho entre eles.
+
 ## Monte o exemplo
 
 Você precisa do Python 3.9 ou mais novo. Na pasta principal do repositório:

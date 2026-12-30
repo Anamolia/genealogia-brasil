@@ -21,7 +21,7 @@ const TIPOS = { batismo: 'Batismo', jornal: 'Jornal', casamento: 'Casamento', '�
 const tipoNome = t => TIPOS[t] || maiuscula(String(t || 'papel'));
 
 /* ==================== O texto da ficha ==================== */
-const { htmlFicha, htmlFalta, linhaGente, lugaresDe, acoes } = (() => {
+const { htmlFicha, htmlFalta, linhaGente, lugaresDe, acoes, achaEntre, htmlEntre } = (() => {
 /* ---------- Peças ---------- */
 const DES = { // desenhos que só a ficha usa, na mesma malha de 24 dos outros
   familia: '<circle cx="7.500" cy="7" r="2.750"/><circle cx="16.500" cy="7" r="2.750"/><circle cx="12" cy="17.500" r="2.750"/><path d="M7.500 9.750v1.250a1.500 1.500 0 0 0 1.500 1.500h6a1.500 1.500 0 0 0 1.500-1.500V9.750M12 12.500v2.250"/>',
@@ -125,6 +125,21 @@ function htmlSabemos(n, c, pos) {
   return bloco('Como sabemos', nivelH + (duv.length ? `<div class="cartaoP"><h4>${icone('duvidas')}O que ainda está em aberto</h4><ul>${duv.map(x => `<li>${T(x)}</li>`).join('')}</ul></div>` : '') + htmlCaminho(n, pos), 'sabP');
 }
 
+/* ---------- O que esta pessoa é de outra ---------- */
+const campoEntre = n => `<section class="bl entreP"><h3>Parentesco com outra pessoa</h3><div class="buscaA">${icone('busca')}<input type="text" data-entre="${esc(n.id)}" placeholder="Nome de alguém da árvore" aria-label="O que esta pessoa é de quem?" autocapitalize="words" autocomplete="off" spellcheck="false"></div><div data-entre-lista></div></section>`;
+/* Quem combina com o que se escreveu. Quem está escondido não aparece: a lista entregaria o nome. */
+function achaEntre(de, texto) {
+  const pal = chato(texto).split(/\s+/).filter(Boolean), eu = noDe(de); if (!pal.length) return '';
+  const l = [...GENTE.values()].filter(n => !n.mesmo && n !== eu && ve(n.id) && n.nome !== ESCONDIDO && !(n.vivo && estado.esconder) && pal.every(p => chato(n.nome).split(/[\s-]+/).some(w => w.startsWith(p)))).slice(0, 6);
+  return l.length ? l.map(n => linhaGente(n.id).replace(/ data-(?:abre|gente)="[^"]*"/, ` data-entre-com="${esc(n.id)}"`)).join('') : '<p class="notaP">Ninguém com esse nome na árvore.</p>';
+}
+function htmlEntre(de, com) {
+  const a = noDe(de), b = noDe(com), r = entre(b.id, a.id), volta = entre(a.id, b.id), A = T(nomeDe(a.id)), B = T(nomeDe(b.id));
+  if (!r) return `<p class="notaP">A árvore não liga ${A} e ${B} por sangue nem por um casamento só.</p>`;
+  const c = r.comum, casal = c.length > 1 ? 'O casal que os dois têm em comum' : `${porSexo(noDe(c[0]) || {}, 'O antepassado', 'A antepassada')} que os dois têm em comum`;
+  return `<p class="ditoP" tabindex="-1"><b>${A}</b> é ${T(r.t)} de <b>${B}</b>.</p>${volta && volta.t !== r.t ? `<p class="notaP">E ${B} é ${T(volta.t)} de ${A}.</p>` : ''}${c.length ? `<h4>${casal}</h4>${c.map(q => linhaGente(q)).join('')}` : ''}${r.via.length > 2 ? `<h4>O caminho entre os dois</h4>${[...r.via].reverse().map(q => linhaGente(q)).join('')}` : ''}`;
+}
+
 /* ---------- A ficha inteira ---------- */
 function htmlImplexo(pos) {
   const p = PES.get(pos), outros = pos ? outrosLugares(pos) : []; if (!outros.length) return '';
@@ -153,7 +168,7 @@ function htmlFicha(n, pos = n.pos || 0) {
   return cab + `<div class="corpo t${n.ramo ?? 0}">${htmlVida(vida)}${n.vivo ? '' : fichaOrigem(n.id)}${acoes(n, !vivo && lugaresDe(n, c, docs).length > 0)}
     ${vivo ? `<p class="notaP">${n.semNoticia ? 'Sem saber se a pessoa morreu' : 'De quem está vivo'}, a página só mostra o nome e a família.</p>` : ''}
     ${hist || hs.length ? `<section class="bl histP"><h3>${c.historia?.length ? 'História' : 'O que se sabe'}</h3>${hist}${outros.length ? `<p class="notaP">Nos papéis, também aparece como ${esc(outros.length > 1 ? outros.slice(0, -1).join('; ') + ' ou ' + outros.at(-1) : outros[0])}.</p>` : ''}${hs.map(h => `<button type="button" class="leva" data-hist="${esc(h.slug)}">${icone('historias')}<span><small>Ler a história inteira</small>${T(h.titulo)}</span>${icone('seta')}</button>`).join('')}</section>` : outros.length ? `<p class="notaP">Nos papéis, também aparece como ${esc(outros.join('; '))}.</p>` : ''}
-    ${pos ? htmlImplexo(pos) : ''}${htmlFamilia(n, c)}${vivo ? '' : htmlFatos(c) + htmlDocs(docs) + htmlSabemos(n, c, pos)}
+    ${pos ? htmlImplexo(pos) : ''}${htmlFamilia(n, c)}${GENTE.size > 2 ? campoEntre(n) : ''}${vivo ? '' : htmlFatos(c) + htmlDocs(docs) + htmlSabemos(n, c, pos)}
     <div class="peP">${c.id ? `<a class="leva" href="https://www.familysearch.org/pt/tree/person/details/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer">${icone('pessoa')}<span>Abrir a ficha no FamilySearch</span>${icone('seta')}</a>` : ''}<button type="button" class="leva impr" data-imprimir>${icone('imprimir')}<span>Imprimir esta ficha</span></button></div></div>`;
 }
 /* Quem falta descobrir também tem ficha: diz o que se anotou e de onde partir */
@@ -164,7 +179,7 @@ function htmlFalta(pos, dois) {
     ${adicionar ? `<div class="acoesF"><button type="button" data-poe data-de="p${f}"${dois ? '' : ` data-como="${pos % 2 ? 'mae' : 'pai'}"`}>${icone('mais')}<span>${dois ? 'Pôr parente' : pos % 2 ? 'Pôr a mãe' : 'Pôr o pai'}</span></button></div>` : ''}
     ${bloco('O que se anotou', (p.duvidas || []).length ? `<ul>${p.duvidas.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : '')}${bloco('De onde partir', linhaGente('p' + f))}</div>`;
 }
-return { htmlFicha, htmlFalta, linhaGente, lugaresDe, acoes };
+return { htmlFicha, htmlFalta, linhaGente, lugaresDe, acoes, achaEntre, htmlEntre };
 })();
 const htmlPessoa = pos => htmlFicha(noDe('p' + pos), pos);
 function htmlIrmao(x) { return htmlFicha(noDe(`${x.pos}:${x.i}`)); }
@@ -351,6 +366,11 @@ painel.addEventListener('click', e => {
   else if (d.ver) verEm(d.ver, d.de);
   else if (d.poe !== undefined) adicionar.abre({ de: d.de, como: d.como }, b);
   else if (d.manda !== undefined) imagem.abre(d.de, b);
+});
+painel.addEventListener('input', e => { const c = e.target.closest('[data-entre]'); if (c) $('[data-entre-lista]', c.closest('section')).innerHTML = achaEntre(c.dataset.entre, c.value); });
+painel.addEventListener('click', e => {
+  const b = e.target.closest('[data-entre-com]'); if (!b) return; const s = b.closest('section'), c = $('[data-entre]', s); e.stopPropagation();
+  c.value = nomeDe(b.dataset.entreCom); const l = $('[data-entre-lista]', s); l.innerHTML = htmlEntre(c.dataset.entre, b.dataset.entreCom); $('p', l).focus({ preventScroll: true });
 });
 new MutationObserver(() => { // mudou a vista com a ficha aberta: os botões passam a oferecer as outras
   const a = $('.acoesF[data-acoes]', painel), i = a ? [...a.children].indexOf(document.activeElement) : -1; if (!a) return;
