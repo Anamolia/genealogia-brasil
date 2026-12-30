@@ -811,5 +811,113 @@ class Privacidade(unittest.TestCase):
         self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
 
 
+class TesteVerificarVivos(unittest.TestCase):
+    """Árvore inventada: Bento Jatobá e Rita Curió já morreram; a filha deles, Serena Jatobá, está viva."""
+
+    ORIGINAL = """0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Serena /Jatobá/
+1 SEX F
+1 BIRT
+2 DATE 1990
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BIRT
+2 DATE 1950
+1 DEAT
+2 DATE 2010
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 BIRT
+2 DATE 1955
+1 DEAT
+2 DATE 2015
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @S1@ SOUR
+1 TITL Óbito de Bento Jatobá
+0 TRLR
+"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.pasta = Path(self.tmp.name)
+        self.original = self.pasta / "original.ged"
+        self.original.write_text(self.ORIGINAL, "utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def grava(self, texto):
+        arq = self.pasta / "saida.ged"
+        arq.write_text(texto, "utf-8")
+        return arq
+
+    def confere(self, texto):
+        return gedcom.verificar(self.grava(texto), original=self.original, hoje=HOJE)
+
+    def test_arquivo_limpo_passa(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        r = self.confere(limpo)
+        self.assertEqual(r["problemas"], [])
+        self.assertEqual(r["vivos"], 1)
+
+    def test_nome_em_nota_fonte_pagina_e_texto(self):
+        sujo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        sujo = sujo.replace("1 DEAT\n2 DATE 2010\n", "1 DEAT\n2 DATE 2010\n1 NOTE A filha Serena guardou a certidão.\n2 CONT Ela mora longe.\n")
+        sujo = sujo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 TEXT Cópia feita por serena jatoba\n2 PAGE caderno de Serena")
+        r = self.confere(sujo)
+        onde = {(p["registro"], p["tag"]) for p in r["problemas"]}
+        self.assertIn(("@I2@ INDI", "NOTE"), onde)
+        self.assertIn(("@S1@ SOUR", "TEXT"), onde)
+        self.assertIn(("@S1@ SOUR", "PAGE"), onde)
+
+    def test_nome_de_vivo_no_proprio_registro_e_dados_dele(self):
+        r = self.confere(self.ORIGINAL)
+        achados = [p["achado"] for p in r["problemas"] if p["registro"] == "@I1@ INDI"]
+        self.assertIn("nome de quem está vivo no próprio registro", achados)
+        self.assertIn("dado de quem está vivo", achados)
+
+    def test_nome_de_falecido_parecido_nao_acusa(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        limpo = limpo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 NOTE Rita Curió era a mulher dele.")
+        self.assertEqual(self.confere(limpo)["problemas"], [])
+
+    def test_ponteiro_quebrado(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        limpo = limpo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 SOUR @S9@")
+        r = self.confere(limpo)
+        self.assertTrue(any("ponteiro" in p["achado"] for p in r["problemas"]))
+
+    def test_pela_pasta_de_dados_do_exemplo(self):
+        pub = self.pasta / "publica.ged"
+        gedcom.exportar(EXEMPLO, pub, sem_vivos=True, hoje=HOJE)
+        self.assertEqual(gedcom.verificar(pub, dados=EXEMPLO, hoje=HOJE)["problemas"], [])
+        normal = self.pasta / "normal.ged"
+        gedcom.exportar(EXEMPLO, normal, sem_vivos=False, hoje=HOJE)
+        self.assertTrue(gedcom.verificar(normal, dados=EXEMPLO, hoje=HOJE)["problemas"])
+
+    def test_linha_de_comando(self):
+        pub = self.pasta / "publica.ged"
+        gedcom.exportar(EXEMPLO, pub, sem_vivos=True, hoje=HOJE)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            gedcom.main(["verificar", str(pub), "--dados", str(EXEMPLO)])
+        self.assertIn("Nenhum resto", saida.getvalue())
+        with self.assertRaises(SystemExit):
+            with contextlib.redirect_stderr(io.StringIO()):
+                gedcom.main(["verificar", str(pub)])
+
+
 if __name__ == "__main__":
     unittest.main()
