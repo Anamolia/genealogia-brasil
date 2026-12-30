@@ -351,9 +351,9 @@ Exemplo inventado: "Bento Jatobá, 20 anos, solteiro, de Barcelos, para a Bahia"
 
 **Veio do distrito de Braga?** (Barcelos, Guimarães, Famalicão e outros.) O [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt) tem busca própria, grátis e sem login, com passaportes, processos de padres e livros de igreja.
 
-1. Busque sem acento o sobrenome, a freguesia ou o concelho e a palavra `passaporte`. Exemplo inventado: `jatoba barcelos passaporte`.
+1. Para o passaporte, busque sem acento o sobrenome, a freguesia ou o concelho e a palavra `passaporte`. Exemplo inventado: `jatoba barcelos passaporte`.
 2. Abra a ficha. Ela pode trazer pais, idade e destino.
-3. Para o batismo ou casamento, busque o nome da freguesia, abra o livro e veja as imagens.
+3. Para o batismo ou casamento a regra é outra: busque a paróquia **com acento e como frase exata**. Veja [logo abaixo](#portugal-em-braga-o-livro-da-paróquia-pede-acento).
 4. A página demora de 10 a 20 segundos. Travou? Recarregue.
 
 *Engana* porque quem viajou antes dos passaportes guardados não aparece. E casal com nome comum pode ser outro: veja se ele ainda batizava filhos lá quando o seu já estava no Brasil. Testado em 28/12/2026: a busca trouxe 44 fichas de passaporte de um sobrenome em uma freguesia, de 1889 em diante, e li na imagem um casamento e batismos, em livros de 1826 a 1833. Dica de [jefterxavier](https://github.com/jefterxavier).
@@ -386,6 +386,21 @@ Exemplo inventado: Bento Jatobá nasceu em 3 de maio de 1890 e está na lista co
 *Engana* porque é índice, não a imagem, e nome comum traz muito homônimo. Passaporte também não prova que a pessoa embarcou. Criança podia ir no passaporte de um adulto: há uma [busca de acompanhantes](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=2), que não testamos.
 
 Testado em 28/12/2026 com um sobrenome: vieram duas páginas, e os pais juntaram irmãos. A busca seguinte, pelo nome da mãe, deu "403 Forbidden", e paramos ali. Se acontecer com você, não insista: volte outro dia. Base sugerida também por [moreiralud](https://github.com/moreiralud), na [issue 120](https://github.com/jotage0410/genealogia-brasil/issues/120), que a testou em 27/12/2026. Passo a passo de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
+
+### Portugal: em Braga, o livro da paróquia pede acento
+Serve quando a busca do [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt) dá zero para a freguesia, mas os livros estão lá, com foto. As fichas de passaporte foram escritas sem acento. As das paróquias, com acento.
+
+1. Na busca avançada, escolha **frase exata** e escreva `Paróquia de NOME`, com os acentos. No endereço da página, esse filtro aparece como `ContainsExactPhrase=Paróquia de NOME`.
+2. Abra a paróquia, depois **Registos de Batismos** (ou de casamentos) e o livro dos seus anos. Clique em **Visualizar**.
+3. O ícone da galeria, no alto à esquerda, mostra todas as imagens com número.
+4. Para cair perto da data, divida as imagens pelos anos do livro. Abra a imagem da conta, leia o ano e ande para trás ou para a frente.
+5. Cada ano acaba num termo que começa com "Vistos". Chegou nele, aquele ano terminou.
+
+Exemplo inventado: `jatoba vilarinho baptismos` dá zero. `Paróquia de Vilarinho do Ipê`, como frase exata, traz os livros. O de batismos de 1879 a 1898 tem 200 imagens, umas 10 por ano. Dezembro de 1885 deve estar perto da 70.
+
+*Engana* a conta das imagens, porque um ano pode ter muito mais batismos que outro, e há livro com anos misturados. A criança também pode ter sido batizada na freguesia vizinha: não achar não prova que ela não nasceu ali. Alguns livros podem estar sem foto.
+
+Testado em 30/12/2026 em três paróquias de Fafe: sem acento, zero; com acento e frase exata, os livros apareceram, e foram lidos na imagem batismos de 1885 e 1886 e um casamento de 1881. Dica de [FarmaciaAnalitica](https://github.com/FarmaciaAnalitica), na issue [835](https://github.com/jotage0410/genealogia-brasil/issues/835).
 
 ### Portugal: quanto da sua freguesia está no GeneaPT
 Serve para saber quanto vale o zero no [GeneaPT](https://paroquiais.genea.pt/pt/pessoas/), o índice grátis dos livros de igreja.
