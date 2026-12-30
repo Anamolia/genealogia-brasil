@@ -171,6 +171,28 @@ Exemplo inventado: "Bento Jatobá" como pai traz o casamento de um filho em 1945
 
 *Engana:* pela lista da coleção, o livro de casamentos de 1911 a 1917 deu "Imagem com restrição" na primeira imagem, mas as páginas dele abriram pelos resultados da busca por texto, na mesma conta. Tente os dois caminhos antes de anotar "fechado". Os casamentos vistos de 1902 a 1911 não trazem os pais dos noivos. O índice às vezes guarda a criança sem nome e com o ano errado: leia a imagem. Testado em 29/12/2026, com conta grátis: as imagens abriram em casa, e a busca por um pai trouxe casamentos e batismos de vários filhos. Dica de [IgorCifer](https://github.com/IgorCifer).
 
+### Itapipoca e Amontada: que livros abrem e que ano procurar
+
+Serve para saber, antes de começar, se vale procurar on-line ou se é melhor pedir a certidão. Amontada foi distrito de Itapipoca até os anos 1980: procure sempre nas duas.
+
+| Livros | Até que ano vão, no FamilySearch | O que vimos |
+|---|---|---|
+| Registro civil de [Itapipoca](https://www.familysearch.org/pt/search/catalog/koha:467282) | Nascimentos de 1890 a 1931, casamentos até 1958, óbitos até 1998 | As imagens que tentamos em casa estavam restritas. O índice abre |
+| Registro civil de [Amontada](https://www.familysearch.org/pt/search/catalog/koha:468666) | Nascimentos de 1901 a 1930, casamentos até 1956, óbitos até 1998 | Só lemos a lista |
+| Batismos de Itapipoca, 1906 a 1919 e 1921 a 1924 | Filmes 004682961 e 004682962 | Páginas abertas e lidas. O livro de 1906 a 1909 é uma cópia passada a limpo, que cita o livro e a folha do original |
+| Batismos de Itapipoca, 1937 a 1944, 1945 a 1946 e 1950 a 1952 | Aparecem na lista da coleção | Fechados. O de 1940 a 1941 mostra a ficha do livro, mas as duas imagens tentadas têm cadeado |
+| Casamentos da igreja de Amontada, 1895 a 1947 | Filme 004682967, itens 15 a 21 | Lemos páginas dos itens 15, 1895 a 1912, e 18, 1925 a 1933 |
+
+1. Na lista de imagens, o lugar Itapipoca deu zero. Escolha Ceará e ponha Itapipoca na palavra-chave: vieram 180 livros, com o nome antigo, Imperatriz.
+2. A primeira imagem tem cadeado? Digite um número do meio no campo **Imagem**. Só anote "fechado" se o miolo também não abrir.
+3. No texto completo, o lugar "Itapipoca, Ceará, Brasil" deu erro? Troque por "Imperatriz, Ceará, Brasil". Aqui funcionou, e vieram também livros de Itapajé e de Amontada.
+4. Repita a busca trocando o sobrenome: o do pai, o da mãe, o de cada metade do nome composto. Cada troca trouxe páginas novas.
+5. Nos filmes civis 008162198 e 008162353, use a busca por nome no índice. O texto completo deu zero neles.
+
+Exemplo inventado: Bento Jatobá Curió batizou filhos por volta de 1910. Com o sobrenome Curió vêm dois batismos. Com Jatobá, no lugar Imperatriz, vem mais um, num livro de Itapajé. Já uma filha casada em 1970 não está nos filmes: peça a certidão em inteiro teor.
+
+*Engana* porque a transcrição erra muito nome, e zero não prova ausência. O padre também trocava o sobrenome da mãe de um filho para outro. Não testamos os batismos de 1928 a 1937, de junho a dezembro de 1942, de 1944 a 1945 e de 1946 a 1950. Nos livros mais novos há gente viva: use só para quem já morreu. Testado em 29 e 30/12/2026, com conta grátis, em casa. Como controle, dois batismos já conhecidos voltaram na mesma busca. Dica de [gabeldev](https://github.com/gabeldev).
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
