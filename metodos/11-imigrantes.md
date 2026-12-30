@@ -1240,6 +1240,20 @@ Se o batismo traz a aldeia e o número da casa, abra a [mapoteca do Gesher Galic
 
 Para localizar uma casa nesse mapa, procure um cadastro da mesma época que associe a casa à parcela. Sem essa correspondência, use o mapa para reconhecer a aldeia e compare os números de casa entre os batismos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
 
+### Galícia austríaca: que livros da vila já têm índice
+Serve para família judia da Galícia, hoje dividida entre a Polônia e a Ucrânia. O Gesher Galicia, dono da mapoteca citada acima, tem também uma busca por nome e uma lista de livros. As duas abrem grátis; parte do site é só para sócio.
+
+1. Abra o [inventário de registros](https://www.geshergalicia.org/vital-records/) e procure a vila com Ctrl+F. Cada linha dá o arquivo, o fundo, o número da pasta, a vila, os anos e o tipo de registro.
+2. Anote esses números. São eles que se pede ao arquivo.
+3. Busque o sobrenome na [All Galicia Database](https://www.geshergalicia.org/all-galicia-database/), em mais de uma grafia.
+4. Achou? Procure a imagem ou peça a cópia ao arquivo da linha. O índice não basta.
+
+Exemplo inventado: Rita Curió procura um casamento de 1892 e não sabe se o livro ficou na Polônia ou na Ucrânia. O inventário mostra a vila dela num fundo do AGAD, em Varsóvia, com casamentos de 1890 a 1895.
+
+*Engana* porque a lista é do que o Gesher Galicia já indexou: vila que não está nela pode ter livro assim mesmo. O foco é em registros judaicos, e os anos mudam muito de uma vila para outra. Zero não prova que a família não viveu ali.
+
+Usado antes, em pesquisa própria, por quem deu a dica. Em 30/12/2026 as duas páginas abriram sem login; não foi feita busca de nome. Dica de [israelkitz](https://github.com/israelkitz), na issue [797](https://github.com/jotage0410/genealogia-brasil/issues/797).
+
 ### Croácia: quando a paróquia mudou de nome
 
 Na [lista de livros do Arquivo Estatal Croata](https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga), use a busca da página para localizar `ZAPRUDJE`. A entrada fica em *Zagreb – Sv. Klara*. A palavra *ranije* indica o nome anterior. Anote também a forma *Zaprudje aliter Sv. Klara* para procurar no catálogo. Se o papel brasileiro diz apenas Zagreb, confira a paróquia e a religião antes de escolher o livro. Visto em 29/12/2026, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
