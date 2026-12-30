@@ -112,6 +112,16 @@ Na Árvore, **Abrir tudo** abre de uma vez todos os ramos e todos os parentes de
 
 A página olha o nascimento, o batismo, os irmãos, o casamento e os filhos, e fica com a primeira resposta. A bandeira cheia é certa: está no nascimento, a nota diz "Nasceu em", ou você escreveu. A mais clara, com o aro tracejado, é a mais provável. A ficha conta como se chegou nela. Quando os sinais brigam, fica sem bandeira. Se a página errar, escreva o campo `origem` na ficha da pessoa. Quem está vivo fica sem bandeira.
 
+### A lista de quem descende de alguém
+
+A árvore sobe até os avós. Para a reunião da família, esta lista desce: todos os descendentes de um antepassado, com número por geração.
+
+```sh
+python3 ferramentas/descendentes.py "Gaspar Jatobá" --csv minha-familia/descendentes.csv
+```
+
+Quem pode estar vivo sai só com o nome. Com `--sem-vivos`, nem o nome.
+
 ## Pôr parente pela página
 
 O botão **+** no alto (no celular, **Mais** e **Pôr parente**) põe um parente na árvore sem mexer em arquivo nenhum. A página pergunta de quem ele é parente, o nome e se está vivo. De quem está vivo, ela só guarda o nome, o sexo e a família. Quem é posto no lugar de um "?" ocupa esse lugar no leque e na árvore.
