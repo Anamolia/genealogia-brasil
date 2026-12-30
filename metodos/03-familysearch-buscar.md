@@ -510,6 +510,9 @@ Exemplo inventado: Bento Jatobá morreu em março de 1968, segundo a família. L
 *Engana* porque a data no título do livro pode estar errada: um dizia só agosto e trazia maio. O livro de um distrito pode estar com o nome do município antigo. E há lugar em que a lista só mostra processo da Justiça, sem livro de cartório. Testado em 27/12/2026, em cinco livros dos anos 1970 da Baixada Fluminense: deu para descartar, não para achar. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ### Filme com vários livros: ache onde cada um começa
+
+**Hungria, filmes mistos do [FamilySearch](https://www.familysearch.org/pt/search/catalog/).** Se faltarem óbitos de um ano fictício e aparecerem dois livros de casamentos, confira o título das folhas de cada item. *Halotti* indica óbitos e *Házasultak*, casamentos. Conferi três anos de óbitos num item descrito como casamentos. Um filme pode reunir atos diferentes. Testado em 30/12/2026.
+
 Um filme de cartório pode juntar dez ou mais livros, com milhares de imagens. Você tem o número do livro e da folha, tirados da margem de outro registro (caminho 115 de [caminhos](01-caminhos.md), do [PR 114](https://github.com/jotage0410/genealogia-brasil/pull/114)), e precisa chegar lá sem passar imagem por imagem.
 
 1. Abra o filme pelo número: `https://www.familysearch.org/search/film/NÚMERO`. Ele abre em grade, com as miniaturas.
