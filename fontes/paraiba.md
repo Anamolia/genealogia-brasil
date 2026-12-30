@@ -58,6 +58,29 @@ Exemplo inventado: Rita Curió, batizada em 1920, está na letra R do livro daqu
 
 *Engana:* em Esperança há muito noivo sem sobrenome, e quase tudo depois de 1951 tem cadeado. Em Alagoa Nova cada ano tem dois livros, e a letra aparece uma vez em cada. Testado em 29/12/2026: em Alagoa Nova, o batismo estava na folha que o índice dizia. Dica de [ummatias](https://github.com/ummatias), na issue [569](https://github.com/jotage0410/genealogia-brasil/issues/569).
 
+### Teixeira, Imaculada e Patos: qual filme abrir, os rótulos errados e os anos que faltam
+Serve para ir direto ao livro certo e para não tomar um buraco do livro por "não existe". Teixeira saiu de Patos em 1859, e Imaculada saiu de Teixeira em 1965, pelo IBGE: procure nas três. Abra a [lista de Teixeira](https://www.familysearch.org/pt/records/images/search-results?place=3053354) ou a [de Imaculada](https://www.familysearch.org/pt/records/images/search-results?place=3054911), com conta grátis, e escolha pelo filme.
+
+| Livro | Filme |
+|---|---|
+| Teixeira, batismos | 004815938, itens 21 (1855 a 1858), 22 (1859 a 1867) e 23 (1867 a 1873), e 004815939 (1873 a 1937) |
+| Teixeira, casamentos de igreja | 004815941, itens 1 (1865 a 1912) e 6 (1943 a 1948) |
+| Teixeira, óbitos de igreja | 004815941, itens 8 (1792 a 1867), 9 (1867 a 1884), 10 (1884 a 1914) e 11 (tem 1916 e 1917) |
+| Teixeira, cartório | nascimentos de 1889 a 1931 e casamentos de 1890 a 1936 em 004116945; óbitos de 1889 a 1962 em 004116947, itens 7 a 17 |
+| Imaculada, cartório | nascimentos desde 1911 em 004965670; óbitos desde setembro de 1936 em 004965671 |
+| Patos, igreja | batismos de 1865 a 1920 em 004816012; casamentos desde novembro de 1884 em 004816015; óbitos em 004815938, com um buraco de 1850 a 1884 |
+
+1. **Não confie no rótulo do 004815941 e do 004815938.** O item 9 do primeiro aparece como casamentos de 1877 a 1884, mas são enterros de 1867 a 1884. O item 11 aparece como Patos, e o catálogo o dá como Teixeira. O item 23 do segundo aparece como 1867 a 1869, mas vai até dezembro de 1873.
+2. **A primeira imagem tem cadeado? Vá adiante.** No item 1 do 004815941, as sete primeiras estavam fechadas e as seguintes abriram. O mesmo aconteceu nos batismos do 004815939.
+3. **Anos que faltam em Teixeira:** batismos de dezembro de 1898 a setembro de 1906 (o catálogo diz que o volume 8 não foi filmado) e óbitos de cartório de 1903 a 1909. Nesse buraco, veja os óbitos de igreja do item 10.
+4. Nos casamentos de igreja de 1865 a 1867 há nome, idade, cor e testemunhas, **mas não os pais**. Os batismos dão os pais, o sítio e os padrinhos.
+
+**Três inventários de Teixeira, em foto.** A Biblioteca Britânica fotografou inventários guardados no Memorial do Tribunal de Justiça da Paraíba, na série [EAP853/3/2](https://searcharchives.bl.uk/catalog/036-004064884). São seis processos, três de Teixeira: [1861](https://searcharchives.bl.uk/catalog/040-004064887), [1868](https://searcharchives.bl.uk/catalog/040-004064888) e [1887](https://searcharchives.bl.uk/catalog/040-004064890). Os outros são de Pombal e de Guarabira, antiga Independência. A ficha, em português e grátis, dá o morto, o inventariante, os bens e os sítios. O link "Digitised Content" leva às fotos.
+
+Exemplo inventado: Bento Jatobá foi batizado em 1871. Pelo rótulo, não há livro desse ano. Ele está no item 23, que diz parar em 1869.
+
+*Engana:* enterro de sítio e de capela nem sempre ia para o livro da matriz. Os assentos podem estar fora de ordem, e a busca por nome deixou de achar registros que existem. Nos inventários, a ficha não lista os herdeiros, e o nome do inventariante muda entre o título e o resumo de um deles. Testado em 29 e 30/12/2026: as imagens abriram em casa, e foram lidos batismos, casamentos e óbitos de Teixeira. Os itens 9, 10 e 23 foram folheados quase inteiros, com ajuda de IA e conferência de parte das folhas. Os outros anos são os do catálogo. Dos inventários, só li as fichas.
+
 ### Uiraúna: o nascimento no cartório diz os quatro avós
 Na coleção de [registro civil](https://www.familysearch.org/search/collection/2015754) do FamilySearch, o nascimento de Uiraúna dá o sítio, os pais e os avós dos dois lados. O edital de casamento dá os pais dos noivos. Com um papel só, você sobe duas gerações.
 
