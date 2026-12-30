@@ -114,6 +114,24 @@ Exemplo inventado: Rita, filha de Bento e Eulália Jatobá, está no índice com
 
 *Engana* de três jeitos. O texto completo não cobria esse filme: até "Maria" deu zero. O índice erra muito sobrenome estrangeiro. E 13 das 123 folhas que vimos não têm índice: essas, só na imagem. O papel está manchado em vários pontos. Testado em 29/12/2026: três batismos achados e lidos na imagem, todos com o sobrenome errado no índice. Dica de [rarf](https://github.com/rarf), no [PR 482](https://github.com/jotage0410/genealogia-brasil/pull/482).
 
+### Teresópolis: os índices do cartório, dentro da pasta da cidade
+Serve para achar um nascimento, casamento ou óbito quando a busca por nome dá zero. São cadernos à mão com o nome, a folha e, em alguns, o pai. O site não busca dentro deles: avisa "Não há indexação disponível".
+
+| Índice | Anos, pelo título dos livros |
+|---|---|
+| Nascimentos | 1892 a 1917 e 1918 a 1933, mais cadernos menores de 1903 a 1929 |
+| Casamentos | 1889 a novembro de 1936 |
+| Óbitos | 1889 a 1902, 1915 a 1922 e 1928 a 1935 |
+
+1. Abra a [coleção do registro civil do Rio, por cidade](https://www.familysearch.org/pt/search/image/index?owc=https://www.familysearch.org/service/cds/recapi/collections/1582573/waypoints&cc=1582573), com conta grátis. Escolha Teresópolis e, de novo, Teresópolis.
+2. Abra o item que começa por "Índice de" e cobre o ano. Em nascimentos de 1918 em diante, comece pelo "1918-1933": tem letra fácil e traz nome, pai, termo e folha.
+3. Vá à letra do **primeiro nome** e procure pelo pai. Muita criança está sem sobrenome.
+4. Anote livro, termo e folha. Abra o livro dos mesmos anos nessa folha.
+
+**Exemplo inventado:** Rita Curió dá zero na busca. No índice, letra R, está "Rita, pai Bento Curió, termo 40, folha 21".
+
+*Engana* de quatro jeitos. O índice é cópia e pode trocar a letra final do nome. O número do termo recomeça todo ano, então confira pela folha. A pasta mistura distritos sem avisar: o "Índice de Matrimônios 1929, Maio-1936, Nov" é de Sebastiana, o 3º, e o livro "Matrimônios 1925, Set-1936, Out" é do 2º; o termo de abertura diz qual é. E o índice pode abrir com o livro fechado: "Nascimentos 1918, Jan-1920, Fev" e "Matrimônios 1929, Maio-1931, Jan" estavam com imagem restrita. Testado em 30/12/2026 no índice de nascimentos 1918-1933, em uma letra: três irmãos achados pelo nome do pai. Os outros índices, só vi os títulos e a primeira folha de dois. Dica de [yagov93](https://github.com/yagov93).
+
 ### Paracambi: livros de dois municípios na mesma pasta
 Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
 
