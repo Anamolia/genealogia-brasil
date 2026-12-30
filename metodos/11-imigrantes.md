@@ -2,7 +2,7 @@
 
 O que destrava é o **nome na forma original** e a **aldeia ou comune**. Quase nunca estão na lista do navio. Procure em casa, no casamento e no óbito dos primeiros que chegaram, e no batismo dos filhos ("natural de tal lugar").
 
-O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista das duas línguas.
+O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista das duas línguas. Para o nome de batismo, `python3 ferramentas/traduz.py "João"` dá a forma em italiano, alemão, polonês, ucraniano, espanhol, francês e no latim da igreja, e faz também o caminho de volta.
 
 ## No Brasil
 
