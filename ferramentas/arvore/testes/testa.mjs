@@ -556,7 +556,7 @@ async function testa(b, arq, [tela, width, height]) {
     ok(!par.length, `casamento novo: ${par}`);
     // quem foi posto como avô de um antepassado e podia estar vivo não mostra data
     const vagaAlta = await p.evaluate(() => [...PES.keys()].map(f => [f, 2 * f]).find(([f, q]) => ger(q) > 3 && !PES.has(q) && !PES.has(q + 1) && !FORA.has(q) && !FORA.has(q + 1) && !ePonteiro(f) && !acimaDePonteiro(f) && !(PES.get(f).anos || '').match(/18\d\d/))?.[0] || 0);
-    if (vagaAlta) { await lista([{ nome: 'Alguem', mesmo_que: 'p' + vagaAlta, filho_de: ['avo-novo-de-teste'] }, { nome: 'Avo Novo', slug: 'avo-novo-de-teste', sexo: 'M', nasc: '12/05/1947' }], true); ok(await p.evaluate(q => { abrePessoa(q); const t = painel.innerText + adicionar.texto(); fechaPainel(); return PES.has(q) && !/1947/.test(t.replace(/\{[^]*$/, '')); }, 2 * vagaAlta), 'quem não tem notícia da morte mostrou a data de nascimento'); }
+    if (vagaAlta) { await lista([{ nome: 'Alguem', mesmo_que: 'p' + vagaAlta, filho_de: ['avo-novo-de-teste'] }, { nome: 'Avo Novo', slug: 'avo-novo-de-teste', sexo: 'M', nasc: '12/05/1947', nota: 'Morou em Morretes de 1975 a 1990.' }], true); ok(await p.evaluate(q => { abrePessoa(q); const t = painel.innerText + adicionar.texto(); fechaPainel(); return PES.has(q) && !/1947/.test(t.replace(/\{[^]*$/, '')); }, 2 * vagaAlta), 'quem não tem notícia da morte mostrou a data de nascimento'); }
     // tudo que foi posto aqui sai de novo
     await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.includes('anotados')) localStorage.removeItem(k); }); await abre(p, arq); await esp(700); await poeNomes(); ok(await p.evaluate(q => GENTE.size === q, quantos), 'as anotações de teste não saíram');
   }
