@@ -58,6 +58,8 @@ A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conve
 
 Ela já tem a árvore em outro site ou programa? Peça o arquivo GEDCOM (termina em `.ged`), guarde em `minha-familia/entrada/` e rode `python3 ferramentas/gedcom.py importar ARQUIVO --para-nomes minha-familia/nomes.csv`. Se ela quiser a árvore em HTML, acrescente `--para-arvore minha-familia/arvore/dados --raiz CODIGO`, com o código dela no arquivo. O que veio do GEDCOM é memória da família, não prova: falta achar o documento de cada passo. Já existe uma árvore aqui? Então não importe por cima: `python3 ferramentas/comparar.py ARQUIVO` mostra o que só a outra tem e onde as duas discordam.
 
+Ela tem a família em uma planilha, ou prefere preencher uma? `python3 ferramentas/planilha.py modelo minha-familia/familia.xlsx` cria o modelo, `ver` confere e `montar` faz a árvore. Vale também a planilha que já existe.
+
 ## 5. Combine como vai ser no FamilySearch
 
 Explique em poucas linhas e deixe a pessoa escolher:
