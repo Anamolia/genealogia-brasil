@@ -597,6 +597,17 @@ Quando um livro paroquial apresenta um bloco de páginas lavadas por umidade, ra
 
 **Quando engana:** a sobreposição pode cobrir só parte do trecho danificado (por exemplo, até agosto, deixando setembro a dezembro sem segunda via) ou reunir apenas cadernos de desobriga das capelas rurais sem repetir todos os batismos da sede. Se a pessoa não aparecer nos meses resgatados, anote no diário quais meses exatos continuam sem segunda via. Testado em 29/12/2026 num microfilme paroquial do século 19, resgatando oito meses seguidos de `1824` (19 aberturas legíveis, duas delas sem nenhum índice automático). Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 225](https://github.com/jotage0410/genealogia-brasil/pull/225).
 
+### O livro de casamentos que é de fianças de banhos
+Serve quando o livro antigo de "Casamentos paroquiais" é fino, cobre muitas décadas e o casal não está nele. Pode não ser o livro de casamentos, e sim o **Livro de Termos de Fiança de Banhos** da Vigairaria da Vara. Banhos são os proclamas: o noivo que vinha de fora dava um fiador e prometia trazer os papéis da terra dele.
+
+1. Leia o começo dos assentos. "Termo de Fiança", com prazo de dois ou três meses para apresentar os "Banhos Corridos", quer dizer livro de fianças.
+2. **O casal não está ali? Isso não quer dizer que não casou.** Só entrava noivo de **outra freguesia**, ou viúvo que tinha de provar a viuvez. Quem era da terra ia direto para o livro de casamentos. Se ele se perdeu, procure na freguesia da noiva, no batismo do primeiro filho e nas dispensas da diocese.
+3. **Leia todos os termos, até as assinaturas.** Fiador e testemunha assinavam de próprio punho. O termo diz também o sítio onde moravam e a freguesia de onde vinham os papéis.
+
+**Exemplo inventado:** o catálogo mostra "Batismos, Casamentos paroquiais, 1780 a 1843", com 100 imagens. Da 2 à 17 há só termos de fiança, e o resto são batismos. Bento Jatobá e Rita Curió, os dois nascidos na vila, não estão ali. Mas o tio Inácio Jatobá assina na 16, como testemunha de um vizinho.
+
+**Quando engana:** depois das fianças pode haver um pedaço do livro de casamentos de verdade, encadernado junto. Folheie até o fim. Testado em 29/12/2026, num volume de 100 imagens, de 1780 a 1843: tudo o que havia de antes de 1844, 31 páginas, era de fianças, com assinaturas de 1810 e 1822. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 511](https://github.com/jotage0410/genealogia-brasil/pull/511).
+
 ## Erro 429 não é "não achei"
 Depois de muitas buscas automáticas no mesmo dia, o serviço pode responder **429**, com aviso de que o uso passou da licença do site. A busca não aconteceu: não anote como zero. Sessão vencida é outra coisa (401).
 
