@@ -21,7 +21,7 @@ Tudo aqui foi usado numa pesquisa real.
 10. Irmãos: o registro de um deles pode trazer o pai ou os avós que faltam no da pessoa.
 11. Filhos: o nascimento civil traz os quatro avós. O índice guarda o avô como "outra pessoa citada". Buscar no filme do cartório só pelo primeiro nome dele. Não sabe quem são os pais da pessoa? Buscar pelo avô ou pela avó **do outro lado**, que você já conhece: na mesma ficha, os outros dois são os que faltam. Exemplo: Rita Curió era sogra de Bento Jatobá. No nascimento de um filho de Bento, ao lado de Rita estão os pais dele. O livro foi filmado duas vezes? Repetir no outro filme, porque um índice corrige o outro. Sem ver a imagem, vale como provável. Dica de [imptrck](https://github.com/imptrck), no [PR 16](https://github.com/jotage0410/genealogia-brasil/pull/16).
 12. Filho que saiu do estado: buscar no Brasil inteiro só pelo nome do pai ou da mãe, com curinga e "exato". O óbito em outra cidade traz os pais.
-13. Padrinhos e testemunhas que se repetem costumam ser tios. Buscar o casamento deles.
+13. Padrinhos e testemunhas que se repetem costumam ser tios. Buscar o casamento deles. Quem se repete nos seus papéis: `python3 ferramentas/circulo.py`.
 14. Buscar só pelos pais, sem o nome do filho.
 
 ## D. No FamilySearch
