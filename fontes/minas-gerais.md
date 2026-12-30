@@ -110,6 +110,16 @@ Exemplo inventado: o índice põe Bento Jatobá na folha 20. A imagem 40 mostra 
 
 *Engana* porque o índice erra data e folha: vale a imagem. Quem não declarou terra pode aparecer só como vizinho. Testado em 28/12/2026, em dois livros: no TP-1-162, de Pitangui, a folha 14 era a imagem 28; num livro do sul de Minas, a diferença foi de 2 ou 3 imagens. Dica de [felipewilliam2](https://github.com/felipewilliam2), na issue [168](https://github.com/jotage0410/genealogia-brasil/issues/168).
 
+**A cidade deu zero em "Palavras-chave"? Busque pelo santo da paróquia.** O livro pode estar lá com o nome escrito de um jeito que você não vai adivinhar.
+
+1. Tente a cidade na grafia de hoje e na antiga.
+2. Zero de novo? Escreva **uma palavra só** do nome do santo da matriz, como `Livramento`.
+3. Confira a cidade no título do livro: outra paróquia pode ter o mesmo santo.
+
+Exemplo inventado: "Vila Serena" dá zero. A matriz é de Nossa Senhora do Cedro, e `Cedro` traz o livro "Villa-Serena, Nossa Senhora do Cedro da". Bento Jatobá está nele.
+
+*Engana* a conta da folha: num destes livros, a folha 113 era a imagem 231 e a 163, a imagem 333. A distância cresce ao longo do livro, então confira o número no alto e ajuste. O índice das últimas imagens também não existe em todos: estava num dos dois livros e no outro não. Testado em 30/12/2026, em Piumhi: `Piumhi`, `Piuí` e `Piumhy` deram zero, e `Livramento` trouxe os dois livros, TP-1-163 e TP-1-164, com o título "Pium-í". Abriram sem conta. Dica de [anagrecco](https://github.com/anagrecco), na [issue 705](https://github.com/jotage0410/genealogia-brasil/issues/705).
+
 **Três tropeços do índice geral**
 
 - **Tirou o texto do PDF e `TP-1-` não aparece?** O traço do PDF é outro caractere (U+2010). Troque por hífen comum antes de buscar.
