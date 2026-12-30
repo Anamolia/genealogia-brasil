@@ -114,6 +114,18 @@ Exemplo inventado: Rita, filha de Bento e Eulália Jatobá, está no índice com
 
 *Engana* de três jeitos. O texto completo não cobria esse filme: até "Maria" deu zero. O índice erra muito sobrenome estrangeiro. E 13 das 123 folhas que vimos não têm índice: essas, só na imagem. O papel está manchado em vários pontos. Testado em 29/12/2026: três batismos achados e lidos na imagem, todos com o sobrenome errado no índice. Dica de [rarf](https://github.com/rarf), no [PR 482](https://github.com/jotage0410/genealogia-brasil/pull/482).
 
+### Niterói: óbito que aparece como "Canoas, Rio Grande do Sul"
+Serve quando o óbito de Niterói some ao filtrar por Rio de Janeiro. No texto completo do FamilySearch, ao menos um livro de óbitos da cidade, de 1980 e 1981, está com o lugar "Niterói, Canoas, Rio Grande do Sul".
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis.
+2. Escreva o nome inteiro entre aspas, com o sinal de mais: `+"Bento Jatobá"`. Tente também o nome da mãe.
+3. Não filtre por Rio de Janeiro. Veio gente demais? Filtre só por Brasil.
+4. Abra também o que vier como "Niterói, Canoas", e decida a cidade pelo papel: rua, bairro e cartório.
+
+Exemplo inventado: `+"Bento Jatobá"` com filtro no Rio de Janeiro dá zero. Sem o filtro, vem um óbito de "Niterói, Canoas", e o papel diz que ele morava em Icaraí. O livro é de Niterói, RJ.
+
+*Engana* porque também pode haver livro que seja mesmo de Canoas. Não se sabe quantos têm o erro, e o site pode corrigir. Testado em 30/12/2026, em um caso só: a busca pelo nome da mãe trouxe um óbito de 1981 que já se sabia ser de Niterói. Dica de [mariaeduardarangel-code](https://github.com/mariaeduardarangel-code), na issue [877](https://github.com/jotage0410/genealogia-brasil/issues/877).
+
 ### Paracambi: livros de dois municípios na mesma pasta
 Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
 
