@@ -194,6 +194,18 @@ Exemplo inventado: a busca por Bento Jatobá em Cataguases traz o casamento de 1
 
 *Engana* porque o índice deforma os nomes, e mais ainda o sobrenome estrangeiro: busque também pelos pais. Os casamentos de Leopoldina de junho de 1908 a 1915 não estão filmados. Testado em 29 e 30/12/2026: a busca trouxe registros de filmes com cadeado, e um batismo de 1885 em Leopoldina foi lido na imagem. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [645](https://github.com/jotage0410/genealogia-brasil/issues/645).
 
+### Campo Belo: inventários no FamilySearch
+Em [Imagens, Campo Belo](https://www.familysearch.org/pt/records/images/search-results?place=3053608), havia 1.222 volumes, com livros da igreja e muitos inventários e arrolamentos soltos. Serve para achar filhos, genros e idades quando o batismo não traz os pais.
+
+1. Com a conta grátis aberta, abra o endereço e ponha o ano da morte na data.
+2. A lista mostra o ano e o número da caixa, sem o nome da família. Abra cada inventário e leia a primeira folha.
+
+**Exemplo inventado:** Bento Jatobá morreu em 1904. Filtre 1904 e olhe a capa de cada inventário até achar o dele.
+
+**Quando engana:** nem todo ano tem inventário na lista. Em 1934 vieram oito volumes, nenhum de inventário. O processo que falta pode estar no arquivo do Tribunal de Justiça de Minas.
+
+Visto em 30/12/2026: na lista há inventários de 1903, 1904 e 1914. Não abri nenhum.
+
 ## Presencial
 
 **Arquivo Público Mineiro (APM)**, em Belo Horizonte ([arquivopublico.mg.gov.br](https://www.arquivopublico.mg.gov.br), página abriu em 27/12/2026). Guarda os fundos da Secretaria de Governo da Capitania e da Província, listas nominativas, registros de terras e processos criminais. Confira agendamento e regras de consulta na página oficial antes de viajar.
