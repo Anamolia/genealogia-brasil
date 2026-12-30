@@ -59,6 +59,21 @@ Exemplo inventado: a certidão de Rita Curió diz "2º Ofício de Sobral". Na pl
 - Documento só com agendamento, segundo [reportagem de dezembro de 2024](https://mais.opovo.com.br/jornal/cidades/2024/12/11/documentos-do-periodo-colonial-sao-restaurados-no-arquivo-publico-do-ceara.html).
 - Não achamos busca oficial no site do arquivo, mas o [Portal Genealogia do Ceará](https://genealogiadoceara.net/indices) traz tabelas abertas de inventários, testamentos, partilhas e cartório de órfãos de várias comarcas da APEC, com ano, pacote e número do processo.
 
+### Inventários de Tauá e de Mombaça no BrasilisGen
+O [acervo BrasilisGen](https://drive.google.com/drive/folders/1-PAXvR3S9D5sJ3SoFXAUopz4HBIxI0G8), no Google Drive, traz listas de inventários dessas duas cidades, grátis e sem login. Servem para achar filhos e genros de um casal quando falta o livro da igreja, e o número do processo para pedir no arquivo.
+
+- **Mombaça:** relação dos inventários do 1º Cartório, de 1768 a 1906, em imagem e transcrita. Muitos resumos trazem os filhos, os cônjuges e os sítios.
+- **Tauá:** índice de inventários, partilhas e testamentos do Arquivo Público (1787 a 1938), cinco listas do Fórum (1904 a 1994) e inventários fotografados (1787 a 1925).
+
+1. Abra a pasta do Ceará, dentro de Pesquisa Brasil, e depois a da cidade.
+2. Em Mombaça, abra a transcrição, procure o sobrenome com Ctrl+F e confira a folha no PDF de imagem.
+3. Em Tauá, procure no índice e anote ano, pacote e processo. Veja se o inventário já está fotografado na mesma pasta.
+4. Não está? Peça o processo ao arquivo, com esses números.
+
+Exemplo inventado: falta o batismo de Rita Curió. O resumo do inventário de Simão Jatobá, de 1862, lista sete filhos, e um deles é "Rita, casada com Bento Curió".
+
+*Engana* porque a relação é um resumo, não o processo. A transcrição de Mombaça troca anos, como 1976 por 1876. O texto automático do índice de Tauá junta linhas vizinhas, parte das colunas não tem título e há homônimos. Confira sempre na imagem. As listas do Fórum chegam a 1994 e podem citar gente viva. Testado em 30/12/2026: busca nas listas das duas cidades, com algumas folhas conferidas na imagem. Os processos inteiros não foram lidos.
+
 ### Habilitações de casamento do Arquivo Público
 Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem quando o casamento na igreja não diz quem eram os pais, o que é comum com noivo viúvo.
 
