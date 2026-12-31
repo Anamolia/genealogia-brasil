@@ -22,7 +22,8 @@ Os que apareceram **sem grau** também entram, com "ligação: ?". Testemunha re
 1. Busque só pelos pais, sem o nome da pessoa (caminho 14).
 2. Procure no livro da igreja e no do cartório, dez anos antes e dez depois do nascimento dela.
 3. Veja se o sobrenome muda de irmão para irmão (veja [nomes](15-nomes-e-arquivos.md)). Isso não desqualifica o irmão.
-4. Meio-irmão aparece como filho do mesmo pai **ou** da mesma mãe. Anote de qual lado: não vale os dois.
+4. Já conhece alguns? `python3 ferramentas/filhos.py` mostra os buracos entre um e outro, com os anos em que cabia mais um filho.
+5. Meio-irmão aparece como filho do mesmo pai **ou** da mesma mãe. Anote de qual lado: não vale os dois.
 
 ## 3. O que pedir a cada parente
 
