@@ -9,9 +9,13 @@ foi visto em índice e o que falta. O papel que tira mais dúvida de uma vez vem
   python3 ferramentas/faltam.py --todos                   uma linha por pessoa, com os três papéis
   python3 ferramentas/faltam.py --pessoa "Bento Jatobá"   tudo de uma pessoa
   python3 ferramentas/faltam.py --dados exemplo/arvore/dados
+  python3 ferramentas/faltam.py --planilha                a lista inteira em minha-familia/o-que-falta.csv, para abrir no Excel
 
-Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Ainda não há árvore? Usa minha-familia/nomes.csv. Não muda
-nenhum arquivo e não acessa a internet. Gente viva, ou que pode estar viva, fica de fora.
+A planilha serve para dividir a busca com os primos: escreva quem vai procurar em "quem" e o que quiser em "anotacao".
+Rode de novo quando achar papel: a lista se atualiza, e o que vocês escreveram fica.
+
+Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Ainda não há árvore? Usa minha-familia/nomes.csv. Só grava
+arquivo com --planilha, e não acessa a internet. Gente viva, ou que pode estar viva, fica de fora.
 """
 import argparse
 import datetime
@@ -29,6 +33,7 @@ import auditar  # noqa: E402
 import buscas  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
 FONTES = AQUI.parent / "fontes"
@@ -408,6 +413,26 @@ def conta_um(i, n=None):
     return r + [f"   Onde: {i['onde']}.", f"   Situação: {i['frase']}."]
 
 
+PLANILHA = ["titulo", "quando", "lugar", "situacao", "onde", "porque", "quem", "anotacao"]
+
+
+def grava_planilha(r, caminho):
+    """Grava um papel por linha. O que a família escreveu na planilha de antes fica, mesmo se o papel saiu da lista. Devolve quantos saíram."""
+    with tabela_csv.trava(caminho):
+        antes = {}
+        for x in tabela_csv.ler(caminho, PLANILHA, ("titulo", "quem", "anotacao"), "titulo"):
+            antes.setdefault(nomes.limpo(x["titulo"]), []).append(x)
+        linhas = []
+        for i in r["papeis"]:
+            velha = (antes.get(nomes.limpo(i["titulo"])) or [{}]).pop(0)
+            linhas.append({**velha, "titulo": i["titulo"], "quando": quando(i), "lugar": i["lugar"], "situacao": i["frase"], "onde": i["onde"], "porque": ". E ".join(i["porque"])})
+        sairam = [x for l in antes.values() for x in l if any(v for c, v in x.items() if c not in PLANILHA[:6])]
+        for x in sairam:
+            x["situacao"] = "não falta mais, ou mudou de nome"
+        tabela_csv.gravar(caminho, linhas + sairam, PLANILHA)
+    return len(sairam)
+
+
 def resumo(r):
     linhas = [f"{r['titulo']}: {len(r['pessoas'])} {'pessoa que já morreu' if len(r['pessoas']) == 1 else 'pessoas que já morreram'}. Gente viva não entra ({r['vivos']})."]
     posicoes = {p["pos"] for p in r["pessoas"]}
@@ -428,8 +453,16 @@ def main(argv=None):
     ap.add_argument("--todos", action="store_true", help="uma linha por pessoa")
     ap.add_argument("--quantos", type=int, default=10, help="quantos papéis mostrar (10)")
     ap.add_argument("--json", action="store_true", help="imprime tudo em JSON")
+    ap.add_argument("--planilha", nargs="?", const="", metavar="ARQUIVO.csv", help="grava a lista inteira em uma planilha (minha-familia/o-que-falta.csv)")
     o = ap.parse_args(argv)
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
+    if o.planilha is not None:
+        if o.pessoa:
+            ap.error("a planilha é da família inteira: use --planilha sem --pessoa")
+        if not o.planilha and not da_casa:
+            ap.error("com --dados, diga onde gravar: --planilha ARQUIVO.csv")
+        if o.planilha and not o.planilha.lower().endswith(".csv"):
+            ap.error("o nome da planilha precisa terminar em .csv")
     indice, diario = (arquivos.ler(CASA), buscas.ler(buscas.DIARIO)) if da_casa else ([], [])
     if (o.dados / "pessoas.json").is_file():
         r = da_arvore(o.dados, indice, diario)
@@ -443,6 +476,12 @@ def main(argv=None):
             sys.exit(f"\"{o.pessoa}\" não está entre as pessoas que já morreram desta família.")
         r["pessoas"] = quem
         r["papeis"] = [i for i in r["papeis"] if any(i["pos"] == p["pos"] or i["fato"] == "casamento" and p["pos"] and i["pos"] == p["pos"] ^ 1 for p in quem) and (i["pos"] or any(p["nome"] in i["titulo"] for p in quem))]
+    if o.planilha is not None:
+        destino = Path(o.planilha or CASA / "o-que-falta.csv")
+        sairam = grava_planilha(r, destino)
+        print(f"Gravei {len(r['papeis'])} papéis em {destino}." + (f" No fim ficaram {sairam} que não faltam mais, com o que vocês escreveram." if sairam else ""))
+        print("Tem o nome dos antepassados: mande para a família, e não ponha em site aberto.")
+        return
     if o.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return
