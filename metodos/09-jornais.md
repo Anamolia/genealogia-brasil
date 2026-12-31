@@ -22,6 +22,14 @@ O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a 
 **Exemplo inventado:** "Jatobá" deu 61 ocorrências no estado, uma delas na *Gazeta de Curió*. Você troca a caixa do alto para "Sabiá", e a tela segue com 61 e com a *Gazeta* marcando 1. Dentro da *Gazeta*, "Sabiá" responde "Sem ocorrências": o 1 era do Jatobá.
 
 **O que foi testado** (30/12/2026): dois sobrenomes seguidos, trocados pela caixa do alto, numa lista filtrada pelo nome de uma cidade. O total ficou igual nos dois, e o mesmo jornal marcou 1 para os dois. Dentro do jornal, o primeiro sobrenome estava na página e o segundo deu "Sem ocorrências". **Quando engana:** duas palavras podem ter mesmo a mesma contagem, por acaso. Por isso a conferência vale é dentro do jornal.
+**Erro do leitor? Veja se é a sua cache ou o site inteiro.** Em vez dos resultados, o DocReader às vezes responde "Server Error in '/DocReader' Application. Runtime Error". Pode ser só a cache da sua sessão, que expirou, e aí basta refazer a busca pelo formulário e pegar o `bib` novo. Mas pode ser a aplicação inteira fora do ar, e nesse caso a tarde está perdida e nenhum zero daquele dia vale.
+
+Para separar as duas coisas, abra **um jornal pelo código fixo dele, sem busca nenhuma**: `memoria.bn.gov.br/DocReader/docreader.aspx?bib=030015`. Escolha um título grande e antigo, que você sabe que está digitalizado.
+
+- Abriu o jornal? O site está bom, e o erro era da sua cache. Refaça a busca.
+- Deu o mesmo erro? É a aplicação. Pare, não anote zero nenhum e volte noutro dia.
+
+Testado em 30/12/2026: uma busca montada sobre 2.738 jornais de um estado respondeu erro 500; o mesmo com um jornal pelo código e uma frase; e o mesmo, por fim, com o jornal sozinho, sem frase. O endereço `docreader.aspx` redireciona sempre para `docmulti.aspx`, e é este que responde o erro. *Engana:* o título escolhido para o teste pode estar fora do ar sozinho, por isso teste dois se puder. E o teste tem de ser feito no navegador: o site responde 403 a programa que não seja navegador.
 
 **Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu, na mesma época, e confira se as ocorrências falam daquele lugar. Muitas ocorrências dizem que o acervo cobre a região, e aí o zero do nome pesa mais. Mesmo assim ele pode esconder uma edição que falta ou um nome mal lido pela máquina. Pouco ou nada quer dizer que o zero do nome pesa bem pouco.
 
