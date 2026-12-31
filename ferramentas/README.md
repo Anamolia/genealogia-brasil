@@ -92,3 +92,12 @@ O que ele acusa, com a linha e o registro:
 Ele sai com erro se achou alguma coisa. Sem nada, ainda vale ler as notas: apelido que não está na árvore, e pista como "a neta que é médica", escapam da busca por nome. Primeiro nome que serve para gente viva e falecida vira aviso, para você conferir.
 
 Testado em 30/12/2026 com a árvore de exemplo e com uma árvore inventada: a versão `--sem-vivos` do exemplo passou limpa, e a versão com os nomes acusou os nomes de quem está vivo.
+## Um livro só em imagem, sem índice
+
+Abra uma imagem perto do começo e outra perto do fim, leia a data de cada uma e pergunte qual abrir agora:
+
+```bash
+python3 ferramentas/pagina.py 12/11/1899 --imagens 312 5=03/02/1895 290=20/07/1903
+```
+
+Leia a data da imagem que ele mandou, acrescente no fim e rode de novo. Em geral, três ou quatro imagens bastam. Ele avisa quando as datas voltam para trás: o livro pode estar [fora de ordem](../metodos/01-caminhos.md).
