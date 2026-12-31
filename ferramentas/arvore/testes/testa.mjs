@@ -818,10 +818,51 @@ async function testaPrimos(b, marcado) {
   ok(!r.dois.length && r.n === r.gente, `"Abrir tudo" repetiu ou perdeu gente: ${JSON.stringify(r)}`); ok(r.pont.join() === (marcado ? '12,13' : '12,13,24'), `os atalhos são ${r.pont}`); await c.close();
 }
 
+/* O "primo" escrito em irmaos: com os vivos escondidos, o rel não mostra o nome nem o ano de ninguém vivo, em vista nenhuma. E num lado só ele não vira filho */
+async function testaRel(b, comVivos) {
+  const pasta = path.join(tmp, 'rel' + comVivos), arq = pasta + '.html', onde = `o rel de quem não é irmão${comVivos ? ', com vivos' : ''}`, ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`${onde}: ${oque}`); }; fs.mkdirSync(pasta, { recursive: true });
+  const x = (pos, nome, anos, o = {}) => ({ pos, nome, sexo: pos % 2 ? 'F' : 'M', anos, nivel: 'certo', ...o }), primo = { nome: 'Nilo Umbu', sexo: 'M', anos: '1890 a 1950', rel: 'primo da Marina Ipê' }, viva = { nome: 'Marina Ipê', sexo: 'F', vivo: true, anos: 'nasceu em 1983', rel: 'prima, nascida em 1983' };
+  const pessoas = [x(1, 'Rita Buriti', '1930 a 1999', { irmaos: [{ nome: 'Ivo Umbu', sexo: 'M', anos: '1931 a 1990', rel: 'primo' }, { nome: 'Lia Buriti', sexo: 'F', anos: '1934 a 1998', rel: 'caçula' }] }), x(2, 'Bento Buriti', '1900 a 1970', { irmaos: [primo] }), x(3, 'Joana Angico', '1904 a 1980', { irmaos: [viva] }), x(4, 'Raul Buriti', '1875 a 1940'), x(6, 'Hugo Angico', '1878 a 1944')];
+  for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
+  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq, ...(comVivos ? ['--com-vivos'] : [])], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  const olha = () => p.evaluate(async () => {
+    const e = ms => new Promise(f => setTimeout(f, ms)), l = [], ve = onde => { const t = [document.body.innerText, ...$$('svg text, svg title').map(o => o.textContent), ...$$('[aria-label],[title]').flatMap(o => [o.getAttribute('aria-label'), o.title])].join(' '); l.push([onde, /primo d/i.test(t), /marina/i.test(t), /1983/.test(t)]); };
+    for (const m of MODOS) { modo(m); await e(300); if (m === 'arvore') { arvore.tudo(true); await e(900); } ve(m); }
+    for (const m of ['familia', 'arvore']) { modo(m); for (const id of ['2:0', '3:0', 'p2', 'p3']) { abreGente(id); await e(300); ve(`${m}, ficha ${id}`); } } fechaPainel(); return l;
+  });
+  const antes = await olha(); ok(antes.some(q => q[1] && q[2]), 'com os nomes à mostra, "primo da Marina" não apareceu');
+  await p.evaluate(() => $('#bVivos').click()); await p.waitForTimeout(400); const depois = await olha(), ruins = depois.filter(q => q[2] || q[3]).map(q => q[0]);
+  ok(depois.some(q => q[1]), 'com os vivos escondidos, o primo perdeu o parentesco'); ok(!ruins.length, `com os vivos escondidos, ainda se lê o nome ou o ano de quem está vivo: ${ruins}`);
+  const eu = await p.evaluate(() => { const r = [relacaoCom('1:0'), relacaoCom('1:1'), paisDe('1:0').length]; guarda.poe('recorte', '2'); return r.join(); }); ok(eu === 'primo,irmã,0', `o parentesco saiu ${eu}`);
+  await abre(p, arq); await p.waitForTimeout(500); const r = await p.evaluate(() => [RECORTE, filhosDe('p1').map(id => noDe(id).nome).sort().join(' e '), [...GENTE.values()].filter(n => n.nome === 'Ivo Umbu').map(n => relacaoCom(n.id)).join()].join('; ')); ok(r === '2; Lia Buriti e Rita Buriti; primo da filha', `só o lado do pai: ${r}`); await c.close();
+}
+
+/* O retrato sai recortado no cartão e na ficha. O que vem de um papel que cita gente viva some com ela, na tela e na imagem salva. A figura de teste é metade vermelha, metade azul */
+async function testaRetrato(b) {
+  const pasta = path.join(tmp, 'retrato'), arq = pasta + '.html', ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`retrato: ${oque}`); }; fs.mkdirSync(path.join(pasta, 'fotos'), { recursive: true });
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAANUlEQVR42u3OMQ0AAAzDsCIZfyiFNRLTLku5I6czJx1tGiAgICAgICAgICAgICAgICCgT9ACzqQYW+mQU1AAAAAASUVORK5CYII=', 'base64');
+  for (const [i, n] of ['casal.png', 'festa.png'].entries()) fs.writeFileSync(path.join(pasta, 'fotos', n), Buffer.concat([png, Buffer.from([i])])); // um byte depois do fim: são dois arquivos diferentes
+  const x = (pos, nome, anos, o = {}) => ({ pos, nome, sexo: pos % 2 ? 'F' : 'M', anos, nivel: 'certo', ...o }), pessoas = [{ pos: 1, nome: 'Marina Ipê Buriti', sexo: 'F', vivo: true }, x(2, 'Bento Buriti', '1900 a 1970', { retrato: { foto: 'casal.png', corte: [0, 0, .5], por: 'A Marina disse quem é.' } }), x(3, 'Joana Angico', '1904 a 1980', { retrato: { foto: 'festa.png', corte: [.5, 0, .5] } })];
+  const documentos = [{ slug: 'casal', titulo: 'Retrato antigo', tipo: 'foto', ano: 1905, foto: 'casal.png', papeis: [{ pos: 2, papel: 'na foto' }] }, { slug: 'festa', titulo: 'Festa na roça', tipo: 'foto', ano: 1960, foto: 'festa.png', transcricao: 'Marina Ipê Buriti no colo da mãe.', papeis: [{ pos: 3, papel: 'na foto' }] }];
+  for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
+  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  const olha = sem => p.evaluate(async sem => {
+    const e = ms => new Promise(f => setTimeout(f, ms)), cor = async f => { const i = await createImageBitmap(f), t = document.createElement('canvas'); t.width = i.width; t.height = i.height; const g = t.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, t.width, t.height).data; let r = 0, a = 0; for (let k = 0; k < d.length; k += 4) { if (d[k] > 170 && d[k + 1] < 60 && d[k + 2] < 60) r++; if (d[k] < 60 && d[k + 1] < 60 && d[k + 2] > 170) a++; } return [r > 200, a > 200]; };
+    modo('arvore'); await e(700); const r = { cartao: [2, 3].map(q => !!$(`#svgArvore .cel[data-pos="${q}"] image`)?.getAttribute('href')?.startsWith('data:image/jpeg')), ficha: [], ret: '' };
+    for (const q of [2, 3]) { abrePessoa(q); await e(300); const i = $('.retP img', painel); r.ficha.push(!!i && i.naturalHeight > i.naturalWidth); if (q === 2) r.ret = $('.retP', painel)?.textContent; } fechaPainel(); await e(300);
+    r.salva = await cor((await imagem.faz({ sem })).arquivo); return r;
+  }, sem);
+  const a = await olha(false), s = await olha(true); ok(JSON.stringify([a.cartao, a.ficha, a.salva]) === '[[true,true],[true,true],[true,true]]' && a.ret === 'A Marina disse quem é.', `com os nomes à mostra: ${JSON.stringify(a)}`); ok(s.cartao[1] && s.salva.join() === 'true,false', `a imagem salva sem os vivos: ${JSON.stringify(s)}`);
+  await p.evaluate(() => $('#bVivos').click()); await p.waitForTimeout(400); const v = await olha(true); ok(JSON.stringify([v.cartao, v.ficha, v.salva]) === '[[true,false],[true,false],[true,false]]' && !v.ret.includes('Marina'), `com os vivos escondidos: ${JSON.stringify(v)}`);
+  ok(await p.evaluate(() => { abrePessoa(2); $('.retP [data-doc]', painel).click(); return visor.open && visor.dataset.slug === 'casal'; }), 'o retrato não abre a foto de onde saiu'); await c.close();
+}
+
 const b = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
-const quais = [...paginas]; // testaPrimos põe mais páginas na lista
+const quais = [...paginas]; // testaPrimos, testaRel e testaRetrato põem mais páginas na lista
 const roda = (f, a, t) => () => f(b, a, t).catch(e => falhas.push(`${path.basename(a)}, ${t[0]}: parou: ${e.message.split('\n')[0]}`));
-const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaPrimos(b, 1), () => testaPrimos(b, 0));
+const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaPrimos(b, 1), () => testaPrimos(b, 0), () => testaRel(b, 0), () => testaRel(b, 1), () => testaRetrato(b));
 try { await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) await fila.shift()(); })); } // seis de cada vez: com mais, a máquina da checagem atrasa os movimentos, e o teste mede no meio deles
 
 finally { await b.close(); if (servidor) servidor.close(); }

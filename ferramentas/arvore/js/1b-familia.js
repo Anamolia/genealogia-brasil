@@ -5,7 +5,7 @@
    Os endereços (id) são os mesmos do monta.py:
      p8 posição 8 | 8:3 irmão dela | 8:p0 outro par | 8:f0 outro filho | 8:3/0 filho do irmão | 8:3/p0 par dele | 8:e2 veio de irmaos_e_filhos
      s:slug veio de parentes.json | n:slug foi anotado na página
-   soltos: irmãos de quem ainda não se sabe os pais. outros: quem foi escrito em irmaos com um rel que não é de irmão ("primo", "parente a confirmar"), e deQuem é o caminho de volta: { id, rel }. mesmo: esta posição é a mesma pessoa de outra (implexo). Ao contar gente, pule quem tem mesmo.
+   soltos: irmãos de quem ainda não se sabe os pais. outros: quem foi escrito em irmaos com um rel que não é de irmão ("primo", "parente a confirmar"), e deQuem é o caminho de volta: { id, rel, tipo }. rel já vem sem o nome de quem está escondido; tipo é só a palavra ("primo"). mesmo: esta posição é a mesma pessoa de outra (implexo). Ao contar gente, pule quem tem mesmo.
    semNoticia: ninguém disse que vive, só não se achou a morte. Vem com vivo: true, para ficar protegido, mas a página não diz que está vivo.
    casados: há notícia do casamento. Sem ela, só se sabe que tiveram filhos.
    fichaDe(id): a ficha como está no arquivo, com tudo que ela tem. De quem está vivo vem vazia.
@@ -31,8 +31,6 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
 
   /* ---------- montar ---------- */
   let ligas, uni, outr;
-  /* "meia-irmã" e "irmão gêmeo" são irmãos. "Primo-irmão", "primo" e "parente a confirmar", não: esses ficam sem pais e sem grau de tio. Palavra inteira: "confirmar" também tem "irma" dentro. */
-  const ehIrmao = y => { const r = chato(y.rel || ''); return !r || /\birma[os]*\b|\bgeme/.test(r) && !/\bprim[oa]s?\b/.test(r); };
   function poe(id, x, r) {
     if (x.mesmo_que && !ePos(id)) { igual.set(id, typeof x.mesmo_que === 'number' ? 'p' + x.mesmo_que : x.mesmo_que); return; }
     crus.set(id, x); const viva = !!x.vivo;
@@ -48,10 +46,10 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       const k = dentro(id, pos ? 'f' + i : i), j = pares.findIndex(p => p.nome === y.par);
       poe(k, y, r); uni.push([k, [id, com || y.par_id || (j >= 0 ? dentro(id, 'p' + j) : null)]]); desce(k, y, r);
     });
-    if (!pos) { fichas(x.irmaos).forEach((y, i) => { const k = `${id}/i${i}`; poe(k, y, r); if (ehIrmao(y)) uni.push([k, [], id]); else outr.push([k, id, y.rel]); desce(k, y, r); }); return; }
+    if (!pos) { fichas(x.irmaos).forEach((y, i) => { const k = `${id}/i${i}`; poe(k, y, r); if (outroParente(y)) outr.push([k, id, y]); else uni.push([k, [], id]); desce(k, y, r); }); return; }
     const eu = +C(id).slice(1), pais = [2 * eu, 2 * eu + 1].filter(q => PES.has(q) && !FORA.has(q));
     fichas(x.irmaos).forEach((y, i) => {
-      const k = `${pos}:${i}`; if (!ehIrmao(y)) { poe(k, y, r); outr.push([k, id, y.rel]); desce(k, y, r); return; }
+      const k = `${pos}:${i}`; if (outroParente(y)) { poe(k, y, r); outr.push([k, id, y]); desce(k, y, r); return; }
       const meus = pais.filter(q => !y.lado || (y.lado === 'mae') === !!(q % 2)).map(q => 'p' + q);
       const par = y.par_id || (y.par && meus.flatMap(q => fichas(PES.get(+C(q).slice(1)).pares).map((p, j) => [p.nome, `${C(q).slice(1)}:p${j}`])).find(p => p[0] === y.par)?.[1]);
       poe(k, y, r); uni.push([k, par ? [`p${2 * eu + (y.lado === 'mae' ? 1 : 0)}`, par] : meus, meus.length ? null : id]); desce(k, y, r);
@@ -93,7 +91,9 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       for (const q of pais) { const c = q && C(q); if (c && c !== n.id && GENTE.has(c) && n.pais.length < 2) soma(n.pais, c); }
       const s = solto && GENTE.get(C(solto)); if (s && s !== n) { soma(n.soltos, s.id); soma(s.soltos, n.id); }
     }
-    for (const [f, dono, rel] of outr) { const n = GENTE.get(C(f)), h = GENTE.get(C(dono)); if (n && h && n !== h && !n.deQuem) { soma(h.outros, n.id); n.deQuem = { id: h.id, rel }; } }
+    for (const [f, dono, y] of outr) { // rel é o que a família escreveu, e pode citar gente viva. De quem está escondido vai só a palavra do parentesco: "primo, nascido em 1980" vira "primo"
+      const n = GENTE.get(C(f)), h = GENTE.get(C(dono)); if (n && h && n !== h && !n.deQuem) { soma(h.outros, n.id); const tipo = outroParente(y); n.deQuem = { id: h.id, tipo, get rel() { return omite(n) ? tipo : troca(y.rel).trim(); } }; }
+    }
     for (const n of GENTE.values()) { n.pais.sort((a, b) => (GENTE.get(a).sexo === 'F') - (GENTE.get(b).sexo === 'F')); if (n.pais.length) soma(casal(...n.pais).filhos, n.id); }
     for (const [x, y, info] of ligas) {
       const a = GENTE.get(C(x)), b = GENTE.get(C(y)); if (!a || !b || a === b) continue;
@@ -238,11 +238,12 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   /* "tia-avó", "prima", "marido da tia". Vazio para a pessoa 1. */
   function relacaoCom(id) {
     const n = noDe(id); if (!n || n.pos === 1) return '';
-    if (!memoRel.has(n.id)) memoRel.set(n.id, acha(n)); return memoRel.get(n.id);
+    const k = n.id + (estado.esconder ? ' escondido' : ''); if (!memoRel.has(k)) memoRel.set(k, acha(n)); return memoRel.get(k); // o rel que a família escreveu muda quando os nomes se escondem
   }
   /* O parentesco que a família escreveu, sem inventar grau: "primo do bisavô", "filha do primo do bisavô" */
+  const escrito = o => { const { rel } = GENTE.get(o).deQuem; return rel[0].toLowerCase() + rel.slice(1).replace(/[.\s]+$/, ''); };
   function doOutro(n, o) {
-    const { id, rel } = GENTE.get(o).deQuem, base = rel[0].toLowerCase() + rel.slice(1).replace(/[.\s]+$/, '') + (id === 'p1' ? '' : ' ' + dO(id, relacaoCom(id))), s = sangue(o, n.id);
+    const { id } = GENTE.get(o).deQuem, base = escrito(o) + (id === 'p1' ? '' : ' ' + dO(id, relacaoCom(id))), s = sangue(o, n.id);
     if (s) return s.u || s.d ? `${graus(s)} ${dO(o, base)}` : base;
     for (const u of n.unioes) { const q = u.par && sangue(o, u.par); if (q) return `${conjuge(n.id, u)} ${q.u || q.d ? `${dO(u.par, graus(q))} ` : ''}${dO(o, base)}`; }
     return '';
@@ -260,8 +261,9 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     }
     return r ? r.t : 'parente por casamento';
   }
-  /* O que b é de a, sejam quem forem: { t: "tia-avó", via: [a ... b], comum: [os antepassados que os dois têm] }. null quando nem um casamento liga os dois direto. */
-  function entre(a, b) {
+  /* O que b é de a, sejam quem forem: { t: "tia-avó", via: [a ... b], comum: [os antepassados que os dois têm] }. null quando nem um casamento, nem o "primo" que a família escreveu, liga os dois direto. */
+  const entre = (a, b) => porLaco(a, b) || peloEscrito(a, b);
+  function porLaco(a, b) {
     const x = noDe(a), y = noDe(b); if (!x || !y || x === y) return null;
     const via = s => [...s.cima, ...s.baixo.slice(1)].filter(Boolean), s = sangue(x.id, y.id);
     if (s) { // o casal de cima: os pais que o último de cada lado têm em comum
@@ -272,6 +274,19 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     for (const u of y.unioes) if (u.par === x.id) return { t: conjuge(y.id, u), via: [x.id, y.id], comum: [] };
       else { const q = u.par && sangue(x.id, u.par); if (q) tenta(q.u + q.d, `${conjuge(y.id, u)} ${dO(u.par, graus(q))}`, [...via(q), y.id]); }
     for (const u of x.unioes) { const q = u.par && sangue(u.par, y.id); if (q) tenta(q.u + q.d, q.u === 1 && !q.d ? g2(y.id, 'sogro', 'sogra') : q.u === 1 && q.d === 1 ? g2(y.id, 'cunhado', 'cunhada') : !q.u && q.d === 1 ? g2(y.id, 'enteado', 'enteada') : `${graus(q)} ${dO(u.par, conjuge(u.par, u))}`, [x.id, ...via(q)]); }
+    return r;
+  }
+  /* Um dos dois, ou alguém ligado a ele, foi escrito como "primo" ou "parente a confirmar" de uma ficha. Passa por ali com as palavras da família: "primo do bisavô" e, na volta, "bisneta do primo" */
+  const VOLTA = { pri: ['primo', 'prima'], tio: ['sobrinho', 'sobrinha'], tia: ['sobrinho', 'sobrinha'], sob: ['tio', 'tia'], cun: ['cunhado', 'cunhada'], con: ['concunhado', 'concunhada'], par: ['parente', 'parente'] };
+  function peloEscrito(a, b) {
+    const x = noDe(a), y = noDe(b); let r = null; if (!x || !y || x === y) return r;
+    const passo = (de, palavra, ate) => { // de: do lado de x. ate: do lado de y
+      const p = de === x ? { via: [x.id] } : porLaco(x.id, de.id), q = ate === y ? { via: [y.id] } : porLaco(ate.id, y.id); if (!p || !q) return; const via = [...p.via, ...q.via]; if (r && via.length >= r.via.length) return;
+      const t = q.t ? `${q.t} ${dO(ate.id, palavra)}` : palavra; r = { t: p.t ? `${t} ${dO(de.id, p.t)}` : t, via, comum: [] };
+    };
+    for (const o of GENTE.values()) if (o.deQuem && !o.mesmo) {
+      const h = GENTE.get(o.deQuem.id); passo(h, escrito(o.id), o); passo(o, g2(h.id, ...VOLTA[o.deQuem.tipo.slice(0, 3)]), h);
+    }
     return r;
   }
   function caminhoAte(id) { // de quem está na posição 1 até a pessoa, passando por pais, filhos e casamentos

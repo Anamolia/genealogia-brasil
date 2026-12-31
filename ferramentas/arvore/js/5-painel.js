@@ -33,9 +33,9 @@ const frase = s => { const t = maiuscula(String(s).trim()); return /[.!?]$/.test
 const ve = id => { const n = noDe(id); return !!n && (estado.pistas || n.nivel !== 'pista'); };
 const fraca = n => !omite(n) && n.pos !== 1 && FORCA[n.nivel] < 4;
 
-/* As duas letras do nome. De quem está escondido, nem isso. */
+/* O retrato, se há um que possa aparecer, ou as duas letras do nome. De quem está escondido, nem isso. */
 function letras(id) {
-  const n = noDe(id); if (n.vivo && estado.esconder || n.nome === ESCONDIDO) return icone('pessoa');
+  const n = noDe(id); if (n.vivo && estado.esconder || n.nome === ESCONDIDO) return icone('pessoa'); const r = retratoDe(id); if (r) return retratoNo(r);
   const l = n.nome.replace(/["“(].*?["”)]/g, ' ').split(/\s+/).filter(w => /^\p{Lu}/u.test(w)); return esc((l[0]?.[0] || '') + (l.length > 1 ? l[l.length - 1][0] : ''));
 }
 const semPartir = h => h.replace(/[^\s<>]+-[^\s<>]+/g, '<span class="semQ">$&</span>'); // nome com hífen não muda de linha no meio
@@ -162,7 +162,7 @@ function htmlFicha(n, pos = n.pos || 0) {
   const seloB = vivo || pos === 1 ? '' : `<button type="button" class="seloB${duvida || aberto ? ' dito' : ''}" data-sabe aria-label="${NIVEIS[k].rot}${aberto ? ', com uma dúvida' : ''}. Ver como sabemos" title="Ver como sabemos">${selo(k, n.ramo ?? 0)}${duvida ? NIVEIS[k].rot : aberto ? 'Com uma dúvida' : ''}</button>`;
   const outro = !pos && n.deQuem, irmao = !pos && !outro && irmaosDo(n.id).map(x => ({ ...x, n: noDe(x.id) })).find(x => x.n.pos > 1), rel = pos ? parentesco(pos) : maiuscula(relacaoCom(n.id)) + daRaiz();
   const vida = vivo ? [] : vidaDe(n, c), anosT = n.semNoticia ? maiuscula(SEM_NOTICIA) : n.vivo ? porSexo(n, 'Vivo', 'Viva') + (vida.length || !n.anos ? '' : ', ' + n.anos) : vida.length < 2 && n.anos ? maiuscula(n.anos) : '';
-  const cab = `<header class="pcab t${n.ramo ?? 0}"><div class="nomeP"><h2 tabindex="-1">${tit ? `<span class="titulo">${T(tit)} </span>` : ''}${semPartir(T(nm))}</h2>${seloB ? ' ' + seloB : ''}</div>
+  const cab = `<header class="pcab t${n.ramo ?? 0}">${retratoFicha(n)}<div class="nomeP"><h2 tabindex="-1">${tit ? `<span class="titulo">${T(tit)} </span>` : ''}${semPartir(T(nm))}</h2>${seloB ? ' ' + seloB : ''}</div>
     <p class="par">${outro ? `${T(maiuscula(outro.rel))} de ${T(nomeDe(outro.id))}.` : T(frase(rel))}${irmao ? ` ${T(maiuscula(c.rel || porSexo(n, 'irmão', 'irmã')))} de ${T(nome(irmao.n.pos))}${irmao.meio ? `, só por parte de ${irmao.meio === 'pai' ? 'pai' : 'mãe'}` : ''}.` : ''}</p>${anosT ? `<p class="anosP">${T(anosT)}</p>` : ''}</header>`;
   const outros = (vivo ? [] : c.outros_nomes || []).map(troca), hs = vivo ? [] : pos ? histDe(n.pos || pos) : HIST.filter(h => (c.hist || []).includes(h.slug));
   const hist = c.historia?.length ? paras(c.historia) : n.nota ? `<p>${T(frase(n.nota))}</p>` : '';

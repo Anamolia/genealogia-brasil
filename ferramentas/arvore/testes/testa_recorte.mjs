@@ -180,6 +180,34 @@ test('o papel de alguém vivo que saiu da lista continua marcado, para a foto su
   const r = recorta(d, 3).documentos; assert.equal(r.find(x => x.slug === 'certidao-rita').cita_vivo, true); assert.equal(r.find(x => x.slug === 'batismo-serafina').cita_vivo, undefined);
 });
 
+/* Quem foi escrito em `irmaos` como primo não vira filho do pai nem irmão do meio-irmão: continua primo, junto da ficha de quem era a posição 1. */
+test('o primo que está em irmaos continua primo de quem era a posição 1', () => {
+  const d = dados(), um = d.pessoas[0], i = um.irmaos.length, primo = o => ({ nome: 'Nilo Umbu', sexo: 'M', rel: 'primo', ...o });
+  um.irmaos.splice(1, 0, primo({ filhos: [{ nome: 'Ivo Umbu', sexo: 'M' }] }), primo({ nome: 'Dita Umbu', sexo: 'F', rel: 'parente a confirmar', lado: 'mae' })); um.irmaos.push({ nome: 'Zita Imbuia Jatobá', sexo: 'F', rel: 'caçula' });
+  d.parentes = [{ id: 's:eva', nome: 'Eva Umbu', filho_de: ['1:1/0'] }];
+  const pai = recorta(d, 2), mae = recorta(d, 3), f = r => r.pessoas[0].filhos.map(x => x.nome), eu = r => r.pessoas[0].filhos[0];
+  assert.deepEqual(f(pai), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Lia Peroba Jatobá', 'Zita Imbuia Jatobá']); assert.deepEqual(f(mae), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Davi Imbuia Cedro', 'Zita Imbuia Jatobá']);
+  assert.deepEqual(eu(pai).irmaos.map(x => [x.nome, x.rel, x.par]), [['Nilo Umbu', 'primo', undefined]]); assert.deepEqual(eu(mae).irmaos.map(x => [x.nome, x.lado]), [['Nilo Umbu', undefined], ['Dita Umbu', undefined]]);
+  assert.deepEqual(pai.parentes[0].filho_de, ['1:f0/i0/0']); assert.deepEqual(mae.parentes[0].filho_de, ['1:f0/i0/0']);
+  const r = doIrmao(d, i + 1), z = r.pessoas.find(x => x.pos === 1); // Davi, o meio-irmão por parte de mãe
+  assert.equal(z.nome, 'Davi Imbuia Cedro'); assert.deepEqual(z.irmaos.map(x => x.nome), ['Rita Imbuia Jatobá', 'Caio Imbuia Jatobá', 'Zita Imbuia Jatobá']);
+  assert.deepEqual(z.irmaos[0].irmaos.map(x => x.nome), ['Nilo Umbu', 'Dita Umbu']); assert.deepEqual(r.parentes[0].filho_de, ['1:0/i0/0']);
+  assert.equal(recorta(dados(), 2).pessoas[0].filhos[0].irmaos, undefined); // sem primo, nada muda
+});
+
+test('o papel de onde sai um retrato fica no lado em que a pessoa está, e o retrato do meio-irmão vai junto', () => {
+  const d = dados(), um = d.pessoas[0], r1 = { foto: 'retrato-1' }, r2 = { docs: ['casal'], corte: [.1, .1, .4] };
+  d.pessoas.find(x => x.pos === 4).retrato = r2; Object.assign(um.irmaos[2], { vivo: false, anos: '1950 a 1990', retrato: r1 }); d.documentos.push({ slug: 'casal', papeis: [] });
+  const tem = r => r.documentos.some(x => x.slug === 'casal'); assert.ok(tem(recorta(d, 2))); assert.ok(!tem(recorta(d, 3))); // é o retrato do pai do pai
+  const z = doIrmao(d, 2).pessoas.find(x => x.pos === 1); assert.deepEqual([z.nome, z.retrato], ['Davi Imbuia Cedro', r1]);
+});
+test('o retrato só aparece quando a foto pode aparecer, e nunca o de quem está vivo', () => {
+  const js = fs.readFileSync(new URL('../js/5a-retratos.js', import.meta.url), 'utf8'), pode = new Set(['casal', 'festa']), fichas = { morto: { retrato: { docs: ['casal'], corte: [0, 0, .5] } }, dois: { retrato: { docs: ['casal', 'festa'] } }, so: { retrato: { foto: 'retrato-1', por: 'A avó disse.' } }, viva: { retrato: { foto: 'retrato-1' } }, nada: {}, some: { retrato: { docs: ['outro'] } } };
+  const retratoDe = new Function('noDe', 'fichaDe', 'DOCS', 'D', 'foto', js + '; return retratoDe;')(id => ({ id, vivo: id === 'viva' }), id => fichas[id], new Map([['casal', { slug: 'casal' }], ['festa', { slug: 'festa' }]]), { fotos: { 'retrato-1': 'data:so' } }, d => d && pode.has(d.slug) ? 'data:' + d.slug : null);
+  const ve = () => Object.keys(fichas).filter(id => retratoDe(id)); assert.deepEqual(ve(), ['morto', 'dois', 'so']); assert.deepEqual([retratoDe('morto').src, retratoDe('morto').doc.slug, retratoDe('so').src, retratoDe('so').por], ['data:casal', 'casal', 'data:so', 'A avó disse.']);
+  pode.delete('festa'); assert.deepEqual(ve(), ['morto', 'so']); pode.delete('casal'); assert.deepEqual(ve(), ['so']); // com os vivos escondidos, a foto que cita um deles sai, e o retrato sai junto
+});
+
 /* Em JavaScript, >> e << contam com sinal e só vão até 2^31. Na 32ª geração a posição passa disso. */
 test('na 32ª geração, o lado, o ramo e o caminho continuam certos', () => {
   const linha = nome => fonte.split('\n').find(l => l.startsWith(`const ${nome} = `));
