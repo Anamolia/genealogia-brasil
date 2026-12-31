@@ -179,7 +179,22 @@ O [recenseamento de 1920, volume de Pernambuco](https://archive.org/details/rece
 
 **O volume inteiro tem texto automático**, o que deixa procurar um nome nos 59 municípios de uma vez, sem folhear: abra [Pernambuco_djvu.txt](https://archive.org/stream/recenseamento1920pe/Pernambuco_djvu.txt) e use Ctrl+F. Para achar a página impressa de um nome, suba no texto até a linha "PROPRIETÁRIOS" mais próxima: logo acima dela vêm o número da página e o nome do município. O índice do fim do livro dá o total de estabelecimentos de cada município, útil para saber se vale a leitura à mão (Bonito tem 644, Caruaru 998).
 
-*Engana* porque só traz quem era dono, sem idade nem parentes, e porque o texto automático muda muito de município para município: onde ele é ruim, o nome some da busca. Nas páginas de Bonito, por exemplo, saem "Fiancisco" por Francisco, "Ribeho" por Ribeiro e "Rochigues" por Rodrigues, e a inicial do meio de um nome pode trocar de letra. Zero na busca por nome não descarta ninguém: no município que interessa, leia a imagem do município inteiro. Testado em 29/12/2026: procurei um sobrenome no volume todo e ele apareceu em três municípios; nas páginas de um quarto, o texto está ruim demais para o zero valer. A imagem desse município, não li. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 296](https://github.com/jotage0410/genealogia-brasil/pull/296).
+*Engana* porque só traz quem era dono, sem idade nem parentes, e porque o texto automático muda muito de município para município: onde ele é ruim, o nome some da busca. Nas páginas de Bonito, por exemplo, saem "Fiancisco" por Francisco, "Ribeho" por Ribeiro e "Rochigues" por Rodrigues, e a inicial do meio de um nome pode trocar de letra. Zero na busca por nome não descarta ninguém: no município que interessa, leia a imagem do município inteiro. Testado em 29/12/2026: procurei um sobrenome no volume todo e ele apareceu em três municípios; nas páginas de um quarto, o texto está ruim demais para o zero valer. Como conferi esse município está logo abaixo. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 296](https://github.com/jotage0410/genealogia-brasil/pull/296).
+
+**Como conferir um município sem ler todas as linhas na imagem.** Serve para quando o texto automático é ruim e você quer saber quanto vale o zero. O Claude faz isso por você, se você pedir. Testado em 29 e 30/12/2026:
+
+1. **Baixe o livro.** Na [página do volume](https://archive.org/details/recenseamento1920pe), em "Download options", escolha PDF.
+2. **Separe as páginas do município em imagens:** `pdftoppm -f 7 -l 11 -r 300 -png -gray Pernambuco.pdf pagina`, por exemplo, separa as páginas 8 a 12 do livro, de Águas Belas. **O número da página do PDF não bate com o impresso, e a diferença muda no meio do volume:** a 7 do PDF é a 8 do livro, mas a 188 do PDF é a 187. Confira no cabeçalho, que traz o número e o município.
+3. **Leia cada página com outro programa**, o [tesseract](https://github.com/tesseract-ocr/tesseract), em dois modos: `OMP_THREAD_LIMIT=1 tesseract pagina-007.png saida -l por --psm 6`, e de novo com `--psm 4`. Você fica com três leituras, contando a do Internet Archive.
+4. **Procure o sobrenome nas três**, inclusive mal escrito.
+5. **Veja que linhas faltam.** Os estabelecimentos são numerados em sequência em cada município. Junte os números que as três leituras reconheceram: os que faltam são linhas para ler na imagem.
+6. **Abra a imagem** dessas linhas e de toda linha com nome parecido.
+
+Num município com mais de 600 estabelecimentos, a melhor das três leituras reconheceu 581 números. As três juntas deixaram 24 de fora, e só esses eu li na imagem.
+
+*Engana* porque reconhecer o número não garante que o nome da mesma linha saiu certo. O zero fica bem mais forte, mas só a leitura da imagem inteira dá certeza.
+
+**O tesseract travou?** O `OMP_THREAD_LIMIT=1` importa quando várias páginas são lidas ao mesmo tempo. Num computador de 4 núcleos, quatro leituras juntas sem ele não terminaram em 40 segundos e deixaram arquivos vazios; com ele, as quatro acabaram em menos de 2 segundos. Uma página por vez, tanto faz. Com ele, as 443 páginas do volume levaram 16 minutos.
 
 ## Diario de Pernambuco no Internet Archive, sem código de verificação
 
