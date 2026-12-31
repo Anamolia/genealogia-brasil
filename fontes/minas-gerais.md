@@ -328,6 +328,23 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 
 **Diocese de Itabira–Coronel Fabriciano:** o [inventário público da Cúria](https://dioceseitabira.org.br/acervo-de-livros-de-registros-na-curia-diocesana/) relaciona livros por município, paróquia, sacramento e período. Em Coronel Fabriciano, lista cópia do livro de batizados de São Sebastião de 1944 a 1951, além de índices e livros posteriores. O inventário ajuda a saber se vale pedir uma busca, mas não oferece consulta às imagens. As [orientações da Diocese](https://dioceseitabira.org.br/publicacoes_oficiais/orientacoes-para-emissao-de-certidoes-declaracoes-e-para-pesquisa-nos-arquivos-paroquiais-e-diocesano/) pedem nome completo, cidade, paróquia e comunidade, data aproximada e filiação; o solicitante também deve apresentar identificação e requerimento assinado com a finalidade. Para certidão de outra pessoa, é exigida comprovação de parentesco. Funcionários consultam os livros, que não ficam nas mãos do requerente; taxa e envio podem ser cobrados. Páginas e regras conferidas em 30/12/2026; não consultei imagem nem assento individual. Dica de [canedoga](https://github.com/canedoga), no [PR 654](https://github.com/jotage0410/genealogia-brasil/pull/654).
 
+### Candeias: o índice de batismos de 1905 a 1911
+No FamilySearch, as folhas de batismo de Candeias pulam de 1898 para maio de 1910. Mas o grupo 102662406, com título de 1910 a 1911, traz no fim um índice dos batismos de **1905 a 1911**: nome, pai ou mãe, ano, folha e livro. Serve para achar quem nasceu nesse intervalo e saber que folha pedir ao Arquivo Diocesano de Oliveira, que guarda os livros.
+
+1. Com a conta grátis aberta, abra [Imagens, Candeias](https://www.familysearch.org/pt/records/images/search-results?place=3053555) e o grupo 102662406. A primeira imagem tem cadeado: clique em outra.
+2. Digite o número na caixa "Imagem". As Marias de 1906 em diante estão da 106 à 111. A letra S está da 118 à 120.
+3. Anote o ano, a folha e o livro.
+
+Para casamento, abra o grupo 004449440. O site diz 1922, mas ele chega pelo menos a maio de 1927 e traz os pais dos noivos.
+
+**Exemplo inventado:** Rita Curió nasceu em 1907, e não há folha desse ano no site. No índice, letra R, aparece "Rita, Bento Jatobá, 1907, folha 49, livro 3". Com isso se pede a cópia ao arquivo.
+
+**Quando engana:**
+- O índice é cópia recente e dá um nome só, do pai ou da mãe.
+- O grupo 102662417, "Matrimônios Candeias, Livro 1", tem folha de Cristais: a mesma folha de 1926 está no filme de Cristais, assinada pelo vigário de lá. Veja quem é o padre antes de dizer o lugar.
+
+Testado em 30/12/2026: li na imagem as Marias de 1906 a 1911 e a letra S. No livro de casamentos, li pela transcrição automática de 1925 a maio de 1927.
+
 ## Cuidados daqui
 
 - **Mudanças de nome de vilas e distritos:** muitas cidades mineiras tinham nomes coloniais diferentes (Vila Rica virou Ouro Preto; São José del-Rei virou Tiradentes; Vila do Príncipe virou Serro; Tamanduá virou Itapecerica; Santo Antônio do Monte, Curvelo, Baependi e Campanha originaram dezenas de municípios). Confira sempre a formação administrativa antes de aceitar zero ([toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md)).
