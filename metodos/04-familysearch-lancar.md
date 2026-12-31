@@ -69,6 +69,20 @@ Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão;
 
   Exemplo inventado: o motivo "Batismo de Rita Curió, 1850" some do campo; com o passo 2, fica. *Engana:* `execCommand` é antigo e um navegador novo pode deixar de aceitar; não testei fora do Chrome. Testado em 29/12/2026, criando fontes e anotações, com as fichas reabertas depois. Dica de [marcosteixeira](https://github.com/marcosteixeira).
 
+### Papel de outro site: a fonte com link, sem subir a imagem
+Serve quando a prova está no site de um arquivo, e não no FamilySearch, e o arquivo não deixa claro se a foto pode ser republicada. Quem abrir a ficha confere o papel na origem.
+
+1. Na ficha, aba Fontes, "Acrescentar fonte", "Acrescentar nova fonte".
+2. Ponha a data do evento e um título com o que é, de quem, onde e quando.
+3. Em "URL da página da internet", cole o link do livro no site do arquivo.
+4. Na citação, escreva o arquivo, o livro, o código, a folha e o **número da imagem**. O link costuma abrir o livro na capa, e não na página.
+5. Nas anotações, copie o trecho que interessa e diga como leu: na imagem, no índice ou no resumo do arquivo.
+6. No motivo, diga o que o papel prova sobre **aquela** pessoa. Depois marque a fonte nos dados que ela prova.
+
+Exemplo inventado: batismo de Rita Curió, 02/02/1740. O link abre o livro, a citação diz "imagem 15, folha 14", as anotações trazem o trecho com os pais e os avós, e o motivo diz "o batismo nomeia os pais".
+
+*Engana* quando o arquivo muda de endereço: o link quebra, e só a citação completa salva. E o link abre o papel inteiro: se ele cita gente viva, não repita o nome dela na fonte. Testado em 30/12/2026, com dezenas de fontes de um arquivo de Portugal, que entraram na hora. No mesmo dia, parte das imagens de livro enviadas às Recordações foi restrita pelo site, sem dizer a regra. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
+
 ### Uma fonte para a família inteira
 Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:
 
