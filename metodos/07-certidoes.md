@@ -104,6 +104,8 @@ Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que q
 A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CERTIDAO.md`.
 
 ## Onde pedir
+Vai pessoalmente? `python3 ferramentas/viagem.py "CIDADE"` junta em uma folha todos os papéis da família que faltam ali.
+
 - [registrocivil.org.br](https://www.registrocivil.org.br): portal oficial, com pagamento na hora.
 - No próprio cartório. A lista fica no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios).
 - O preço muda por estado e por ano. Veja a tabela do tribunal de justiça antes.

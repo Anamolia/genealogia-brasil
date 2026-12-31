@@ -22,6 +22,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
 | `naquele_ano.py` | Quem da família estava vivo em um ano, com que idade e onde. Para saber **quem pode estar em uma lista** de eleitores, moradores ou passageiros |
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |
+| `viagem.py` | Vai à cidade dos avós? O que pedir no cartório e na igreja e o que ver no cemitério, em uma folha |
 | `datas.py` | Lê a data escrita por extenso, com grafia de época ("dezaseis de 8bro de mil oitocentos e secenta"), e o que depende do dia do papel ("a cinco do corrente"). Confere o ano pelo dia da semana, acha o nascimento pela idade, dá o dia das festas da igreja e converte data francesa, japonesa e russa |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
