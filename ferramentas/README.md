@@ -30,6 +30,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `mesma.py` | É a mesma pessoa? Põe dois registros lado a lado e diz o que bate, o que pesa contra e que papel resolve. Compara duas pessoas da árvore, uma da árvore com um papel que você achou, ou dois papéis. Sem nome nenhum, lista quem tem nome repetido na árvore. Nunca junta ninguém |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
+| `geracoes.py` | Quanto da árvore já se sabe, geração por geração, e **em quem cada linha para** |
 | `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, `pagina` faz disso uma página com botão de copiar, e `feito` anota no diário o que entrou. Dado que mudou depois volta para a fila. Nada é enviado sozinho |
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
 | `aniversarios.py` | As datas da família nos próximos dias (nascimento, casamento, morte) e quantos anos fazem. `--agenda` grava um arquivo para o Google, o iPhone ou o Outlook |
