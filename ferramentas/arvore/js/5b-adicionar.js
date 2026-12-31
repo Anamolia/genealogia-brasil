@@ -34,9 +34,8 @@ document.addEventListener('gente', ordenaPares, true); ordenaPares(); // antes d
 const poeNaPosicao = (() => {
   /* A regra do pareceVivo, de js/1b-familia.js e do monta.py: na falta de notícia da morte, protege. g: a geração, 0 para a pessoa 1. filho: o ano em que nasceu um filho dela */
   const viva = (x, g, filho) => {
-    if (x.vivo) return true; const SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i, t = [x.anos, x.nota].filter(Boolean).join('; '), m = String(x.morte?.texto ?? (typeof x.morte === 'object' ? '' : x.morte ?? ''));
-    if (x.morte?.ano || m && !SEM.test(m) || /\bmorr|\bfalec|óbito|enterrad|sepultad|†|\d{4}\s*(?:a|até|-)\s*\d{4}/i.test(t) && !SEM.test(t)) return false;
-    const a = x.nasc?.ano || +(/\d{4}/.exec(`${x.nasc?.texto ?? x.nasc ?? ''}; ${t}`) || [])[0]; const LIM = new Date().getFullYear() - 110; return a ? a > LIM : g <= 2 && !(filho && filho - 12 <= LIM);
+    if (x.vivo) return true; if (jaMorreu(x)) return false; const { ano, apos } = nascimentoDe(x); if (ano || apos > LIMITE) return (ano || apos) > LIMITE;
+    const a = !apos && +(/\d{4}/.exec([x.anos, x.nota].filter(Boolean).join('; ')) || [])[0]; return a ? a > LIMITE : g <= 2 && !(filho && filho - 12 <= LIMITE);
   };
   const vaga = (f, x) => { const q = 2 * f + (x.sexo === 'F' ? 1 : 0); return PES.has(f) && !PES.has(q) && !FORA.has(q) && !ePonteiro(f) ? q : null; };
   const poe = (f, x) => {

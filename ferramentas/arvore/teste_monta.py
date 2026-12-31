@@ -695,6 +695,23 @@ class Familia(Casa):
         r = self.js(ano + "const f = religa(l), a = noDe('n:iara'), t = T('A Iara ficou.'); estado.esconder = true; const e = [nomeDe('n:iara'), T('A Iara ficou.')]; const n = f.gente; return { n, perdidos: f.perdidos.map(x => x.slug), a: [a.vivo, a.nasc, a.nota, a.pais, relacaoCom('n:iara')], u: unioesDe('n:nilo').map(u => [nomeDe(u.par), u.ano]), t, e, volta: religa([]).gente };")
         self.assertEqual(r, {'n': 11, 'perdidos': ['solto'], 'a': [True, None, None, ['2:0/0'], 'filha do primo'], 'u': [['Dita Ipê', 1985], ['Pessoa viva', None]], 't': 'A Iara ficou.', 'e': ['Pessoa viva', 'Uma pessoa viva ficou.'], 'volta': 8})
 
+    def test_quem_e_anotado_na_pagina_segue_a_regra_do_monta(self):
+        """A página decide sozinha quem pode estar vivo numa lista trazida. Tem de dar o mesmo que ao montar o arquivo."""
+        fichas = [('Rita', True, {'anos': 'nasceu em 1950', 'nota': 'Mora em Morretes.'}), ('Lia', True, {'anos': 'nasceu em 1950', 'nota': 'Morou no Recife de 1975 a 1990.'}), ('Dora', True, {'anos': 'nasceu entre 1940-1945'}),
+                  ('Nina', True, {'nasc': 'entre 1900 e 1950'}), ('Zita', True, {'nasc': {'ano': 1900, 'texto': 'entre 1900 e 1950'}}), ('Olga', True, {'nasc': 'depois de 1900'}), ('Vera', True, {'anos': 'nasceu depois de 1950'}),
+                  ('Alba', False, {'nasc': 'entre 1910 e 1915'}), ('Ema', False, {'anos': 'nasceu em 1950, morreu em 2005'}), ('Iris', False, {'nota': '14/08/1936 a 09/11/1996, no Rio'}), ('Cora', False, {'anos': '1936 a 1996'}), ('Tina', False, {'nota': 'Faleceu no Recife.'})]
+        lista = [{'slug': n.lower(), 'nome': f'{n} Umbu', 'sexo': 'F', 'filho_de': ['p4', 'p5'], **x} for n, _, x in fichas]
+        certo = {n: vivo for n, vivo, _ in fichas}
+        r = self.casa(anotados=lista)
+        self.assertEqual({n: r[f'n:{n.lower()}']['vivo'] for n in certo}, certo, 'monta.py')
+        self.casa()
+        r = self.js(f"religa({json.dumps(lista)}); return Object.fromEntries({json.dumps([*certo])}.map(n => [n, noDe('n:' + n.toLowerCase()).vivo]));")
+        self.assertEqual(r, certo, 'página')
+
+    def test_anotado_filho_de_quem_morreu_em_data_aberta(self):
+        for morte, vivo in (('depois de 1910', True), ('foi sepultado depois de 1910', True), ('entre 1900 e 1930', True), ('antes de 1910', False), ('entre 1900 e 1910', False)):
+            self.casa(p4={'anos': None, 'morte': morte}, p5={'anos': None})
+            self.assertEqual(self.js("religa([{ slug: 'rita', nome: 'Rita Umbu', sexo: 'F', filho_de: ['p4', 'p5'] }]); return noDe('n:rita').vivo;"), vivo, morte)
 
     def test_esconder_na_tela_e_igual_ao_sem_vivos(self):
         """A chave "Esconder vivos" e o --sem-vivos têm de tirar os mesmos nomes, e poupar os mesmos de gente antiga."""
