@@ -179,3 +179,18 @@ test('o papel de alguém vivo que saiu da lista continua marcado, para a foto su
   const d = dados(); d.documentos.push({ slug: 'certidao-rita', papeis: [{ pos: 1, papel: 'registrada' }, { pos: 3, papel: 'mãe' }] });
   const r = recorta(d, 3).documentos; assert.equal(r.find(x => x.slug === 'certidao-rita').cita_vivo, true); assert.equal(r.find(x => x.slug === 'batismo-serafina').cita_vivo, undefined);
 });
+
+/* Em JavaScript, >> e << contam com sinal e só vão até 2^31. Na 32ª geração a posição passa disso. */
+test('na 32ª geração, o lado, o ramo e o caminho continuam certos', () => {
+  const linha = nome => fonte.split('\n').find(l => l.startsWith(`const ${nome} = `));
+  const { lado, ramo, caminho } = new Function(['ger', 'ramo', 'lado', 'caminho'].map(linha).join('\n') + '; return { lado, ramo, caminho };')();
+  const doPai = 2 ** 31, daMae = 2 ** 32 - 1;
+  assert.equal(lado(doPai), 'pelo lado do pai'); assert.equal(lado(daMae), 'pelo lado da mãe');
+  assert.equal(ramo(doPai), 4); assert.equal(ramo(daMae), 7);
+  assert.equal(caminho(doPai).length, 31); assert.equal(caminho(doPai).at(-1), 2);
+});
+test('o recorte leva quem está na 32ª geração para o lugar certo', () => {
+  const d = dados(); d.pessoas.push({ pos: 2 ** 31, nome: 'Tomás Jatobá', sexo: 'M', passo: { filho_pos: 2 ** 30 } }, { pos: 2 ** 32 - 1, nome: 'Zita Angico', sexo: 'F', passo: { filho_pos: 2 ** 31 - 1 } });
+  assert.equal(recorta(d, 2).pessoas.find(p => p.nome === 'Tomás Jatobá')?.pos, 2 ** 30);
+  assert.equal(recorta(d, 3).pessoas.find(p => p.nome === 'Zita Angico')?.pos, 2 ** 31 - 1);
+});

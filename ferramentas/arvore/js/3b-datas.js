@@ -181,7 +181,7 @@ const datas = (() => {
     if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo);
     v.hoje = !!p.vivo && !p.sem_noticia; if (v.hoje) L.push(HOJE + .5); // só chega aqui na página montada com --com-vivos
     // a mãe estava viva quando o filho nasceu; o pai, nove meses antes. Vale qualquer filho que não seja só provável, se a data dele couber na vida dela
-    const id = typeof p.pos === 'number' ? 'p' + p.pos : p.pos, mu = p.fem ?? eMulher(p.pos), filhos = (p.nivel === 'pista' ? [] : filhosDe(id)).map(noDe).filter(n => n && (n.pos ? n.pos === p.pos >> 1 : !['pista', 'provavel'].includes(n.nivel))).map(n => ({ n, t: nascFirme(n) })).filter(x => x.t != null && (nasc == null || x.t > nasc + 10) && x.t < (v.morte ?? v.alto ?? Infinity) + 1).sort((a, b) => a.t - b.t);
+    const id = typeof p.pos === 'number' ? 'p' + p.pos : p.pos, mu = p.fem ?? eMulher(p.pos), filhos = (p.nivel === 'pista' ? [] : filhosDe(id)).map(noDe).filter(n => n && (n.pos ? n.pos === p.pos >>> 1 : !['pista', 'provavel'].includes(n.nivel))).map(n => ({ n, t: nascFirme(n) })).filter(x => x.t != null && (nasc == null || x.t > nasc + 10) && x.t < (v.morte ?? v.alto ?? Infinity) + 1).sort((a, b) => a.t - b.t);
     for (const { t } of filhos) L.push(Math.min(mu ? t : (t % 1 === .5 ? piso(t) : t) - .75, v.morte ?? Infinity));
     const [f1] = filhos; if (f1 && !it.some(x => x.cl === 'vida' || x.cl === 'morte')) add(f1.t, `Nasce ${f1.n.sexo === 'F' ? 'a filha' : 'o filho'}, ${f1.n.nome}.`, 'vida', { filho: f1.n.id });
     // quem casa, batiza um filho ou é padrinho já não era criança: vivia desde uns anos antes
@@ -332,7 +332,7 @@ const datas = (() => {
       }
       if (sem.length || semP.length) {
         const s = document.createElement('div'); s.className = `dt-sem t${r}`; s.style.cssText = `left:${G.l}px;top:${y + 2}px;width:${G.fim - G.l}px`;
-        const filho = q => `${q % 2 ? 'mãe' : 'pai'} de ${T(nome(q >> 1))}`;
+        const filho = q => `${q % 2 ? 'mãe' : 'pai'} de ${T(nome(q >>> 1))}`;
         s.innerHTML = `${sem.length ? `<p class="tt">Sem data certa</p><ul>${sem.map(q => `<li><button type="button" class="cel" data-pos="${q}" data-abre="${q}" tabindex="-1">${selo(nivel(q), r)}<span><b>${T(nome(q))}</b><small>${filho(q)}${ePista(q) ? ', só pista' : ''}</small></span></button></li>`).join('')}</ul>` : ''}${semP.length ? `<p class="tt">Outros parentes, sem data</p><ul class="mi">${semP.map(x => `<li><button type="button" data-gente="${esc(x.id)}">${T(nomeDe(x.id))}</button></li>`).join('')}</ul>` : ''}`;
         html.append(s); y += s.offsetHeight + 16;
       }
@@ -378,7 +378,7 @@ const datas = (() => {
     r.g.append(r.bar, r.rot); gFilas.append(r.g); return r;
   }
   function semAnos(pos, v) {
-    const m = eMulher(pos), f = pos >> 1, x = v.it.find(y => y.filho); if (x) return x.filho === 'p' + f ? `${m ? 'mãe' : 'pai'} de ${primeiro(f)}, que nasceu em ${x.ano}` : `teve filho em ${x.ano}`;
+    const m = eMulher(pos), f = pos >>> 1, x = v.it.find(y => y.filho); if (x) return x.filho === 'p' + f ? `${m ? 'mãe' : 'pai'} de ${primeiro(f)}, que nasceu em ${x.ano}` : `teve filho em ${x.ano}`;
     const c = v.it.find(y => y.cl === 'cita') || v.it.find(y => y.cl === 'post'); return c ? `citad${m ? 'a' : 'o'} em ${c.ano}` : v.it.length ? `talvez em ${v.it[0].ano}` : '';
   }
 
@@ -709,7 +709,7 @@ const datas = (() => {
     });
     palco.addEventListener('keydown', e => {
       const c = e.target.closest('.fl,.cel'); if (!c) return; const id = c.dataset.parente || 'p' + c.dataset.pos, pos = +c.dataset.pos || 0; let q = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') q = vizinhoDe(id, e.key === 'ArrowDown' ? 1 : -1); else if (e.key === 'ArrowLeft') q = [2 * pos, 2 * pos + 1].filter(x => pos && datas.C.has(x)).map(x => 'p' + x)[0]; else if (e.key === 'ArrowRight') q = pos > 1 && datas.C.has(pos >> 1) ? 'p' + (pos >> 1) : null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') q = vizinhoDe(id, e.key === 'ArrowDown' ? 1 : -1); else if (e.key === 'ArrowLeft') q = [2 * pos, 2 * pos + 1].filter(x => pos && datas.C.has(x)).map(x => 'p' + x)[0]; else if (e.key === 'ArrowRight') q = pos > 1 && datas.C.has(pos >>> 1) ? 'p' + (pos >>> 1) : null;
       else if (e.key === 'Enter' || e.key === ' ') { if (c.matches('button')) return; e.preventDefault(); pos ? abrePessoa(pos) : abreGente(id); return; } else return;
       e.preventDefault(); if (q) foca(q);
     });

@@ -145,7 +145,7 @@ const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
     const ligas = lista.filter(x => x.mesmo_que);
     for (let foi = true; foi;) { foi = false; for (const l of ligas) { const f = /^p(\d+)$/.exec(idDe2(l.mesmo_que) || ''); if (f) for (const s of l.filho_de || []) { const x = fichaMinha(s); if (!x || subiram.has(s) || noArquivo(s) || tortos.has(s)) continue; const pos = poeNaPosicao.poe(+f[1], x); if (pos) { subiram.set(s, pos); foi = true; } } } }
     const cru = v => v === '?' ? v : idDe2(v) || v, filhosDele = s => ligas.filter(l => (l.filho_de || []).includes(s)).flatMap(l => { const id = idDe2(l.mesmo_que); return id ? [{ nome: l.nome, sexo: l.sexo, mesmo_que: id }, ...gente().filter(y => y.irmao_de && idDe2(y.irmao_de) === id).map(y => ({ nome: y.nome, sexo: y.sexo, mesmo_que: idMeu(y.slug) }))] : []; });
-    for (const [s, p] of subiram) { const f = filhosDele(s).filter(y => y.mesmo_que !== 'p' + (p >> 1)); if (f.length) PES.get(p).filhos = f; }
+    for (const [s, p] of subiram) { const f = filhosDele(s).filter(y => y.mesmo_que !== 'p' + (p >>> 1)); if (f.length) PES.get(p).filhos = f; }
     marca(); // antes de a página se refazer: o selo muda a altura do cartão
     const r = religa(gente().filter(x => !subiram.has(x.slug) && !noArquivo(x.slug) && !tortos.has(x.slug)).map(x => ({ ...x, ...(x.filho_de ? { filho_de: x.filho_de.map(cru) } : {}), ...(x.irmao_de ? { irmao_de: cru(x.irmao_de) } : {}), ...(x.casou_com ? { casou_com: x.casou_com.map(u => typeof u === 'object' ? { ...u, com: cru(u.com) } : { com: cru(u) }) } : {}), filhos: [...(x.filhos || []), ...filhosDele(x.slug)] })));
     perdidos = new Set([...r.perdidos.map(x => x.slug), ...tortos]); return r;

@@ -76,7 +76,7 @@ const familia = (() => {
     const meu = nasceu(n), idade = q => { if (!meu || !q.length || !q.every(x => nasceu(noDe(x)))) return ''; const t = q.every(x => nasceu(noDe(x)) < meu) ? 'velh' : q.every(x => nasceu(noDe(x)) > meu) ? 'nov' : ''; return t && ` mais ${t}${q.every(x => noDe(x).sexo === 'F') ? 'a' : 'o'}${q.length > 1 ? 's' : ''}`; };
     const g = (q, tit, tipo) => q.length ? [{ q, tit, tipo }] : [], meios = [...g(pai, parte(pai, 'pai'), 'pai'), ...g(mae, parte(mae, 'mãe'), 'mae')];
     if (!largo) return { faixa: [...g(inteiros, palavra(inteiros), 'inteiro'), ...meios] };
-    if (!meios.length) { const antes = inteiros.filter(q => eu >= 0 && onde(q) < eu), depois = inteiros.filter(q => !antes.includes(q)); if (eu < 0 && depois.length > 5) antes.push(...depois.splice(0, depois.length >> 1)); return { esq: g(antes, palavra(antes, idade(antes)), 'inteiro'), dir: g(depois, palavra(depois, idade(depois)), 'inteiro') }; }
+    if (!meios.length) { const antes = inteiros.filter(q => eu >= 0 && onde(q) < eu), depois = inteiros.filter(q => !antes.includes(q)); if (eu < 0 && depois.length > 5) antes.push(...depois.splice(0, depois.length >>> 1)); return { esq: g(antes, palavra(antes, idade(antes)), 'inteiro'), dir: g(depois, palavra(depois, idade(depois)), 'inteiro') }; }
     const t = g(inteiros, palavra(inteiros), 'inteiro');
     return pai.length && mae.length ? pai.length <= mae.length ? { esq: [meios[0], ...t], dir: [meios[1]] } : { esq: [meios[0]], dir: [...t, meios[1]] }
       : pai.length ? { esq: meios, dir: t } : { esq: t, dir: meios };

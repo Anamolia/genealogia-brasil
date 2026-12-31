@@ -292,7 +292,7 @@ const imagem = (() => {
   function ateHoje(id) {
     const n = noDe(id), l = caminhoAte(id); if (!n.vivo) return n.pos ? ate1(n.pos) : l.reverse();
     let fim = n.pos ? [id] : l.slice(l.findLastIndex(q => noDe(q).pos)); const casou = fim.findIndex((q, i) => i && !noDe(q).pais.includes(fim[i - 1])); if (casou > 0) fim = fim.slice(0, casou); // quem entrou pelo casamento mostra o caminho do par
-    const q = noDe(fim[0])?.pos; if (!q) return [id]; const longe = [...PES.keys()].filter(r => ANT(r) && ger(r) > ger(q) && r >> (ger(r) - ger(q)) === q).sort((x, y) => ger(y) - ger(x) || x - y)[0], d = longe ? ate1(longe) : []; return [...d.slice(0, d.indexOf('p' + q)), ...fim];
+    const q = noDe(fim[0])?.pos; if (!q) return [id]; const longe = [...PES.keys()].filter(r => ANT(r) && ger(r) > ger(q) && r >>> (ger(r) - ger(q)) === q).sort((x, y) => ger(y) - ger(x) || x - y)[0], d = longe ? ate1(longe) : []; return [...d.slice(0, d.indexOf('p' + q)), ...fim];
   }
   const limpo = s => s.replace(/\s*\(.*?\)/g, '');
   function cartazPessoa(x, W, H, C, { pessoa, sem, vez = 0, flamas }) {

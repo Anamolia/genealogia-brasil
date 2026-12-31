@@ -213,7 +213,7 @@ const voo = (() => {
     const partida = id => vivos.get(id) || (de?.has(id) ? meio(de.get(id)) : null), par = [...para.keys()].filter(partida).map(id => ({ ...meio(para.get(id)), id }));
     /* Quem não estava na vista velha nasce de um parente que estava: o irmão, do irmão; o avô, do filho dele. Sem parente, de quem fica mais perto. */
     const berco = (id, z) => {
-      const m = /^p?(\d+)(:.*)?$/.exec(id); if (m) for (let q = m[2] ? +m[1] : +m[1] >> 1; q; q >>= 1) { const o = partida('p' + q); if (o) return o; }
+      const m = /^p?(\d+)(:.*)?$/.exec(id); if (m) for (let q = m[2] ? +m[1] : +m[1] >>> 1; q; q >>>= 1) { const o = partida('p' + q); if (o) return o; }
       let b = null, bd = 1e12; for (const q of par) { const d = (q.x - z.x) ** 2 + (q.y - z.y) ** 2; if (d < bd) { bd = d; b = q; } } return b && partida(b.id);
     };
     const l = [];

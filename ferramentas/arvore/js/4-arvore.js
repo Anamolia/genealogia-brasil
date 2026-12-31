@@ -56,7 +56,7 @@ const arvore = {
 
   temPais(pos) { return [2 * pos, 2 * pos + 1].some(q => this.C.get(q)?.tipo === 'pessoa'); },
   aberto(pos) { return !estado.fechados.has(pos); },
-  acimaDe(pos) { let n = 0; const g = ger(pos); for (const c of this.C.values()) if (c.tipo === 'pessoa' && c.pos > pos && c.pos >> (ger(c.pos) - g) === pos) n++; return n; },
+  acimaDe(pos) { let n = 0; const g = ger(pos); for (const c of this.C.values()) if (c.tipo === 'pessoa' && c.pos > pos && c.pos >>> (ger(c.pos) - g) === pos) n++; return n; },
 
   /* ---------- Lugar de cada um ---------- */
   /* Os pais de n, com os outros casamentos e os grupos de irmãos. As medidas contam do meio do casal. */
@@ -138,13 +138,13 @@ const arvore = {
     const i1 = ks.indexOf(2); Y.set(2, 0); for (let i = i1 - 1; i >= 0; i--) Y.set(ks[i], Y.get(ks[i + 1]) - alto.get(ks[i + 1]) - H.get(ks[i])); for (let i = i1 + 1; i < ks.length; i++) Y.set(ks[i], Y.get(ks[i - 1]) + H.get(ks[i - 1]) + alto.get(ks[i]));
     for (const k of ks) poe('y' + k, { tipo: 'num', x: 0, y: Y.get(k), w: 0, h: 0 });
     for (const b of filas.flat()) {
-      for (const m of b.M) poe(m.ch, { ...m, x: b.x + m.dx, y: Y.get(b.k) + A_ALTO / 2, gr: b.g, seta: m.tipo !== 'pessoa' ? 0 : !this.temPais(m.pos) ? 1 : this.aberto(m.pos) ? 1 : 2, de: m.pos ? (m.pos > 1 ? 'p' + (m.pos >> 1) : null) : 'p' + m.dono });
-      for (const q of b.nos) poe(q.ch, { ...q, x: b.x + q.x, y: Y.get(q.k) + q.y, gr: q.k > 0 ? q.k >> 1 : q.k / 2 });
+      for (const m of b.M) poe(m.ch, { ...m, x: b.x + m.dx, y: Y.get(b.k) + A_ALTO / 2, gr: b.g, seta: m.tipo !== 'pessoa' ? 0 : !this.temPais(m.pos) ? 1 : this.aberto(m.pos) ? 1 : 2, de: m.pos ? (m.pos > 1 ? 'p' + (m.pos >>> 1) : null) : 'p' + m.dono });
+      for (const q of b.nos) poe(q.ch, { ...q, x: b.x + q.x, y: Y.get(q.k) + q.y, gr: q.k > 0 ? q.k >>> 1 : q.k / 2 });
     }
     /* As faixas. A de uma geração vai da beira de baixo da geração de cima até a beira de baixo dela. z0 a z1: o vão livre no alto da faixa, onde o nome cabe sem tocar em ninguém */
-    this.linhasG = []; const gs = [...new Set(ks.map(k => k > 0 ? k >> 1 : k / 2))], pe = k => Y.get(k) + H.get(k), beira = k => k === undefined ? null : Math.max(pe(k) + 8 + (capAlta.get(k) || 0), k > 1 && k % 2 === 0 ? Y.get(k) + A_ALTO + 17 : 0);
+    this.linhasG = []; const gs = [...new Set(ks.map(k => k > 0 ? k >>> 1 : k / 2))], pe = k => Y.get(k) + H.get(k), beira = k => k === undefined ? null : Math.max(pe(k) + 8 + (capAlta.get(k) || 0), k > 1 && k % 2 === 0 ? Y.get(k) + A_ALTO + 17 : 0);
     gs.forEach((g, i) => {
-      const l = ks.filter(k => (k > 0 ? k >> 1 : k / 2) === g), topo = Y.get(l[0]), emCima = ks[ks.indexOf(l[0]) - 1], fim = l[l.length - 1], y0 = i ? beira(emCima) : topo - 44, y1 = i < gs.length - 1 ? beira(fim) : pe(fim) + 22;
+      const l = ks.filter(k => (k > 0 ? k >>> 1 : k / 2) === g), topo = Y.get(l[0]), emCima = ks[ks.indexOf(l[0]) - 1], fim = l[l.length - 1], y0 = i ? beira(emCima) : topo - 44, y1 = i < gs.length - 1 ? beira(fim) : pe(fim) + 22;
       this.linhasG.push({ g, ch: 'b' + g, setas: l[0] % 2 === 0 && g > 0, folga: i ? y0 - pe(emCima) - A_PAD : 40, vao: topo - y0 }); poe('b' + g, { tipo: 'num', x: y0, y: y1, w: 0, h: 0 });
     });
     this.blocos = filas.flat(); this.trilhos = this.blocos.flatMap(b => b.tr); this.caps = this.blocos.flatMap(b => b.caps);
@@ -253,7 +253,7 @@ const arvore = {
   },
   /* Quem foi tocado não sai do lugar. A não ser que o que abriu ficasse fora da tela: aí a vista anda junto, só o bastante, sem ele sumir. */
   falta(ch, velho) {
-    const q = this.geo.get(ch), v = this.vivos.get(ch); if (!q || !v) return null; const pos = q.tipo === 'pessoa' && q.pos, l = [...this.geo.values()].filter(p => p.w && !velho.has(p.ch) && (pos ? p.pos >> 1 === pos : p.de === ch)); if (!l.length) return null;
+    const q = this.geo.get(ch), v = this.vivos.get(ch); if (!q || !v) return null; const pos = q.tipo === 'pessoa' && q.pos, l = [...this.geo.values()].filter(p => p.w && !velho.has(p.ch) && (pos ? p.pos >>> 1 === pos : p.de === ch)); if (!l.length) return null;
     const V = this.vista, { w, h } = V.tamanho(), a = areaLivre(w, h), sx = V.x + v.x * V.k, sy = V.y + v.y * V.k, X = x => sx + (x - q.x) * V.k, Y = y => sy + (y - q.y) * V.k, F = 14;
     const eixo = (de, ate, eu0, eu1, lo, hi) => { let d = ate > hi ? hi - ate : 0; if (de + d < lo) d = lo - de; return d > 0 ? Math.max(0, Math.min(d, hi - eu1)) : Math.min(0, Math.max(d, lo - eu0)); };
     const x = eixo(X(Math.min(...l.map(p => p.x - p.w / 2))) - F, X(Math.max(...l.map(p => p.x + p.w / 2))) + F, X(q.x - q.w / 2) - F, X(q.x + q.w / 2) + F, a.l, a.r), y = eixo(Y(Math.min(...l.map(p => p.y - p.h / 2 - (pos ? 26 : 0)))) - 4, Y(Math.max(...l.map(p => p.y + p.h / 2))) + F, Y(q.y - q.h / 2) - F, Y(q.y + q.h / 2) + F, a.t, a.b);
@@ -400,7 +400,7 @@ const arvore = {
     this.vista.tocado = true; this.desenha('muda', pos); avisa(`Ramo de ${nome(pos)} ${abre ? 'aberto' : 'fechado'}`);
   },
   abreRamo(pos) { // ramo pequeno abre inteiro; no grande, duas gerações por toque
-    estado.fechados.delete(pos); const dentro = q => { const d = ger(q) - ger(pos); return d > 0 && q >> d === pos ? d : 0; }, n = this.acimaDe(pos);
+    estado.fechados.delete(pos); const dentro = q => { const d = ger(q) - ger(pos); return d > 0 && q >>> d === pos ? d : 0; }, n = this.acimaDe(pos);
     for (const q of [...estado.fechados]) if (dentro(q) && (n <= 8 || dentro(q) < 2)) estado.fechados.delete(q);
     if (n > 8) for (const c of this.C.values()) if (c.tipo === 'pessoa' && dentro(c.pos) === 2 && this.temPais(c.pos)) estado.fechados.add(c.pos);
   },
@@ -457,7 +457,7 @@ const arvore = {
   marcaCaminho(pos) {
     const lado = pos === estado.sel && this.ladoAberto(), alvo = lado ? procuraLado(lado)?.ch : pos && 'p' + pos, k = [pos, alvo].join(); if (this.marcado === k && this.marcaGeo === this.geo) return; this.marcado = k; this.marcaGeo = this.geo;
     this.marca.replaceChildren(); this.marcas = []; if (!pos || !this.geo.has('p' + pos)) return; const c = [...caminho(pos), 1].filter(q => this.geo.has('p' + q)), P = ch => this.vivos.get(ch);
-    c.forEach((q, i) => { const f = q > 1 && this.riscos.get('f' + (q >> 1)); if (f) this.marcas.push({ e: S('path', { class: 'mf', style: `--i:${i}` }), poe: e => e.setAttribute('d', f.e.getAttribute('d') || '') }); }); // a linha pode ainda não ter sido desenhada
+    c.forEach((q, i) => { const f = q > 1 && this.riscos.get('f' + (q >>> 1)); if (f) this.marcas.push({ e: S('path', { class: 'mf', style: `--i:${i}` }), poe: e => e.setAttribute('d', f.e.getAttribute('d') || '') }); }); // a linha pode ainda não ter sido desenhada
     const anel = (ch, cls, i) => { const q = this.geo.get(ch); if (q) this.marcas.push({ e: S('rect', { class: cls, width: q.w + 6, height: q.h + 6, rx: q.pos ? 14.5 : 12.5, style: `--i:${i}` }), poe: (e, P) => { const a = P(ch); if (a) { e.setAttribute('x', n2(a.x - q.w / 2 - 3)); e.setAttribute('y', n2(a.y - q.h / 2 - 3)); } } }); };
     c.forEach((q, i) => { if ('p' + q !== alvo) anel('p' + q, 'mc', i); }); if (alvo) anel(alvo, 'mc alvo', 0);
     for (const m of this.marcas) { m.poe(m.e, P); this.marca.append(m.e); }
@@ -483,7 +483,7 @@ const arvore = {
     const larga = () => { if (!dito) return; dito = null; escondeDica(); if (this.sobre) { this.sobre = 0; this.marcaCaminho(estado.sel); } }; this.apaga = larga;
     s.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' || this.vista.arrastou || e.buttons) return; const c = em(e); if (!c || c.dataset.seta || c.dataset.pilula) { larga(); return; }
-      if (dito !== c) { dito = c; const pos = +c.dataset.pos || 0, info = pos && this.C.get(pos); if (c.dataset.irm) { this.sobre = 0; this.marcaCaminho(estado.sel); } else if (info) { this.sobre = pos; this.marcaCaminho(info.tipo === 'falta' ? pos >> 1 : pos); } dicaEm(c, c.dataset.irm ? htmlDicaLado(c.dataset.irm) : htmlDica({ ...info, dois: c.dataset.dois }), e); }
+      if (dito !== c) { dito = c; const pos = +c.dataset.pos || 0, info = pos && this.C.get(pos); if (c.dataset.irm) { this.sobre = 0; this.marcaCaminho(estado.sel); } else if (info) { this.sobre = pos; this.marcaCaminho(info.tipo === 'falta' ? pos >>> 1 : pos); } dicaEm(c, c.dataset.irm ? htmlDicaLado(c.dataset.irm) : htmlDica({ ...info, dois: c.dataset.dois }), e); }
     });
     for (const t of ['pointerdown', 'wheel']) s.addEventListener(t, () => this.pousa(), { passive: true, capture: true }); // quem põe o dedo no meio da troca pega o desenho já no lugar
     s.addEventListener('pointerleave', larga); s.addEventListener('wheel', larga, { passive: true });
@@ -497,7 +497,7 @@ const arvore = {
       const c = em(e); if (!c || e.metaKey || e.ctrlKey || e.altKey) return; const pos = +c.dataset.pos || +c.dataset.seta || 0, tem = q => this.geo.has('p' + q) && this.C.get(q)?.tipo === 'pessoa'; let q;
       if (e.key === 'Enter') abre(c); else if (e.key === ' ') { if (pos) this.alterna(pos); else if (c.dataset.pilula) abre(c); else { const f = c.parentNode.querySelector('.fam'); if (f) this.alternaGrupo(f.dataset.pilula); } }
       else if (e.key === 'ArrowUp') q = c.dataset.pos && (tem(2 * pos) || tem(2 * pos + 1)) ? 'p' + (tem(2 * pos) ? 2 * pos : 2 * pos + 1) : c.dataset.pos && this.temPais(pos) ? 's' + pos : this.vizinha(c, 0, -1);
-      else if (e.key === 'ArrowDown') q = c.dataset.seta ? 'p' + pos : pos > 1 ? 'p' + (pos >> 1) : this.vizinha(c, 0, 1);
+      else if (e.key === 'ArrowDown') q = c.dataset.seta ? 'p' + pos : pos > 1 ? 'p' + (pos >>> 1) : this.vizinha(c, 0, 1);
       else if (e.key === 'ArrowLeft') q = this.vizinha(c, -1, 0); else if (e.key === 'ArrowRight') q = this.vizinha(c, 1, 0); else return;
       e.preventDefault(); if (q) this.foca(q);
     });

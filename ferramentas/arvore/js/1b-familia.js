@@ -120,7 +120,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       const viz = [...n.pais.map(q => [q, 1]), ...n.soltos.map(q => [q, 0]), ...n.unioes.flatMap(u => [[u.par, 0], ...u.filhos.map(f => [f, -1])])];
       for (const [q, d] of viz) {
         const m = GENTE.get(q); if (!m) continue;
-        m.ramo ??= n.pos && d < 0 ? ramo(n.pos >> 1 || 1) : n.ramo;
+        m.ramo ??= n.pos && d < 0 ? ramo(n.pos >>> 1 || 1) : n.ramo;
         if (!geracao.has(q)) { geracao.set(q, geracao.get(n.id) + d); fila.push(m); }
       }
     }

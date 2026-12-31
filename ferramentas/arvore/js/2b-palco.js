@@ -14,7 +14,7 @@ function mostraDica(html, x, y, baixo) {
 }
 const escondeDica = () => { dica.hidden = true; };
 function htmlDica(c) {
-  if (c.tipo === 'falta') { const f = c.pos >> 1; return `<b>Falta descobrir</b><span>${c.dois ? 'os pais' : c.pos % 2 ? 'a mãe' : 'o pai'} de ${esc(nome(f))}</span>`; }
+  if (c.tipo === 'falta') { const f = c.pos >>> 1; return `<b>Falta descobrir</b><span>${c.dois ? 'os pais' : c.pos % 2 ? 'a mãe' : 'o pai'} de ${esc(nome(f))}</span>`; }
   const p = PES.get(c.pos);
   return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !oculto(c.pos) ? `<span class="dn">${selo(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}`;
 }
@@ -32,7 +32,7 @@ function ligaPalco(v) {
     if (e.pointerType === 'touch' || v.vista.arrastou) return;
     const c = cela(e), pos = c ? +c.dataset.pos : 0, info = pos && v.C.get(pos);
     if (!info || info.tipo === 'vazia') { v.apaga(); return; }
-    if (v.sobre !== pos) { v.sobre = pos; acende(v, info.tipo === 'falta' ? pos >> 1 : pos); }
+    if (v.sobre !== pos) { v.sobre = pos; acende(v, info.tipo === 'falta' ? pos >>> 1 : pos); }
     dicaEm(c, htmlDica({ ...info, dois: c.dataset.dois }), e);
   });
   v.apaga = () => { if (!v.sobre) return; v.sobre = 0; escondeDica(); acende(v, 0); };
@@ -49,7 +49,7 @@ function ligaPalco(v) {
     const c = cela(e); if (!c) return;
     const pos = +c.dataset.pos; let q = 0;
     if (e.key === 'ArrowUp') q = [2 * pos, 2 * pos + 1].find(x => v.C.get(x)?.tipo === 'pessoa');
-    else if (e.key === 'ArrowDown') q = pos >> 1;
+    else if (e.key === 'ArrowDown') q = pos >>> 1;
     else if (e.key === 'ArrowLeft') q = v.vizinho(pos, -1);
     else if (e.key === 'ArrowRight') q = v.vizinho(pos, 1);
     else if (e.key === 'Enter') { e.preventDefault(); abrePessoa(pos); return; }
@@ -70,7 +70,7 @@ function acende(v, pos) {
   if (v.acende) { v.acende(pos || estado.sel || 0); return; }
   v.svg.classList.toggle('foco', !!pos);
   $$('.aceso', v.svg).forEach(e => e.classList.remove('aceso'));
-  if (pos) for (const q of [...caminho(pos), 1]) $$(`[data-pos="${q}"], [data-rot="${q}"], [data-fio="${q}"]${q > 1 ? `, [data-tronco="${q >> 1}"]` : ''}`, v.svg).forEach(e => e.classList.add('aceso'));
+  if (pos) for (const q of [...caminho(pos), 1]) $$(`[data-pos="${q}"], [data-rot="${q}"], [data-fio="${q}"]${q > 1 ? `, [data-tronco="${q >>> 1}"]` : ''}`, v.svg).forEach(e => e.classList.add('aceso'));
   v.marcaCaminho(pos || estado.sel);
   if (v.marca) for (const c of ['.mf', '.mc']) $$(c, v.marca).forEach((e, i) => e.style.setProperty('--i', i));
 }
