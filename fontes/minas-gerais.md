@@ -298,6 +298,18 @@ O catálogo de Pratinha não tem livro de casamentos de 1897 a 1913, nem óbitos
 - O Livro 01 de casamentos e óbitos de Pratinha (DGS 4324999) e os batismos de 1933 a 1946 (DGS 4324943, 4324959 e 4324968) estavam com imagens restritas quando foram consultados. Imagem restrita se vê num centro do FamilySearch, se lá abrir.
 
 Catálogo conferido em 30/12/2026, pelos dados públicos dos três registros. As restrições e a ordem das imagens vêm de consultas feitas em 29/12/2026, com a conta aberta. Os livros que não foram abertos estão aqui só como aparecem no catálogo.
+### Campo Belo: inventários no FamilySearch
+Em [Imagens, Campo Belo](https://www.familysearch.org/pt/records/images/search-results?place=3053608), havia 1.222 volumes, com livros da igreja e muitos inventários e arrolamentos soltos. Serve para achar filhos, genros e idades quando o batismo não traz os pais.
+
+1. Com a conta grátis aberta, abra o endereço e ponha o ano da morte na data.
+2. A lista mostra o ano e o número da caixa, sem o nome da família. Abra cada inventário e leia a primeira folha.
+
+**Exemplo inventado:** Bento Jatobá morreu em 1904. Filtre 1904 e olhe a capa de cada inventário até achar o dele.
+
+**Quando engana:** nem todo ano tem inventário na lista. Em 1934 vieram oito volumes, nenhum de inventário. O processo que falta pode estar no arquivo do Tribunal de Justiça de Minas.
+
+Visto em 30/12/2026: na lista há inventários de 1903, 1904 e 1914. Não abri nenhum.
+
 ## Presencial
 
 **Arquivo Público Mineiro (APM)**, em Belo Horizonte ([arquivopublico.mg.gov.br](https://www.arquivopublico.mg.gov.br), página abriu em 27/12/2026). Guarda os fundos da Secretaria de Governo da Capitania e da Província, listas nominativas, registros de terras e processos criminais. Confira agendamento e regras de consulta na página oficial antes de viajar.
