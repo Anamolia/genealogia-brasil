@@ -40,6 +40,19 @@ Exemplo inventado: Bento Jatobá era colono. Procure a delegacia da época e pe�
 
 *Engana* porque a lei mandava ter o livro, mas ele pode não ter sobrado. Conferido em 29/12/2026: o fundo, a série e a nota abriram no SIAN. Nenhuma delegacia foi consultada. Dica de [rugged97](https://github.com/rugged97), no [PR 251](https://github.com/jotage0410/genealogia-brasil/pull/251).
 
+### Naturalizações históricas no Paraná
+
+Nos dois tomos da Coleção Pontos de Acesso, volume 9 ([tomo 1 A–L](https://www.administracao.pr.gov.br/sites/seap/files/documento/2023-04/9.1.pdf), [tomo 2 M–Z](https://www.administracao.pr.gov.br/sites/seap/files/documento/2023-04/09.2.pdf)), além dos registros de chegada, há referências aos termos de juramento (códice 001, 1878–1886), declarações (códice 004, 1882) e títulos de naturalização (códice 827, 1861–1926).
+
+1. Abra os PDFs e use Ctrl+F para procurar o sobrenome do imigrante e suas variantes.
+2. Confira livro, página e ano na imagem do catálogo.
+3. Compare com o [volume 10, Ofícios e Requerimentos de Imigrantes (1854–1902)](https://www.administracao.pr.gov.br/sites/seap/files/documento/2023-10/af114_scm_0012-23_-_catalogo_imigracao_vol_3_0.pdf), com a seção de naturalizações dos relatórios provinciais e com a imprensa histórica.
+4. Solicite ao arquivo o original indicando as referências exatas.
+
+Exemplo inventado: se Bento Jatobá aparece num juramento e num título de naturalização, anote a referência de cada um para saber se são partes do mesmo processo.
+
+Testado em 30/12/2026: foram localizadas referências de juramento, título e requerimento; o original ainda não foi consultado. Os índices podem duplicar o mesmo ato e não demonstram filiação por si sós.
+
 ## Presencial
 
 **Arquivo Público do Paraná (DEAP), em Curitiba** — conferido em 26/12/2026 no [Portal DEAP](https://www.administracao.pr.gov.br/ArquivoPublico), [Atendimento](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Atendimento-do-Arquivo-Publico), [Sala de Pesquisa Presencial](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Sala-de-Pesquisa-Historica-Presencial), [Diários Oficiais](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Pesquisa-em-Diarios-Oficiais), [FAQ](https://www.administracao.pr.gov.br/ArquivoPublico/FAQ/Perguntas-Frequentes-Arquivo-Publico) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-parana/departamento-estadual-de-arquivo-publico-do-parana) (CODEARQ `BR PRAPPR`):
