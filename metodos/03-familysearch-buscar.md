@@ -330,6 +330,19 @@ Na busca de registros, olhe o **título da aba**: só leia a lista quando ele vi
 
 **Terminou e deu zero, ou "Inclua o sobrenome para evitar esta mensagem" com o sobrenome escrito?** Recarregue a mesma página 5 a 10 segundos depois, sem mudar nada. Na primeira carga isso acontece muitas vezes, e na segunda vêm os resultados. Continua? Troque `%20` por `+` entre as palavras do endereço: a mesma busca às vezes passa ([issue 193](https://github.com/jotage0410/genealogia-brasil/issues/193)). Um zero do texto completo só vale depois de recarregar. Exemplo inventado: `+"Bento Jatobá" +Curió` dá zero; a mesma página, recarregada, traz três folhas. Visto várias vezes em 28/12/2026.
 
+**Recarregou duas ou três vezes e continua zero? Teste o canário antes de anotar.** Às vezes não é a sua busca: é o site inteiro que está fora do ar, e o texto completo não avisa. Ele devolve `(0)`, com a frase de "nenhum resultado", igualzinho a uma busca que funcionou e não achou nada. Se você anotar esse zero no diário, fica com um "não existe" falso, e meses depois ninguém lembra de refazer.
+
+O canário é uma busca que você **já fez e já trouxe resultado**, de preferência de um papel que você abriu e leu na imagem. Guarde a frase dela e quantos resultados deu.
+
+1. Antes de anotar qualquer zero do dia, repita a busca do canário, sem mudar nada no endereço.
+2. O canário trouxe os mesmos resultados? Então o seu zero é de verdade e pode ser anotado.
+3. O canário deu zero? O serviço está com defeito. **Não anote zero nenhum daquele dia** e volte noutra hora.
+4. Na dúvida, olhe também o catálogo: quando ele mostra "Algo deu errado" ("Something Went Wrong"), é o site, não você.
+
+Exemplo inventado: de manhã, `"Bento Jatobá"` trouxe 7 folhas, e você guardou isso como canário. À tarde, três buscas de sobrenomes da família dão zero. Você repete o canário: 0 folhas. Como o canário caiu, os três zeros da tarde não valem, e nada vai para o diário.
+
+Testado em 30/12/2026: a mesma frase entre aspas deu **7 folhas às 14h05 e 0 às 14h40**, sem mudar uma letra do endereço; na mesma hora, o catálogo e a busca de registros respondiam "Something Went Wrong". Recarregar não resolveu, ao contrário do defeito intermitente do parágrafo acima, que passa na segunda carga. *Engana:* a coleção pode ter sido mesmo reindexada e o canário ter mudado de forma — por isso escolha um canário de papel lido na imagem, e tenha mais de um se puder.
+
 O zero pode ser da busca, e não do livro. Quando você tem motivo para achar que a pessoa está naquele livro, faça nesta ordem:
 
 1. **Acerte o ano.** Depende de onde você está buscando:
