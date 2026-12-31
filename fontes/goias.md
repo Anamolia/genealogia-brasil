@@ -36,6 +36,26 @@ Exemplo inventado: "Jatobá, Bento" está no texto perto da página 100. Abra `/
 
 *Engana* porque o número da página pode ter saído errado no texto. Olhe também as páginas vizinhas. Testado em 29/12/2026: a conta do "n" bateu nas páginas 17, 19, 29, 31 e 138, e o endereço com o número impresso abriu a 138. Dica de [JvChaveiro](https://github.com/JvChaveiro), no [PR 446](https://github.com/jotage0410/genealogia-brasil/pull/446).
 
+## Desde que ano cada cartório tem registro
+Serve para não pedir a um cartório que ainda não existia, e para escolher o próximo quando o primeiro não acha.
+
+A [lista de vacância do Tribunal de Justiça](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf), de julho de 2026, traz a data de criação, ou do primeiro ato, de cartórios das cidades e dos distritos de Goiás. São 56 páginas, grátis e sem login.
+
+1. Abra o PDF e procure a cidade ou o distrito com Ctrl+F. O distrito aparece como "Distrito Judiciário de...", ao lado da comarca.
+2. Na coluna **Unidade**, fique com a linha que diz "Registro Civil das Pessoas Naturais". As de imóveis, notas e pessoas jurídicas não servem.
+3. Leia a **Data de criação**, não a "Data da Vacância", que é quando o cargo ficou vago. O mesmo cartório pode aparecer em várias páginas.
+4. O nascimento, casamento ou óbito é de antes? Pergunte no cartório da cidade de onde aquele lugar saiu. Para saber qual é, veja o histórico do município no [IBGE](https://cidades.ibge.gov.br).
+
+Exemplo inventado: Bento Jatobá morreu em 1909 no distrito do Cedro. Na lista, o registro civil do Cedro começa em 1912. O óbito se pede na sede do município.
+
+*Engana* de quatro jeitos:
+- **Um cartório com várias funções tem uma data só**, que pode ser a das notas ou dos imóveis. Em São Domingos ela é de 1854, antes de haver [registro civil no país](../metodos/07-certidoes.md).
+- **Data tarde não prova que não havia registro antes.** Ipameri é município desde 1858, e a linha só do registro civil é de 1919. Pergunte ao cartório quem ficou com os livros anteriores.
+- **Data cedo pode ser de outro lugar.** A 2ª Circunscrição de Goiânia aparece com 1877, e a cidade só virou município em 1935.
+- A lista não diz se algum livro se perdeu. E o texto copiado do PDF mistura as linhas: confira na página.
+
+Testado em 30/12/2026, lendo a página do PDF: Rio Verde, 29/04/1875; Catalão, 01/01/1877; Formosa, 30/11/1878; Posse, 18/01/1889; Mineiros, 14/09/1899; Porangatu, 02/01/1907. Não fizemos pedido a esses cartórios.
+
 ## Anápolis: em qual cartório pedir
 A 1ª Zona do registro civil começou em [01/10/1883](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf). A 2ª, segundo a issue, abriu em 07/05/1974. Então quem nasceu, casou ou morreu na sede **antes de maio de 1974** está na 1ª Zona.
 
