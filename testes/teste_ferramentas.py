@@ -239,6 +239,22 @@ class Certidao(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matricula.ler(ruim)
 
+    def test_monta_e_le_de_volta(self):
+        pronta = matricula.montar("000000", 1935, "nascimento", 12, 34, 567)
+        self.assertEqual(pronta, "000000 01 55 1935 1 00012 034 0000567 17")
+        self.assertEqual(matricula.montar("000000", "1935", "1", "00012", "034", "0000567"), pronta)
+        for tipo, livro in (("óbito", "C"), ("OBITO", "C"), ("casamento", "B")):
+            outra = matricula.montar("000000", 1935, tipo, 1, 2, 3, "02")
+            self.assertTrue(matricula.conferir(outra)[0])
+            self.assertIn(f"(livro {livro})", matricula.ler(outra)["tipo"])
+            self.assertIn("incorporado", matricula.ler(outra)["acervo"])
+
+    def test_montar_recusa_campo_errado(self):
+        certo = ["000000", "1935", "nascimento", "12", "34", "567"]
+        for lugar, ruim in ((0, "123"), (1, "35"), (2, "batismo"), (3, "123456"), (4, "34v"), (5, ""), (5, "²")):
+            with self.assertRaises(ValueError, msg=ruim):
+                matricula.montar(*[ruim if i == lugar else x for i, x in enumerate(certo)])
+
 
 class Processo(unittest.TestCase):
     def test_numero_publico_do_cnj(self):  # processo do próprio CNJ, citado em notícia
