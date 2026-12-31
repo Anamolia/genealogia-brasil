@@ -114,7 +114,8 @@ def auto_implexo(todas_validas, bf, e_fora, docs, hoje, avisos, ponteiros_manuai
 
     candidatos = [p for p in todas_validas if not e_fora(p['pos']) and not acima_manual(p['pos'])]
     por_pos = {p['pos']: p for p in candidatos}
-    vivos_heur = {p['pos'] for p in candidatos if p.get('vivo') is True or parece_viva(p, docs, hoje) is not None}
+    citam = por_pessoa(docs)
+    vivos_heur = {p['pos'] for p in candidatos if p.get('vivo') is True or parece_viva(p, citam.get(p['pos'], ()), hoje) is not None}
     proibidos = set()
     for par in lista(bf.get('pessoas_distintas')):
         ps = [q for q in lista(par) if isinstance(q, int) and not isinstance(q, bool)]
@@ -219,7 +220,7 @@ def auto_implexo(todas_validas, bf, e_fora, docs, hoje, avisos, ponteiros_manuai
             avisos.append(f'familia.json: item em "mesma_pessoa" precisa de pelo menos duas posições: {grupo}')
             continue
         validos = [q for q in ps if q in por_pos]
-        if any(q in todos_vivos_flag for q in ps) or (validos and parece_viva_grupo([por_pos[q] for q in validos], docs, hoje) is not None):
+        if any(q in todos_vivos_flag for q in ps) or (validos and parece_viva_grupo([por_pos[q] for q in validos], [d for q in validos for d in citam.get(q, ())], hoje) is not None):
             avisos.append(f'familia.json: "mesma_pessoa" não pode incluir pessoa viva: {grupo}')
             continue
         if len(validos) < len(ps):
@@ -455,6 +456,15 @@ def vida_de(registros, docs=(), posicoes=()):
     v['depois'] = max(depois, default=0) or None
     v['nasc'], v['ate'], v['visto'] = max(nascs, default=0) or None, min((a for a in ate if a < 9900), default=None), max(visto, default=0) or None
     return v
+
+
+def por_pessoa(docs):
+    """{posição: [os papéis que a citam]}, para não passar por todos os papéis a cada pessoa."""
+    r = {}
+    for d in docs:
+        for pos in sorted({x['pos'] for x in lista(d.get('papeis')) if isinstance(x, dict) and isinstance(x.get('pos'), int)}):
+            r.setdefault(pos, []).append(d)
+    return r
 
 
 def decide(v, geracao, hoje):
@@ -1318,7 +1328,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
     for p in todas_validas:
         grupos.setdefault(raiz_grupo[p['pos']], []).append(p)
 
-    resumo = {r: vida_de(l, brutos, {m['pos'] for m in l}) for r, l in grupos.items()}
+    citam = por_pessoa(brutos)
+    resumo = {r: vida_de(l, [d for m in l for d in citam.get(m['pos'], ())], {m['pos'] for m in l}) for r, l in grupos.items()}
     geracao = {r: min(ger(m['pos']) for m in l) for r, l in grupos.items()}
 
     # Agora aplica 'fora'; ponteiros cuja canônica saiu herdam dados e proteções do grupo
