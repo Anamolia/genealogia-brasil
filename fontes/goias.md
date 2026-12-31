@@ -68,6 +68,27 @@ Até 31/12/1943 a cidade se chamava **Santa Luzia** ([ficha do IBGE](https://bib
 
 *Engana* porque quem mora perto do Distrito Federal pode ter morrido em hospital de lá, e o óbito fica lá. Há outras cidades chamadas Santa Luzia. Visto em 29/12/2026, sem fazer pedido. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [342](https://github.com/jotage0410/genealogia-brasil/issues/342).
 
+## Goiânia: em qual cartório pedir, pelo ano
+Serve para não pedir certidão a um cartório que ainda não existia. As datas são as da [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf) de julho de 2026.
+
+| Registro civil | Data de criação |
+|---|---|
+| [2ª Circunscrição](https://cartorioantoniodoprado.com.br), de Campinas | 03/02/1877 |
+| [1ª Circunscrição](https://cartoriosilvagoiania.com.br) | 20/12/1935 |
+| 4ª Circunscrição | 21/11/1968 |
+| 3ª Circunscrição | 22/05/1970 |
+| 5º ao 12º | criados por lei em 26/11/2024, ainda à espera de instalação |
+
+A 2ª é mais velha que a cidade porque Goiânia foi feita em terras do antigo município de Campinas, hoje bairro ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/goias/goiania.pdf)).
+
+1. Até 1935: pergunte na 2ª.
+2. De 1936 a novembro de 1968: na 1ª e na 2ª.
+3. Depois: some a 4ª e, de maio de 1970 em diante, a 3ª.
+
+Exemplo inventado: Bento Jatobá nasceu em Goiânia em 1950. Pergunte na 1ª e na 2ª. A 3ª e a 4ª ainda não existiam.
+
+*Engana* porque nascimento registrado com anos de atraso pode estar em cartório mais novo, e os distritos têm cartório próprio. Não achamos a divisa das circunscrições em cada época. Datas lidas na página do PDF em 30/12/2026. O site da 1ª diz que o primeiro nascimento de lá é de 10/01/1936. Nenhum pedido foi feito.
+
 ## Pirenópolis e Corumbá: onde estão os livros de igreja
 Serve para saber a quem pedir. Em 28/12/2026, a busca por lugar em Imagens do FamilySearch deu zero livros para Pirenópolis, Meia Ponte e Corumbá de Goiás. **Pirenópolis se chamava Meia Ponte.**
 
