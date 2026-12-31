@@ -65,6 +65,17 @@ Exemplo inventado: a certidão de Rita Curió diz "2º Ofício de Sobral". Na pl
 
 *Engana* porque os contatos mudam, e a planilha não diz onde está cada livro antigo: confirme antes de pagar a certidão. Conferido em 29/12/2026, na planilha de 09/09/2026: em Sobral, o 2º e o 4º Ofícios são de registro civil, e outros são de imóveis. Ninguém escreveu para os cartórios. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 224](https://github.com/jotage0410/genealogia-brasil/pull/224).
 
+### Desde que ano cada cartório existe
+O Tribunal publica também a [Relação Geral de Vacâncias](https://portal.tjce.jus.br/uploads/2026/06/RGV-Historico-de-Vacancias-26.06.2026-1782832780.pdf), um PDF grátis com o município, o nome, o código e a **data de criação** de cada cartório que já ficou sem titular. Serve para saber qual deles existia no ano do nascimento, e se o distrito tinha cartório próprio.
+
+1. Abra o PDF e procure o município com Ctrl+F, sem acento.
+2. Fique com as linhas de registro civil. Distrito aparece como "REG. CIVIL DIST.".
+3. Leia a data de criação, e não a da vacância, que é quando o cargo ficou vago.
+
+Exemplo inventado: Bento Jatobá nasceu em 1905 num sítio de Ubaúna, em Coreaú. O cartório do distrito é de 20/07/1908, e o da sede, de 15/05/1876. Procure primeiro na sede.
+
+*Engana* de três jeitos. Só entra cartório que ficou vago alguma vez, e o mesmo pode estar em mais de uma linha. Há cartório extinto: pergunte na sede quem ficou com os livros. E a lista tem erro: numa linha de Coreaú, a criação vem depois da vacância. Visto em 30/12/2026, na lista de 26/06/2026, só nas linhas de Coreaú. O ofício da sede está nela e não está na planilha de WhatsApp.
+
 ## No Arquivo Público, em Fortaleza
 [Página oficial](https://www.ce.gov.br/secult/2013/01/02/arquivo-publico/) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-ceara/arquivo-publico-do-estado-do-ceara), com telefone e e-mail.
 - Inventários, processos, sesmarias, papéis das câmaras municipais e da Guarda Nacional.
