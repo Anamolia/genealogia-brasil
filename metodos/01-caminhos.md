@@ -24,7 +24,7 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | Livro **sem índice**, fora de ordem ou com ano errado | 17, 74, 90, 119, 122, 128, 130, 143, 144, 150, 157, 163, 166 |
 | Livro **fechado** ou imagem que não abre | 46, 75, 96, 99, 101, 126, 138 |
 | Anos **sem livro** nenhum | 2, 72, 90, 130, 136 |
-| **Imigrante**, qualquer país | 95, 114, 116, 117, 137, 152, 155, 156, 158, 159, 162 |
+| **Imigrante**, qualquer país | 95, 114, 116, 117, 137, 152, 155, 156, 158, 159, 162, 167 |
 | Veio de **Portugal**, Açores ou Madeira | 76, 96, 97, 98, 105 |
 | Veio da **Itália** | 121, 151, 164 |
 | Veio da **Espanha** | 106, 123 |
