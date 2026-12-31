@@ -224,6 +224,8 @@ function escondeVivos(t, antes = '') {
 }
 const aspas = s => s.replace(/"([^"]*)"/g, '\u201c$1\u201d');
 const troca = s => { const t = aspas(String(s ?? '')); return estado.esconder ? escondeVivos(t) : t; };
+// o título pode ter o nome de quem está vivo: escondido, vira o título padrão
+const tituloFam = () => estado.esconder && troca(FAM.titulo) !== aspas(FAM.titulo) ? 'Nossa família' : FAM.titulo;
 const T = s => esc(troca(s));
 const nomeCru = pos => { const p = PES.get(pos); return p ? [p.titulo, p.nome].filter(Boolean).join(' ') : ''; };
 const nome = pos => estado.esconder && VIVOS.has(pos) ? ESCONDIDO : nomeCru(pos);

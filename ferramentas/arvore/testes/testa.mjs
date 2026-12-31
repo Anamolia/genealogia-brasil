@@ -639,6 +639,13 @@ async function testa(b, arq, [tela, width, height]) {
       adicionar.lista(); if ($('#anota [data-faz=manda],#anota [data-faz=baixa]')) r.push('a lista com nome de gente viva dá para mandar'); $('#anota').close(); return r;
     });
     ok(!fotos.length, `vivos escondidos: ${fotos}`);
+    // o título com o nome de alguém vivo vira o padrão, e volta quando os vivos voltam
+    ok(await p.evaluate(() => {
+      const v = [...PES.values()].find(x => x.vivo && x.nome.includes(' ')), antes = FAM.titulo, era = estado.esconder; if (!v) return true;
+      const ve = () => [document.title, $('#bInicio').textContent.trim()].join('|'); FAM.titulo = 'Família de ' + v.nome; estado.esconder = true; botoes(); const a = ve();
+      estado.esconder = false; botoes(); const b = ve(); FAM.titulo = antes; estado.esconder = era; botoes();
+      return a === 'Nossa família|Nossa família' && b === `Família de ${v.nome}|Família de ${v.nome}`;
+    }), 'o título mostrou o nome de quem está vivo');
     // a escolha fica guardada: aberta de novo, a página não volta a mostrar os nomes sozinha
     await abre(p, arq); await esp(700); ok(await p.evaluate(() => estado.esconder && $('#bVivos').getAttribute('aria-checked') === 'true'), 'ao abrir de novo, os nomes dos vivos voltaram sozinhos'); await poeNomes();
   }

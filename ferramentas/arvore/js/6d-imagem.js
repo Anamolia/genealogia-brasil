@@ -115,7 +115,7 @@ const imagem = (() => {
   }
   const emPNG = tela => new Promise((sim, nao) => tela.toBlob(b => b ? sim(b) : nao(new Error('a imagem ficou grande demais')), 'image/png'));
   const slug = s => chato(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), hoje = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
-  const nomeia = (sem, ...p) => [slug(FAM.titulo) || 'arvore', ...p.map(slug), sem ? 'sem-vivos' : '', hoje()].filter(Boolean).join('-') + '.png';
+  const nomeia = (sem, ...p) => [slug(semNomes(sem, tituloFam)) || 'arvore', ...p.map(slug), sem ? 'sem-vivos' : '', hoje()].filter(Boolean).join('-') + '.png';
   /* Sai em papel claro, a não ser que se peça o escuro. Grande o bastante para imprimir, sem passar do que o navegador aguenta (o celular aguenta menos).
      Com as caixas da árvore vistas de longe, a foto cresce até dar para ler os nomes. */
   async function faz(op = {}) {
