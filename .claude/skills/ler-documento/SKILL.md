@@ -15,6 +15,7 @@ Leia `metodos/06-leitura-de-documentos.md`. Para certidão moderna, também `met
 1. Olhe a página inteira. Que livro é, de que lugar, de que ano? Leia a margem.
 2. Amplie em faixas de quatro ou cinco linhas. Tinta clara: cinza e mais contraste.
 3. **Transcreva** com a grafia do papel. O que não dá para ler vai entre colchetes: `[...]`, `[Silva?]`. Nunca complete em silêncio.
+   Muita abreviatura? Guarde como está no papel e rode `python3 ferramentas/abreviaturas.py texto ARQUIVO.txt`: ele escreve por extenso, com o completado entre colchetes.
 4. Se o texto começa ou acaba no corte da página, peça ou abra a imagem vizinha.
 5. **Explique** em português de hoje, separado da transcrição.
 6. **Quem é quem**: uma tabela com nome e papel. Inclua padrinhos, testemunhas, padre, quem assinou "a rogo" e pessoas escravizadas, com nome.
