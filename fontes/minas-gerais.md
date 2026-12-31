@@ -62,6 +62,19 @@ Exemplo inventado: `+"Bento Jatobá" +alistamento +"Vila do Ipê"` traz o termo 
 
 *Engana:* mulher não aparece, nem homem que não sabia ler. Muitas folhas são índices só com nomes, sem distrito. A busca às vezes recusa uma frase com a mensagem "Inclua o sobrenome" (aconteceu com nome próprio seguido de sobrenome curto e com nome de lugar): troque a frase.
 
+### Jornal de Teófilo Otoni de 1918 dentro do filme de eleitores
+
+Na coleção "Secretaria do Interior - Eleitores: Minas Gerais", no trecho de janeiro a setembro de 1920, há páginas de jornal no meio dos papéis: edições de outubro e novembro de 1918 de "O Mucury", de Teófilo Otoni. Trazem listas de contribuintes por distrito (São José do Pampan, Norte, Rio Negro, Água Bela, Poté, Malacacheta, Aimorés), eleições e editais de terra. Serve para situar comerciante ou dono de engenho na região de Teófilo Otoni e nos distritos vizinhos, onde achamos pouco livro no site.
+
+1. Entre no FamilySearch e abra a [busca de texto completo](https://www.familysearch.org/search/full-text).
+2. Procure `+Pampan` e preencha também o sobrenome. Na nossa busca, sem o sobrenome a página voltou vazia.
+3. Abra o resultado de "Eleitores: Minas Gerais". Os outros costumam ser de Pampán, na Venezuela.
+4. Folheie as imagens 31 a 55 e confira o nome na imagem: a transcrição mistura as colunas.
+
+Exemplo inventado: Bento Jatobá aparece na lista do Rio Negro com casa de negócio e 50$000 de imposto. Já se sabe onde ele vivia e do que vivia em 1918.
+
+**Quando engana:** só traz quem pagava imposto. Lavrador pobre e vaqueiro não aparecem, e não achar não quer dizer que a pessoa não morava ali. Testado em 30/12/2026: abrimos oito páginas, pela transcrição.
+
 ### Donos de terra de 1920: o volume e a página de cada município
 Os quatro PDFs têm de 70 a 120 MB. Com esta lista você abre só o certo, e lê o município inteiro quando a busca por nome falha.
 
