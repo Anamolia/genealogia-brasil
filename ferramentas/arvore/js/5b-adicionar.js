@@ -34,9 +34,8 @@ document.addEventListener('gente', ordenaPares, true); ordenaPares(); // antes d
 const poeNaPosicao = (() => {
   /* A regra do pareceVivo, de js/1b-familia.js e do monta.py: na falta de notícia da morte, protege. g: a geração, 0 para a pessoa 1. filho: o ano em que nasceu um filho dela */
   const viva = (x, g, filho) => {
-    if (x.vivo) return true; const SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i, t = [x.anos, x.nota].filter(Boolean).join('; '), m = String(x.morte?.texto ?? (typeof x.morte === 'object' ? '' : x.morte ?? ''));
-    if (x.morte?.ano || m && !SEM.test(m) || /\bmorr|\bfalec|óbito|enterrad|sepultad|†|\d{4}\s*(?:a|até|-)\s*\d{4}/i.test(t) && !SEM.test(t)) return false;
-    const a = x.nasc?.ano || +(/\d{4}/.exec(`${x.nasc?.texto ?? x.nasc ?? ''}; ${t}`) || [])[0]; const LIM = new Date().getFullYear() - 110; return a ? a > LIM : g <= 2 && !(filho && filho - 12 <= LIM);
+    if (x.vivo) return true; if (jaMorreu(x)) return false; const { ano, apos } = nascimentoDe(x); if (ano || apos > LIMITE) return (ano || apos) > LIMITE;
+    const a = !apos && +(/\d{4}/.exec([x.anos, x.nota].filter(Boolean).join('; ')) || [])[0]; return a ? a > LIMITE : g <= 2 && !(filho && filho - 12 <= LIMITE);
   };
   const vaga = (f, x) => { const q = 2 * f + (x.sexo === 'F' ? 1 : 0); return PES.has(f) && !PES.has(q) && !FORA.has(q) && !ePonteiro(f) ? q : null; };
   const poe = (f, x) => {
@@ -146,7 +145,7 @@ const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
     const ligas = lista.filter(x => x.mesmo_que);
     for (let foi = true; foi;) { foi = false; for (const l of ligas) { const f = /^p(\d+)$/.exec(idDe2(l.mesmo_que) || ''); if (f) for (const s of l.filho_de || []) { const x = fichaMinha(s); if (!x || subiram.has(s) || noArquivo(s) || tortos.has(s)) continue; const pos = poeNaPosicao.poe(+f[1], x); if (pos) { subiram.set(s, pos); foi = true; } } } }
     const cru = v => v === '?' ? v : idDe2(v) || v, filhosDele = s => ligas.filter(l => (l.filho_de || []).includes(s)).flatMap(l => { const id = idDe2(l.mesmo_que); return id ? [{ nome: l.nome, sexo: l.sexo, mesmo_que: id }, ...gente().filter(y => y.irmao_de && idDe2(y.irmao_de) === id).map(y => ({ nome: y.nome, sexo: y.sexo, mesmo_que: idMeu(y.slug) }))] : []; });
-    for (const [s, p] of subiram) { const f = filhosDele(s).filter(y => y.mesmo_que !== 'p' + (p >> 1)); if (f.length) PES.get(p).filhos = f; }
+    for (const [s, p] of subiram) { const f = filhosDele(s).filter(y => y.mesmo_que !== 'p' + (p >>> 1)); if (f.length) PES.get(p).filhos = f; }
     marca(); // antes de a página se refazer: o selo muda a altura do cartão
     const r = religa(gente().filter(x => !subiram.has(x.slug) && !noArquivo(x.slug) && !tortos.has(x.slug)).map(x => ({ ...x, ...(x.filho_de ? { filho_de: x.filho_de.map(cru) } : {}), ...(x.irmao_de ? { irmao_de: cru(x.irmao_de) } : {}), ...(x.casou_com ? { casou_com: x.casou_com.map(u => typeof u === 'object' ? { ...u, com: cru(u.com) } : { com: cru(u) }) } : {}), filhos: [...(x.filhos || []), ...filhosDele(x.slug)] })));
     perdidos = new Set([...r.perdidos.map(x => x.slug), ...tortos]); return r;

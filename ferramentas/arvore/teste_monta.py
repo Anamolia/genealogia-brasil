@@ -3,7 +3,7 @@
 
   python3 teste_monta.py
 """
-import contextlib, datetime, io, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+import base64, contextlib, datetime, io, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unittest, zlib
 
 AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
@@ -196,6 +196,15 @@ class Exemplo(Base):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             monta.main([str(self.dados), str(self.fotos), str(self.pasta / 'x.html'), '--sem-vivos', '--com-vivos'])
 
+    def test_titulo_com_nome_de_vivo_vira_o_padrao(self):
+        pessoas = {'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Sabiá', 'anos': '1900 a 1950', 'nivel': 'certo'}]}
+        for titulo, espera in (('Família de Clara Sabiá', 'Nossa família'), ('Família de Otávio Sabiá', 'Família de Otávio Sabiá')):
+            self.grava(pessoas=pessoas, familia={'titulo': titulo})
+            pagina, d, _, _ = self.monta(sem_vivos=True)
+            self.assertEqual(d['familia']['titulo'], espera)
+            self.assertIn(f'<title>{espera}</title>', pagina)
+            self.assertNotIn('Clara', pagina.split('<style>')[0])
+
     def test_sem_vivos_tira_os_nomes_do_arquivo(self):
         saida = self.pasta / 'sem.html'
         with contextlib.redirect_stdout(io.StringIO()):
@@ -314,6 +323,12 @@ class Vivos(Base):
         self.assertEqual((r['Bento'], r['Lia'], r['Nilo']), ('nao', 'talvez', 'talvez'))
         r = vivos(p5=tios, p10={'morte': {'ano': 1909}})
         self.assertEqual((r['Lia'], r['Nilo']), ('nao', 'nao'), 'o pai morreu em 1909')
+        for morte in ({'ano': 1909, 'texto': 'depois de 1909'}, 'foi sepultado depois de 12/05/1909', 'entre 1900 e 1930', {'ano': 1900, 'texto': 'morreu entre 1900 e 1930'}):
+            for anos in (None, '1870 a 1909'):
+                r = vivos(p5=tios, p10={'morte': morte, 'anos': anos})
+                self.assertEqual((r['Tomé'], r['Lia'], r['Nilo']), ('nao', 'talvez', 'talvez'), f'o pai pode ter morrido bem depois: {morte}, {anos}')
+        for morte in ('antes de 1909', 'entre 1900 e 1909', 'foi sepultado em 12/05/1909'):
+            self.assertEqual(vivos(p5=tios, p10={'morte': morte})['Lia'], 'nao', morte)
         self.assertEqual(vivos(p5={'anos': None, 'nasc': None})['Joana'], 'talvez', 'só o filho, de 1935')
         self.assertEqual(vivos(p5={'anos': None, 'vivo': True}, p10={'vivo': True})['Tomé'], 'sim', 'o que está escrito vale mais')
 
@@ -671,6 +686,22 @@ class Familia(Casa):
                              'Zulmira Jequitibá': ['tia-avó', 2], 'Genival Andiroba': ['marido da tia-avó', 2], 'Marcos Andiroba': ['primo do pai', 1], 'Sofia Andiroba': ['prima de segundo grau', 0], 'Durval Guabiroba': ['irmão da mulher do tio-avô', 2],
                              'Mateus Sapucaia': ['marido', 0], 'Alice Jequitibá Sapucaia': ['filha', -1], 'Alípio Jequitibá': ['tio-bisavô', 3], 'Eulália Pitanga': ['mulher do trisavô', 4]})
 
+    def test_parentesco_entre_duas_pessoas(self):
+        self.exemplo()
+        pares = [('Zulmira Jequitibá', 'Marina Sabiá Jequitibá'), ('Marina Sabiá Jequitibá', 'Zulmira Jequitibá'), ('Genival Andiroba', 'Marina Sabiá Jequitibá'), ('Zulmira Jequitibá', 'Otávio Jequitibá'), ('Dalva Ipê', 'Otávio Jequitibá'), ('Dalva Ipê', 'Zulmira Jequitibá'), ('Dalva Ipê', 'Benedita Jatobá')]
+        r = self.js("const id = n => [...GENTE.values()].find(x => x.nome === n).id; return " + json.dumps(pares, ensure_ascii=False) + ".map(([a, b]) => { const r = entre(id(b), id(a)); return r && [r.t, r.comum.map(nomeDe)]; });")
+        casal = ['Joaquim Jequitibá', 'Benedita Jatobá']
+        self.assertEqual([(x[0], sorted(x[1])) for x in r], [('tia-avó', sorted(casal)), ('sobrinha-neta', sorted(casal)), ('marido da tia-avó', []), ('irmã', sorted(casal)), ('mulher', []), ('mulher do irmão', []), ('mulher do filho', [])])
+
+    def test_o_caminho_vai_de_um_ao_outro(self):
+        self.exemplo()
+        r = self.js("""const l = [...GENTE.values()].filter(n => !n.mesmo), ruins = []; let n = 0;
+          const perto = (a, b) => paisDe(a).includes(b) || paisDe(b).includes(a) || unioesDe(a).some(u => u.par === b) || irmaosDo(a).some(x => x.id === b); // irmãos sem os pais na árvore ficam lado a lado
+          for (const a of l) for (const b of l) { const r = entre(a.id, b.id); if (!r) continue; n++; if (!r.t || r.via[0] !== a.id || r.via.at(-1) !== b.id || r.via.some((x, i) => i && !perto(r.via[i - 1], x))) ruins.push([a.nome, b.nome, r.t, r.via]); }
+          return { n, ruins: ruins.slice(0, 5) };""")
+        self.assertGreater(r['n'], 500)
+        self.assertEqual(r['ruins'], [])
+
     def test_casamentos_em_ordem(self):
         self.exemplo()
         r = self.js("const v = id => unioesDe(id).map(u => [u.ordem, u.par && nomeDe(u.par), u.ano, u.filhos.length]); return [v('4:1'), v('p16'), v('p4'), v('p9'), unioesDe('p4')[0].texto, irmaosDo('p8').map(x => [nomeDe(x.id), x.meio])];")
@@ -689,6 +720,23 @@ class Familia(Casa):
         r = self.js(ano + "const f = religa(l), a = noDe('n:iara'), t = T('A Iara ficou.'); estado.esconder = true; const e = [nomeDe('n:iara'), T('A Iara ficou.')]; const n = f.gente; return { n, perdidos: f.perdidos.map(x => x.slug), a: [a.vivo, a.nasc, a.nota, a.pais, relacaoCom('n:iara')], u: unioesDe('n:nilo').map(u => [nomeDe(u.par), u.ano]), t, e, volta: religa([]).gente };")
         self.assertEqual(r, {'n': 11, 'perdidos': ['solto'], 'a': [True, None, None, ['2:0/0'], 'filha do primo'], 'u': [['Dita Ipê', 1985], ['Pessoa viva', None]], 't': 'A Iara ficou.', 'e': ['Pessoa viva', 'Uma pessoa viva ficou.'], 'volta': 8})
 
+    def test_quem_e_anotado_na_pagina_segue_a_regra_do_monta(self):
+        """A página decide sozinha quem pode estar vivo numa lista trazida. Tem de dar o mesmo que ao montar o arquivo."""
+        fichas = [('Rita', True, {'anos': 'nasceu em 1950', 'nota': 'Mora em Morretes.'}), ('Lia', True, {'anos': 'nasceu em 1950', 'nota': 'Morou no Recife de 1975 a 1990.'}), ('Dora', True, {'anos': 'nasceu entre 1940-1945'}),
+                  ('Nina', True, {'nasc': 'entre 1900 e 1950'}), ('Zita', True, {'nasc': {'ano': 1900, 'texto': 'entre 1900 e 1950'}}), ('Olga', True, {'nasc': 'depois de 1900'}), ('Vera', True, {'anos': 'nasceu depois de 1950'}),
+                  ('Alba', False, {'nasc': 'entre 1910 e 1915'}), ('Ema', False, {'anos': 'nasceu em 1950, morreu em 2005'}), ('Iris', False, {'nota': '14/08/1936 a 09/11/1996, no Rio'}), ('Cora', False, {'anos': '1936 a 1996'}), ('Tina', False, {'nota': 'Faleceu no Recife.'})]
+        lista = [{'slug': n.lower(), 'nome': f'{n} Umbu', 'sexo': 'F', 'filho_de': ['p4', 'p5'], **x} for n, _, x in fichas]
+        certo = {n: vivo for n, vivo, _ in fichas}
+        r = self.casa(anotados=lista)
+        self.assertEqual({n: r[f'n:{n.lower()}']['vivo'] for n in certo}, certo, 'monta.py')
+        self.casa()
+        r = self.js(f"religa({json.dumps(lista)}); return Object.fromEntries({json.dumps([*certo])}.map(n => [n, noDe('n:' + n.toLowerCase()).vivo]));")
+        self.assertEqual(r, certo, 'página')
+
+    def test_anotado_filho_de_quem_morreu_em_data_aberta(self):
+        for morte, vivo in (('depois de 1910', True), ('foi sepultado depois de 1910', True), ('entre 1900 e 1930', True), ('antes de 1910', False), ('entre 1900 e 1910', False)):
+            self.casa(p4={'anos': None, 'morte': morte}, p5={'anos': None})
+            self.assertEqual(self.js("religa([{ slug: 'rita', nome: 'Rita Umbu', sexo: 'F', filho_de: ['p4', 'p5'] }]); return noDe('n:rita').vivo;"), vivo, morte)
 
     def test_esconder_na_tela_e_igual_ao_sem_vivos(self):
         """A chave "Esconder vivos" e o --sem-vivos têm de tirar os mesmos nomes, e poupar os mesmos de gente antiga."""
@@ -797,6 +845,63 @@ class SemNomes(Base):
         self.assertIn(d['documentos'][1]['foto'], d['fotos'])
         self.assertNotIn('carta-de-clara', pagina)
         self.assertTrue(any('foto não entrou' in a for a in avisos))
+
+
+class FotoLimpa(Base):
+    """O que o celular guarda junto com a foto (lugar, hora, aparelho) não vai para a página."""
+
+    def exif(self, vira=6):
+        # um EXIF de verdade: o lado da foto, o aparelho e um bloco de GPS
+        etiquetas = struct.pack('>HHIHH', 0x112, 3, 1, vira, 0) + struct.pack('>HHI4s', 0x10F, 2, 4, b'FON\0') + struct.pack('>HHII', 0x8825, 4, 1, 50)
+        return struct.pack('>2sHIH', b'MM', 42, 8, 3) + etiquetas + b'\0' * 4 + b'LATITUDE-SECRETA'
+
+    def jpeg(self, vira=6):
+        parte = lambda marca, dados: b'\xff' + bytes([marca]) + (len(dados) + 2).to_bytes(2, 'big') + dados
+        return b'\xff\xd8' + parte(0xE0, b'JFIF\0\1\1\0\0\1\0\1\0\0') + parte(0xE1, b'Exif\0\0' + self.exif(vira)) + parte(0xE1, b'http://ns.adobe.com/xap/1.0/\0APARELHO') + parte(0xE2, b'ICC_PROFILE\0\1\1COR') + \
+            parte(0xFE, b'COMENTARIO') + parte(0xDB, b'\0' * 65) + parte(0xDA, b'\1\1\0\0\x3f\0') + b'IMAGEM\xff\x00\xff\xd0MAIS' + b'\xff\xd9' + b'VIDEO-ESCONDIDO'
+
+    def png(self):
+        parte = lambda tipo, dados: len(dados).to_bytes(4, 'big') + tipo + dados + zlib.crc32(tipo + dados).to_bytes(4, 'big')
+        return b'\x89PNG\r\n\x1a\n' + parte(b'IHDR', b'\0' * 13) + parte(b'tEXt', b'Autor\0APARELHO') + parte(b'eXIf', self.exif()) + parte(b'IDAT', b'IMAGEM') + parte(b'IEND', b'')
+
+    def webp(self):
+        parte = lambda tipo, dados: tipo + struct.pack('<I', len(dados)) + dados + b'\0' * (len(dados) % 2)
+        corpo = b'WEBP' + parte(b'VP8X', bytes([12]) + b'\0' * 9) + parte(b'VP8 ', b'IMAGEM') + parte(b'EXIF', self.exif()) + parte(b'XMP ', b'APARELHO')
+        return b'RIFF' + struct.pack('<I', len(corpo)) + corpo
+
+    def test_sai_o_rastro_e_fica_a_imagem(self):
+        for b in (self.jpeg(), self.png(), self.webp()):
+            with self.subTest(monta.mime(b)):
+                limpa = monta.sem_rastro(b)
+                for x in (b'SECRETA', b'APARELHO', b'FON', b'COMENTARIO', b'VIDEO'):
+                    self.assertNotIn(x, limpa)
+                self.assertIn(b'IMAGEM', limpa)
+                self.assertEqual(monta.mime(limpa), monta.mime(b))
+                self.assertEqual(monta.sem_rastro(limpa), limpa, 'a segunda vez não muda nada')
+
+    def test_fica_a_cor_e_o_lado_em_que_a_foto_esta_virada(self):
+        limpa = monta.sem_rastro(self.jpeg(6))
+        self.assertIn(b'ICC_PROFILE\0\1\1COR', limpa)
+        self.assertEqual(monta.orientacao(limpa[limpa.index(b'Exif\0\0') + 6:]), 6)
+        self.assertNotIn(b'Exif', monta.sem_rastro(self.jpeg(1)), 'foto em pé não precisa de aviso')
+        w = monta.sem_rastro(self.webp())
+        self.assertEqual((w[20], int.from_bytes(w[4:8], 'little')), (8, len(w) - 8))
+
+    def test_foto_estranha_passa_como_veio(self):
+        for b in (b'', b'\xff\xd8', b'\xff\xd8lixo que nao e marca', PNG, b'RIFF\0\0\0\0WEBPxx', self.jpeg()[:60], self.png()[:50], self.webp()[:50], b'GIF89a'):
+            with self.subTest(b[:12]):
+                self.assertIsInstance(monta.sem_rastro(b), bytes)
+        self.assertEqual(monta.sem_rastro(b'\xff\xd8lixo que nao e marca'), b'\xff\xd8lixo que nao e marca')
+
+    def test_na_pagina_e_no_arquivo_da_pessoa(self):
+        (self.fotos / 'a.jpg').write_bytes(self.jpeg())
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Bento Jatobá', 'nivel': 'certo', 'anos': '1840 a 1901'}]}, documentos={'documentos': [{'slug': 'x', 'titulo': 'Retrato', 'tipo': 'foto', 'ano': 1890, 'foto': 'a.jpg', 'papeis': []}]})
+        _, d, _, conta = self.monta()
+        self.assertEqual(conta['fotos'], 1)
+        dentro = base64.b64decode(next(iter(d['fotos'].values())).split(',')[1])
+        self.assertNotIn(b'SECRETA', dentro)
+        self.assertIn(b'IMAGEM', dentro)
+        self.assertEqual((self.fotos / 'a.jpg').read_bytes(), self.jpeg(), 'o arquivo da pessoa não muda')
 
 
 class SemPrograma(Base):

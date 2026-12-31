@@ -175,7 +175,8 @@ class Provas:
             while q > 1:
                 q >>= 1
                 self.acima[q] = self.acima.get(q, 0) + 1
-        for i in faltam.da_arvore(pasta, indice, diario, hoje)["papeis"]:  # já vem do que mais ajuda para o que menos ajuda
+        self.papeis = faltam.da_arvore(pasta, indice, diario, hoje)["papeis"]
+        for i in self.papeis:  # já vem do que mais ajuda para o que menos ajuda
             lugar = faltam.janela(a, i["pos"], i["fato"])[3]
             for q in faltam.nomeados(a, i["pos"], i["fato"], i["de"], i["ate"], lugar, i["extra"]):
                 if q != i["pos"] ^ 1:  # o casamento diz de quem os noivos são filhos, e não que filhos tiveram
@@ -286,7 +287,7 @@ class Provas:
                 if not self.a.e_fora(g) and not (self.a.p.get(g) or {}).get("nome"):
                     d, x = next(((d, x) for d, _, x in self.ligados.get(c, []) if x["nome"] and mulher(x) == (g % 2 == 1) and not self.descartado(x)), (None, None))
                     if d:
-                        r.append({"parente": "mãe" if g % 2 else "pai", "filho": self.a.nome(c), "nome": self.escrito(c, d, x), "titulo": self.titulo(d), "lido": leitura(d)[0]})
+                        r.append({"pos": g, "imagem": leitura(d)[1], "parente": "mãe" if g % 2 else "pai", "filho": self.a.nome(c), "nome": self.escrito(c, d, x), "titulo": self.titulo(d), "lido": leitura(d)[0]})
         return r
 
     def caminhos(self, d, vistos=()):

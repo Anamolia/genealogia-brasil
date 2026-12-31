@@ -10,7 +10,7 @@ saida = arvore.html, também ao lado da pasta dos dados. Com --sem-vivos, a saí
 Não altera os dados. O que vier fora do formato é pulado e avisado na tela.
 De quem está vivo, só o nome, o sexo e o lugar na família entram na página. Com --sem-vivos, nem o nome.
 """
-import argparse, base64, datetime, html, json, pathlib, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, base64, datetime, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zlib
 
 AQUI = pathlib.Path(__file__).resolve().parent
 TETO = 15 * 1024 * 1024  # tamanho máximo do arquivo, antes de encolher as fotos
@@ -30,6 +30,7 @@ SEM_NOTICIA = re.compile(r'não (?:se sabe|sabemos|há notícia)|sem notícia|se
 _COMECO = r'\W*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?'
 SEM_LIMITE = re.compile(_COMECO + r'(?:depois de|após|a partir de)\b', re.I)  # nascimento sem ano máximo
 ENTRE = re.compile(_COMECO + r'entre\b.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)', re.I)
+MORREU = re.compile(r'^\W*(?:morreu|faleceu|(?:foi )?(?:falecid|sepultad|enterrad)[oa])\s+', re.I)  # o verbo antes da data da morte
 BLOCOS = {'cap': '', 'p': 'x', 'cita': 'x', 'saiba': 'x', 'papel': 'docs', 'candidatos': 'l', 'linha': 'l', 'conta': 'l'}  # tipo de bloco da história: o campo que não pode faltar
 LIGACAO = {'da', 'de', 'do', 'das', 'dos', 'e', 'di', 'della', 'del', 'von', 'van'}
 
@@ -66,6 +67,12 @@ def nasceu_ate(hoje, ano, *textos):
     if apos:  # "depois de 1900" vale como sem data, a não ser que o próprio ano já seja recente
         return apos if apos > hoje - IDADE else None
     return limite or ano_de(ano) or next((ano_de(t) for t in textos if ano_de(t)), None)
+
+
+def morreu_ate(m):
+    """O último ano em que a pessoa pode ter morrido. Em "entre 1900 e 1930" vale 1930. "Depois de 1910" não tem limite: não diz quando os filhos já tinham nascido."""
+    limite, apos = limites_do_nascimento(MORREU.sub('', m['texto']))
+    return None if apos else limite or m['ano']
 
 
 def outra_arvore(v, sem_vivos, avisos):
@@ -107,7 +114,8 @@ def auto_implexo(todas_validas, bf, e_fora, docs, hoje, avisos, ponteiros_manuai
 
     candidatos = [p for p in todas_validas if not e_fora(p['pos']) and not acima_manual(p['pos'])]
     por_pos = {p['pos']: p for p in candidatos}
-    vivos_heur = {p['pos'] for p in candidatos if p.get('vivo') is True or parece_viva(p, docs, hoje) is not None}
+    citam = por_pessoa(docs)
+    vivos_heur = {p['pos'] for p in candidatos if p.get('vivo') is True or parece_viva(p, citam.get(p['pos'], ()), hoje) is not None}
     proibidos = set()
     for par in lista(bf.get('pessoas_distintas')):
         ps = [q for q in lista(par) if isinstance(q, int) and not isinstance(q, bool)]
@@ -212,7 +220,7 @@ def auto_implexo(todas_validas, bf, e_fora, docs, hoje, avisos, ponteiros_manuai
             avisos.append(f'familia.json: item em "mesma_pessoa" precisa de pelo menos duas posições: {grupo}')
             continue
         validos = [q for q in ps if q in por_pos]
-        if any(q in todos_vivos_flag for q in ps) or (validos and parece_viva_grupo([por_pos[q] for q in validos], docs, hoje) is not None):
+        if any(q in todos_vivos_flag for q in ps) or (validos and parece_viva_grupo([por_pos[q] for q in validos], [d for q in validos for d in citam.get(q, ())], hoje) is not None):
             avisos.append(f'familia.json: "mesma_pessoa" não pode incluir pessoa viva: {grupo}')
             continue
         if len(validos) < len(ps):
@@ -414,7 +422,7 @@ def morreu_no_texto(x, t):
 
 
 def vida_de(registros, docs=(), posicoes=()):
-    """Resume tudo o que se escreveu da mesma pessoa. dito: a ficha diz que vive. morreu: há notícia da morte, no ano `morte` se ele é conhecido.
+    """Resume tudo o que se escreveu da mesma pessoa. dito: a ficha diz que vive. morreu: há notícia da morte. morte: o último ano em que pode ter morrido, se há um.
     nasc: o ano em que nasceu. ate: o último ano em que pode ter nascido, por ter casado ou aparecido num papel. visto: um ano solto num texto, que só serve de pista.
     depois: "nasceu depois de 1950", que não diz até quando. teto: o mesmo que `ate`, contando também os pais e os filhos. Quem preenche é Gente.vidas()."""
     v = {'dito': any(x.get('vivo') is True for x in registros), 'morreu': False, 'morte': None, 'teto': None}
@@ -426,7 +434,7 @@ def vida_de(registros, docs=(), posicoes=()):
         m = quando(x.get('morte'))
         if morreu_no_texto(x, t) or m and not SEM_NOTICIA.search(m['texto']) and (m['ano'] or tem_morte(m['texto'])):
             f = re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*(?:\d{1,2}/){0,2}(\d{4})', str(x.get('anos') or ''))
-            v['morreu'], v['morte'] = True, v['morte'] or (m or {}).get('ano') or f and int(f[1])
+            v['morreu'], v['morte'] = True, v['morte'] or (morreu_ate(m) if m and m['ano'] else f and int(f[1]))
         for f in fatos_de(x):
             if re.match(r'(?:Morre|Morreu|Falece|Faleceu)\b(?! (?:o|a) )', str(f.get('texto') or '')):
                 v['morreu'], v['morte'] = True, v['morte'] or ano_de(f.get('ano'))
@@ -448,6 +456,15 @@ def vida_de(registros, docs=(), posicoes=()):
     v['depois'] = max(depois, default=0) or None
     v['nasc'], v['ate'], v['visto'] = max(nascs, default=0) or None, min((a for a in ate if a < 9900), default=None), max(visto, default=0) or None
     return v
+
+
+def por_pessoa(docs):
+    """{posição: [os papéis que a citam]}, para não passar por todos os papéis a cada pessoa."""
+    r = {}
+    for d in docs:
+        for pos in sorted({x['pos'] for x in lista(d.get('papeis')) if isinstance(x, dict) and isinstance(x.get('pos'), int)}):
+            r.setdefault(pos, []).append(d)
+    return r
 
 
 def decide(v, geracao, hoje):
@@ -1154,20 +1171,21 @@ class Esconde:
         m = self.MAIS.match(s, b)
         return bool(m) and som(m[2]) not in self.sobrenomes_vivos and bool(m[1] or som(m[2]) in self.sobrenomes)
 
-    def acha(self, s, r, inteiro):
-        """Onde a regra r vale em s, sem os nomes que são de outra pessoa."""
-        d = dobra(s)
-        fixos = [m.span() for m in self.fixos.finditer(d)] if self.fixos else []
-        for a, b in (m.span() for m in r.finditer(d)):
+    def acha(self, s, d, r, inteiro):
+        """Onde a regra r vale em s, sem os nomes que são de outra pessoa. d é o mesmo texto sem os acentos."""
+        achados = [m.span() for m in r.finditer(d)]
+        fixos = [m.span() for m in self.fixos.finditer(d)] if achados and self.fixos else []
+        for a, b in achados:
             if not any(x <= a and y >= b and y - x > b - a for x, y in fixos) and (inteiro or not self.e_outro(s, a, b)):
                 yield a, b
 
     def texto(self, s, antigo=False):
+        d = dobra(s)
         for r, sexo, inteiro, dito in self.regras:
             if antigo and not dito:
                 continue
             sai, fim = [], 0
-            for a, b in self.acha(s, r, inteiro):
+            for a, b in self.acha(s, d, r, inteiro):
                 art = re.search(r'(?<![^\W_])([oa]|[dn][oa]|pel[oa]|ao|à) $', s[:a], re.I)
                 i = art.start(1) if art else a
                 comeco = not s[:i].strip() or re.search(r'[.!?:"\u201c]\s*$', s[:i])
@@ -1178,7 +1196,9 @@ class Esconde:
                 sai += [s[fim:i], t]
                 fim = b
                 self.trocas += 1
-            s = ''.join(sai) + s[fim:]
+            if sai:
+                s = ''.join(sai) + s[fim:]
+                d = dobra(s)
         if antigo:
             self.velhos.add(s)
         return s
@@ -1198,7 +1218,8 @@ class Esconde:
             return [n for x in (v.values() if isinstance(v, dict) else v) for n in self.restos(x)]
         if not isinstance(v, str) or v in self.mortos:
             return []
-        return [v[a:b] for r, _, inteiro, dito in self.regras if dito or v not in self.velhos for a, b in self.acha(v, r, inteiro)]
+        d = dobra(v)
+        return [v[a:b] for r, _, inteiro, dito in self.regras if dito or v not in self.velhos for a, b in self.acha(v, d, r, inteiro)]
 
     def no_arquivo(self, texto):
         """A última olhada, no arquivo inteiro: o nome completo de quem a família disse que vive."""
@@ -1311,7 +1332,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
     for p in todas_validas:
         grupos.setdefault(raiz_grupo[p['pos']], []).append(p)
 
-    resumo = {r: vida_de(l, brutos, {m['pos'] for m in l}) for r, l in grupos.items()}
+    citam = por_pessoa(brutos)
+    resumo = {r: vida_de(l, [d for m in l for d in citam.get(m['pos'], ())], {m['pos'] for m in l}) for r, l in grupos.items()}
     geracao = {r: min(ger(m['pos']) for m in l) for r, l in grupos.items()}
 
     # Agora aplica 'fora'; ponteiros cuja canônica saiu herdam dados e proteções do grupo
@@ -1622,7 +1644,10 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
         for n in sorted(set(nomes_vivos) & nomes_mortos):
             avisos.append(f'há uma pessoa viva e uma falecida com o mesmo nome ({n}): o nome da falecida ficou na ficha dela')
         pessoas, parentes, docs, historias, arqs = tira_vivos(esc, pessoas, parentes, docs, historias, arqs, avisos, hoje - IDADE)
+        titulo = familia['titulo']
         lugares, descartados, familia = esc.tudo(lugares, ('slug', 'nome', 'regiao')), esc.tudo(descartados), esc.tudo(familia)
+        if familia['titulo'] != titulo:  # tinha o nome de alguém vivo: "Família de uma pessoa viva" não serve de título
+            familia['titulo'] = 'Nossa família'
         novos = {d['_era']: d['slug'] for d in docs}
         for x in descartados:
             x['docs'] = [novos[k] for k in lista(x.get('docs')) if k in novos]
@@ -1801,6 +1826,97 @@ def mime(b):
     return 'image/png' if b[:4] == b'\x89PNG' else 'image/webp' if b[8:12] == b'WEBP' else 'image/jpeg' if b[:2] == b'\xff\xd8' else None
 
 
+def orientacao(tiff):
+    """Para que lado a foto do celular está virada (1 a 8), tirado do bloco EXIF. 1 é a posição normal."""
+    try:
+        e = {b'II': '<', b'MM': '>'}[tiff[:2]]
+        inicio = struct.unpack_from(e + 'I', tiff, 4)[0]
+        for i in range(struct.unpack_from(e + 'H', tiff, inicio)[0]):
+            etiqueta, tipo, _, valor = struct.unpack_from(e + 'HHIH', tiff, inicio + 2 + 12 * i)
+            if etiqueta == 0x112 and tipo == 3:
+                return valor if 1 <= valor <= 8 else 1
+    except (KeyError, struct.error):
+        pass
+    return 1
+
+
+def so_orientacao(tiff):
+    """Um EXIF novo, que só diz para que lado virar a foto. Vazio quando não precisa."""
+    n = orientacao(tiff)
+    return b'' if n == 1 else struct.pack('>2sHIHHHIHHI', b'MM', 42, 8, 1, 0x112, 3, 1, n, 0, 0)
+
+
+def jpeg_limpo(b):
+    # Entre uma marca e outra vêm o tamanho e o conteúdo. APP1 é EXIF ou XMP, APP13 é legenda, e FE é comentário.
+    fora, i, vira = [b[:2]], 2, b''
+    while i + 4 <= len(b):
+        if b[i] != 0xFF:
+            return b  # estrutura que não conheço: melhor a foto inteira que uma foto quebrada
+        marca = b[i + 1]
+        if marca == 0xFF:
+            i += 1
+            continue
+        if marca == 0xD9:
+            break
+        fim = i + 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+        pedaco = b[i:fim]
+        if marca == 0xE1 and pedaco[4:10] == b'Exif\0\0':
+            vira = vira or so_orientacao(pedaco[10:])
+        if not (0xE0 <= marca <= 0xEF or marca == 0xFE) or marca in (0xE0, 0xEE) or marca == 0xE2 and pedaco[4:15] == b'ICC_PROFILE':
+            fora.append(pedaco)  # fica o que desenha a foto e a cor dela
+        i = fim
+        if marca == 0xDA:  # daqui até a próxima marca é a imagem
+            m = re.compile(rb'\xff[^\x00\xd0-\xd7\xff]').search(b, i)
+            fora.append(b[i:m.start() if m else len(b)])
+            i = m.start() if m else len(b)
+    if vira:
+        fora.insert(2 if len(fora) > 1 and fora[1][1] == 0xE0 else 1, b'\xff\xe1' + (len(vira) + 8).to_bytes(2, 'big') + b'Exif\0\0' + vira)
+    return b''.join(fora) + b'\xff\xd9'  # o que vem depois do fim (vídeo da foto viva, outra foto maior) também sai
+
+
+def png_limpo(b):
+    fora, i = [b[:8]], 8
+    while i + 12 <= len(b):
+        n, tipo = struct.unpack_from('>I4s', b, i)
+        if tipo == b'eXIf':
+            vira = so_orientacao(b[i + 8:i + 8 + n])
+            if vira:
+                fora.append(len(vira).to_bytes(4, 'big') + tipo + vira + zlib.crc32(tipo + vira).to_bytes(4, 'big'))
+        elif tipo not in (b'tEXt', b'zTXt', b'iTXt', b'tIME'):
+            fora.append(b[i:i + 12 + n])
+        i += 12 + n
+        if tipo == b'IEND':
+            return b''.join(fora)
+    return b
+
+
+def webp_limpo(b):
+    fora, i, vira = [], 12, b''
+    while i + 8 <= len(b):
+        tipo, n = struct.unpack_from('<4sI', b, i)
+        pedaco = b[i:i + 8 + n + n % 2]
+        if tipo == b'EXIF':
+            dados = pedaco[8:8 + n]
+            vira = so_orientacao(dados[6:] if dados[:6] == b'Exif\0\0' else dados)
+        elif tipo != b'XMP ':
+            fora.append(pedaco)
+        i += 8 + n + n % 2
+    if not fora or i != len(b):
+        return b
+    if fora[0][:4] == b'VP8X':  # este bloco avisa o que vem depois: 8 é EXIF, 4 é XMP
+        fora[0] = fora[0][:8] + bytes([fora[0][8] & ~12 | (8 if vira else 0)]) + fora[0][9:]
+        if vira:
+            fora.append(b'EXIF' + struct.pack('<I', len(vira)) + vira)
+    corpo = b'WEBP' + b''.join(fora)
+    return b'RIFF' + struct.pack('<I', len(corpo)) + corpo
+
+
+def sem_rastro(b):
+    """A foto do celular guarda o lugar, a hora e o aparelho. Sai tudo, menos o lado em que ela está virada. A imagem não muda."""
+    limpa = {'image/jpeg': jpeg_limpo, 'image/png': png_limpo, 'image/webp': webp_limpo}.get(mime(b))
+    return limpa(b) if limpa else b
+
+
 def redimensionador():
     """Primeiro programa disponível para reduzir fotos: sips (Mac), magick/convert (ImageMagick) ou ffmpeg."""
     # No Windows, "convert" no PATH costuma ser o utilitário de disco System32\convert.exe.
@@ -1830,6 +1946,7 @@ def embute(arqs, lado=None, q=None, programa=None):
                 r = subprocess.run(cmd, capture_output=True)
                 if r.returncode == 0 and s.is_file() and s.stat().st_size < len(b):
                     b = s.read_bytes()
+            b = sem_rastro(b)
             out[nome] = f'data:{mime(b)};base64,' + base64.b64encode(b).decode()
     return out
 

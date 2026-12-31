@@ -88,6 +88,25 @@ class Grafias(unittest.TestCase):
                 if "*" not in busca:
                     self.assertEqual(len(busca), len(buscar_texto.limpar(nome)), f"{nome}: {busca}")
 
+    def test_linha_com_ou(self):
+        linha = grafias.linha_ou("Menezes", "Bento")
+        self.assertTrue(linha.startswith('"Bento Menezes" OR "Bento '), linha)
+        self.assertIn('"Bento Meneses"', linha)
+        self.assertEqual(linha.count(" OR "), 7)
+        self.assertEqual(grafias.linha_ou("Jatobá", quantas=1), '"Jatobá"')
+        formas = grafias.linha_ou("Moraes", duas=True, quantas=30).split(" OR ")
+        self.assertEqual(len(formas), len(set(formas)))
+
+    def test_ou_imprime_so_a_linha(self):
+        saida, velho = io.StringIO(), sys.argv
+        sys.argv = ["grafias.py", "Menezes", "--ou", "--max", "3"]
+        try:
+            with contextlib.redirect_stdout(saida):
+                grafias.main()
+        finally:
+            sys.argv = velho
+        self.assertEqual((saida.getvalue().count("\n"), saida.getvalue().count('"')), (1, 6))
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
@@ -156,6 +175,37 @@ class Busca(unittest.TestCase):
             finally:
                 sys.argv = velho
 
+    def roda(self, *args):
+        saida, velho = io.StringIO(), sys.argv
+        sys.argv = ["buscar_texto.py", *map(str, args)]
+        try:
+            with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(saida):
+                buscar_texto.main()
+        except SystemExit:
+            pass
+        finally:
+            sys.argv = velho
+        return saida.getvalue()
+
+    def test_pasta_inteira(self):
+        with tempfile.TemporaryDirectory() as t:
+            livros = Path(t) / "livros"
+            (livros / "antigos").mkdir(parents=True)
+            for nome in ("a.txt", "antigos/b.TXT", "nomes.txt", "leia.md"):
+                (livros / nome).write_text("o tenente Bento Jatobá", "utf-8")
+            pasta = f"{livros.as_posix()}/"
+            s = self.roda(pasta, "Jatobá")
+            self.assertEqual((s.count("==="), s.count("Jatobá: 1"), "leia.md" in s), (3, 3, False))
+            self.assertEqual(self.roda(pasta, livros / "a.txt", "Jatobá").count("==="), 3, "o mesmo livro não conta duas vezes")
+            self.assertEqual(self.roda(pasta, "--lista", livros / "nomes.txt").count("==="), 2, "a lista de nomes não é livro")
+            # o PowerShell e o cmd passam o asterisco sem abrir
+            self.assertEqual(self.roda(f"{livros.as_posix()}/a*.txt", "Jatobá").count("==="), 1)
+
+    def test_pasta_sem_texto_avisa(self):
+        with tempfile.TemporaryDirectory() as t:
+            for pedido in (f"{Path(t).as_posix()}/", f"{Path(t).as_posix()}/*.txt"):
+                self.assertIn("não há texto em", self.roda(pedido, "Jatobá"))
+
 
 class Certidao(unittest.TestCase):
     def test_le(self):
@@ -189,6 +239,22 @@ class Certidao(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matricula.ler(ruim)
 
+    def test_monta_e_le_de_volta(self):
+        pronta = matricula.montar("000000", 1935, "nascimento", 12, 34, 567)
+        self.assertEqual(pronta, "000000 01 55 1935 1 00012 034 0000567 17")
+        self.assertEqual(matricula.montar("000000", "1935", "1", "00012", "034", "0000567"), pronta)
+        for tipo, livro in (("óbito", "C"), ("OBITO", "C"), ("casamento", "B")):
+            outra = matricula.montar("000000", 1935, tipo, 1, 2, 3, "02")
+            self.assertTrue(matricula.conferir(outra)[0])
+            self.assertIn(f"(livro {livro})", matricula.ler(outra)["tipo"])
+            self.assertIn("incorporado", matricula.ler(outra)["acervo"])
+
+    def test_montar_recusa_campo_errado(self):
+        certo = ["000000", "1935", "nascimento", "12", "34", "567"]
+        for lugar, ruim in ((0, "123"), (1, "35"), (2, "batismo"), (3, "123456"), (4, "34v"), (5, ""), (5, "²")):
+            with self.assertRaises(ValueError, msg=ruim):
+                matricula.montar(*[ruim if i == lugar else x for i, x in enumerate(certo)])
+
 
 class Processo(unittest.TestCase):
     def test_numero_publico_do_cnj(self):  # processo do próprio CNJ, citado em notícia
@@ -210,6 +276,34 @@ class Indice(unittest.TestCase):
             r = indice_apeb.montar(texto)
             self.assertEqual(len(r), 2)
             self.assertIn("RITA CURIO VILA INVENTADA", r[0][1])
+
+    def roda(self, texto, *args):
+        saida, velho = io.StringIO(), sys.argv
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "indice.txt").write_text(texto, "utf-8")
+            sys.argv = ["indice_apeb.py", str(Path(t) / "indice.txt"), *args]
+            try:
+                with contextlib.redirect_stdout(saida), contextlib.redirect_stderr(io.StringIO()):
+                    indice_apeb.main()
+            finally:
+                sys.argv = velho
+        return saida.getvalue()
+
+    def test_anos_filtra_e_separa_o_que_nao_tem_data(self):
+        texto = self.PAGINA + "\n1855 TRIBUNAL DA RELACAO INVENTARIO 5 12 22\nGASPAR SABIA VILA INVENTADA 9 1"
+        so_1850 = self.roda(texto, "--anos", "1845-1855")
+        antes, _, depois = so_1850.partition("SEM ANO LEGÍVEL")
+        self.assertIn("BENTO JATOBA", antes)
+        self.assertNotIn("SIMAO IMBUIA", so_1850)
+        self.assertIn("GASPAR SABIA", depois, "1855 é o número do processo, e não a data")
+        self.assertIn("SIMAO IMBUIA", self.roda(texto, "--anos", "1860"))
+        self.assertEqual(self.roda(texto, "--busca", "IMBUIA", "--anos", "1840-1850"), "")
+
+    def test_sem_anos_continua_como_era(self):
+        self.assertEqual(self.roda(self.PAGINA, "--busca", "VILA").count("\n"), 2)
+        for ruim in ("50", "1870-1850", "antes"):
+            with self.assertRaises(SystemExit):
+                self.roda(self.PAGINA, "--anos", ruim)
 
 
 class Confere(unittest.TestCase):

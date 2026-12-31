@@ -114,7 +114,7 @@ const datas = (() => {
   function vidaDe(pos) { if (oculto(pos)) return soVivo(noDe('p' + pos)); if (!memoV.has(pos)) memoV.set(pos, monta1(PES.get(pos))); return memoV.get(pos); }
   /* Muita gente só tem o texto dos anos: "1870 a 1950", "1912, já falecida". Ele vale quando o nascimento ou a morte não têm ano */
   function leAnos(p) {
-    const s = p.anos || ''; let m, nasc = p.nasc?.ano ? { ...p.nasc, texto: p.nasc.texto || String(p.nasc.ano) } : null, morte = p.morte?.ano || p.morte?.texto ? { ...p.morte, texto: p.morte.texto || String(p.morte.ano) } : null; const sem = !morte?.ano && !datasNo(morte?.texto).length;
+    const s = p.anos || ''; let m, nasc = p.nasc?.ano || limiteDoNasc(p.nasc?.texto) ? { ...p.nasc, texto: p.nasc.texto || String(p.nasc.ano) } : null, morte = p.morte?.ano || p.morte?.texto ? { ...p.morte, texto: p.morte.texto || String(p.morte.ano) } : null; const sem = !morte?.ano && !datasNo(morte?.texto).length;
     const n = (ano, texto) => { nasc ||= { ano: +ano, texto }; }, f = (ano, texto) => { if (sem) morte = { ...(ano && { ano: +ano }), texto }; };
     if ((m = /^((?:cerca|por volta) de )?(\d{4}) a ((?:cerca de )?(\d{4}))$/i.exec(s))) { n(m[2], (m[1] || '') + m[2]); f(m[4], m[3]); } // a dúvida da data vai junto
     else if ((m = /^(\d{4}), morreu bebê$/i.exec(s))) { n(m[1], m[1]); f(0, `antes de ${+m[1] + 2}`); }
@@ -127,7 +127,13 @@ const datas = (() => {
     if (/^(?:(?:cerca|por volta) de )?\d{4}(?: a |, morreu bebê$)/i.test(s)) return;
     poe(/\bbatizad[oa] em (\d{4})/i.exec(s), 'vida'); poe(/\bcitad[oa] em (\d{4})$/i.exec(s), 'cita'); poe(/(?<!tinha )(?:maior de idade|filh[oa]s? adult[oa]s?) em (\d{4})/i.exec(s), 'vida'); poe(/tinha filh[oa]s? adult[oa]s? em (\d{4})/i.exec(s), 'cita'); // o ano é do filho: não prova que ela ainda vivia
   }
-  const nascFirme = p => { const z = p && !omite(p) ? leAnos(p).nasc : null; return z && !/^(?:por volta|cerca)|sem fonte/i.test(z.texto) ? quando(z.texto, z.ano) : null; };
+  /* "Antes de 1870", "entre 1880 e 1885" e "depois de 1870" são limites do nascimento, e não a data. { baixo, alto, dito }, ou null */
+  function limiteDoNasc(texto) {
+    const s = String(texto || '').replace(/^(?:nasceu|nascid[oa]|(?:foi )?(?:batizad|registrad)[oa])\s+/i, ''), q = /^(?:entre|antes|depois)\b/i.exec(s)?.[0].toLowerCase(), [a, b] = q ? datasNo(s) : [];
+    if (a == null || q === 'entre' && b == null || /sem fonte/i.test(s)) return null; const dito = s.split(/[,;(]/)[0].trim();
+    return { baixo: q === 'antes' ? null : a, alto: q === 'antes' ? a : q === 'entre' ? b : null, dito: dito[0].toLowerCase() + dito.slice(1) };
+  }
+  const nascFirme = p => { const z = p && !omite(p) ? leAnos(p).nasc : null; return z && !/^(?:por volta|cerca)|sem fonte/i.test(z.texto) && !limiteDoNasc(z.texto) ? quando(z.texto, z.ano) : null; };
   function monta1(p0) {
     const p = { ...p0, ...leAnos(p0) }, it = [], usados = new Set(), fatos = (p.fatos || []).filter(f => f.ano);
     for (const f of fatos) {
@@ -143,7 +149,8 @@ const datas = (() => {
   function fecha(p, it, temFato) {
     const nt = p.nasc?.texto || '', mt = p.morte?.texto || '', an = p.anos || '', v = { it: [] };
     // nascimento
-    const semFonte = /sem fonte/i.test(nt), cerca = /^(?:batizad[oa] )?(?:por volta|cerca)/i.test(nt), nasc = p.nasc?.ano ? quando(nt, p.nasc.ano) : null;
+    const semFonte = /sem fonte/i.test(nt), cerca = /^(?:batizad[oa] )?(?:por volta|cerca)/i.test(nt), ln = limiteDoNasc(nt), nasc = p.nasc?.ano && !ln ? quando(nt, p.nasc.ano) : null;
+    if (ln) { v.nascTipo = 'limite'; v.nascBaixo = ln.baixo; v.nascAlto = ln.alto; v.nascDito = ln.dito; it = it.filter(x => !/^Batizad[oa] em \d{4}\.$/.test(x.texto)); } // "batizada em 1870", no resumo dos anos, perdeu a dúvida
     if (nasc != null) { v.nasc = nasc; v.nascTipo = semFonte ? 'fraco' : cerca ? 'cerca' : 'firme'; v.margem = cerca ? (/de \p{L}+ de \d{4}/iu.test(nt) ? 1 : 5) : 0; }
     // morte: com data, ou só um limite
     const lim = mt.replace(/^(?:morreu|(?:foi )?(?:sepultad|enterrad)[oa])\s+/i, ''); // "foi sepultada antes de 1921": o ano é o limite, e não o da morte
@@ -174,7 +181,7 @@ const datas = (() => {
     if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo);
     v.hoje = !!p.vivo && !p.sem_noticia; if (v.hoje) L.push(HOJE + .5); // só chega aqui na página montada com --com-vivos
     // a mãe estava viva quando o filho nasceu; o pai, nove meses antes. Vale qualquer filho que não seja só provável, se a data dele couber na vida dela
-    const id = typeof p.pos === 'number' ? 'p' + p.pos : p.pos, mu = p.fem ?? eMulher(p.pos), filhos = (p.nivel === 'pista' ? [] : filhosDe(id)).map(noDe).filter(n => n && (n.pos ? n.pos === p.pos >> 1 : !['pista', 'provavel'].includes(n.nivel))).map(n => ({ n, t: nascFirme(n) })).filter(x => x.t != null && (nasc == null || x.t > nasc + 10) && x.t < (v.morte ?? v.alto ?? Infinity) + 1).sort((a, b) => a.t - b.t);
+    const id = typeof p.pos === 'number' ? 'p' + p.pos : p.pos, mu = p.fem ?? eMulher(p.pos), filhos = (p.nivel === 'pista' ? [] : filhosDe(id)).map(noDe).filter(n => n && (n.pos ? n.pos === p.pos >>> 1 : !['pista', 'provavel'].includes(n.nivel))).map(n => ({ n, t: nascFirme(n) })).filter(x => x.t != null && (nasc == null || x.t > nasc + 10) && x.t < (v.morte ?? v.alto ?? Infinity) + 1).sort((a, b) => a.t - b.t);
     for (const { t } of filhos) L.push(Math.min(mu ? t : (t % 1 === .5 ? piso(t) : t) - .75, v.morte ?? Infinity));
     const [f1] = filhos; if (f1 && !it.some(x => x.cl === 'vida' || x.cl === 'morte')) add(f1.t, `Nasce ${f1.n.sexo === 'F' ? 'a filha' : 'o filho'}, ${f1.n.nome}.`, 'vida', { filho: f1.n.id });
     // quem casa, batiza um filho ou é padrinho já não era criança: vivia desde uns anos antes
@@ -185,16 +192,17 @@ const datas = (() => {
       // citado antes de uma prova de vida: já era nascido, então vivia
       for (const x of it) if (x.cl === 'cita' && x.t < v.de) v.de = x.t;
       if (v.nascTipo === 'cerca' && v.ate > nasc + v.margem) v.de = Math.min(v.de, nasc + v.margem);
+      if (v.nascAlto != null && v.ate > v.nascAlto) v.de = Math.min(v.de, v.nascAlto); // nasceu antes disso e viveu até depois
     }
-    const du = it.filter(x => /^[mn]?duvida$/.test(x.cl)).map(x => x.t); if (nasc != null) du.push(nasc);
+    const du = it.filter(x => /^[mn]?duvida$/.test(x.cl)).map(x => x.t); if (nasc != null) du.push(nasc); if (ln) du.push(v.nascAlto ?? v.nascBaixo);
     const a = Math.min(v.de ?? Infinity, ...du), b = Math.max(v.ate ?? -Infinity, ...du);
     const nd = it.find(x => x.cl === 'nduvida'), md = it.find(x => x.cl === 'mduvida');
     if (a < Infinity) {
-      if (v.nascTipo === 'firme') v.t0 = nasc; else if (nasc != null) v.t0 = Math.min(nasc - v.margem, a); else if (nd) v.t0 = a; else { v.t0 = a - FOLGA; v.abre0 = a; }
+      if (v.nascTipo === 'firme') v.t0 = nasc; else if (nasc != null) v.t0 = Math.min(nasc - v.margem, a); else if (v.nascBaixo != null) v.t0 = Math.min(v.nascBaixo, a); else if (nd) v.t0 = a; else { v.t0 = a - FOLGA; v.abre0 = a; }
       if (v.morte != null) v.t1 = v.morte; else if (v.alto != null) v.t1 = v.alto; else if (md) v.t1 = b; else { v.t1 = Math.min(HOJE + .99, b + FOLGA); v.abre1 = b; }
     } else if (v.alto != null) { v.t0 = v.alto - FOLGA; v.t1 = v.alto; v.abre0 = v.alto - .01; }
     // sem data própria: nem fato, nem resumo, nem filho com data
-    v.semData = v.de == null && !temFato && !an; if (v.hoje && nasc == null && !it.length) v.vivo = true; // vive, e não há data nenhuma
+    v.semData = v.de == null && !temFato && !an && !ln; if (v.hoje && nasc == null && !it.length) v.vivo = true; // vive, e não há data nenhuma
     v.soCita = !v.semData && v.t0 == null;
     v.it = it.sort((x, y) => x.t - y.t); return v;
   }
@@ -212,13 +220,13 @@ const datas = (() => {
   const noAno = (v, a) => v.vivo ? (a < HOJE ? '' : v.talvez ? 'talvez' : 'certo') : v.de != null && a >= piso(desde(v)) && a <= piso(v.ate) ? 'certo' : v.t0 != null && a >= piso(v.t0) && a <= piso(v.t1 - .001) ? 'talvez' : '';
   function frase(v, m) {
     if (v.vivo) return '';
-    if (v.hoje) return v.nascTipo === 'firme' ? '' : v.nascTipo === 'cerca' ? `Nasceu por volta de ${piso(v.nasc)}.` : v.nascTipo ? 'O ano de nascimento não tem fonte.' : `A primeira notícia é de ${piso(v.de)}.`;
+    if (v.hoje) return v.nascTipo === 'firme' ? '' : v.nascTipo === 'cerca' ? `Nasceu por volta de ${piso(v.nasc)}.` : v.nascDito ? `Nasceu ${v.nascDito}.` : v.nascTipo ? 'O ano de nascimento não tem fonte.' : `A primeira notícia é de ${piso(v.de)}.`;
     if (v.semData) return 'Não temos nenhuma data.';
     const o = m ? 'a' : 'o';
     if (v.soCita) return `Só é citad${o} em ${[...new Set(v.it.map(x => x.ano))].join(', ')}. Nenhum papel mostra que ainda vivia.`;
-    if (v.de == null) return 'Não há prova certa de vida.' + (v.alto != null ? ` Em ${piso(v.alto)} já tinha morrido.` : '');
+    if (v.de == null) return (v.nascDito ? `Nasceu ${v.nascDito}. ` : '') + 'Não há prova certa de vida.' + (v.alto != null ? ` Em ${piso(v.alto)} já tinha morrido.` : '');
     const F = piso(desde(v)), U = piso(v.ate), nf = v.nascTipo === 'firme'; if (nf && v.morte != null) return ''; const por = F < piso(v.de) ? ` ${maiuscula(v.por)}, então já tinha pelo menos ${ADULTO} anos.` : '';
-    if (v.nascTipo === 'cerca') return `Nasceu por volta de ${piso(v.nasc)}.` + (v.morte != null ? '' : ` Certeza até ${U}. Depois disso, não há data.`);
+    if (v.nascTipo === 'cerca' || v.nascDito) return `Nasceu ${v.nascDito || `por volta de ${piso(v.nasc)}`}.` + (v.morte != null ? '' : ` Certeza até ${U}. Depois disso, não há data.`);
     if (v.nascTipo === 'fraco') return `O ano de nascimento não tem fonte. Certeza de ${F} a ${U}.` + por;
     return (F === U ? `Só há certeza em ${F}.` : nf ? `Certeza até ${U}.` : v.morte != null ? `Certeza a partir de ${F}.` : `Certeza de ${F} a ${U}.`)
       + (v.alto != null ? ` Em ${piso(v.alto)} já tinha morrido.` : nf ? ' Depois disso, não há data.' : v.morte != null ? ' Antes disso, não há data.' : ' Antes e depois, não há data.') + por;
@@ -324,7 +332,7 @@ const datas = (() => {
       }
       if (sem.length || semP.length) {
         const s = document.createElement('div'); s.className = `dt-sem t${r}`; s.style.cssText = `left:${G.l}px;top:${y + 2}px;width:${G.fim - G.l}px`;
-        const filho = q => `${q % 2 ? 'mãe' : 'pai'} de ${T(nome(q >> 1))}`;
+        const filho = q => `${q % 2 ? 'mãe' : 'pai'} de ${T(nome(q >>> 1))}`;
         s.innerHTML = `${sem.length ? `<p class="tt">Sem data certa</p><ul>${sem.map(q => `<li><button type="button" class="cel" data-pos="${q}" data-abre="${q}" tabindex="-1">${selo(nivel(q), r)}<span><b>${T(nome(q))}</b><small>${filho(q)}${ePista(q) ? ', só pista' : ''}</small></span></button></li>`).join('')}</ul>` : ''}${semP.length ? `<p class="tt">Outros parentes, sem data</p><ul class="mi">${semP.map(x => `<li><button type="button" data-gente="${esc(x.id)}">${T(nomeDe(x.id))}</button></li>`).join('')}</ul>` : ''}`;
         html.append(s); y += s.offsetHeight + 16;
       }
@@ -370,7 +378,7 @@ const datas = (() => {
     r.g.append(r.bar, r.rot); gFilas.append(r.g); return r;
   }
   function semAnos(pos, v) {
-    const m = eMulher(pos), f = pos >> 1, x = v.it.find(y => y.filho); if (x) return x.filho === 'p' + f ? `${m ? 'mãe' : 'pai'} de ${primeiro(f)}, que nasceu em ${x.ano}` : `teve filho em ${x.ano}`;
+    const m = eMulher(pos), f = pos >>> 1, x = v.it.find(y => y.filho); if (x) return x.filho === 'p' + f ? `${m ? 'mãe' : 'pai'} de ${primeiro(f)}, que nasceu em ${x.ano}` : `teve filho em ${x.ano}`;
     const c = v.it.find(y => y.cl === 'cita') || v.it.find(y => y.cl === 'post'); return c ? `citad${m ? 'a' : 'o'} em ${c.ano}` : v.it.length ? `talvez em ${v.it[0].ano}` : '';
   }
 
@@ -701,7 +709,7 @@ const datas = (() => {
     });
     palco.addEventListener('keydown', e => {
       const c = e.target.closest('.fl,.cel'); if (!c) return; const id = c.dataset.parente || 'p' + c.dataset.pos, pos = +c.dataset.pos || 0; let q = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') q = vizinhoDe(id, e.key === 'ArrowDown' ? 1 : -1); else if (e.key === 'ArrowLeft') q = [2 * pos, 2 * pos + 1].filter(x => pos && datas.C.has(x)).map(x => 'p' + x)[0]; else if (e.key === 'ArrowRight') q = pos > 1 && datas.C.has(pos >> 1) ? 'p' + (pos >> 1) : null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') q = vizinhoDe(id, e.key === 'ArrowDown' ? 1 : -1); else if (e.key === 'ArrowLeft') q = [2 * pos, 2 * pos + 1].filter(x => pos && datas.C.has(x)).map(x => 'p' + x)[0]; else if (e.key === 'ArrowRight') q = pos > 1 && datas.C.has(pos >>> 1) ? 'p' + (pos >>> 1) : null;
       else if (e.key === 'Enter' || e.key === ' ') { if (c.matches('button')) return; e.preventDefault(); pos ? abrePessoa(pos) : abreGente(id); return; } else return;
       e.preventDefault(); if (q) foca(q);
     });

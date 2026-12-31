@@ -15,7 +15,7 @@
    Quem desenha ouve document.addEventListener('gente', ...). refDe(id) dá o endereço que se escreve no arquivo, e achaRef(texto) faz o contrário. */
 const GENTE = new Map();
 let ANOTADOS = [];
-const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe } = (() => {
+const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, jaMorreu, nascimentoDe } = (() => {
   const igual = new Map(), geracao = new Map(), memoRel = new Map(), crus = new Map(), fichas = l => (Array.isArray(l) ? l : l ? [l] : []).filter(x => x && x.nome);
   const C = id => { const v = new Set(); while (igual.has(id) && !v.has(id)) { v.add(id); id = igual.get(id); } return id; };
   const ePos = id => /^p\d+$/.test(id), dentro = (id, i) => ePos(id) ? `${id.slice(1)}:${i}` : `${id}/${i}`, soma = (l, x) => { if (x && !l.includes(x)) l.push(x); };
@@ -120,7 +120,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       const viz = [...n.pais.map(q => [q, 1]), ...n.soltos.map(q => [q, 0]), ...n.unioes.flatMap(u => [[u.par, 0], ...u.filhos.map(f => [f, -1])])];
       for (const [q, d] of viz) {
         const m = GENTE.get(q); if (!m) continue;
-        m.ramo ??= n.pos && d < 0 ? ramo(n.pos >> 1 || 1) : n.ramo;
+        m.ramo ??= n.pos && d < 0 ? ramo(n.pos >>> 1 || 1) : n.ramo;
         if (!geracao.has(q)) { geracao.set(q, geracao.get(n.id) + d); fila.push(m); }
       }
     }
@@ -128,17 +128,32 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   }
 
   /* ---------- quem foi anotado aqui na página ---------- */
-  const MORREU = /\bmorr|\bfalec|óbito|enterrad|sepultad|†|\d{4}\s*(?:a|até|-)\s*\d{4}/i, SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i;
-  const morreuEm = n => n.morte?.ano || +(/\d{4}\s*(?:a|até|-)\s*(\d{4})/.exec(n.anos || '') || [])[1] || null;
-  const ateQuando = (n, v = new Set()) => { if (v.has(n)) return Infinity; v.add(n); return nasceu(n) || Math.min(...n.unioes.map(u => (u.ano || Infinity) - 14), ...n.unioes.flatMap(u => u.filhos).map(f => ateQuando(GENTE.get(f), v) - 12)); }; // o último ano em que pode ter nascido
+  // As datas e a notícia da morte, lidas como no monta.py. Só o verbo: Morretes, Morrinhos e Morro do Chapéu são cidades
+  const MORTE = /\bmorr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)(?!\p{L})|\bfalec|óbito|\bfoi (?:enterrad|sepultad)|†/iu, SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i;
+  const VIDA_NA_NOTA = /^(?:cerca de )?(?:\d{1,2}\/\d{1,2}\/\d{4} (?:a|até) \d{1,2}\/\d{1,2}\/\d{4}(?!\d)|\d{4} (?:a|até) \d{4}[^\p{L}\d]*$)/u; // "14/08/1936 a 09/11/1996, no Rio"
+  const ABERTA = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:depois de|após|a partir de)\s/iu, ENTRE = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?entre\s.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)/iu;
+  const escrita = v => String(v?.texto ?? v?.ano ?? (typeof v === 'object' ? '' : v) ?? '');
+  /* Em "entre 1900 e 1950" vale 1950. "Depois de 1900" não tem limite: não prova que a pessoa já morreu */
+  const limites = (...l) => { const a = /(?<!\d)\d{4}(?!\d)/, t = l.find(t => a.test(t || '')) || '', m = ENTRE.exec(t); return ABERTA.test(t) ? { apos: +a.exec(t)[0] } : { ate: m && Math.max(+m[1], +m[2]) }; };
+  /* ano: o último em que pode ter nascido. apos: nasceu depois dele, e não se sabe até quando */
+  const nascimentoDe = x => { const { ate, apos } = limites(escrita(x.nasc), x.anos, x.nota); return apos ? { ano: null, apos } : { ano: ate || x.nasc?.ano || +(/\d{4}/.exec(escrita(x.nasc)) || [])[0] || nasceu({ anos: x.anos }) || nasceu({ anos: x.nota }), apos: null }; };
+  /* Uma faixa de anos só vale como nascimento e morte em "anos", ou quando a nota começa por ela. "Morou lá de 1975 a 1990" não diz que alguém morreu */
+  const jaMorreu = x => {
+    const t = [x.anos, x.nota].filter(Boolean).join('; '), m = escrita(x.morte); if (x.morte?.ano || m && !SEM.test(m)) return true;
+    return !SEM.test(t) && (MORTE.test(t) || /\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}/.test(String(x.anos || '').replace(/\b(?:citad[oa]s?|entre)\b[^,;.]*/gi, '')) || VIDA_NA_NOTA.test(x.nota || ''));
+  };
+  const morreuAte = n => { // o último ano em que pode ter morrido
+    const t = escrita(n.morte), ano = n.morte?.ano || !SEM.test(t) && +(/(?<!\d)\d{4}(?!\d)/.exec(t) || [])[0]; if (!ano) return +(/\d{4}\s*(?:a|até|-)\s*(\d{4})/.exec(n.anos || '') || [])[1] || null;
+    const { ate, apos } = limites(t.replace(/^(?:morreu|faleceu|(?:foi )?(?:falecid|sepultad|enterrad)[oa])\s+/i, '')); return apos ? null : ate || ano; // de um antepassado, a data pode vir só no texto
+  };
+  const ateQuando = (n, v = new Set()) => { if (v.has(n)) return Infinity; v.add(n); return nascimentoDe({ nasc: n.nasc, anos: n.anos }).ano || Math.min(...n.unioes.map(u => (u.ano || Infinity) - 14), ...n.unioes.flatMap(u => u.filhos).map(f => ateQuando(GENTE.get(f), v) - 12)); }; // o último ano em que pode ter nascido
   function pareceVivo(x, g, n) { // a mesma regra do monta.py: 'sim' se foi dito, 'talvez' se não há notícia da morte e podia estar viva
-    const t = [x.anos, x.nota].filter(Boolean).join('; '), m = typeof x.morte === 'object' && x.morte ? x.morte : { texto: String(x.morte ?? '') }, mt = String(m.texto || '');
-    if (x.vivo) return 'sim'; if (m.ano || (mt && !SEM.test(mt)) || (MORREU.test(t) && !SEM.test(t))) return '';
-    const nasc = x.nasc?.ano || +(/\d{4}/.exec(x.nasc?.texto ?? x.nasc ?? '') || [])[0] || nasceu({ anos: x.anos }) || nasceu({ anos: x.nota }); if (nasc) return nasc > LIMITE ? 'talvez' : '';
-    const pais = n.pais.map(q => GENTE.get(q)).map(q => (morreuEm(q) || Infinity) + (q.sexo !== 'F')); if (Math.min(ateQuando(n), ...pais) <= LIMITE) return ''; // teve filho, casou ou perdeu o pai há tempo demais
-    const a = +(/\d{4}/.exec(t) || [])[0]; return a ? a > LIMITE ? 'talvez' : '' : g <= 2 ? 'talvez' : '';
+    if (x.vivo) return 'sim'; if (jaMorreu(x)) return '';
+    const { ano, apos } = nascimentoDe(x); if (ano || apos > LIMITE) return (ano || apos) > LIMITE ? 'talvez' : '';
+    const pais = n.pais.map(q => GENTE.get(q)).map(q => (morreuAte(q) || Infinity) + (q.sexo !== 'F')); if (Math.min(ateQuando(n), ...pais) <= LIMITE) return ''; // teve filho, casou ou perdeu o pai há tempo demais
+    const a = !apos && +(/\d{4}/.exec([x.anos, x.nota].filter(Boolean).join('; ')) || [])[0]; return a ? a > LIMITE ? 'talvez' : '' : g <= 2 ? 'talvez' : '';
   }
-  const quando = v => { const t = String(v?.texto ?? v?.ano ?? (typeof v === 'object' ? '' : v) ?? ''); return t ? { texto: t, ano: v.ano || +(/(?<!\d)\d{4}(?!\d)/.exec(t) || [])[0] || null, lugar: v.lugar || null } : null; };
+  const quando = v => { const t = escrita(v); return t ? { texto: t, ano: v.ano || +(/(?<!\d)\d{4}(?!\d)/.exec(t) || [])[0] || null, lugar: v.lugar || null } : null; };
   function anota(l) {
     const novos = l.filter(x => x?.nome).map(x => ({ x, s: apelido(x.slug || x.nome) })).filter(({ s }, i, t) => s && !GENTE.has('s:' + s) && !GENTE.has('n:' + s) && t.findIndex(y => y.s === s) === i); // o que já foi para o arquivo não entra de novo
     for (const { x, s } of novos) { poe('n:' + s, { ...x, novo: true, mesmo_que: null, nasc: quando(x.nasc), morte: quando(x.morte) }, null); desce('n:' + s, x, null); }
@@ -233,6 +248,20 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     }
     return r ? r.t : 'parente por casamento';
   }
+  /* O que b é de a, sejam quem forem: { t: "tia-avó", via: [a ... b], comum: [os antepassados que os dois têm] }. null quando nem um casamento liga os dois direto. */
+  function entre(a, b) {
+    const x = noDe(a), y = noDe(b); if (!x || !y || x === y) return null;
+    const via = s => [...s.cima, ...s.baixo.slice(1)].filter(Boolean), s = sangue(x.id, y.id);
+    if (s) { // o casal de cima: os pais que o último de cada lado têm em comum
+      const p = s.cima.at(-2), q = s.baixo[1], casal = p && q ? GENTE.get(p).pais.filter(k => GENTE.get(q).pais.includes(k)) : [];
+      return { t: graus(s), via: via(s), comum: casal.length ? casal : s.u && s.d ? s.cima.slice(-1).filter(Boolean) : [] };
+    }
+    let r = null; const tenta = (peso, t, l) => { if (!r || peso < r.peso) r = { peso, t, via: l, comum: [] }; };
+    for (const u of y.unioes) if (u.par === x.id) return { t: conjuge(y.id, u), via: [x.id, y.id], comum: [] };
+      else { const q = u.par && sangue(x.id, u.par); if (q) tenta(q.u + q.d, `${conjuge(y.id, u)} ${dO(u.par, graus(q))}`, [...via(q), y.id]); }
+    for (const u of x.unioes) { const q = u.par && sangue(u.par, y.id); if (q) tenta(q.u + q.d, q.u === 1 && !q.d ? g2(y.id, 'sogro', 'sogra') : q.u === 1 && q.d === 1 ? g2(y.id, 'cunhado', 'cunhada') : !q.u && q.d === 1 ? g2(y.id, 'enteado', 'enteada') : `${graus(q)} ${dO(u.par, conjuge(u.par, u))}`, [x.id, ...via(q)]); }
+    return r;
+  }
   function caminhoAte(id) { // de quem está na posição 1 até a pessoa, passando por pais, filhos e casamentos
     const fim = noDe(id)?.id, de = new Map([['p1', null]]); if (!fim) return [];
     for (const q of de.keys()) { if (q === fim) break; const n = GENTE.get(q); for (const v of [...n.pais, ...n.unioes.flatMap(u => u.filhos), ...n.soltos, ...n.unioes.map(u => u.par)]) if (v && !de.has(v)) de.set(v, q); }
@@ -299,5 +328,5 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     document.dispatchEvent(new Event('gente')); return { gente: [...GENTE.values()].filter(n => !n.mesmo).length, perdidos };
   }
   religa();
-  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe };
+  return { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, entre, caminhoAte, antepassadoDe, gerDe, abreGente, religa, refDe, achaRef, fichaDe, jaMorreu, nascimentoDe };
 })();

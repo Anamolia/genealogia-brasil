@@ -270,6 +270,16 @@ async function testa(b, arq, [tela, width, height]) {
     const d = D.documentos.find(d => !foto(d) && d.transcricao); if (d) { vaiDoc(d.slug); if (!visor.innerText.replace(/\s+/g, ' ').toLowerCase().includes(d.transcricao.replace(/\s+/g, ' ').slice(0, 30).toLowerCase())) r.push('documento sem foto não mostra a transcrição'); visor.close(); } return r;
   });
   ok(!fic.length, `ficha: ${fic}`);
+  // o parentesco de uma pessoa com outra, na ficha
+  const par = await p.evaluate(async () => {
+    const r = [], q = [...GENTE.values()].find(n => n.pos > 3 && n.nome && !n.mesmo && !n.vivo && entre('p1', n.id)), v = [...GENTE.values()].find(n => n.vivo && n.pos !== 1 && !n.mesmo && n.nome !== ESCONDIDO); if (!q) return r;
+    abrePessoa(1); const c = $('[data-entre]', painel), poe = t => { c.value = t; c.dispatchEvent(new Event('input', { bubbles: true })); }; if (!c) return ['falta o campo'];
+    poe('zzzz'); if (!/Ninguém com esse nome/.test($('[data-entre-lista]', painel).textContent)) r.push('nome que não há não avisou');
+    poe(q.nome); const b = $(`[data-entre-com="${CSS.escape(q.id)}"]`, painel); if (!b) return [...r, 'a lista não trouxe ' + q.nome]; b.click(); const t = $('.ditoP', painel)?.textContent || ''; if (!t.includes(entre(q.id, 'p1').t)) r.push('resposta: ' + t);
+    if (v && !D.meta?.sem_vivos) { const era = estado.esconder; estado.esconder = true; if (achaEntre('p1', v.nome).includes(`data-entre-com="${v.id}"`)) r.push('com os vivos escondidos, a lista entregou um nome'); estado.esconder = era; }
+    fechaPainel(); return r;
+  });
+  ok(!par.length, `parentesco com outra pessoa: ${par}`);
   // no celular a ficha tem três alturas, e o dedo a leva de uma para a outra
   if (cel) {
     await p.evaluate(() => { modo('leque'); abrePessoa(1); }); await esp(300); let marcado = ''; const alturas = [await p.evaluate(() => painel.dataset.altura)];
@@ -351,6 +361,17 @@ async function testa(b, arq, [tela, width, height]) {
   });
   ok(limMorte.l === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -', `datas: morte com limite foi lida errado: ${limMorte.l}`);
   ok(/1921 já tinha morrido/.test(limMorte.ditos[0]) && /1910/.test(limMorte.ditos[2]) && /1921/.test(limMorte.ditos[2]) && /1915/.test(limMorte.ditos[3]), `datas: a frase não diz o limite da morte: ${limMorte.ditos.join(' | ')}`);
+  // nascimento com "antes de", "entre" ou "depois de" também é um limite: a certeza só começa no último ano possível, e Ano a ano diz a dúvida
+  const limNasc = await p.evaluate(() => {
+    const { vidaDe, frase, noAno } = datas.confere(), a = t => t == null ? '-' : Math.floor(t), l = [], ditos = [];
+    for (const [i, [ano, texto, anos]] of [[1870, 'antes de 1870', '1870 a 1920'], [1870, 'batizada antes de 1870', 'batizada em 1870, morreu em 1920'], [1885, 'entre 1880 e 1885'], [null, 'antes de 1870'], [1870, 'depois de 1870'], [1870, '1870']].entries()) {
+      const pos = 999911 + i; PES.set(pos, { pos, nome: 'Simão Teste', anos, nasc: { ano, texto }, morte: { ano: 1920, texto: '1920' } }); try { const v = vidaDe(pos); l.push([a(v.nasc), a(v.t0), a(v.de), noAno(v, a(v.t0)) || '-'].join(' ')); ditos.push(frase(v, false)); } finally { PES.delete(pos); }
+    }
+    const pos = 999921, x = { pos, nome: 'Simão Teste', nasc: { ano: 1870, texto: 'antes de 12/11/1870' } }; PES.set(pos, x); D.pessoas.push(x); try { const e = eventos().find(e => e.gente.includes(pos)); return { l: l.join(', '), ditos, ano: [e.data, e.obs].join('|') }; } finally { D.pessoas.pop(); PES.delete(pos); }
+  });
+  ok(limNasc.l === '- 1845 1870 talvez, - 1845 1870 talvez, - 1880 1885 talvez, - 1845 1870 talvez, - 1870 1920 talvez, 1870 1870 1870 certo', `datas: nascimento com limite foi lido errado: ${limNasc.l}`);
+  ok(limNasc.ditos.join('|') === 'Nasceu antes de 1870.|Nasceu antes de 1870.|Nasceu entre 1880 e 1885.|Nasceu antes de 1870.|Nasceu depois de 1870.|', `datas: a frase não diz o limite do nascimento: ${limNasc.ditos.join(' | ')}`);
+  ok(limNasc.ano === '|antes de 12/11/1870', `ano a ano: nascimento com limite saiu como data certa: ${limNasc.ano}`);
   // com --com-vivos, quem está vivo tem a ficha inteira e conta como vivo hoje. Com "Esconder vivos", volta a ter só o nome trocado e a família
   if (await p.evaluate(() => !!FAM.com_vivos)) {
     const inteira = await p.evaluate(() => {
@@ -456,6 +477,14 @@ async function testa(b, arq, [tela, width, height]) {
     aba('tempo'); await espera(60); for (const e of eventos()) if (/^(Nasce|Morre|Casa) (em|com)\b/.test(e.titulo)) r.push('Ano a ano: de quem é "' + e.titulo + '"?'); await espera(1500); if ($('#aba-tempo .longe')) r.push('Ano a ano: sobrou ano por arrumar'); return r;
   });
   ok(!numeros.length, `as contas: ${numeros.slice(0, 5)}`);
+  // Ano a ano: o que mudou no Brasil só entra quando se pede, dentro dos anos da família e em ordem
+  const bra = await p.evaluate(async () => {
+    aba('tempo'); await new Promise(f => setTimeout(f, 60)); const r = [], b = () => $('[data-brasil]'), l = () => $$('#aba-tempo .tpB'); if (!b()) return r; if (l().length || b().getAttribute('aria-pressed') !== 'false') r.push('começou ligado');
+    const antes = $$('#aba-tempo .tpE').length; b().click(); await new Promise(f => setTimeout(f, 60)); if (!l().length) r.push('não apareceu nada'); if (b().getAttribute('aria-pressed') !== 'true') r.push('o botão não ficou marcado');
+    if ($$('#aba-tempo .tpE').length !== antes + l().length) r.push('sumiu ou sobrou fato da família'); if (l().some(e => !$('a[href^="https://"]', e))) r.push('há um sem fonte'); if (document.documentElement.scrollWidth > innerWidth) r.push('passou da largura da tela');
+    b().click(); await new Promise(f => setTimeout(f, 60)); if (l().length) r.push('não saiu'); return r;
+  });
+  ok(!bra.length, `ano a ano, no Brasil: ${bra}`);
 
   // o papel tocado abre no começo, com a foto e o Fechar à vista, e a fila dele é a de onde se tocou
   if (n.docs) {
@@ -556,7 +585,7 @@ async function testa(b, arq, [tela, width, height]) {
     ok(!par.length, `casamento novo: ${par}`);
     // quem foi posto como avô de um antepassado e podia estar vivo não mostra data
     const vagaAlta = await p.evaluate(() => [...PES.keys()].map(f => [f, 2 * f]).find(([f, q]) => ger(q) > 3 && !PES.has(q) && !PES.has(q + 1) && !FORA.has(q) && !FORA.has(q + 1) && !ePonteiro(f) && !acimaDePonteiro(f) && !(PES.get(f).anos || '').match(/18\d\d/))?.[0] || 0);
-    if (vagaAlta) { await lista([{ nome: 'Alguem', mesmo_que: 'p' + vagaAlta, filho_de: ['avo-novo-de-teste'] }, { nome: 'Avo Novo', slug: 'avo-novo-de-teste', sexo: 'M', nasc: '12/05/1947' }], true); ok(await p.evaluate(q => { abrePessoa(q); const t = painel.innerText + adicionar.texto(); fechaPainel(); return PES.has(q) && !/1947/.test(t.replace(/\{[^]*$/, '')); }, 2 * vagaAlta), 'quem não tem notícia da morte mostrou a data de nascimento'); }
+    if (vagaAlta) { await lista([{ nome: 'Alguem', mesmo_que: 'p' + vagaAlta, filho_de: ['avo-novo-de-teste'] }, { nome: 'Avo Novo', slug: 'avo-novo-de-teste', sexo: 'M', nasc: '12/05/1947', nota: 'Morou em Morretes de 1975 a 1990.' }], true); ok(await p.evaluate(q => { abrePessoa(q); const t = painel.innerText + adicionar.texto(); fechaPainel(); return PES.has(q) && !/1947/.test(t.replace(/\{[^]*$/, '')); }, 2 * vagaAlta), 'quem não tem notícia da morte mostrou a data de nascimento'); }
     // tudo que foi posto aqui sai de novo
     await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.includes('anotados')) localStorage.removeItem(k); }); await abre(p, arq); await esp(700); await poeNomes(); ok(await p.evaluate(q => GENTE.size === q, quantos), 'as anotações de teste não saíram');
   }
@@ -599,6 +628,13 @@ async function testa(b, arq, [tela, width, height]) {
   // esconder os vivos: nenhum nome pode sobrar em nenhum canto da tela
   ok(n.sem || vivos.length > 3, 'o teste precisa de gente viva');
   await abreMostrar(); ok(await p.evaluate(() => !!$('#bPistas').offsetWidth && $$('#menuMostrar button').every(b => !b.offsetWidth || b.scrollWidth <= b.clientWidth + 1)), 'o menu "Como mostrar" não abriu direito');
+  // o título com o nome de alguém vivo vira o padrão, e volta quando os vivos voltam
+  if (!n.sem) ok(await p.evaluate(() => {
+    const v = [...PES.values()].find(x => x.vivo && x.nome.includes(' ')), antes = FAM.titulo, era = estado.esconder; if (!v || RECORTE) return true;
+    const ve = () => [document.title, $('#bInicio').textContent].join('|'); FAM.titulo = 'Família de ' + v.nome; estado.esconder = true; botoes(); const a = ve();
+    estado.esconder = false; botoes(); const b = ve(); estado.esconder = era; FAM.titulo = antes; botoes();
+    return a === 'Nossa família|Nossa família' && b === `Família de ${v.nome}|Família de ${v.nome}`;
+  }), 'o título mostrou o nome de quem está vivo');
   if (n.sem) ok(await p.evaluate(() => !$('#bVivos').offsetWidth), 'o botão de esconder vivos devia sumir'); else { await p.click('#bVivos'); await esp(200); ok(await p.evaluate(() => estado.esconder && $('#bVivos').getAttribute('aria-checked') === 'true'), 'esconder vivos não ligou'); }
   await fechaMenu(); ok(await p.evaluate(() => !menu.aberto), 'Esc não fechou o menu');
   const sobras = await p.evaluate(async ([vivos, modos, abas]) => {

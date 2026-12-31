@@ -295,8 +295,24 @@ Vale ler mesmo, porque a máquina erra bastante. Peguei uma página de cada volu
 
 Testado em 29/12/2026. Dica de [t1zzo](https://github.com/t1zzo), no [PR 450](https://github.com/jotage0410/genealogia-brasil/pull/450).
 
+## Conferir uma parcela rural no SIGEF e no SNCR
+Serve para ligar a fazenda de uma escritura antiga ao imóvel de hoje, e saber em que cartório e matrícula começar a voltar no tempo. É cadastro de agora: o dono atual está vivo, então não anote o nome dele nem pesquise a pessoa.
+
+O [manual do SIGEF](https://sigef.incra.gov.br/documentos/manual/) descreve o código do imóvel que liga uma parcela certificada ao cadastro do SNCR. Confira município, cartório e matrícula na [camada do SIGEF](https://geoportal.incra.gov.br/datasets/geonode%3Asigef_geo/metadata_detail). Compare os 13 algarismos de `codigo_imovel` com o campo Código do imóvel da [tabela municipal do SNCR](https://sncr.serpro.gov.br/sncr-web/consultaPublica.jsf), preservando zeros iniciais. Volte ao SIGEF e confira quantas parcelas usam a mesma chave. Mantenha dados pessoais e identificadores em privado.
+
+Uma parcela fictícia de 4 hectares pode ter o mesmo código de um cadastro de 20 hectares. Uma parcela pode ser só parte do imóvel cadastrado. Para investigar a propriedade no passado, consulte o registro anterior no cartório.
+
+**Consulta de 30/12/2026.** Conferi nos dois sentidos uma chave comum a áreas diferentes. A consulta foi gratuita e o SNCR pediu um código de verificação, que é a pessoa quem digita, e não o Claude.
+
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.
+
+**Óbito no Ancestry: quem morreu pode ser o "Child".** O Ancestry tem coleções do Brasil copiadas do índice do FamilySearch, como "Rio de Janeiro, Brazil, Civil Registration, 1870-2012". Num óbito dela, a mãe do morto veio como pessoa principal, o pai como *Spouse* e o morto como *Child*. Quem lê só o índice acha que foi a mãe quem morreu.
+1. Abra a imagem, no botão com o nome da coleção, e leia quem morreu.
+2. Procure o mesmo registro no FamilySearch, que é grátis. No teste, lá o morto era o principal.
+3. A imagem não bate? Ande uma ou duas para cada lado: o filme é o mesmo, mas a conta pode mudar.
+
+Exemplo inventado: o Ancestry mostra "Rita Curió, Spouse: Bento Jatobá, Child: João Jatobá", sem data de morte. A imagem é o óbito de João, de 1940. Rita não morreu em 1940. *Engana* achar que é sempre assim: foi testado um registro só, dos anos 1940, em 30/12/2026, e não se sabe se vale para a coleção toda. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [787](https://github.com/jotage0410/genealogia-brasil/issues/787).
 
 **Geni e MyHeritage: quem abre é a pessoa, não o Claude.** Os [termos do Geni](https://www.geni.com/company/terms_of_use) proíbem agente de IA de acessar o site e proíbem dar a ele acesso à conta (seção de restrições a IA, letras B e C). Os do [MyHeritage](https://www.myheritage.com/terms-and-conditions) limitam a licença a uso pessoal, não comercial e humano (5.1). Para não pôr a conta em risco:
 1. Se o Claude achar um link desses, passe o endereço para a pessoa e diga o que olhar.

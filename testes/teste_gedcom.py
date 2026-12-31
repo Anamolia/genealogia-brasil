@@ -320,6 +320,17 @@ class Gedcom(unittest.TestCase):
         self.assertIn("Finado Aroeira", presentes)
         self.assertIn("CasadoCem Sabiá", presentes)
 
+    def test_faixa_de_anos_fora_do_padrao_vale_o_ano_final(self):
+        for ged in ("1910-1920", "1910 - 1920", "1910\u20131920", "BET 1910-1920", "ABT 1910-1920"):
+            with self.subTest(ged=ged):
+                ano, data, texto = gedcom.parse_data_ged(ged)
+                self.assertEqual((ano, data, texto), (1920, None, "entre 1910 e 1920"))
+                self.assertEqual(gedcom.para_data_ged(None, ano, texto), "BET 1910 AND 1920")
+        arq, csv_out = self.pasta / "faixa.ged", self.pasta / "nomes.csv"
+        arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Rita /Curió/\n1 BIRT\n2 DATE 1910-1920\n0 @I2@ INDI\n1 NAME Bento /Jatobá/\n1 BIRT\n2 DATE 1850-1860\n0 TRLR\n", "utf-8")
+        gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+        self.assertEqual({x["nome"] for x in nomes.ler(csv_out)}, {"Bento Jatobá"})  # Rita pode ter nascido em 1920
+
     def test_importar_olha_netos_de_quem_nao_tem_data(self):
         ged = """0 HEAD
 0 @I1@ INDI
@@ -809,6 +820,184 @@ class Privacidade(unittest.TestCase):
         self.assertEqual(por_pos[3]["fatos"], [])
         self.assertEqual(por_pos[4]["morte"]["texto"], "1921")
         self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
+
+    def test_importar_nascimento_com_limite_nao_gera_fato_nasce(self):
+        def ficha(tag, data):
+            ged = f"0 HEAD\n0 @I1@ INDI\n1 NAME Simão /Jatobá/\n1 SEX M\n1 {tag}\n2 DATE {data}\n1 DEAT\n2 DATE 1920\n0 TRLR\n"
+            dados = self.pasta / "arvore" / "dados"
+            self.importa(ged, para_arvore=dados, raiz_id="@I1@", substituir=True)
+            p = json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"][0]
+            return p["nasc"]["texto"], [f["texto"] for f in p["fatos"]]
+        self.assertEqual(ficha("BIRT", "BEF 1870"), ("antes de 1870", ["Morre."]))
+        self.assertEqual(ficha("BIRT", "BET 1880 AND 1885"), ("entre 1880 e 1885", ["Morre."]))
+        self.assertEqual(ficha("CHR", "AFT 1870"), ("batizado depois de 1870", ["Morre."]))
+        self.assertEqual(ficha("BIRT", "1870"), ("1870", ["Nasce.", "Morre."]))
+        self.assertEqual(ficha("BIRT", "ABT 1870"), ("por volta de 1870", ["Nasce.", "Morre."]))
+
+
+class TesteVerificarVivos(unittest.TestCase):
+    """Árvore inventada: Bento Jatobá e Rita Curió já morreram; a filha deles, Serena Jatobá, está viva."""
+
+    ORIGINAL = """0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Serena /Jatobá/
+1 SEX F
+1 BIRT
+2 DATE 1990
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BIRT
+2 DATE 1950
+1 DEAT
+2 DATE 2010
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 BIRT
+2 DATE 1955
+1 DEAT
+2 DATE 2015
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @S1@ SOUR
+1 TITL Óbito de Bento Jatobá
+0 TRLR
+"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.pasta = Path(self.tmp.name)
+        self.original = self.pasta / "original.ged"
+        self.original.write_text(self.ORIGINAL, "utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def grava(self, texto):
+        arq = self.pasta / "saida.ged"
+        arq.write_text(texto, "utf-8")
+        return arq
+
+    def confere(self, texto):
+        return gedcom.verificar(self.grava(texto), original=self.original, hoje=HOJE)
+
+    def test_arquivo_limpo_passa(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        r = self.confere(limpo)
+        self.assertEqual(r["problemas"], [])
+        self.assertEqual(r["vivos"], 1)
+
+    def test_nome_em_nota_fonte_pagina_e_texto(self):
+        sujo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        sujo = sujo.replace("1 DEAT\n2 DATE 2010\n", "1 DEAT\n2 DATE 2010\n1 NOTE A filha Serena guardou a certidão.\n2 CONT Ela mora longe.\n")
+        sujo = sujo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 TEXT Cópia feita por serena jatoba\n2 PAGE caderno de Serena")
+        r = self.confere(sujo)
+        onde = {(p["registro"], p["tag"]) for p in r["problemas"]}
+        self.assertIn(("@I2@ INDI", "NOTE"), onde)
+        self.assertIn(("@S1@ SOUR", "TEXT"), onde)
+        self.assertIn(("@S1@ SOUR", "PAGE"), onde)
+
+    def test_nome_de_vivo_no_proprio_registro_e_dados_dele(self):
+        r = self.confere(self.ORIGINAL)
+        achados = [p["achado"] for p in r["problemas"] if p["registro"] == "@I1@ INDI"]
+        self.assertIn("nome de quem está vivo no próprio registro", achados)
+        self.assertIn("dado de quem está vivo", achados)
+
+    def test_nome_de_falecido_parecido_nao_acusa(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        limpo = limpo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 NOTE Rita Curió era a mulher dele.")
+        self.assertEqual(self.confere(limpo)["problemas"], [])
+
+    def test_ponteiro_quebrado(self):
+        limpo = self.ORIGINAL.replace("1 NAME Serena /Jatobá/", "1 NAME Pessoa /viva/").replace("1 BIRT\n2 DATE 1990\n", "")
+        limpo = limpo.replace("1 TITL Óbito de Bento Jatobá", "1 TITL Óbito de Bento Jatobá\n1 SOUR @S9@")
+        r = self.confere(limpo)
+        self.assertTrue(any("ponteiro" in p["achado"] for p in r["problemas"]))
+
+    def test_pela_pasta_de_dados_do_exemplo(self):
+        pub = self.pasta / "publica.ged"
+        gedcom.exportar(EXEMPLO, pub, sem_vivos=True, hoje=HOJE)
+        self.assertEqual(gedcom.verificar(pub, dados=EXEMPLO, hoje=HOJE)["problemas"], [])
+        normal = self.pasta / "normal.ged"
+        gedcom.exportar(EXEMPLO, normal, sem_vivos=False, hoje=HOJE)
+        self.assertTrue(gedcom.verificar(normal, dados=EXEMPLO, hoje=HOJE)["problemas"])
+
+    def test_linha_de_comando(self):
+        pub = self.pasta / "publica.ged"
+        gedcom.exportar(EXEMPLO, pub, sem_vivos=True, hoje=HOJE)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            gedcom.main(["verificar", str(pub), "--dados", str(EXEMPLO)])
+        self.assertIn("Nenhum resto", saida.getvalue())
+        with self.assertRaises(SystemExit):
+            with contextlib.redirect_stderr(io.StringIO()):
+                gedcom.main(["verificar", str(pub)])
+
+
+class Ver(unittest.TestCase):
+    VER = """0 HEAD
+0 @I1@ INDI
+1 NAME Zelda /Ximbica/
+1 BIRT
+2 DATE 7 MAR 1987
+2 PLAC Cedro
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jathobá/
+1 SEX M
+1 BIRT
+2 DATE 1901
+1 DEAT
+2 DATE 1970
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Simão /Jatobá/
+1 DEAT Y
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I2@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I3@
+1 CHIL @I2@
+0 TRLR
+"""
+
+    def ver(self, *args):
+        saida = io.StringIO()
+        with tempfile.TemporaryDirectory() as t:
+            ged = Path(t) / "familia.ged"
+            ged.write_text(self.VER, "utf-8")
+            with contextlib.redirect_stdout(saida):
+                gedcom.main(["ver", str(ged), *args])
+            self.assertEqual([x.name for x in Path(t).iterdir()], ["familia.ged"], "ver não grava nada")
+        return saida.getvalue()
+
+    def test_ver_resume_e_da_o_codigo_sem_a_data_de_gente_viva(self):
+        s = self.ver()
+        self.assertIn("Pessoas: 3. Podem estar vivas: 1. Famílias: 2. Fontes: 0.", s)
+        self.assertIn("de 1901 a 1970", s)
+        self.assertIn('--raiz "@I1@"', s)
+        self.assertIn("@I1@  Zelda Ximbica (pode estar viva", s)
+        for dado in ("1987", "Cedro"):
+            self.assertNotIn(dado, s + self.ver("--nome", "Zelda"))
+        self.assertNotIn("Pais", self.ver("--nome", "Zelda"))
+
+    def test_ver_acha_pelo_nome_com_outra_grafia(self):
+        self.assertIn("@I2@  Bento Jathobá, 1901 a 1970. Pais: Simão Jatobá", self.ver("--nome", "Bento Jatobá"))
+        self.assertIn("2 com esse nome", self.ver("--nome", "jatoba"))
+        self.assertIn("Para ver: --max 2", self.ver("--nome", "jatoba", "--max", "1"))
+        self.assertIn("Ninguém", self.ver("--nome", "Curió"))
 
 
 if __name__ == "__main__":

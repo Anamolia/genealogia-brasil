@@ -96,6 +96,10 @@
 .solta .rosto{background:var(--toque);color:var(--tinta2)}
 .ge:active:not(.solta){transform:scale(.985);background:var(--aperta)}
 
+/* O parentesco com quem se escolhe */
+.entreP [data-entre-lista]{margin-top:8px}.entreP h4{margin:16px 0 3px;font:500 14px/1.4 var(--ui);color:var(--tinta2)}
+.ditoP{padding-top:8px;font-size:17px;line-height:1.4;outline:none}.ditoP b{font-weight:600}
+
 /* A família, casamento por casamento */
 .famP h4{margin-bottom:3px;font:500 14px/1.4 var(--ui);color:var(--tinta2)}
 .famP>div+div{margin-top:20px}
@@ -275,7 +279,7 @@
 /* ---- No papel ---- */
 @media print{
   .resto{display:revert!important}li.resto{display:grid!important}.ge.resto{display:flex!important}.papP.resto{display:block!important}
-  .fichaP.foi,.veuP,.visorV.saindo,.mostraV,.maisP,.acoesF,.seloB:not(.dito),.peP,.leva,.alca,.vtopo,.vseta,.vzoom,.vfundo,.maisV,.alcaV{display:none!important}
+  .fichaP.foi,.veuP,.visorV.saindo,.mostraV,.maisP,.acoesF,.entreP,.seloB:not(.dito),.peP,.leva,.alca,.vtopo,.vseta,.vzoom,.vfundo,.maisV,.alcaV{display:none!important}
   body.com-painel #painel{top:auto!important;transform:none!important;overflow:visible!important;border-radius:0!important}
   body.com-painel #painel .rolo{position:static!important;height:auto!important;padding:0!important;background:none!important}
   .fichaP .bl{margin-top:22px}.cartaoP{padding:0;background:none}.nomeP{padding:0}

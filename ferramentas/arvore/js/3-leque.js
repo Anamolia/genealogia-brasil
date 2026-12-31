@@ -81,7 +81,7 @@ const leque = {
     // depois de um clique, o navegador não conta como foco à vista o que as setas alcançam: aqui a tecla é lembrada
     s.addEventListener('focusin', e => { if (this.tecla && cela(e)) acende(this, cela(e)); });
     // a fatia responde quando o dedo encosta, não quando ele sai
-    s.addEventListener('pointerdown', e => { this.tecla = false; const p = cela(e), c = this.C.get(p); if (e.button || !c || c.tipo === 'vazia') return; if (e.pointerType !== 'mouse') { this.sobre = p; acende(this, c.tipo === 'falta' ? p >> 1 : p); } this.aperta(p, true); });
+    s.addEventListener('pointerdown', e => { this.tecla = false; const p = cela(e), c = this.C.get(p); if (e.button || !c || c.tipo === 'vazia') return; if (e.pointerType !== 'mouse') { this.sobre = p; acende(this, c.tipo === 'falta' ? p >>> 1 : p); } this.aperta(p, true); });
     for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { this.aperta(0); if (e.pointerType !== 'mouse' && this.sobre) { this.sobre = 0; if (this.vista.arrastou || t === 'pointercancel') acende(this, 0); else setTimeout(() => { if (!this.sobre) acende(this, 0); }, 260); } });
     // a ficha abre no próprio toque. Se vier o segundo, ela fecha e o leque muda de centro
     s.addEventListener('click', e => {
@@ -95,20 +95,20 @@ const leque = {
     }, true);
     s.addEventListener('keydown', e => { // o que falta descobrir também se alcança com as setas
       const p = cela(e), c = this.C.get(p); if (!c) return; let q = 0; if (/^Arrow/.test(e.key)) { this.tecla = true; this.sobre = 0; escondeDica(); }
-      if (c.tipo === 'falta') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); abreFalta(p, !!c.dois); return; } if (e.key === 'ArrowDown') q = p >> 1; else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') q = this.C.has(p ^ 1) ? p ^ 1 : 0; }
+      if (c.tipo === 'falta') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); abreFalta(p, !!c.dois); return; } if (e.key === 'ArrowDown') q = p >>> 1; else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') q = this.C.has(p ^ 1) ? p ^ 1 : 0; }
       else if (e.key === 'ArrowUp' && ![2 * p, 2 * p + 1].some(x => this.C.get(x)?.tipo === 'pessoa')) q = [2 * p, 2 * p + 1].find(x => this.C.has(x));
       if (q) { e.preventDefault(); e.stopPropagation(); focaCasa(this, q); }
     }, true);
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || e.defaultPrevented || estado.aba !== 'arvore' || estado.modo !== 'leque' || this.raiz === 1 || busca.open || visor.open) return;
-      e.preventDefault(); this.abreDe(this.raiz >> 1, true);
+      e.preventDefault(); this.abreDe(this.raiz >>> 1, true);
     });
   },
-  novaRaiz(pos) { const q = pos === this.raiz ? pos >> 1 : pos; return q && this.temPais(q) ? q : 0; }, // dois toques no centro voltam uma geração
+  novaRaiz(pos) { const q = pos === this.raiz ? pos >>> 1 : pos; return q && this.temPais(q) ? q : 0; }, // dois toques no centro voltam uma geração
 
   /* ---- Medidas: em que posição o leque abre e a grossura de cada anel ---- */
   rel(pos) { return ger(pos) - ger(this.raiz) + 1; },
-  dentro(pos, r = this.raiz) { return ger(pos) >= ger(r) && pos >> (ger(pos) - ger(r)) === r; },
+  dentro(pos, r = this.raiz) { return ger(pos) >= ger(r) && pos >>> (ger(pos) - ger(r)) === r; },
   temPais: pos => [2 * pos, 2 * pos + 1].some(q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q))),
   fundo(r) { let m = 1; for (const c of casas(MAXG, estado.pistas).values()) if (c.tipo === 'pessoa' && this.dentro(c.pos, r)) m = Math.max(m, ger(c.pos) - ger(r) + 1); return m; },
   livre() { const { w, h } = this.vista.tamanho(); return { l: 0, r: w, t: casca.t, b: h - casca.b, w, h: h - casca.t - casca.b }; }, // a tela sem os comandos, com ou sem ficha aberta
@@ -153,13 +153,13 @@ const leque = {
 
   /* Quanto os respiros maiores (entre avós e no eixo) tiram desta casa */
   beirada(pos) {
-    const g = this.rel(pos), d = pos - (this.raiz << (g - 1)), ex = this.risca2 - LEQ.vao / 2, fo = (LEQ.folha - LEQ.vao) / 2; if (g < 2) return 0; if (g === 2) return ex;
-    const f = d >> (g - 3), m = (1 << (g - 3)) - 1, r = d & m;
+    const g = this.rel(pos), d = pos - (this.raiz * 2 ** (g - 1)), ex = this.risca2 - LEQ.vao / 2, fo = (LEQ.folha - LEQ.vao) / 2; if (g < 2) return 0; if (g === 2) return ex;
+    const f = d >>> (g - 3), m = (1 << (g - 3)) - 1, r = d & m;
     return (r === 0 ? [0, fo, ex, fo][f] : 0) + (r === m ? [fo, ex, fo, 0][f] : 0);
   },
 
   calcula() {
-    while (this.raiz > 1 && !this.temPais(this.raiz)) this.raiz >>= 1;
+    while (this.raiz > 1 && !this.temPais(this.raiz)) this.raiz >>>= 1;
     const fundo = this.fundo(this.raiz);
     if (!this.quer || estado.geracoes !== this.mostradas) this.quer = estado.geracoes; // foi o usuário que mudou
     const G = estado.geracoes = this.mostradas = Math.min(this.quer, fundo); this.fundoR = fundo;
@@ -340,7 +340,7 @@ const leque = {
   },
   /* O que falta descobrir vira pergunta, quando há lugar para ela */
   pergunta(pos) {
-    const f = pos >> 1, quem = estado.esconder && VIVOS.has(f) ? '' : ' de ' + primeiro(f), c = this.C.get(pos);
+    const f = pos >>> 1, quem = estado.esconder && VIVOS.has(f) ? '' : ' de ' + primeiro(f), c = this.C.get(pos);
     return c?.dois ? ['Quem eram os pais' + quem + '?', 'Quem eram os pais?'] : pos % 2 ? ['Quem era a mãe' + quem + '?', 'Quem era a mãe?'] : ['Quem era o pai' + quem + '?', 'Quem era o pai?'];
   },
   convite(pos, z, k, sobe = 0) {
@@ -490,7 +490,7 @@ const leque = {
     this.refazLuz(); if (estado.sel || this.alvo) this.acende(estado.sel || 0);
   },
   casa(pos) {
-    const c = this.C.get(pos), r = pos === this.raiz; if (c.tipo === 'falta') return S('path', { class: 'casa n-falta', style: `fill:url(#lqv${ramo(pos >> 1)}-${this.rel(pos)})` });
+    const c = this.C.get(pos), r = pos === this.raiz; if (c.tipo === 'falta') return S('path', { class: 'casa n-falta', style: `fill:url(#lqv${ramo(pos >>> 1)}-${this.rel(pos)})` });
     return S('path', { class: `casa t${ramo(pos)} ${r ? 'disco' : 'n-' + (c.tipo === 'pessoa' ? c.nivel : c.tipo)}` });
   },
   /* As linhas de cada geração e o tom que se perde para fora, onde a família ainda não é conhecida */
@@ -498,7 +498,7 @@ const leque = {
     const A0 = 90 - this.abre / 2, A1 = 90 + this.abre / 2, ex = r => Math.asin(this.risca2 / r) / RAD, d = []; this.guias.replaceChildren(); this.defs.replaceChildren();
     for (let g = 2; g <= this.G; g++) { const r = this.aneis[g][1]; d.push(this.arco(r, 90 + ex(r), A1), this.arco(r, A0, 90 - ex(r))); }
     this.guias.append(S('path', { class: 'guia', d: d.join('') }));
-    for (const id of new Set([...this.C.values()].filter(c => c.tipo === 'falta').map(c => `${ramo(c.pos >> 1)}-${this.rel(c.pos)}`))) {
+    for (const id of new Set([...this.C.values()].filter(c => c.tipo === 'falta').map(c => `${ramo(c.pos >>> 1)}-${this.rel(c.pos)}`))) {
       const [t, g] = id.split('-').map(Number), r0 = this.aneis[g][0], r1 = Math.min(this.aneis[g][1], r0 + LEQ.falta), cor = (o, a) => S('stop', { offset: n2(o * 1000) / 1000, 'stop-color': 'currentColor', 'stop-opacity': a });
       for (const b of ['lqv', 'lqb']) this.defs.append(S('radialGradient', { id: b + id, class: `${b} t${t}`, gradientUnits: 'userSpaceOnUse', cx: 0, cy: 0, r: n2(r1) }, cor(r0 / r1, .95), cor((r0 + (r1 - r0) * .55) / r1, .5), cor(1, 0)));
     }
@@ -523,8 +523,8 @@ const leque = {
     const re = (x, [i, j], [m, n]) => m + (n - m) * Math.max(0, Math.min(1, (x - i) / (j - i || 1)));
     const anel = (g, An, Gn) => g < 1 ? [0, 0] : g > Gn ? [An[Gn][1], An[Gn][1]] : An[g];
     const some = z => ({ ...z, r1: z.r0 });
-    const beira = (p, z) => { const q = velho.get(p >> 1)?.z; return q ? { ...z, a0: q.a0 + (q.a1 - q.a0) * (p % 2 ? 0 : .5), a1: q.a0 + (q.a1 - q.a0) * (p % 2 ? .5 : 1), r0: q.r1, r1: q.r1 } : { ...z, r0: this.R, r1: this.R }; }; // brota da beira de quem já estava
-    if (a === b) return { tipos, chega: beira, vai: (p, z) => { const q = novo.get(p >> 1); return q ? { ...z, a0: q.a0 + (q.a1 - q.a0) * (p % 2 ? 0 : .5), a1: q.a0 + (q.a1 - q.a0) * (p % 2 ? .5 : 1), r0: q.r1, r1: q.r1 } : { ...z, r0: this.R, r1: this.R }; } };
+    const beira = (p, z) => { const q = velho.get(p >>> 1)?.z; return q ? { ...z, a0: q.a0 + (q.a1 - q.a0) * (p % 2 ? 0 : .5), a1: q.a0 + (q.a1 - q.a0) * (p % 2 ? .5 : 1), r0: q.r1, r1: q.r1 } : { ...z, r0: this.R, r1: this.R }; }; // brota da beira de quem já estava
+    if (a === b) return { tipos, chega: beira, vai: (p, z) => { const q = novo.get(p >>> 1); return q ? { ...z, a0: q.a0 + (q.a1 - q.a0) * (p % 2 ? 0 : .5), a1: q.a0 + (q.a1 - q.a0) * (p % 2 ? .5 : 1), r0: q.r1, r1: q.r1 } : { ...z, r0: this.R, r1: this.R }; } };
     const passa = (z, de, para, raios) => ({ a0: re(z.a0, de, para), a1: re(z.a1, de, para), r0: raios[0], r1: raios[1], e0: 0, e1: 0 });
     const vb = velho.get(b)?.z, na = novo.get(a);
     if (vb) { const I = [vb.a0, vb.a1]; // para fora: a pessoa vira o centro
@@ -559,8 +559,8 @@ const leque = {
 
   /* ---- Acender a pessoa e o caminho dela até o centro ---- */
   acende(pos) {
-    const tipo = q => this.C.get(q)?.tipo, at = document.activeElement, foco = this.svg.contains(at) && (this.tecla || at.matches(':focus-visible')) && at.closest('.cel'), pf = foco ? +foco.dataset.pos : 0, lac = tipo(this.sobre) === 'falta' ? this.sobre : tipo(pos) === 'falta' ? pos : 0, l = lac ? [lac] : []; if (lac) pos = lac >> 1;
-    if (tipo(pos) === 'pessoa' && (pos !== this.raiz || lac)) for (let q = pos; q >= this.raiz && this.dentro(q); q >>= 1) l.push(q);
+    const tipo = q => this.C.get(q)?.tipo, at = document.activeElement, foco = this.svg.contains(at) && (this.tecla || at.matches(':focus-visible')) && at.closest('.cel'), pf = foco ? +foco.dataset.pos : 0, lac = tipo(this.sobre) === 'falta' ? this.sobre : tipo(pos) === 'falta' ? pos : 0, l = lac ? [lac] : []; if (lac) pos = lac >>> 1;
+    if (tipo(pos) === 'pessoa' && (pos !== this.raiz || lac)) for (let q = pos; q >= this.raiz && this.dentro(q); q >>>= 1) l.push(q);
     this.alvo = l[0] || 0; this.botaoPoe(); if (!this.vb) return; this.celas.querySelector(`[data-pos="${this.raiz}"]`)?.classList.toggle('foco', pf === this.raiz);
     if (l.length) for (const [q, n] of this.acesas) if (!l.includes(q)) { this.acesas.delete(q); n.m?.para(); if (calmo()) n.e.remove(); else n.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' }).finished.then(() => n.e.remove(), () => {}); }
     let nova = false; if (l.length) this.luz.toggleAttribute('hidden', false);
@@ -574,7 +574,7 @@ const leque = {
   medeLuz() { const e = this.luz, tr = e.style.transform; if (!tr.includes('scale')) return; e.style.transform = PARADA; e.getBoundingClientRect(); e.style.transform = tr; },
   acendeUma(pos, i) {
     const e = S('g', { class: 'lz' + (this.C.get(pos).tipo === 'falta' ? ' lac' : '') }), n = { e, z: this.geo.get(pos), ps: [] }, t = pos === this.raiz ? [this.letras.querySelector('.miolo')] : [this.marcas.querySelector(`[data-band="${pos}"]`), ...$$(`[data-de="${pos}"],[data-selo="${pos}"]`, this.letras)]; this.acesas.set(pos, n);
-    n.ps = pos === this.raiz ? [] : this.C.get(pos).tipo === 'falta' ? [S('path', { class: 'tom', style: `fill:url(#lqb${ramo(pos >> 1)}-${this.rel(pos)})` })] : [S('path', { class: 'chao' }), this.casa(pos), S('path', { class: `brilho t${ramo(pos)}` })]; e.append(...n.ps);
+    n.ps = pos === this.raiz ? [] : this.C.get(pos).tipo === 'falta' ? [S('path', { class: 'tom', style: `fill:url(#lqb${ramo(pos >>> 1)}-${this.rel(pos)})` })] : [S('path', { class: 'chao' }), this.casa(pos), S('path', { class: `brilho t${ramo(pos)}` })]; e.append(...n.ps);
     for (const x of t) if (x) { const c = x.cloneNode(true); for (const y of [c, ...c.querySelectorAll('[data-bandeira]')]) y.removeAttribute('data-bandeira'); for (const y of c.querySelectorAll('[id]')) { const id = 'z' + y.id; c.querySelectorAll(`[href="#${y.id}"]`).forEach(h => h.setAttribute('href', '#' + id)); y.id = id; } e.append(c); }
     this.luz.prepend(e); n.v = 0; this.pintaLuz(n);
     if (!calmo() && this.luzM.valor > .02) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, delay: Math.min(i, 8) * 18, fill: 'backwards', easing: 'ease-out' });
@@ -620,7 +620,7 @@ const leque = {
   mostra(pos) { // garante que a pessoa está no desenho
     if (this.dentro(pos) && this.rel(pos) <= this.G) return false;
     this.trazendo = true;
-    if (celular()) { this.quer = Math.max(3, this.quer || 5); this.raiz = ger(pos) <= this.quer ? 1 : pos >> 3; estado.geracoes = this.mostradas = this.quer; }
+    if (celular()) { this.quer = Math.max(3, this.quer || 5); this.raiz = ger(pos) <= this.quer ? 1 : pos >>> 3; estado.geracoes = this.mostradas = this.quer; }
     else { if (!this.dentro(pos)) this.raiz = 1; this.quer = Math.max(this.quer, this.rel(pos)); estado.geracoes = this.mostradas = this.quer; }
     return true;
   },

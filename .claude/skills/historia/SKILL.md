@@ -32,4 +32,5 @@ Leia cada frase contra o papel. Erros comuns: trocar quem fez a ação, dizer "f
 
 - **Ficha do FamilySearch**, em "Breve história de vida": dois ou três parágrafos e as fontes. Via `/lancar`. Lembre que qualquer um lê.
 - **Caderno para a família**: abra a história ou a ficha na página da árvore (`/arvore-html`) e use o botão "Imprimir" (a página já formata o recorte, a transcrição na pauta e a explicação para salvar em PDF pelo navegador).
+- **Livro da família inteira**, para imprimir: `python3 ferramentas/livro.py`. Leva as histórias que já estão na árvore. Para mandar para fora da família, use `--sem-vivos`.
 - **Página da árvore**: em `historias.json`, e aparece na aba Histórias (`/arvore-html`).

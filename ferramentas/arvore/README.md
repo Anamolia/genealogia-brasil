@@ -12,9 +12,13 @@ A página tem cinco jeitos de ver a família:
 
 Quando você troca de vista, cada pessoa voa para o lugar novo dela. Tem também histórias, documentos, ano a ano, dúvidas e resumo.
 
+Em **Ano a ano**, o botão **No Brasil, nesses anos** põe no meio da história da família o que mudou no país e nos papéis: a Lei do Ventre Livre, o começo do registro civil, o casamento civil, o fim do mil-réis. Cada um tem a fonte. Começa desligado.
+
 A busca acha por nome, por parentesco ("bisavó", "vó Dalva"), por papel e por lugar. Letra trocada não atrapalha: "Manoel" acha Manuel.
 
 No computador, a tecla Ctrl (ou ⌘) com K abre a busca, as setas andam de pessoa em pessoa e Esc fecha. O **Voltar** do celular e do navegador fecha o que está aberto, uma coisa por vez, antes de sair da página.
+
+Na ficha de cada um, **Parentesco com outra pessoa** responde o que ela é de qualquer outra: escreva um nome, e a página diz o grau, quem os dois têm em comum e o caminho entre eles.
 
 ## Monte o exemplo
 
@@ -55,7 +59,7 @@ A página protege quem está vivo:
 - De quem está vivo, só entram na página o nome, o sexo e o lugar na família: de quem é filho, com quem casou, quem são os irmãos e os filhos. Datas, lugares, fatos e textos ficam de fora. A data do casamento também, mesmo que o outro já tenha morrido.
 - O papel dessa pessoa nos documentos também sai, com um aviso. O documento fica.
 - O registro de nascimento ou de batismo dela fica só como prova de quem são os pais. A data, o lugar, a foto, o link e o texto saem.
-- Se não há notícia da morte e a pessoa pode ter nascido há menos de 110 anos, o programa protege do mesmo jeito e avisa. A página diz "sem notícia da morte", e não que está viva. A conta olha as datas dela e também as dos pais e dos filhos: quem teve um filho em 1890 não está vivo. Data aberta não prova a morte: "entre 1930 e 1990" conta pelo ano mais novo, e "depois de 1950" não diz até quando. Uma faixa de anos na `nota`, como "prefeito de 1973 a 1976", também não: para isso, use `anos` ou `morte`. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
+- Se não há notícia da morte e a pessoa pode ter nascido há menos de 110 anos, o programa protege do mesmo jeito e avisa. A página diz "sem notícia da morte", e não que está viva. A conta olha as datas dela e também as dos pais e dos filhos: quem teve um filho em 1890 não está vivo. Data aberta não prova a morte: "entre 1930 e 1990" conta pelo ano mais novo, e "depois de 1950" não diz até quando. Com a morte dos pais é igual: quem perdeu o pai "depois de 1910" pode ter nascido bem mais tarde. Uma faixa de anos na `nota`, como "prefeito de 1973 a 1976", também não: para isso, use `anos` ou `morte`. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
 - O mesmo vale para irmãos, tios, primos e qualquer parente, em todos os arquivos.
 
 A chave **Esconder vivos**, no menu **Como mostrar** (o botão com três pontos), tira os nomes da tela e das imagens, e com eles as fotos de papel que podem citar um vivo. A escolha fica guardada no aparelho. Mas os nomes continuam dentro do arquivo, e quem recebe o arquivo vê todos. Para mandar a página a alguém, use a opção abaixo.
@@ -111,6 +115,16 @@ Na Árvore, **Abrir tudo** abre de uma vez todos os ramos e todos os parentes de
 ### De onde vem a bandeira
 
 A página olha o nascimento, o batismo, os irmãos, o casamento e os filhos, e fica com a primeira resposta. A bandeira cheia é certa: está no nascimento, a nota diz "Nasceu em", ou você escreveu. A mais clara, com o aro tracejado, é a mais provável. A ficha conta como se chegou nela. Quando os sinais brigam, fica sem bandeira. Se a página errar, escreva o campo `origem` na ficha da pessoa. Quem está vivo fica sem bandeira.
+
+### A lista de quem descende de alguém
+
+A árvore sobe até os avós. Para a reunião da família, esta lista desce: todos os descendentes de um antepassado, com número por geração.
+
+```sh
+python3 ferramentas/descendentes.py "Gaspar Jatobá" --csv minha-familia/descendentes.csv
+```
+
+Quem pode estar vivo sai só com o nome. Com `--sem-vivos`, nem o nome.
 
 ## Pôr parente pela página
 
@@ -457,7 +471,7 @@ Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](ht
 
 ## Tamanho do arquivo
 
-As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa encolhe as mais pesadas, só até caber, e diz quantas foram. As leves e os seus arquivos ficam como estão. Para isso ele usa o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nada disso existir, ou se mesmo assim não couber, ele grava a página, diz o tamanho dela e mostra quais são as maiores fotos.
+As fotos vão dentro da página, sem o que o celular guarda junto com elas: o lugar com latitude e longitude, a hora e o modelo do aparelho. A imagem fica igual, e o seu arquivo não muda. Se o arquivo passar de 15 MB, o programa encolhe as mais pesadas, só até caber, e diz quantas foram. As leves e os seus arquivos ficam como estão. Para isso ele usa o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nada disso existir, ou se mesmo assim não couber, ele grava a página, diz o tamanho dela e mostra quais são as maiores fotos.
 
 ## Compartilhar e salvar como imagem
 

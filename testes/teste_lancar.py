@@ -289,6 +289,18 @@ class NoDiario(Base):
         self.assertEqual([x.split("|")[1].strip() for x in self.linhas()], ["1", "2", "3", "4", "5"])
         self.assertIn("0 pessoas têm novidade", self.roda())
 
+    def test_comentario_no_nome_faz_parte_dele(self):
+        for nome in ("Rita Curió (a viúva)", "Rita Curió, a viúva"):
+            with self.subTest(nome=nome):
+                self.diario.unlink(missing_ok=True)
+                viuva = ficha(3, nome, {"ano": 1880, "texto": "12/05/1880"}, {"ano": 1950}, anos="1880 a 1950")
+                xara = ficha(5, "Rita Curió", {"ano": 1850, "texto": "1850"}, {"ano": 1910}, anos="1850 a 1910")
+                self.grava(CLARA, BENTO, viuva, xara)
+                self.roda("feito", nome, "P", "D1", "--codigo", CODIGO)
+                f = lancar.Fila(self.dados, self.diario.read_text("utf-8"), hoje=2026)
+                self.assertEqual([i["codigo"] for i in f.pessoas[3] if i["feito"]], ["P", "D1"])
+                self.assertEqual((f.codigo(3), f.codigo(5)), (CODIGO, ""))  # a linha da viúva não é da outra Rita
+
     def test_ficha_que_outro_parente_ja_tinha_feito(self):
         self.grava(CLARA, BENTO)
         self.roda("feito", "Bento", "P", "--ja-estava", "--codigo", CODIGO)

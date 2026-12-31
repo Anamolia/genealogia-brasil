@@ -194,6 +194,24 @@ class Auditar(unittest.TestCase):
         self.assertIn("pos 4 (Tomé Jatobá): morte (1870) antes do nascimento (1880)", erros)
         self.assertIn("pos 5 (Ana Ipê, mãe de Bento Jatobá): morreu em 1880, antes do nascimento do filho (1890)", erros)
 
+    def sexos(self, *pessoas):
+        self.grava(pessoas={"pessoas": [{"pos": 1, "nome": "Zelda Ximbica", "vivo": True}, *pessoas]})
+        return [x for x in auditar.auditar(self.dados, hoje=2026)["avisos"] if "sexo" in x]
+
+    def test_sexo_que_nao_combina_com_a_posicao(self):
+        self.assertEqual(self.sexos({"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "anos": "1880 a 1950"}, {"pos": 5, "nome": "Rita Curió", "sexo": "F", "anos": "1885 a 1960"}), [])
+        r = self.sexos({"pos": 4, "nome": "Rita Curió", "sexo": "F", "anos": "1885 a 1960"}, {"pos": 5, "nome": "Bento Jatobá", "sexo": "M", "anos": "1880 a 1950"})
+        self.assertEqual(len(r), 1, "o casal trocado é um aviso só")
+        self.assertIn("pos 4 (Rita Curió): está na posição do pai, com sexo F; parece trocada com a posição 5 (Bento Jatobá)", r[0])
+        r = self.sexos({"pos": 5, "nome": "Irineu Ipê", "sexo": "M", "anos": "1880 a 1950"})
+        self.assertIn("está na posição da mãe, com sexo M; confira", r[0])
+
+    def test_sexo_em_branco_e_gente_viva_ficam_de_fora(self):
+        self.assertEqual(self.sexos({"pos": 2, "nome": "Zilá Ximbica", "sexo": "F", "vivo": True}, {"pos": 4, "nome": "Bento Jatobá", "anos": "1880 a 1950"}, {"pos": 5, "nome": "Rita Curió", "sexo": None, "anos": "1885 a 1960"}), [])
+        r = self.sexos({"pos": 2, "nome": "Zilá Ximbica", "sexo": "F", "vivo": True}, {"pos": 3, "nome": "Tomé Ipê", "sexo": "M", "anos": "1935 a 1990"})
+        self.assertEqual(len(r), 1)
+        self.assertNotIn("Ximbica", r[0])
+
 
 if __name__ == "__main__":
     unittest.main()

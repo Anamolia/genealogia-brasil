@@ -5,29 +5,50 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | Script | Para quê |
 |---|---|
 | `grafias.py` | Lista as grafias antigas de um sobrenome, buscas com curinga e a expressão para achar todas |
+| `caminhos.py` | Procura nos guias com as suas palavras: "morte sem data" acha o que está escrito como "óbito". Mostra o caminho, o arquivo e a linha. Serve também para ver se uma ideia nova já está aqui |
 | `pdf_texto.py` | Tira o texto de um PDF (todo ou com `--de`/`--ate`) ou de uma foto avulsa. Com `--ocr`, lê PDF que é foto (e `--sem-cortar` evita partir páginas largas ao meio) |
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
+| `circulo.py` | **Quem anda em volta da família**: padrinho, testemunha e vizinho que se repetem nos papéis, mesmo com outra grafia ou só na transcrição, e ainda não têm lugar na árvore. Costumam ser tios e cunhados |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
+| `perguntas.py` | A mensagem pronta para o parente mais velho, com as perguntas que mais ajudam a sua árvore agora. Não entrega a resposta e não envia nada |
 | `copia.py` | Cópia de segurança de `minha-familia/`, que o git ignora: um `.zip` com data, fora do repositório e conferido na hora |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
+| `proximo.py` | **E agora?** As poucas coisas que mais destravam a árvore, em ordem: o que já se resolve com os papéis de casa e a busca que decide mais gente, com o motivo, o endereço e o que procurar no mesmo livro. Junta `provas.py`, `faltam.py`, `buscas.py` e `links.py` |
 | `provas.py` | Em que papel está escrito cada passo de filho para pai ou mãe, com as cópias contadas uma vez só: o que já pode subir de nível, o que falta conferir e **quanto vale o caminho até um antepassado** |
+| `linha.py` | A **linha direta** até um antepassado, para quem vai juntar certidão: que papel há de cada pessoa, onde falta gente e onde o nome está escrito de outro jeito. `--tabela` faz a lista para guardar |
 | `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
 | `links.py` | O **endereço pronto** de cada busca, para o papel que falta de cada pessoa: pelo nome, só pelos pais, pelo cônjuge, na folha inteira. `--pagina` faz uma página com um botão por busca. Ainda sem árvore? `--nome` |
+| `pedido.py` | O **e-mail pronto** para perguntar ao cartório ou à igreja que registros eles têm, com o que falta na árvore, separado por cidade. Você põe o seu nome e manda |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
+| `naquele_ano.py` | Quem da família estava vivo em um ano, com que idade e onde. Para saber **quem pode estar em uma lista** de eleitores, moradores ou passageiros |
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |
+| `viagem.py` | Vai à cidade dos avós? O que pedir no cartório e na igreja e o que ver no cemitério, em uma folha |
 | `datas.py` | Lê a data escrita por extenso, com grafia de época ("dezaseis de 8bro de mil oitocentos e secenta"), e o que depende do dia do papel ("a cinco do corrente"). Confere o ano pelo dia da semana, acha o nascimento pela idade, dá o dia das festas da igreja e converte data francesa, japonesa e russa |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
+| `familias.py` | Junta os batismos de uma tabela por casal, mesmo com grafia diferente, e avisa quando devem ser dois casais de nome igual |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
+| `filhos.py` | Os buracos entre os irmãos de cada casal, e em que anos procurar o filho que pode estar faltando |
+| `traduz.py` | O nome de batismo em italiano, alemão, polonês, ucraniano, espanhol, francês e latim, e o caminho de volta |
+| `orfaos.py` | Quem perdeu o pai ou a mãe antes dos 21 anos: de quem procurar inventário e tutela, em que ano e onde |
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
+| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
+| `sobrenomes.py` | Os sobrenomes da árvore, com as grafias já vistas, e **quem é o mais antigo de cada um**: é onde a busca continua |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
+| `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
+| `mesma.py` | É a mesma pessoa? Põe dois registros lado a lado e diz o que bate, o que pesa contra e que papel resolve. Compara duas pessoas da árvore, uma da árvore com um papel que você achou, ou dois papéis. Sem nome nenhum, lista quem tem nome repetido na árvore. Nunca junta ninguém |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
+| `geracoes.py` | Quanto da árvore já se sabe, geração por geração, e **em quem cada linha para** |
 | `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, `pagina` faz disso uma página com botão de copiar, e `feito` anota no diário o que entrou. Dado que mudou depois volta para a fila. Nada é enviado sozinho |
+| `verificar.py` | **A peneira antes do FamilySearch.** Quem está firme para ajudar também outras famílias, e quem ainda não pode ir, com o motivo. Pede uma segunda leitura da imagem às cegas e confere se bateu. Não envia nada |
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
+| `aniversarios.py` | As datas da família nos próximos dias (nascimento, casamento, morte) e quantos anos fazem. `--agenda` grava um arquivo para o Google, o iPhone ou o Outlook |
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
+| `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
+| `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes |
 
 ## Um livro em PDF, do começo ao fim
 
@@ -47,6 +68,26 @@ Para uma palavra ou frase:
 python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê" --grafias
 ```
 
-O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. Em outros sistemas, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
+O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. No Windows 10 e 11, usa o leitor do próprio Windows, também sem instalar nada: se os acentos saírem errados, adicione Português (Brasil) em Configurações, Hora e idioma, Idioma. No Linux, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
+
+## Conferir um GEDCOM antes de mostrar
+
+`exportar ... --sem-vivos` troca o nome de quem está vivo por "Pessoa viva" e tira os dados dele. Antes de mandar o arquivo a alguém, releia o que saiu:
+
+```sh
+python3 ferramentas/gedcom.py verificar minha-familia/publica.ged --dados minha-familia/arvore/dados
+```
+
+Se o arquivo veio de um `.ged` completo, e não da pasta da árvore, use `--original familia.ged`. Os nomes de quem está vivo saem de lá, pela regra dos 110 anos.
+
+O que ele acusa, com a linha e o registro:
+- o nome de quem está vivo em `NOTE`, `TEXT`, `PAGE`, `TITL`, `SOUR` e outros textos, com ou sem acento;
+- o nome de quem está vivo citado no nome de outro registro;
+- o registro de quem está vivo que ainda traz o nome, ou data, lugar, nota ou fonte;
+- o ponteiro para um registro que não está no arquivo.
+
+Ele sai com erro se achou alguma coisa. Sem nada, ainda vale ler as notas: apelido que não está na árvore, e pista como "a neta que é médica", escapam da busca por nome. Primeiro nome que serve para gente viva e falecida vira aviso, para você conferir.
+
+Testado em 30/12/2026 com a árvore de exemplo e com uma árvore inventada: a versão `--sem-vivos` do exemplo passou limpa, e a versão com os nomes acusou os nomes de quem está vivo.
