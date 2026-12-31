@@ -15,6 +15,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `linha.py` | A **linha direta** até um antepassado, para quem vai juntar certidão: que papel há de cada pessoa, onde falta gente e onde o nome está escrito de outro jeito. `--tabela` faz a lista para guardar |
 | `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
 | `links.py` | O **endereço pronto** de cada busca, para o papel que falta de cada pessoa: pelo nome, só pelos pais, pelo cônjuge, na folha inteira. `--pagina` faz uma página com um botão por busca. Ainda sem árvore? `--nome` |
+| `pedido.py` | O **e-mail pronto** para perguntar ao cartório ou à igreja que registros eles têm, com o que falta na árvore, separado por cidade. Você põe o seu nome e manda |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |
 | `datas.py` | Lê a data escrita por extenso, com grafia de época ("dezaseis de 8bro de mil oitocentos e secenta"), e o que depende do dia do papel ("a cinco do corrente"). Confere o ano pelo dia da semana, acha o nascimento pela idade, dá o dia das festas da igreja e converte data francesa, japonesa e russa |
