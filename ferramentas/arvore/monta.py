@@ -30,6 +30,7 @@ SEM_NOTICIA = re.compile(r'não (?:se sabe|sabemos|há notícia)|sem notícia|se
 _COMECO = r'\W*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?'
 SEM_LIMITE = re.compile(_COMECO + r'(?:depois de|após|a partir de)\b', re.I)  # nascimento sem ano máximo
 ENTRE = re.compile(_COMECO + r'entre\b.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)', re.I)
+MORREU = re.compile(r'^\W*(?:morreu|faleceu|(?:foi )?(?:falecid|sepultad|enterrad)[oa])\s+', re.I)  # o verbo antes da data da morte
 BLOCOS = {'cap': '', 'p': 'x', 'cita': 'x', 'saiba': 'x', 'papel': 'docs', 'candidatos': 'l', 'linha': 'l', 'conta': 'l'}  # tipo de bloco da história: o campo que não pode faltar
 LIGACAO = {'da', 'de', 'do', 'das', 'dos', 'e', 'di', 'della', 'del', 'von', 'van'}
 
@@ -66,6 +67,12 @@ def nasceu_ate(hoje, ano, *textos):
     if apos:  # "depois de 1900" vale como sem data, a não ser que o próprio ano já seja recente
         return apos if apos > hoje - IDADE else None
     return limite or ano_de(ano) or next((ano_de(t) for t in textos if ano_de(t)), None)
+
+
+def morreu_ate(m):
+    """O último ano em que a pessoa pode ter morrido. Em "entre 1900 e 1930" vale 1930. "Depois de 1910" não tem limite: não diz quando os filhos já tinham nascido."""
+    limite, apos = limites_do_nascimento(MORREU.sub('', m['texto']))
+    return None if apos else limite or m['ano']
 
 
 def outra_arvore(v, sem_vivos, avisos):
@@ -414,7 +421,7 @@ def morreu_no_texto(x, t):
 
 
 def vida_de(registros, docs=(), posicoes=()):
-    """Resume tudo o que se escreveu da mesma pessoa. dito: a ficha diz que vive. morreu: há notícia da morte, no ano `morte` se ele é conhecido.
+    """Resume tudo o que se escreveu da mesma pessoa. dito: a ficha diz que vive. morreu: há notícia da morte. morte: o último ano em que pode ter morrido, se há um.
     nasc: o ano em que nasceu. ate: o último ano em que pode ter nascido, por ter casado ou aparecido num papel. visto: um ano solto num texto, que só serve de pista.
     depois: "nasceu depois de 1950", que não diz até quando. teto: o mesmo que `ate`, contando também os pais e os filhos. Quem preenche é Gente.vidas()."""
     v = {'dito': any(x.get('vivo') is True for x in registros), 'morreu': False, 'morte': None, 'teto': None}
@@ -426,7 +433,7 @@ def vida_de(registros, docs=(), posicoes=()):
         m = quando(x.get('morte'))
         if morreu_no_texto(x, t) or m and not SEM_NOTICIA.search(m['texto']) and (m['ano'] or tem_morte(m['texto'])):
             f = re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*(?:\d{1,2}/){0,2}(\d{4})', str(x.get('anos') or ''))
-            v['morreu'], v['morte'] = True, v['morte'] or (m or {}).get('ano') or f and int(f[1])
+            v['morreu'], v['morte'] = True, v['morte'] or (morreu_ate(m) if m and m['ano'] else f and int(f[1]))
         for f in fatos_de(x):
             if re.match(r'(?:Morre|Morreu|Falece|Faleceu)\b(?! (?:o|a) )', str(f.get('texto') or '')):
                 v['morreu'], v['morte'] = True, v['morte'] or ano_de(f.get('ano'))

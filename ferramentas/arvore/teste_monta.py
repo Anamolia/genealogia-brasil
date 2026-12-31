@@ -314,6 +314,12 @@ class Vivos(Base):
         self.assertEqual((r['Bento'], r['Lia'], r['Nilo']), ('nao', 'talvez', 'talvez'))
         r = vivos(p5=tios, p10={'morte': {'ano': 1909}})
         self.assertEqual((r['Lia'], r['Nilo']), ('nao', 'nao'), 'o pai morreu em 1909')
+        for morte in ({'ano': 1909, 'texto': 'depois de 1909'}, 'foi sepultado depois de 12/05/1909', 'entre 1900 e 1930', {'ano': 1900, 'texto': 'morreu entre 1900 e 1930'}):
+            for anos in (None, '1870 a 1909'):
+                r = vivos(p5=tios, p10={'morte': morte, 'anos': anos})
+                self.assertEqual((r['Tomé'], r['Lia'], r['Nilo']), ('nao', 'talvez', 'talvez'), f'o pai pode ter morrido bem depois: {morte}, {anos}')
+        for morte in ('antes de 1909', 'entre 1900 e 1909', 'foi sepultado em 12/05/1909'):
+            self.assertEqual(vivos(p5=tios, p10={'morte': morte})['Lia'], 'nao', morte)
         self.assertEqual(vivos(p5={'anos': None, 'nasc': None})['Joana'], 'talvez', 'só o filho, de 1935')
         self.assertEqual(vivos(p5={'anos': None, 'vivo': True}, p10={'vivo': True})['Tomé'], 'sim', 'o que está escrito vale mais')
 
