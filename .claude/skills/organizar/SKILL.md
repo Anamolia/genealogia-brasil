@@ -39,6 +39,7 @@ Muitos arquivos? Faça em grupos, comece pelos que parecem certidão ou registro
 - **Nunca apague.** Repetido, borrado ou "não é da família": mostre a lista e deixe a pessoa decidir.
 - Documento de gente viva: guarde só o recorte dos avós, sem CPF.
 - Foto de pessoa: anote quem disse quem é quem, e o dia. Sem isso, escreva "não identificado". Não adivinhe pelo rosto.
+- Muita foto sem nome? `python3 ferramentas/quem_e.py` faz uma página para a avó tocar em cada rosto e dizer quem é. A resposta volta com `trazer`.
 - Renomeou algo que já estava citado numa proposta? O script avisa onde. Corrija lá.
 
 ## 4. No fim

@@ -7,6 +7,8 @@ As fotos ficam no computador dela, em `minha-familia/fotos/`. Nada vai para site
 ## Primeiro, em casa
 Peça ao parente mais velho a caixa de fotos. Fotografe também o **verso**: nome, data, dedicatória e carimbo do fotógrafo valem mais que o rosto.
 
+**Ela mora longe, ou são muitas?** `python3 ferramentas/quem_e.py` junta as fotos sem nome em uma página só, que abre no celular sem internet. Ela toca em cada rosto, escreve quem é e manda a resposta de volta. Depois, `python3 ferramentas/quem_e.py trazer respostas.txt` guarda cada uma ao lado da foto. É memória, e não prova.
+
 ## Depois, fora
 | Onde | O que costuma ter |
 |---|---|
