@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Importa e exporta arquivos GEDCOM 5.5.1 / 7.0 sem instalar nada.
 
+  ver        diz o que há em um arquivo .ged, antes de importar, e o código de cada pessoa
   importar   lê um arquivo .ged e cria ou completa nomes.csv, e/ou cria arvore/dados/
   exportar   gera um arquivo .ged a partir de arvore/dados/ (com opção --sem-vivos)
   verificar  relê um .ged exportado e acusa restos de gente viva em notas, fontes e outros textos
 
 Uso:
+  python3 ferramentas/gedcom.py ver familia.ged
+  python3 ferramentas/gedcom.py ver familia.ged --nome "Bento Jatobá"      o código dela, que o --raiz pede
   python3 ferramentas/gedcom.py importar familia.ged --para-nomes minha-familia/nomes.csv
   python3 ferramentas/gedcom.py importar familia.ged --para-arvore minha-familia/arvore/dados --raiz @I1@
   python3 ferramentas/gedcom.py exportar minha-familia/arvore/dados minha-familia/familia.ged
@@ -812,6 +815,47 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
     return resumo
 
 
+def ver(caminho_ged, nome="", maximo=20, hoje=None):
+    """O que há no arquivo, em linhas de texto. Não grava nada. De quem pode estar vivo sai só o nome."""
+    import buscas  # noqa: PLC0415  só aqui: compara o nome pelo som, e Jathobá acha Jatobá
+
+    hoje = hoje or datetime.date.today().year
+    pessoas, familias, fontes = parse_gedcom(decodificar_gedcom(Path(caminho_ged).read_bytes()))
+    if not pessoas:
+        raise ValueError("Nenhuma pessoa (INDI) encontrada no arquivo GEDCOM.")
+    vivos = {i for i, p in pessoas.items() if _pessoa_viva(p, pessoas, familias, hoje)}
+
+    def quem(i):
+        p = pessoas[i]
+        if i in vivos:
+            return f"{i}  {p['nome']} (pode estar viva: sem óbito no arquivo)"
+        pais = [pessoas[g]["nome"] for f in p["famc"][:1] for g in (familias.get(f, {}).get("husb"), familias.get(f, {}).get("wife")) if g in pessoas and g not in vivos]
+        resumo = _anos_resumo(p)
+        return f"{i}  {p['nome']}" + (f", {resumo}" if resumo else "") + (f". Pais: {' e '.join(pais)}" if pais else "")
+
+    def lista(ids):
+        return [f"  {quem(i)}" for i in ids[:maximo]] + ([f"  e mais {len(ids) - maximo}. Para ver: --max {len(ids)}, ou --nome"] if len(ids) > maximo else [])
+
+    if nome:
+        pedido = buscas.pedacos(nome)
+        achados = [i for i, p in pessoas.items() if any(all(any(buscas.bate(a, b) for b in buscas.pedacos(n)) for a in pedido) for n in [p["nome"], *p["outros_nomes"]])]
+        return [f"{len(achados)} com esse nome:", *lista(achados)] if achados else [f"Ninguém com o nome \"{nome}\" no arquivo. Tente só o sobrenome."]
+    anos = [ev["ano"] for i, p in pessoas.items() if i not in vivos for ev in (p.get("nasc"), p.get("morte")) if ev and ev.get("ano")]
+    linhas = [f"Pessoas: {len(pessoas)}. Podem estar vivas: {len(vivos)}. Famílias: {len(familias)}. Fontes: {len(fontes)}."]
+    if anos:
+        linhas.append(f"Datas de quem já morreu: de {min(anos)} a {max(anos)}.")
+    sem = sum(not (p.get("nasc") or {}).get("ano") for i, p in pessoas.items() if i not in vivos)
+    if sem:
+        linhas.append(f"Mortos sem ano de nascimento: {sem}.")
+    raiz = _escolher_raiz(pessoas, familias)
+    folhas = [i for i, p in pessoas.items() if i != raiz and not any(familias.get(f, {}).get("chil") for f in p["fams"])]
+    folhas.sort(key=lambda i: -((pessoas[i].get("nasc") or {}).get("ano") or 0))
+    linhas += ["", "A árvore começa em uma pessoa e sobe pelos pais. Se você não disser qual, começa em:", f"  {quem(raiz)}"]
+    if folhas:
+        linhas += ["", f"Outras pessoas sem filhos no arquivo, que também podem ser o começo: {len(folhas)}", *lista(folhas)]
+    return [*linhas, "", f'Para importar: python3 ferramentas/gedcom.py importar "{caminho_ged}" --para-arvore minha-familia/arvore/dados --raiz "{raiz}"']
+
+
 def _ged_linhas(nivel, tag, texto):
     """Formata um campo longo com CONT e CONC sem quebrar em espaço na borda."""
     partes = str(texto or "").replace("\r\n", "\n").split("\n")
@@ -1303,6 +1347,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    olha = sub.add_parser("ver", help="diz o que há em um .ged, sem gravar nada")
+    olha.add_argument("arquivo", help="caminho do arquivo .ged")
+    olha.add_argument("--nome", default="", help="só quem tem este nome, com o código que o --raiz pede")
+    olha.add_argument("--max", type=int, default=20, help="quantas pessoas mostrar (20)")
+
     imp = sub.add_parser("importar", help="lê um .ged e gera nomes.csv e/ou arvore/dados/")
     imp.add_argument("arquivo", help="caminho do arquivo .ged")
     imp.add_argument("--para-nomes", help="caminho do nomes.csv a criar ou completar")
@@ -1315,10 +1364,10 @@ def main(argv=None):
     exp.add_argument("saida", help="caminho do arquivo .ged a criar")
     exp.add_argument("--sem-vivos", action="store_true", help="remove nomes e dados de pessoas vivas")
 
-    ver = sub.add_parser("verificar", help="relê um .ged que vai ser mostrado e acusa restos de gente viva")
-    ver.add_argument("arquivo", help="o .ged exportado, de preferência com --sem-vivos")
-    ver.add_argument("--dados", help="a pasta arvore/dados de onde ele saiu")
-    ver.add_argument("--original", help="o .ged completo, com as pessoas vivas, de onde ele saiu")
+    rele = sub.add_parser("verificar", help="relê um .ged que vai ser mostrado e acusa restos de gente viva")
+    rele.add_argument("arquivo", help="o .ged exportado, de preferência com --sem-vivos")
+    rele.add_argument("--dados", help="a pasta arvore/dados de onde ele saiu")
+    rele.add_argument("--original", help="o .ged completo, com as pessoas vivas, de onde ele saiu")
 
     args = ap.parse_args(argv)
     if args.cmd == "verificar":
@@ -1338,7 +1387,12 @@ def main(argv=None):
         for p in r["problemas"]:
             print(f"  linha {p['linha']}, {p['registro']}, {p['tag']}: {p['achado']}" + (f" ({p['trecho']})" if p["trecho"] else ""))
         sys.exit(1)
-    if args.cmd == "importar":
+    if args.cmd == "ver":
+        try:
+            print("\n".join(ver(args.arquivo, args.nome, max(args.max, 1))))
+        except (OSError, ValueError) as e:
+            sys.exit(f"Não deu: {e}")
+    elif args.cmd == "importar":
         if not args.para_nomes and not args.para_arvore:
             ap.error("use --para-nomes e/ou --para-arvore")
         try:
