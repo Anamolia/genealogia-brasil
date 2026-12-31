@@ -33,6 +33,12 @@ class Familias(unittest.TestCase):
         self.assertIn("Rita Curió: 2 filhos", s)
         self.assertIn("Mais 1 casal com um filho só", s)
 
+    def test_pereira_nao_e_ferreira(self):
+        jeito = lambda n: [familias.nomes.som(x) if hasattr(familias.nomes, "som") else x for x in familias.nomes.palavras(n)]
+        self.assertFalse(familias.parecidos("pereira", "ferreira"))
+        self.assertFalse(familias.parecidos("pirira", "firira"))
+        self.assertEqual(familias.mesmo(jeito("José Pereira"), jeito("José Ferreira")), 0)
+
     def test_contas_que_nao_fecham(self):
         s = self.roda("Clara;Inácio Sousa;Maria Peroba;02/03/1860;", "Joaquim;Inácio Sousa;Maria Peroba;02/07/1860;", "Rosa;Inácio Sousa;Maria Peroba;02/07/1899;")
         self.assertIn("menos de nove meses", s)

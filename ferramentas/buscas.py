@@ -288,17 +288,19 @@ UNIDADES = {p: nome for nome, formas in (("imagens", "imagem imagens img imgs fo
 def lidos(texto):
     """[(unidade, de, até)] de "imagens 1 a 30 e 45". O "de 412" em "1 a 30 de 412" é o tamanho do livro, e não leitura."""
     r, unidade, faixa, antes = [], "", False, ""
-    for t in re.findall(r"[a-z]+|[0-9]+", limpo(re.sub(r"(?<=[0-9])\s*[-–]\s*(?=[0-9])", " a ", texto))):
+    for t in re.findall(r"[a-z]+|[0-9]+", limpo(re.sub(r"(?<=[0-9])\s*[-–]\s*(?=[0-9])", " a ", re.sub(r"\([^)]*\)", " ", texto)))):
         if t.isdigit():
             if faixa and r and r[-1][0] == unidade:
                 r[-1] = (unidade, *sorted((r[-1][1], int(t))))
             elif unidade and antes != "total":
                 r.append((unidade, int(t), int(t)))
-            faixa, antes = False, "numero"
+            faixa, antes = False, "tamanho" if antes == "total" else "numero"  # depois de "de 1880", o "a 1885" não estica a leitura
         elif t in UNIDADES:
             unidade, faixa, antes = UNIDADES[t], False, ""
         elif t in ("a", "ate") and antes == "numero":
             faixa = True
+        elif t in ("a", "ate") and antes == "tamanho":
+            antes = "total"
         elif t == "de" and antes == "numero":
             antes = "total"
         elif t not in ("e", "de", "da", "do", "a", "ate", "v", "r", "verso", "n", "no", "numero"):

@@ -89,12 +89,16 @@ def buracos(c, minimo):
 
 
 def todos(a, minimo):
-    r, vistos = [], set()
+    r, vistos = [], {}
     for filho in a.mortos():
         c = casal(a, filho)
-        if not c or tuple(c["pais"]) in vistos:
+        if not c:
             continue
-        vistos.add(tuple(c["pais"]))
+        ja = vistos.setdefault(tuple(c["pais"]), c)
+        if ja is not c:  # primos que casaram: o casal está em dois ramos, e cada um traz um filho
+            ja["crias"] = sorted({x[:2]: x for x in [*c["crias"], *ja["crias"]]}.values(), key=lambda x: x[0])
+            ja["sem_ano"], ja["vivos"] = max(ja["sem_ano"], c["sem_ano"]), max(ja["vivos"], c["vivos"])
+    for c in vistos.values():
         c["buracos"] = buracos(c, minimo)
         if c["buracos"]:
             r.append(c)

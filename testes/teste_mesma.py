@@ -91,6 +91,15 @@ class Veredito(unittest.TestCase):
         self.assertEqual(c["veredito"], "briga")
         self.assertIn("dois irmãos", contra(c))
 
+    def test_irmaos_com_idade_aproximada(self):
+        c = ve("Bento Jatobá; idade 30 em 1880; pai Simão Jatobá; mãe Rita Curió", "Bento Jatobá; nasceu 1853; pai Simão Jatobá; mãe Rita Curió")
+        self.assertNotEqual(c["veredito"], "indica")
+        self.assertIn("dois irmãos", contra(c))
+
+    def test_depois_de_nao_conta_como_falecido(self):
+        self.assertTrue(mesma.pode_viver(mesma.digitado("Bento Jatobá; nasceu depois de 1900"), 2026))
+        self.assertFalse(mesma.pode_viver(mesma.digitado("Bento Jatobá; nasceu 1850"), 2026))
+
     def test_outro_pai_e_outra_mae(self):
         self.assertEqual(ve("Bento Jatobá; pai Simão Jatobá", "Bento Jatobá; pai Gaspar Jatobá")["veredito"], "outra")
         self.assertIn("mesmo primeiro nome", contra(ve("Bento Jatobá; pai Simão Jatobá", "Bento Jatobá; pai Simão da Cruz")))

@@ -422,9 +422,15 @@ def grava_planilha(r, caminho):
         antes = {}
         for x in tabela_csv.ler(caminho, PLANILHA, ("titulo", "quem", "anotacao"), "titulo"):
             antes.setdefault(nomes.limpo(x["titulo"]), []).append(x)
-        linhas = []
+        linhas, titulos = [], {}
         for i in r["papeis"]:
-            velha = (antes.get(nomes.limpo(i["titulo"])) or [{}]).pop(0)
+            titulos[nomes.limpo(i["titulo"])] = titulos.get(nomes.limpo(i["titulo"]), 0) + 1
+        for i in r["papeis"]:
+            iguais = antes.get(nomes.limpo(i["titulo"])) or []  # pai e filho de mesmo nome têm o mesmo título: vale a data e o lugar
+            velha = next((x for x in iguais if (x["quando"], x["lugar"]) == (quando(i), i["lugar"])), None) or (iguais[0] if len(iguais) == 1 and titulos[nomes.limpo(i["titulo"])] == 1 else None)
+            if velha:
+                iguais.remove(velha)
+            velha = velha or {}
             linhas.append({**velha, "titulo": i["titulo"], "quando": quando(i), "lugar": i["lugar"], "situacao": i["frase"], "onde": i["onde"], "porque": ". E ".join(i["porque"])})
         sairam = [x for l in antes.values() for x in l if any(v for c, v in x.items() if c not in PLANILHA[:6])]
         for x in sairam:

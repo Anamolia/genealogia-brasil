@@ -72,7 +72,7 @@ def sons(nome):
 
 
 def parecidos(a, b):
-    return a == b or min(len(a), len(b)) > 5 and bool(nomes.cortes(a) & nomes.cortes(b))
+    return a == b or a[:1] == b[:1] and min(len(a), len(b)) > 5 and bool(nomes.cortes(a) & nomes.cortes(b))  # Pereira e Ferreira só mudam na primeira letra
 
 
 def mesmo(a, b):

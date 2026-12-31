@@ -196,7 +196,7 @@ class Diario(unittest.TestCase):
     def test_lidos_entende_os_jeitos_de_anotar(self):
         for texto, certo in (("imagens 1 a 30", [("imagens", 1, 30)]), ("imagens 1-30, 45 e 50 a 60", [("imagens", 1, 30), ("imagens", 45, 45), ("imagens", 50, 60)]),
                              ("Imagens de 1 até 30 de 412", [("imagens", 1, 30)]), ("folhas 3v a 7", [("folhas", 3, 7)]), ("livro 2, fls. 10 a 12, anos 1880 a 1885", [("folhas", 10, 12)]),
-                             ("página 9", [("páginas", 9, 9)]), ("tudo", []), ("1880 a 1885", []), ("", [])):
+                             ("página 9", [("páginas", 9, 9)]), ("imagens 1 a 30, de 1880 a 1885", [("imagens", 1, 30)]), ("imagens 1 a 30 (1880 a 1885)", [("imagens", 1, 30)]), ("tudo", []), ("1880 a 1885", []), ("", [])):
             self.assertEqual(buscas.lidos(texto), certo, texto)
 
     def test_lido_junta_e_mostra_o_buraco(self):

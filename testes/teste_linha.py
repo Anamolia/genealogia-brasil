@@ -72,6 +72,14 @@ class Linha(unittest.TestCase):
             self.assertNotIn("Clara", t)
             self.assertNotIn("Davi", t)
 
+    def test_filho_vivo_com_o_nome_do_pai_nao_vira_grafia(self):
+        familia = [gente(1, "Clara Jatobá", vivo=True), gente(2, "Bento Curió Jatobá", "1950", sexo="M", vivo=True), *FAMILIA[2:]]
+        nasceu = papel("nascimento", "nascimento", 1950, {"registrado": 2, "pai": 4}, "Nasceu Bento Curió Jatobá, filho de Bento Jatobá.")
+        for args in ((), ("--tabela",)):
+            t = self.roda("Bento Jatobá", *args, pessoas=familia, docs=(CASOU, nasceu))
+            self.assertNotIn("Bento Curió", t)
+            self.assertIn("Jatubá", t)
+
     def test_o_casamento_conta_para_os_dois(self):
         for nome in ("Bento Jatobá", "Rita Curió"):
             self.assertIn("casamento em casa", self.roda(nome))

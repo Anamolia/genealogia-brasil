@@ -1238,7 +1238,9 @@ def _nomes_da_arvore(pasta_dados, hoje):
                 for y in (x.get("filhos") or []) if isinstance(x, dict) else []:
                     junta(y)
     lugares = {str(l[k]) for l in pacote.get("lugares") or [] for k in ("nome", "regiao") if l.get(k)}
-    return vivos, mortos, ids_vivos, lugares
+    mais_vivos, mais_mortos = monta.quem_vive(pasta, hoje)  # e os de parentes.json e anotados.json
+    vivos = {**mais_vivos, **vivos}
+    return vivos, (mortos | mais_mortos) - set(vivos), ids_vivos, lugares
 
 
 def _nomes_do_gedcom(caminho, hoje):
@@ -1321,13 +1323,13 @@ def verificar(caminho_ged, dados=None, original=None, hoje=None):
             nome_de_vivo = reg["tag"] == "INDI" and reg["xref"] in ids_vivos and l["tag"] == "NAME"
             if nome_de_vivo:
                 if monta.dobra(valor.replace("/", "")).strip().lower() not in ("pessoa viva",):
-                    achados = esc.restos(valor.replace("/", " "), True)
+                    achados = esc.restos(valor.replace("/", " "))
                     if achados or valor:
                         problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": "NAME",
                                           "achado": "nome de quem está vivo no próprio registro", "trecho": valor})
                 continue
             if l["tag"] == "NAME" or l["tag"] in TAGS_DE_TEXTO:
-                for achado in sorted(set(esc.restos(valor.replace("/", " "), True))):
+                for achado in sorted(set(esc.restos(valor.replace("/", " ")))):
                     problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": l["tag"],
                                       "achado": f"cita quem está vivo: {achado}", "trecho": valor[:80]})
     # Primeiro nome que serve tanto para gente viva quanto para falecida: a regra não decide, e avisa.

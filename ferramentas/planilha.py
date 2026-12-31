@@ -121,7 +121,9 @@ def tabela(folha, textos, datas_de, epoca):
             elif tipo in (None, "n") and re.fullmatch(r"-?\d+(\.\d+)?(E[+-]?\d+)?", bruto):
                 numero = float(bruto)
                 # antes de 1º/3/1900 o Excel não faz a conta certa; e ano solto ("1880") em célula de data é ano mesmo
-                if c.get("s") in datas_de and 60 < numero < 60000 and not 1500 <= numero <= 2100:
+                if c.get("s") in datas_de and numero == int(numero) and 1500 <= numero <= 2100:
+                    valores[n] = f"{int(numero)} ou {epoca + datetime.timedelta(int(numero)):%d/%m/%Y}"  # ano solto ou um dia de 1904 e 1905: data_ged escolhe e avisa
+                elif c.get("s") in datas_de and 60 < numero < 60000:
                     valores[n] = f"{epoca + datetime.timedelta(int(numero)):%d/%m/%Y}"
                 else:
                     valores[n] = str(int(numero)) if numero == int(numero) else bruto
@@ -158,6 +160,9 @@ def data_ged(texto):
     t = nomes.limpo(texto)
     if not t:
         return "", True
+    duas = re.fullmatch(r"(\d{4}) ou (\d\d/\d\d/\d{4})", t)
+    if duas:  # célula de data do Excel: em 1597 é mais fácil ser 15/05/1904
+        return data_ged(duas[2] if int(duas[1]) < 1700 else duas[1])[0], False
     antes = next((g for rx, g in ((r"^(?:cerca de|c\.|ca\.?|por volta de|aprox\w*\.?|uns|~)\s*", "ABT "), (r"^antes de\s*", "BEF "), (r"^(?:depois de|apos)\s*", "AFT ")) if re.match(rx, t)), "")
     m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)(?:[ t].*)?", t)
     lidas = [] if m else [x for x in datas.ler(texto) if x["de"]]
@@ -222,6 +227,7 @@ def entender(linhas):
                     p[c] = "Y"  # algo está escrito ali: a pessoa morreu
         p["pai"], p["mae"] = x.get("pai", ""), x.get("mae", "")
         p["conjuge"] = [c.strip() for c in re.split(r"[;|]", x.get("conjuge", "")) if c.strip()]
+    soltos_de = {}  # quem só aparece como pai ou mãe: {nome: {casal: filho}}
     for p in list(pessoas.values()):
         for papel, sexo in (("pai", "M"), ("mae", "F")):
             if p[papel]:
@@ -230,6 +236,8 @@ def entender(linhas):
                     avisos.append(f"{q['nome']} está como {'pai' if papel == 'pai' else 'mãe'} de {p['nome']}, mas o sexo na linha dele é {q['sexo']}")
                 q["sexo"] = q["sexo"] or sexo
                 p[papel] = chave(p[papel])
+                if not q["linha"]:
+                    soltos_de.setdefault(p[papel], {}).setdefault((p["pai"], p["mae"]), p["nome"])
         p["conjuge"] = [chave(c) for c in p["conjuge"] if pessoas.setdefault(chave(c), nova(c, {"M": "F", "F": "M"}.get(p["sexo"], "")))]
     for k, p in pessoas.items():
         vistos, fila = set(), [p["pai"], p["mae"]]
@@ -240,6 +248,11 @@ def entender(linhas):
                 fila += [pessoas[q]["pai"], pessoas[q]["mae"]]
         if k in vistos:
             sys.exit(f"{p['nome']} aparece como antepassado de si mesmo. Deve haver duas pessoas com esse nome: ponha o ano depois do nome de uma delas, também nas linhas dos filhos.")
+    for k in soltos_de:
+        filhos = [p for p in pessoas.values() if k in (p["pai"], p["mae"])]
+        outros = {p["mae"] if p["pai"] == k else p["pai"] for p in filhos} - {""}
+        if len(outros) > 1:
+            avisos.append(f"{pessoas[k]['nome']} aparece com mais de um par, como em {filhos[0]['nome']} e {filhos[-1]['nome']}, e ficou como uma pessoa só. São duas? Ponha o ano depois do nome de uma delas")
     # nomes quase iguais costumam ser a mesma pessoa escrita de dois jeitos
     soltos = [p for p in pessoas.values() if not p["linha"]]
     for p in soltos:

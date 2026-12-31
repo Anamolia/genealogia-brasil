@@ -150,6 +150,8 @@ def pode_viver(r, hoje):
     """None quando não há ano nenhum. Sem óbito e sem um ano que ponha o nascimento a mais de 110 anos, pode estar viva."""
     if r["morte"]:
         return False
+    if r["nasc"] and not r["nasc"]["ate"] and r["nasc"]["ano"] + 200 > hoje:
+        return True  # "nasceu depois de 1900" não tem fim
     limites = [r["nasc"]["ate"] or r["nasc"]["ano"]] if r["nasc"] else [c["ano"] - NOVO for c in r["conjuges"] + r["filhos"] if c["ano"]] + [a for a, _ in r["estado"]]
     return min(limites) > hoje - nomes.VIVO if limites else None
 
@@ -316,7 +318,8 @@ def compara(a, b, arvore=None, repetido=0):
 
     raro, forca = sum(p == 1 for p, _ in sim), max((f for f, _ in nao), default=0)
     # morria um filho, e o seguinte ganhava o nome: os pais só contam se a data, o cônjuge ou um filho também combinar
-    irmaos = mesmos_pais and not mesmo and not comuns and (longe is None or longe > 0) and not any("o dia" in t for _, t in sim)
+    aprox = any(x["nasc"] and x["nasc"]["de"] != x["nasc"]["ate"] for x in (a, b))  # "uns 30 anos" cabe em mais de um irmão
+    irmaos = mesmos_pais and not mesmo and not comuns and (longe is None or longe > 0 or aprox) and not any("o dia" in t for _, t in sim)
     if irmaos:
         nao.append((max(1, 2 * bool(longe and longe > 1)), "com os mesmos pais, podem ser dois irmãos: morria um filho, e o seguinte ganhava o nome dele"))
         forca = max(forca, nao[-1][0])

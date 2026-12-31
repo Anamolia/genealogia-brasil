@@ -69,6 +69,15 @@ Exemplo inventado: "Jatob" traz 400 nomes, e "Rita" com "Jatob" dá zero. Com o 
 
 *Engana* porque o índice troca o sexo e arredonda a idade de alguns, e zero num ano pode ser grafia: tente outra e o ano seguinte. No teste, a página do livro não dizia a cidade de origem. Testado em 30/12/2026 com um sobrenome italiano comum: sem ano, a lista não passou da letra G; com ano, vieram de 1 a 5 nomes; e o casal estava na ficha do pai do marido. No mesmo dia, repetindo só a busca, "Bianc" deu 108 páginas sem ano e 6 com 1897. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [786](https://github.com/jotage0410/genealogia-brasil/issues/786).
 
+**A ficha do filho veio quase vazia? Abra a do chefe.** Profissão, filiação e quem trouxe a família costumam estar só na ficha dele.
+1. Nos **Registros relacionados**, veja quem está como CHEFE, com o número de ordem 1.
+2. Procure o nome dele na lista e clique em **Ver Mais**. A página leva uns 15 segundos.
+3. Leia Profissão, Filiação (o primeiro nome do pai dele), Última residência, Introductor e Notas, que avisa quando o nome estava abreviado no livro.
+
+Exemplo inventado: a ficha de Bento Jatobá, filho, não diz nada. A do chefe diz agricultor, filho de Simão. *Engana* quando o livro também não dizia. Testado em 30/12/2026, em duas famílias. Dica de [krustbr](https://github.com/krustbr), na [issue 940](https://github.com/jotage0410/genealogia-brasil/issues/940).
+
+**O botão "Visualizar" deu erro 404?** O problema é do site, e não seu. No livro 09A, as páginas testadas até a 30 abriram, e as da 35 em diante, não. Tente de novo outro dia. Enquanto isso, leia a ficha do chefe e peça a cópia da página ao museu, em `pesquisa@museudaimigracao.org.br`. Testado em 30/12/2026. Dica de [krustbr](https://github.com/krustbr), na [issue 941](https://github.com/jotage0410/genealogia-brasil/issues/941).
+
 ### Pirassununga: os livros da igreja, de casa
 
 Serve para achar família da região antes do cartório, ou quando o livro do cartório está fechado: os dois filmes de cartório da cidade que tentamos, 008154960 e 008154961, estavam com cadeado.

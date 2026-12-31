@@ -30,7 +30,7 @@ Serve para achar a aldeia de origem, a chegada e os irmãos de um imigrante que 
 1. Abra a ficha da pessoa na árvore, aba **Fontes**, e procure uma fonte da coleção "Brasil, São Paulo, Cartões de Imigração, 1902-1980". Abra o registro e clique em **Ver documento original**.
 2. Abriu? Leia a frente. O verso costuma ser a imagem seguinte: frente e verso se alternam.
 3. Os cartões estão em ordem de sobrenome. Troque o número no campo **Imagem**, de 5 a 10 para trás e para a frente. Pais, irmãos e cunhadas com o mesmo sobrenome costumam estar ao lado.
-4. Para ter certeza de que é a mesma família, compare o número do visto, o dia da chegada, a cidade e o dia do passaporte e o endereço. Bastam dois desses iguais.
+4. Para ter certeza de que é a mesma família, compare o número do visto, o dia da chegada, a cidade e o dia do passaporte e o endereço. Dois iguais já ajudam, mas um deles tem de ser o número do visto ou o endereço: gente sem parentesco vinha no mesmo navio, da mesma cidade.
 5. Leia o verso de todos: um cartão pode dizer "porto do Rio de Janeiro, vapor tal" e o do irmão, "Rio Grande do Sul". Anote os dois.
 
 Exemplo inventado: o cartão de Rita Jatobá está na imagem 300. Nas imagens 296 a 310 estão o pai, a mãe e dois irmãos, todos com o visto 123 do Consulado do Brasil em Varsóvia, de 1937, e passaportes da mesma cidade, do mesmo dia. O verso da mãe dá o navio, que o de Rita não dava.
@@ -173,7 +173,7 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 
 **Quando engana:** a ficha de Buenos Aires quase nunca diz o comune de origem nem os pais. Idade parecida não basta para dizer que é a mesma pessoa. Uma data de 1885 aparece numa lista que o site descreve como de 1888 a 1950: confira a fonte na ficha.
 
-Testado por Valentim Pizzoni em 25/12/2026 e 28/12/2026, com **Tutti**: um sobrenome e três grafias dele trouxeram chegadas a Buenos Aires, à Hospedaria de São Paulo, a Nova York e saídas de Gênova. Nenhuma ficha deu o comune de origem.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 25/12/2026 e 28/12/2026, com **Tutti**: um sobrenome e três grafias dele trouxeram chegadas a Buenos Aires, à Hospedaria de São Paulo, a Nova York e saídas de Gênova. Nenhuma ficha deu o comune de origem.
 ### "De Napoli" no papel brasileiro pode ser o sul inteiro da Itália
 Serve quando o batismo, o casamento ou o óbito diz "de Napoli", "napolitano" ou "natural de Nápoles", e na província de Nápoles não há ninguém.
 
@@ -671,7 +671,7 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 2. Tente primeiro **Cerca nei nomi** (busca por nome, cobre só os livros já indexados).
 3. Deu zero? Use **Esplora gli archivi**, depois escolha o **Archivio di Stato** da província, abra o **comune** e escolha o tipo (*Nati*, *Matrimoni*, *Morti*) e o ano. Para o sul, veja também os sites dos arquivos de Estado de Salerno ([assa.cultura.gov.it](https://assa.cultura.gov.it/)), Cosenza ([PosterCosenza](https://postercosenza.cultura.gov.it/)) e Messina ([asmessina.cultura.gov.it](https://asmessina.cultura.gov.it/)), todos do Ministério da Cultura. Desses três, só vimos que abrem.
 4. Quase todo livro anual italiano tem um **índice alfabético no começo ou no fim** (*indice annuale* ou *indice decennale*). Vá direto às últimas imagens do livro antes de folhear página por página.
-5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no antigo Reino da Sardenha (Piemonte, Ligúria, Sardenha e Vale de Aosta), em **1838**, com a segunda via no arquivo do comune, e não no Antenati — veja [a seção sobre 1838](#itália-no-piemonte-na-ligúria-e-na-sardenha-o-registro-civil-começa-em-1838-não-em-1866); no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
+5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). No Piemonte e no Vale de Aosta há ato civil desde **1838**, guardado no comune: veja [a parte sobre 1838](#itália-no-piemonte-na-ligúria-e-na-sardenha-o-registro-civil-começa-em-1838-não-em-1866). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
 
 **Direto pelo endereço.** Já sabe o comune, o tipo e o ano? Escreva na barra do navegador, trocando o que está em maiúsculas:
@@ -714,7 +714,7 @@ Exemplo inventado: o casamento de Bento Curiolo, entre 1900 e 1909. Sem índice 
 *Engana* de quatro jeitos. Dentro da letra, os nomes podem seguir o número do ato, e não o alfabeto: leia a letra inteira. O sobrenome pode estar na letra de outra grafia, como Sciabica em C, de Chiabica. A imagem abre borrada e só depois fica nítida: espere antes de dizer que não dá para ler. E no fim do livro pode haver ato celebrado fora da Itália e copiado ali: leia o ato antes de dizer que casou no comune. Testado em 29/12/2026, num comune do sul com 107 livros de casamento e nenhum índice de dez anos: num livro de 170 imagens, o índice do ano começava na 166. Dica de [armand1m](https://github.com/armand1m).
 
 ### Itália: ir direto a uma página do Antenati, sem abrir a imagem solta
-Serve quando você já sabe o número do ato e não quer passar o livro folha por folha. Serve também para não ser bloqueado: o que dispara o bloqueio é abrir o endereço da **imagem** sozinho.
+Serve quando você já sabe o número do ato e não quer passar o livro folha por folha. Serve também para não ser bloqueado: abrir o endereço da **imagem** sozinho é uma das coisas que disparam o bloqueio. Muitas consultas seguidas também [bloqueiam](03-familysearch-buscar.md#antes-os-termos-do-site), então vá sem pressa.
 
 1. No [Portale Antenati](https://antenati.cultura.gov.it), abra o livro do comune e do ano. O endereço fica assim: `antenati.cultura.gov.it/ark:/12657/an_uaNNNN/CÓDIGO`. O último pedaço é o código da página.
 2. Calcule a página. O número do ato fica na margem: num livro de 100 páginas com 160 atos, o 80 fica perto da página 50.
@@ -1062,6 +1062,27 @@ Descobriu a ilha do Sal na habilitação de casamento no Brasil? Abra os [23 liv
 
 Compare *Data(s)* e *Âmbito e conteúdo*. No [primeiro livro](https://atom.arquivonacional.cv/assentos-de-batismos-da-freguesia-de-nossa-senhora-das-dores-ilha-do-sal-1-3), o título indica 1839 a 1848. A descrição menciona cinco folhas de 1839 a 1856. Para um batismo por volta de 1850, confira essas folhas antes de descartar o livro. O intervalo maior também não garante batismos de todos os anos. Visto em 29/12/2026: a série e a descrição do primeiro livro, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 354](https://github.com/jotage0410/genealogia-brasil/pull/354).
 
+### Itália: no Piemonte, na Ligúria e na Sardenha o registro civil começa em 1838, não em 1866
+
+**O que é.** A data de 1866 vale para a Itália unificada, mas não para todo mundo. Quem nasceu, casou ou morreu entre 1838 e 1865 no antigo **Reino da Sardenha** — Piemonte, Ligúria, ilha da Sardenha e Vale de Aosta — tem ato de **stato civile**, vinte e oito anos antes do prazo que o portal anuncia.
+
+As Regias Patentes de 20 de junho de 1837 aprovaram o Regulamento dos registros de stato civile, em vigor com o Código Albertino em **1º de janeiro de 1838**. Quem escrevia continuava sendo o pároco, mas **em duas vias**: uma ficava na igreja e a outra ia para a administração civil. É por isso que hoje, como diz a [Superintendência de Arquivos do Piemonte e do Vale de Aosta](https://sab-piemonte.beniculturali.it/ricerche-on-line/ricerche-genealogiche), cada comune guarda também os registros paroquiais das suas paróquias no período de 1838 a 1865, como antecedentes dos registros italianos de 1866.
+
+**Para que serve.** Evita mandar a pessoa para o arquivo diocesano, ou desistir do ramo, quando existe ato civil pedível por e-mail. E evita anotar um zero falso: esses anos quase nunca estão no Portale Antenati.
+
+**Como fazer.**
+1. Veja em que **Estado pré-unitário** ficava o comune **no ano que você procura**, não em que região ele fica hoje. A fronteira de hoje engana: boa parte da Itália mudou de província depois da unificação.
+2. Era Reino da Sardenha, e o ano está entre **1838 e 1865**? Peça ao **arquivo histórico do comune**, pela PEC, o ato daquele ano. O endereço PEC de cada comune está no site dele e nos diretórios públicos de administrações municipais. PEC é um e-mail registrado, em geral pago. Não tem? Mande um e-mail comum ao comune e pergunte se aceitam.
+3. O comune não responde, ou diz que não tem? Peça ao **Archivio di Stato** da província. Vários guardam a série de 1838 a 1900 dos comuni pequenos do território.
+4. **Não conclua pelo Portale Antenati.** Nesses arquivos o portal costuma publicar só a janela napoleônica (os departamentos franceses, de 1805 a 1814). O período de 1838 em diante fica de fora, e o zero do portal não é zero.
+5. Anterior a 1838: aí sim é livro de paróquia, no arquivo histórico diocesano.
+
+**Exemplo inventado.** Bento Jatobello nasceu em 1859 num comune pequeno da província de Novara. A busca por nome no Antenati dá zero, e a ficha do arquivo no portal só anuncia 1805 a 1814. Como aquele comune era do Reino da Sardenha em 1859, o ato civil de nascimento existe no registro de 1838 a 1865 guardado no arquivo do próprio comune: um pedido pela PEC traz a cópia integral, com os nomes dos pais.
+
+**O que testei.** Li a página de pesquisas genealógicas da Superintendência de Arquivos do Piemonte, que descreve a dupla via de 1838 a 1865 e diz que o comune guarda uma delas; e uma ficha de arquivo de Estado do Piemonte que lista a série de stato civile de comuni da província em **1806–1814 e 1838–1900**, enquanto a página do mesmo arquivo no Antenati anuncia apenas **1805–1814**. Em 30/12/2026. **Não testei o pedido pela PEC**, nem li um ato de 1838 a 1865 na imagem. A página da Superintendência fala do Piemonte e do Vale de Aosta. A Ligúria e a ilha da Sardenha eram do mesmo reino, mas a regra lá não foi conferida: pergunte ao comune.
+
+**Quando engana.** O Vêneto, o Friuli e o Trentino **não** eram Reino da Sardenha: para eles a regra antiga continua valendo. A Lombardia só passou para a Sardenha em 1859, tarde demais para a série. E a dupla via de 1838 a 1865 tem o formato do livro de igreja, não o do registro civil de 1866: procure **por paróquia dentro do comune**, não por "nascimentos" do município inteiro. O comune também pode ter perdido a cópia dele, sem que isso signifique que a da igreja se perdeu.
+
 ### Itália: Lombardia, onde está o registro antes de 1866
 Na Lombardia, o registro civil italiano começa em 1º de janeiro de 1866. Antes disso, o registro passou por duas fases:
 
@@ -1099,7 +1120,7 @@ O arquivo guarda as listas de leva dos nascidos de 1822 a 1940 e os ruoli de 186
 - **O nome do comune pode vir sem espaço**, com as duas palavras grudadas. Procure também assim.
 - Há linhas de listas estragadas ou sem inscritos, só com a letra e o comune.
 
-Testado por Valentim Pizzoni em 28/12/2026: os índices de leva da província (1822 a 1885, 1886 a 1890 e 1891 a 1899), o da cidade de Bergamo, o de *irreperibili* e os ruoli de Bergamo e de Treviglio foram baixados e lidos pelo texto. Um irmão apareceu na leva e no ruolo, com o pai marcado *fu*. Dois outros irmãos, de duas classes, não apareceram. Os endereços dos índices foram conferidos de novo em 29/12/2026.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 28/12/2026: os índices de leva da província (1822 a 1885, 1886 a 1890 e 1891 a 1899), o da cidade de Bergamo, o de *irreperibili* e os ruoli de Bergamo e de Treviglio foram baixados e lidos pelo texto. Um irmão apareceu na leva e no ruolo, com o pai marcado *fu*. Dois outros irmãos, de duas classes, não apareceram. Os endereços dos índices foram conferidos de novo em 29/12/2026.
 
 ### Itália: o índice de dez anos pode apontar o ato errado
 O índice de dez anos (*indice decennale*) é uma cópia feita depois, e pode errar o ano, o número do ato ou o nome. Antes de aceitar ou descartar um óbito, casamento ou nascimento por causa dele, abra o ato no livro do ano.
@@ -1113,7 +1134,7 @@ O índice de dez anos (*indice decennale*) é uma cópia feita depois, e pode er
 
 **Quando engana:** o contrário também acontece. O índice pode estar certo e o livro ter o ato em outra parte, como uma *Parte Seconda*. Veja se o livro tem mais de uma parte antes de descartar.
 
-Testado por Valentim Pizzoni em 24/12/2026, num comune da província de Bergamo: o índice de dez anos apontava um óbito que não estava no ato indicado nem no resto do livro daquele ano.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 24/12/2026, num comune da província de Bergamo: o índice de dez anos apontava um óbito que não estava no ato indicado nem no resto do livro daquele ano.
 
 ### Itália: a criança nasceu no hospital da cidade
 Uma criança nascida no hospital da capital da província pode estar registrada no livro do comune onde os pais moravam. Nesse caso, o ato do comune copia o registro do hospital e pode ficar numa parte separada, a *Parte Seconda*.
@@ -1126,7 +1147,7 @@ Uma criança nascida no hospital da capital da província pode estar registrada 
 
 **Quando engana:** o lugar de nascimento no ato não é o comune do livro. Quem filtra pelo comune de nascimento pode perder o registro.
 
-Testado por Valentim Pizzoni em 24/12/2026: um nascimento ocorrido no hospital de Bergamo foi lido na *Parte Seconda* do livro do comune onde os pais moravam.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 24/12/2026: um nascimento ocorrido no hospital de Bergamo foi lido na *Parte Seconda* do livro do comune onde os pais moravam.
 
 ### Itália: registro civil de Bergamo no FamilySearch, pelo índice
 A coleção [Italy, Bergamo, Civil Registration (State Archive), 1866-1903](https://www.familysearch.org/en/search/collection/1986789) tem índice por nome do registro civil da província de Bergamo. Serve quando o Portale Antenati responde "403 Forbidden" e não abre.
@@ -1140,7 +1161,7 @@ A coleção [Italy, Bergamo, Civil Registration (State Archive), 1866-1903](http
 
 **Quando engana:** o índice é pista, não prova. Ele pode juntar dados de registros vizinhos. Só vale depois de ler a imagem.
 
-Testado por Valentim Pizzoni em 28/12/2026: o índice trouxe um óbito com idade, lugar de nascimento, pais e cônjuge, num dia em que o Antenati respondia 403. A imagem desse óbito ainda não foi conferida.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 28/12/2026: o índice trouxe um óbito com idade, lugar de nascimento, pais e cônjuge, num dia em que o Antenati respondia 403. A imagem desse óbito ainda não foi conferida.
 
 ### Itália: o mesmo sobrenome com várias grafias no Brasil
 No Brasil, o escrivão escrevia o sobrenome italiano como ouvia. A mesma família pode aparecer com letra dobrada ou simples, com s ou z, e com a terminação trocada. A busca por uma grafia só deixa registros de fora.
@@ -1154,7 +1175,7 @@ No Brasil, o escrivão escrevia o sobrenome italiano como ouvia. A mesma famíli
 
 **Quando engana:** grafia igual não faz a mesma família, e grafia diferente não separa. Compare pais, cônjuge, idade e lugar.
 
-Testado por Valentim Pizzoni em 28/12/2026, em livros civis e paroquiais de Santa Catarina: a mesma família apareceu com quatro grafias do sobrenome em registros civis e paroquiais.
+Testado por [vpizzoni](https://github.com/vpizzoni) em 28/12/2026, em livros civis e paroquiais de Santa Catarina: a mesma família apareceu com quatro grafias do sobrenome em registros civis e paroquiais.
 
 ### Argentina: italianos que passaram por Buenos Aires antes de São Paulo
 Muita família italiana casou e batizou os primeiros filhos em Buenos Aires, nos anos 1880 e 1890, e só depois veio para São Paulo. Essas famílias não passaram pela Hospedaria, e o rastro da Itália fica na Argentina.
@@ -1377,8 +1398,6 @@ Testado em 30/12/2026, com uma família, do nascimento do filho até o casamento
 
 ### França: o casamento pelo nome da mulher
 Serve quando a busca pelo marido dá zero. O sobrenome dele pode ter saído errado no índice. No FamilySearch, ponha só o nome e o sobrenome dela e a década. Exemplo inventado: Bento Jatobá virou "Jacoba", mas a busca por Rita Curió, de 1840 a 1850, traz o casamento. A foto fica no arquivo do departamento. No [Loiret](https://www.archives-loiret.fr), o site pede verificação humana, que é a pessoa quem faz. *Engana:* o mesmo casamento pode vir duas vezes, em duas comunas, e uma delas pode ser só a proclama. Testado em 28/12/2026, com um casal, só no índice. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [270](https://github.com/jotage0410/genealogia-brasil/issues/270).
-
-Em Paris, use a data e o distrito de recebimento do resumo marítimo para localizar a transcrição em [Tables décennales → Naissances](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales). Para um bebê fictício nascido em fevereiro e transcrito em abril, compare a linha de abril com outra remessa do mesmo dia. Conferi duas remessas. A tabela é gratuita. A filiação exige o ato completo. Consulta em 30/12/2026.
 
 ### França: uma busca só em muitos arquivos
 Serve quando você tem um sobrenome francês pouco comum e não sabe em que arquivo procurar. Serve mais ainda para padre, militar, policial e funcionário, que deixaram pasta com nome no governo. O [FranceArchives](https://francearchives.gouv.fr/fr/) junta o catálogo do Arquivo Nacional da França, do arquivo das colônias (ANOM) e de muitos arquivos de cidade e departamento.
@@ -1652,7 +1671,7 @@ Exemplo inventado. Rita Curió procura o casamento dos bisavós. A lista remete 
 
 **Controle em 27/12/2026.** Para Nowy Secymin, os planos citavam nascimentos a partir de 1868, mas a relação de registros indexados indicava 1857 a 1920. Confira o ano desejado mesmo dentro do intervalo. Na GenBaza, abrimos grátis e sem login o índice de 1864 em polonês e atos de 1874 em russo. Se atingir o limite diário de imagens para visitantes, anote onde parou e volte outro dia. Isso não indica uma lacuna no livro. Respeite as [regras de consulta](https://genbaza.pl/en/regulamin). Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 36](https://github.com/jotage0410/genealogia-brasil/pull/36).
 
-Na Polônia, se o livro de moradores faltar na comuna, confira o [§ 54 do regulamento de 1930](https://eli.gov.pl/api/acts/DU/1930/653/text/O/D19300653.pdf#page=10) e pesquise o fundo distrital por *protokół*, *księgi ludności* e *rewizja*. Para uma aldeia fictícia, compare as inspeções com a relação dos livros guardados. Conferi a norma e títulos de inspeções. A guarda distrital era facultativa. O título não garante que a aldeia esteja no volume. Consulta em 30/12/2026.
+**Polônia: o livro de moradores não está na comuna?** Uma [regra de 1930](https://eli.gov.pl/api/acts/DU/1930/653/text/O/D19300653.pdf#page=10), no § 54, deixava guardar esses livros no distrito. No [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl/), abra o fundo do distrito e procure *księgi ludności* (livros de moradores), *protokół* (ata) e *rewizja* (inspeção). A ata da inspeção pode listar os livros que existiam. *Engana:* a guarda no distrito não era obrigatória, e o título do volume não garante que a aldeia esteja nele. Testado em 30/12/2026, na regra e nos títulos das inspeções.
 
 ### Polônia: quando a paróquia desaparece do índice de casamentos
 
@@ -1683,7 +1702,7 @@ Entre 1795 e 1918 a Polônia não existia como país independente: seu territór
 - **Índices gratuitos:** [Geneteka](https://geneteka.genealodzy.pl) (mantido pela Sociedade Genealógica Polonesa). **Escolha sempre a província** (*województwo*), no campo "Teren": sem ela, o site dá zero para qualquer nome. Antes de acreditar num zero, busque um sobrenome comum, como Kowalski, na mesma província e no mesmo tipo de ato. Não sabe a província? Teste uma por uma e anote. Exemplo inventado: "Jatobski" dá zero sem província, e Kowalski também; em Lublin, vêm três batismos. *Engana* porque onde o controle traz muito pouco o zero não diz nada. Testado em 30/12/2026: Kowalski deu 0 batismo sem província, 472 em Opole, 12.762 na Silésia e só 2 na Baixa Silésia. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [665](https://github.com/jotage0410/genealogia-brasil/issues/665). Teste também o sobrenome sem sufixo feminino (`-ska` / `-ski`, `-owa` / `-ic`).
 - **Imagens oficiais:** [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl), dos Arquivos Estatais da Polônia (retornou HTTP 403 para programa em 27/12/2026; abrir no navegador). Para partes da antiga Galícia e áreas católicas, confira também o [Matricula Online](https://data.matricula-online.eu).
   - **O link de uma imagem falhou?** Isso não quer dizer que o livro não tem imagem. Abra a ficha do livro no [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl) e olhe **Skany**. **Skany (0)** quer dizer que a ficha não tem imagens. Com outro número, abra uma miniatura. Exemplo inventado: o link antigo da folha de Rita Curió falhou, mas a ficha diz **Skany (20)**. Abra a miniatura 7 e confira o número da folha no papel, porque a capa também conta. Testado em 29/12/2026: um link direto falhou, e as imagens abriram pela ficha. *Engana:* a conexão também tinha mudado no teste, então o site pode só ter falhado naquela hora. Dica de [rugged97](https://github.com/rugged97), no [PR 407](https://github.com/jotage0410/genealogia-brasil/pull/407).
-  - **Polônia** · [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl/). Compare o total do fundo, as unidades processadas e os títulos públicos. Abra **Spis roboczy** e confira os anos contra **Karta A** e **Karta B**. Se uma comuna fictícia tem 70 unidades e mostra 67 títulos, peça a relação das séries antes de concluir que faltam três livros. Conferi dois inventários. A diferença de contagem não identifica os itens. (30/12/2026)
+  - **Polônia** · [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl/). A página de cada fundo diz quantos volumes ele tem. Conte os títulos que aparecem na tela. Exemplo inventado: o fundo diz 70 e a tela mostra 67. Não conclua que três livros se perderam: podem só não estar descritos ainda. Escreva ao arquivo e peça a lista completa (*Spis roboczy*, o inventário de trabalho). (30/12/2026)
 - **Igrejas no Brasil e na origem:** poloneses costumavam ser católicos latinos; ucranianos, greco-católicos ou ortodoxos. Em assentos antigos, a letra pode estar em latim, alemão, polonês ou cirílico (russo/ucraniano).
 - **No Brasil:** comece pelos PDFs da *Coleção Pontos de Acesso* do DEAP ([fontes/parana.md](../fontes/parana.md)), pelo índice do APESC (Santa Catarina) e pelo AHRS ([fontes/rio-grande-do-sul.md](../fontes/rio-grande-do-sul.md)).
 
@@ -1754,7 +1773,7 @@ Para localizar uma casa nesse mapa, procure um cadastro da mesma época que asso
 
 ### Romênia · conferir as folhas puladas pelo índice
 
-[Descoperă Arhivele Naționale](https://descopera.arhivelenationale.ro/). Compare números do índice com a sequência de imagens. Verifique folhas puladas e o fecho do livro. Duas crianças de uma aldeia fictícia podem constar sob topônimos diferentes porque o nome mudou entre os registros. Encontrei uma anotação assim e a certificação de origem de uma cópia. O nome da repartição não basta para identificar a naturalidade. (30/12/2026)
+Serve quando o nome está no índice do livro e a folha não aparece. No [Descoperă Arhivele Naționale](https://descopera.arhivelenationale.ro/), abra o livro da localidade e siga o número que o índice dá. O número salta de uma imagem para a outra? A folha pode não ter sido fotografada, ou estar no fim, junto do termo que fecha o livro. Exemplo inventado: dois irmãos Curió nasceram na mesma aldeia, e cada registro dá um nome de lugar, porque a aldeia mudou de nome entre um e outro. *Engana:* o nome da repartição no alto da folha não prova onde a pessoa nasceu. Testado em 30/12/2026, num livro com uma anotação dessas.
 ### Galícia austríaca: que livros da vila já têm índice
 Serve para família judia da Galícia, hoje dividida entre a Polônia e a Ucrânia. O Gesher Galicia, dono da mapoteca citada acima, tem também uma busca por nome e uma lista de livros. As duas abrem grátis; parte do site é só para sócio.
 
@@ -1949,6 +1968,8 @@ Quem deu a dica achou ali registros de parentes, entre eles o prontuário de um 
 
 **Nascimentos e óbitos a bordo de navios civis franceses, 1872 a 1949.** Quando a lista de passageiros estiver incompleta, consulte o projeto [Naître ou mourir en mer](https://girophares.archives-nationales.culture.gouv.fr/lensemble-des-saisies-du-projet-naitre-ou-mourir-en-mer-publiees-en-ligne). Na cota do período, abra a planilha, procure o vapor e confira a data e o nome na imagem do tomo. Por exemplo, para o vapor fictício Aurore, procure os atos da viagem e confira se algum cita os pais e a residência. Testei o índice e duas páginas manuscritas em 30/12/2026. O resumo pode alterar a grafia. A data de remessa do ato não indica o desembarque.
 
+**O nascimento no mar, transcrito em Paris.** O resumo do projeto acima diz o dia e o distrito que recebeu o ato. Com os dois, procure a transcrição em [Tables décennales → Naissances](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-tables-decennales). É grátis. Exemplo inventado: o bebê nasceu a bordo em fevereiro e só foi transcrito em abril, então procure em abril. A tabela não diz os pais: para isso, abra o ato inteiro. Testado em 30/12/2026, com duas remessas.
+
 **Nova Zelândia e Rio de Janeiro.** No [Papers Past](https://paperspast.natlib.govt.nz/newspapers), procure o navio e o período. Tente *Shipping* (movimento do porto). Na [notícia de 15 de junho de 1909](https://paperspast.natlib.govt.nz/newspapers/EP19090615.2.56), a leitura automática do itinerário do *Arawa* traz “Eio de Janeiro”.
 
 O [jornal de 22 de abril](https://paperspast.natlib.govt.nz/newspapers/NZTIM19090422.2.78) previa a saída de Wellington em 20 de maio. A notícia de 15 de junho confirma a partida naquela data. A [de 16 de junho](https://paperspast.natlib.govt.nz/newspapers/LT19090616.2.20) já relata a passagem pelo Rio a caminho de Londres. Volte aos jornais cariocas dos dias anteriores e procure a lista de passageiros.
@@ -1977,25 +1998,3 @@ Português no Brasil colonial: [Projeto Resgate](https://resgate.bn.gov.br), com
 
 ## Cuidado
 Não anexe fonte de outro país só porque o nome bate. Exija aldeia, pais ou cônjuge.
-
-### Itália: no Piemonte, na Ligúria e na Sardenha o registro civil começa em 1838, não em 1866
-
-**O que é.** A data de 1866 vale para a Itália unificada, mas não para todo mundo. Quem nasceu, casou ou morreu entre 1838 e 1865 no antigo **Reino da Sardenha** — Piemonte, Ligúria, ilha da Sardenha e Vale de Aosta — tem ato de **stato civile**, vinte e oito anos antes do prazo que o portal anuncia.
-
-As Regias Patentes de 20 de junho de 1837 aprovaram o Regulamento dos registros de stato civile, em vigor com o Código Albertino em **1º de janeiro de 1838**. Quem escrevia continuava sendo o pároco, mas **em duas vias**: uma ficava na igreja e a outra ia para a administração civil. É por isso que hoje, como diz a [Superintendência de Arquivos do Piemonte e do Vale de Aosta](https://sab-piemonte.beniculturali.it/ricerche-on-line/ricerche-genealogiche), cada comune guarda também os registros paroquiais das suas paróquias no período de 1838 a 1865, como antecedentes dos registros italianos de 1866.
-
-**Para que serve.** Evita mandar a pessoa para o arquivo diocesano, ou desistir do ramo, quando existe ato civil pedível por e-mail. E evita anotar um zero falso: esses anos quase nunca estão no Portale Antenati.
-
-**Como fazer.**
-1. Veja em que **Estado pré-unitário** ficava o comune **no ano que você procura**, não em que região ele fica hoje. A fronteira de hoje engana: boa parte da Itália mudou de província depois da unificação.
-2. Era Reino da Sardenha, e o ano está entre **1838 e 1865**? Peça ao **arquivo histórico do comune**, pela PEC, o ato daquele ano. O endereço PEC de cada comune está no site dele e nos diretórios públicos de administrações municipais.
-3. O comune não responde, ou diz que não tem? Peça ao **Archivio di Stato** da província. Vários guardam a série de 1838 a 1900 dos comuni pequenos do território.
-4. **Não conclua pelo Portale Antenati.** Nesses arquivos o portal costuma publicar só a janela napoleônica (os departamentos franceses, de 1805 a 1814). O período de 1838 em diante fica de fora, e o zero do portal não é zero.
-5. Anterior a 1838: aí sim é livro de paróquia, no arquivo histórico diocesano.
-
-**Exemplo inventado.** Bento Jatobello nasceu em 1859 num comune pequeno da província de Novara. A busca por nome no Antenati dá zero, e a ficha do arquivo no portal só anuncia 1805 a 1814. Como aquele comune era do Reino da Sardenha em 1859, o ato civil de nascimento existe no registro de 1838 a 1865 guardado no arquivo do próprio comune: um pedido pela PEC traz a cópia integral, com os nomes dos pais.
-
-**O que testei.** Li a página de pesquisas genealógicas da Superintendência de Arquivos do Piemonte, que descreve a dupla via de 1838 a 1865 e diz que o comune guarda uma delas; e uma ficha de arquivo de Estado do Piemonte que lista a série de stato civile de comuni da província em **1806–1814 e 1838–1900**, enquanto a página do mesmo arquivo no Antenati anuncia apenas **1805–1814**. Em 30/12/2026. **Não testei o pedido pela PEC**, nem li um ato de 1838 a 1865 na imagem.
-
-**Quando engana.** O Vêneto, o Friuli e o Trentino **não** eram Reino da Sardenha: para eles a regra antiga continua valendo. A Lombardia só passou para a Sardenha em 1859, tarde demais para a série. E a dupla via de 1838 a 1865 tem o formato do livro de igreja, não o do registro civil de 1866: procure **por paróquia dentro do comune**, não por "nascimentos" do município inteiro. O comune também pode ter perdido a cópia dele, sem que isso signifique que a da igreja se perdeu.
-

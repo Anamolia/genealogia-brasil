@@ -87,6 +87,9 @@ def main(argv=None, hoje=None):
         ap.error("o nome do arquivo precisa terminar em .kml")
     conteudo, com, sem = kml(faltam.Arvore(o.dados, hoje or datetime.date.today().year), o.sem_nomes)
     if com:
+        if saida.exists() and saida.read_text("utf-8", "replace") != conteudo:  # a pessoa pode ter posto pontos nele
+            n = next(n for n in range(1, 10000) if not saida.with_name(f"{saida.stem}-antes-{n}.kml").exists())
+            print(f"Já havia um {saida.name}. Ficou guardado em {saida.rename(saida.with_name(f'{saida.stem}-antes-{n}.kml')).name}.")
         saida.write_text(conteudo, "utf-8")
         print(f"Gravei {len(com)} {'lugar' if len(com) == 1 else 'lugares'} em {saida}. Abra no Google Earth, ou importe no My Maps.")
         if not o.sem_nomes:

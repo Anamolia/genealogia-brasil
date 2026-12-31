@@ -93,7 +93,7 @@ def linha(prov, alvo, papeis):
             r.append({"pos": q, "nome": "Pessoa viva", "viva": True})
             continue
         docs = sorted(prov.citam.get(d, {}).values(), key=lambda x: monta.ano_de(x.get("ano")) or 9999)
-        grafias = [{"papel": prov.titulo(x), "lido": provas.leitura(x)[0], "escrito": n, "muda": diferenca(n, a.nome(d))} for x in docs for n in escritos(a, d, x)]
+        grafias = [{"papel": prov.titulo(x), "lido": provas.leitura(x)[0], "escrito": n, "muda": diferenca(n, a.nome(d))} for x in docs for n in escritos(a, d, x) if prov.sem_vivo(n) == n]  # o neto vivo com o nome do avô não é outra grafia dele
         r.append({"pos": q, "nome": a.nome(d), "anos": str(a.p[d].get("anos") or ""), "papeis": papeis.get(d, {}), "grafias": grafias, "docs": len(docs),
                   "sem_texto": sum(not x.get("transcricao") for x in docs), "anotados": [n for n in a.nomes(d)[1:] if diferenca(n, a.nome(d))], "nivel": a.p[q].get("nivel") if q > 1 else None})
     return r

@@ -16,6 +16,10 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
 **Vai criar uma pessoa nova, ou pagar uma certidão?** Antes, compare o código da imagem, o número do termo e a data com os que você já tem. O índice e a leitura automática podem dar dois nomes ao mesmo registro. Bateu tudo? É uma pessoa só, lida de dois jeitos. Fique com o nome que se lê na imagem e guarde o outro como forma do nome. Exemplo inventado: a lista tem duas irmãs, Olívia e Otília Jatobá. As duas casaram em 12 de maio de 1921, no termo 48, na imagem 120. É uma só, e a certidão também. *Engana* porque uma imagem pode ter vários registros, e irmãs podiam casar no mesmo dia: quem separa é o número do termo. Testado em dezembro de 2026: aconteceu duas vezes na nossa pesquisa, com dois agentes lendo o mesmo registro, e numa delas quase pedimos duas certidões. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
 
+**Corrigiu a ficha? Olhe de novo.** Com o nome ou o ano errados, o site pode não perceber a ficha igual. Corrija com o papel que prova, volte à página da pessoa e veja se surgiu algo em "Possíveis repetições". Abra a outra **sem juntar** e anote o que ela traz de novo. Sem fonte, é só pista: escreva a quem criou e pergunte de onde veio.
+
+Exemplo inventado: a ficha dizia "Bento Jatobá, 1931". Com o óbito, virou "Bento Jatobá Curió, 1929", e apareceu outra ficha que diz onde ele nasceu. *Engana:* a sugestão também mostra gente de mesmo nome. Testado em 30/12/2026, em uma ficha. Dica de [guilhermevlima-gif](https://github.com/guilhermevlima-gif), na [issue 948](https://github.com/jotage0410/genealogia-brasil/issues/948).
+
 ## Decidir
 - Dois dados raros que combinem: nome raro e o mesmo cônjuge, ou os mesmos pais e a data.
 - O **histórico de alterações** mostra a conta, o dia e quem mais ela criou. Ficha vazia pode virar prova assim: a mesma conta, no mesmo dia, criou o cônjuge.

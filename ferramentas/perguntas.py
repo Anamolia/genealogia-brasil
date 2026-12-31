@@ -56,7 +56,10 @@ def da_pessoa(a, pos):
 
 def perguntas(a, lado=""):
     """[(pergunta, aviso)], das que destravam mais para as que destravam menos, com os assuntos misturados."""
-    por_pessoa = [(pos, da_pessoa(a, pos)) for pos in a.mortos() if pos.bit_length() - 1 <= LEMBRA and no_lado(pos, lado)]
+    # quem ainda é palpite, e quem vem acima dele, fica para depois: perguntar por ele entrega a resposta
+    palpite = {pos for pos in a.p if pos > 1 and a.p[pos].get("nivel") in FRACO}
+    acima = lambda pos: any(pos >> k in palpite for k in range(pos.bit_length()))
+    por_pessoa = [(pos, da_pessoa(a, pos)) for pos in a.mortos() if pos.bit_length() - 1 <= LEMBRA and no_lado(pos, lado) and not acima(pos)]
     todas = sorted((n, forca, pos, texto, aviso) for pos, lista in por_pessoa for n, (forca, texto, aviso) in enumerate(lista))
     # a primeira de cada pessoa, das gerações mais perto; depois a segunda de cada uma
     todas.sort(key=lambda x: (x[0], x[1] > 1, x[2].bit_length(), x[1], x[2]))

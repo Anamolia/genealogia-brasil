@@ -89,5 +89,13 @@ class NaqueleAno(Base):
     def test_ninguem(self):
         self.assertIn("Ninguém que se saiba", self.roda("1500"))
 
+
+class Inventario(Base):
+    def test_inventario_nao_e_sinal_de_vida(self):
+        self.grava(gente(8, "Simão Jatobá", 1830, sexo="M", fatos=[{"ano": 1860, "data": None, "texto": "Nasce o filho."}, {"ano": 1890, "data": None, "texto": "Inventário aberto."}]))
+        r = {x["nome"]: x["certeza"] for x in naquele_ano.familia_em(faltam.Arvore(self.pasta, HOJE), 1880)}
+        self.assertNotEqual(r.get("Simão Jatobá"), "sim")
+
+
 if __name__ == "__main__":
     unittest.main()

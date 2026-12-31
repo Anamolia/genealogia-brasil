@@ -114,7 +114,7 @@ def trechos(texto, arquivo):
 def le_guias(base=RAIZ, em=""):
     r = []
     for f in sorted(f for p in PASTAS for f in (Path(base) / p).glob("*.md")):
-        if limpo(em) in limpo(f.stem) or limpo(em).replace(" ", "-") in limpo(f.stem):
+        if limpo(em) in limpo(f.stem) or limpo(em).replace(" ", "") in limpo(f.stem).replace(" ", "").replace("-", ""):
             r += trechos(f.read_text("utf-8"), f.relative_to(base).as_posix())
     return r
 

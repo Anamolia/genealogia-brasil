@@ -169,7 +169,7 @@ class Livro:
             p = self.p.get(q)
             if not p and (q >> 1) not in self.p:
                 continue
-            dentro = f"<span>{t(p['nome'])}</span><small>{t(', '.join(x for x in (str(q), self.anos(p)) if x))}</small>" if p else f"<span>{'mãe' if q % 2 else 'pai'}, falta descobrir</span>"
+            dentro = f"<span>{t(p['nome'])}</span><small>{t(', '.join(x for x in (str(q), self.anos(p)) if x))}</small>" if p else f"<span>{'mãe' if q % 2 else 'pai'}, falta descobrir</span>" if not self.p[q >> 1].get("mesmo_que") else f"<span>{'mãe' if q % 2 else 'pai'}: igual ao do número {self.p[q >> 1]['mesmo_que']}</span>"
             casas.append(f'<div class="t{ramo(q)}{"" if p else " vago"}" style="grid-column:{g};grid-row:{linha}/span {alto}">{dentro}</div>')
         return f'<section class="folha" id="quadro"><div class="abre"><h2>Quadro da família</h2><p>Os antepassados de {t(self.nome(1)) if 1 in self.p else "quem começou a árvore"}: pais, avós, bisavós e trisavós.</p></div><div class="quadro">{"".join(casas)}</div></section>'
 
@@ -326,7 +326,7 @@ def main(argv=None, hoje=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados")
     ap.add_argument("--fotos", type=Path, default=None, help="o normal é a pasta fotos, ao lado dos dados")
-    ap.add_argument("--saida", type=Path, default=CASA / "livro.html")
+    ap.add_argument("--saida", type=Path, help="o normal é minha-familia/livro.html, ou livro-sem-vivos.html com --sem-vivos")
     ap.add_argument("--titulo", help="o nome na capa (o normal é o da página da árvore)")
     ap.add_argument("--autor", help="uma linha embaixo do título, como \"Pesquisa de Rita Curió\"")
     ap.add_argument("--sem-vivos", action="store_true", help='quem está vivo vira "Pessoa viva"')
@@ -337,6 +337,7 @@ def main(argv=None, hoje=None):
     if not livro.p:
         sys.exit("A árvore ainda não tem ninguém.")
     texto = livro.monta(o.titulo, o.autor)
+    o.saida = o.saida or CASA / ("livro-sem-vivos.html" if o.sem_vivos else "livro.html")  # uma não apaga a outra
     o.saida.parent.mkdir(parents=True, exist_ok=True)
     o.saida.write_text(texto, "utf-8")
     print(f"Livro com {len(livro.p)} antepassados em {o.saida}")

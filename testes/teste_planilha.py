@@ -64,6 +64,14 @@ class Planilha(unittest.TestCase):
             self.roda("montar", self.tabela)
         self.assertEqual((self.dados / "pessoas.json").read_bytes(), antes)
 
+    def test_ano_solto_ou_dia_de_1904(self):
+        self.assertEqual(planilha.data_ged("1597 ou 15/05/1904"), ("15 MAY 1904", False))
+        self.assertEqual(planilha.data_ged("1880 ou 22/02/1905"), ("1880", False))
+
+    def test_duas_avos_com_o_mesmo_nome_avisa(self):
+        self.tabela.write_text("nome;sexo;nascimento;morte;pai;mãe\nBento Jatobá;M;1850;1900;Simão Jatobá;Maria de Jesus\nRita Curió;F;1855;1910;Lucas Curió;Maria de Jesus\n", "utf-8")
+        self.assertIn("São duas?", self.roda("ver", self.tabela, "--raiz", "Bento Jatobá"))
+
     def test_outra_raiz(self):
         self.assertTrue(self.roda("ver", self.tabela, "--raiz", "Bento Jatobá").startswith("Bento Jatobá"))
         with self.assertRaises(SystemExit):

@@ -628,6 +628,13 @@ async function testa(b, arq, [tela, width, height]) {
   // esconder os vivos: nenhum nome pode sobrar em nenhum canto da tela
   ok(n.sem || vivos.length > 3, 'o teste precisa de gente viva');
   await abreMostrar(); ok(await p.evaluate(() => !!$('#bPistas').offsetWidth && $$('#menuMostrar button').every(b => !b.offsetWidth || b.scrollWidth <= b.clientWidth + 1)), 'o menu "Como mostrar" não abriu direito');
+  // o título com o nome de alguém vivo vira o padrão, e volta quando os vivos voltam
+  if (!n.sem) ok(await p.evaluate(() => {
+    const v = [...PES.values()].find(x => x.vivo && x.nome.includes(' ')), antes = FAM.titulo, era = estado.esconder; if (!v || RECORTE) return true;
+    const ve = () => [document.title, $('#bInicio').textContent].join('|'); FAM.titulo = 'Família de ' + v.nome; estado.esconder = true; botoes(); const a = ve();
+    estado.esconder = false; botoes(); const b = ve(); estado.esconder = era; FAM.titulo = antes; botoes();
+    return a === 'Nossa família|Nossa família' && b === `Família de ${v.nome}|Família de ${v.nome}`;
+  }), 'o título mostrou o nome de quem está vivo');
   if (n.sem) ok(await p.evaluate(() => !$('#bVivos').offsetWidth), 'o botão de esconder vivos devia sumir'); else { await p.click('#bVivos'); await esp(200); ok(await p.evaluate(() => estado.esconder && $('#bVivos').getAttribute('aria-checked') === 'true'), 'esconder vivos não ligou'); }
   await fechaMenu(); ok(await p.evaluate(() => !menu.aberto), 'Esc não fechou o menu');
   const sobras = await p.evaluate(async ([vivos, modos, abas]) => {

@@ -115,7 +115,7 @@ def raro(s):
     return len(s) > 2 and s not in nomes.COMUNS and s not in nomes.GRUPO
 
 
-def conhecidos(pasta, lista):
+def conhecidos(pasta, lista, hoje=None):
     """{chave: [nomes]} de quem já tem lugar na família, dos irmãos aos descartados, e os sobrenomes dos antepassados."""
     gente, dela, casa = monta.le(Path(pasta), "pessoas.json", "pessoas", []), {}, set()
 
@@ -134,6 +134,8 @@ def conhecidos(pasta, lista):
     for x in monta.lista(gente.get("pessoas")):
         if isinstance(x, dict) and x.get("nome") and x.get("nivel") != "pista":
             casa.add(sobrenome(str(x["nome"])))
+    for quais in monta.quem_vive(pasta, hoje):  # e os de parentes.json e anotados.json
+        guarda(quais)
     for x in lista:
         if nomes.limpo(x["tipo"]) != "ligado":  # os da família e os que já se viu que não são
             guarda([x["nome"], *nomes.partes(x["outras_formas"])])
@@ -190,7 +192,7 @@ def pode_viver(g, hoje):
 
 def circulo(prov, pasta, indice=(), lista=(), so=None):
     """{da_casa, repetem, sobrenomes, vivos}: os três grupos, do mais forte para o mais fraco, e quantos ficaram de fora."""
-    hoje, (dela, casa) = prov.a.hoje, conhecidos(pasta, lista)
+    hoje, (dela, casa) = prov.a.hoje, conhecidos(pasta, lista, prov.a.hoje)
     todas = [x for x in presencas(prov, indice, dela) if so is None or x["gente"] & so]
     grupos = junta(todas)
     vivos = sum(pode_viver(g, hoje) for g in grupos)

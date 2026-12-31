@@ -61,6 +61,19 @@ Exemplo inventado: a busca por Bento Jatobá em Minas traz milhares de folhas. C
 
 Testado em 30/12/2026, em Ubá, Minas Gerais: 318 processos de 1855 a 1867, em 55 filmes. As capas foram lidas pela transcrição automática. Num volume de 1.174 imagens, o começo do sobrenome com asterisco trouxe 10 folhas. Dica de [nicolasbicalho](https://github.com/nicolasbicalho), na issue [834](https://github.com/jotage0410/genealogia-brasil/issues/834).
 
+### Quanto valeria hoje: três contas para um valor em réis
+Serve para contar à família o tamanho de uma herança ou de uma venda. Não há um valor certo: cada conta responde a uma pergunta. Mostre as três juntas.
+
+1. **Leia o valor.** 2:500$000 são dois contos e quinhentos mil-réis, ou 2.500 mil-réis.
+2. **Pelo trabalho.** Divida pelo que um trabalhador ganhava por dia na região, na época. Dá os dias de trabalho. Divida por 300 e tem os anos. Para o valor de hoje, multiplique os anos por 12 salários mínimos.
+3. **Pelo ouro, só até 1889.** Uma lei de 1846 fixou a oitava de ouro (3,586 gramas, de 22 quilates) em 4$000. Cada mil-réis dava cerca de 0,82 grama de ouro puro. Multiplique pelo preço do grama hoje.
+4. **Pela terra.** O papel diz a área? Multiplique pelo preço do hectare no município. A Emater ou a secretaria de agricultura do estado podem ter a tabela.
+5. Escreva a data e a fonte de cada preço, e diga que é ordem de grandeza.
+
+Exemplo inventado: a herança de Rita Curió, em 1860, foi de 1:000$000. Com diária de 1$000, são 1.000 dias, pouco mais de três anos de trabalho. Pelo ouro, cerca de 820 gramas.
+
+*Engana:* depois de 1889 o mil-réis perdeu muito valor, e a conta do ouro deixa de servir. O alqueire muda: 4,84 hectares em Minas e 2,42 em São Paulo. Não sabe qual é? Faça as duas. Testado em 30/12/2026, num inventário de Minas da década de 1860: a conta da terra deu cerca de 90 vezes a do trabalho. Dica de [guilhermevlima-gif](https://github.com/guilhermevlima-gif), na [issue 946](https://github.com/jotage0410/genealogia-brasil/issues/946).
+
 ### O casamento copiado dentro do inventário do sogro
 Serve para achar os pais de um genro, de uma nora ou de um neto quando o livro de casamento não abre. O marido que pedia a herança da mulher juntava a certidão do casamento.
 

@@ -64,7 +64,7 @@ def orfaos(a):
 def mostra(a):
     lista = orfaos(a)
     if not lista:
-        return [f"{a.titulo}: com as datas que há, ninguém perdeu o pai ou a mãe antes dos {MAIOR} anos. Falta data? Veja python3 ferramentas/faltam.py"]
+        return [f"{a.titulo}: com as datas que há, ninguém perdeu o pai ou a mãe antes dos {MAIOR} anos na linha direta. Os irmãos não entram na conta: veja a data deles também. Falta data? Veja python3 ferramentas/faltam.py"]
     r = [f"{a.titulo}: morreram com filho menor: {len(lista)}", ""]
     for x in lista:
         r.append(f"  {a.nome(x['pos'])}, morte {'por volta de' if x['aprox'] else 'em'} {x['morte']}" + (f", {x['lugar']['nome']}" if x["lugar"] else ", lugar não anotado"))

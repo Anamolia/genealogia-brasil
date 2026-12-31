@@ -18,7 +18,7 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 ## Família de criação: padrasto, madrasta, avó que criou
 Serve para montar também a árvore de quem criou a pessoa, sem misturar com os pais de sangue, e para entender o filho de outro casamento que aparece na casa.
 
-**Nas suas anotações.** Duas linhas separadas, cada uma com o nome certo. No [dossiê](../modelos/DOSSIE.md) há um quadro só para isso. Na [árvore em HTML](../ferramentas/arvore/README.md), a posição de pai e a de mãe são dos pais de sangue. Quem criou entra em `irmaos_e_filhos`, com `"relacao": "padrasto"`. Se ele teve filhos com a mãe, entra em `pares` dela. Quer a árvore inteira dele? Monte outra pasta de dados, partindo dele.
+**Nas suas anotações.** Duas linhas separadas, cada uma com o nome certo. No [dossiê](../modelos/DOSSIE.md) há um quadro só para isso. Na [árvore em HTML](../ferramentas/arvore/README.md), a posição de pai e a de mãe são dos pais de sangue. Quem criou não tem lugar próprio no desenho: escreva na `nota` da pessoa. Se ele teve filhos com a mãe, entra em `pares` dela. Quer a árvore inteira dele? Monte outra pasta de dados, partindo dele.
 
 **Na árvore coletiva.** O filho pode ter mais de um casal de pais, e cada ligação diz de que tipo é. Quem já morreu, só com o seu sim:
 1. Ligue o padrasto como pai, sem tirar o pai de sangue. O site supõe que toda ligação nova é "Biológico".

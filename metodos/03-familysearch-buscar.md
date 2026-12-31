@@ -146,6 +146,18 @@ O nascimento no cartório costuma dizer os quatro avós. Quando a imagem não ab
 
 *Testado em 29/12/2026*, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", em três nascimentos das primeiras décadas do século 20, só no índice, porque as imagens estavam fechadas. Nos três, o pai da criança saiu com os pais da mulher como se fossem dele. Em dois, de irmãos, o batismo da mãe, lido na imagem, confirmou que o casal era o dela; no terceiro, só o sobrenome indica isso. Nesses dois, o outro casal estava em "Outras pessoas" (num deles, só pelos sobrenomes) e levou a um batismo com os mesmos pais, também lido na imagem. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 326](https://github.com/jotage0410/genealogia-brasil/pull/326).
 
+### O índice mostra dois anos para o mesmo casamento
+Serve para escolher onde procurar primeiro, quando a página destaca um ano, guarda outra data no mesmo registro e a imagem não abre.
+
+1. Leia a página até o fim e anote todas as datas, com o lugar onde cada uma está.
+2. Pegue a idade dos noivos e tire de cada ano. Veja qual combina com o nascimento que você já conhece por outro papel.
+3. Fique com o ano que combina, como **provável**. Não ponha a data na árvore coletiva antes de ver a imagem ou a certidão.
+4. No pedido ao cartório, dê os dois anos e o número do registro.
+
+Exemplo inventado: o índice destaca 1925 e guarda também 12/05/1921. Bento Jatobá casou com 24 anos, e o batismo dele é de 1897. O ano é 1921.
+
+*Engana:* a idade era dita na hora e erra alguns anos. E se o nascimento que você tem foi calculado por esse mesmo registro, a conta anda em círculo. Testado em 30/12/2026, em um casamento de Minas, ainda sem a imagem. Dica de [guilhermevlima-gif](https://github.com/guilhermevlima-gif), na [issue 947](https://github.com/jotage0410/genealogia-brasil/issues/947).
+
 ### Todos do mesmo sobrenome, numa cidade só: acha irmão e tio
 Serve quando o nome inteiro não aparece e você já sabe os pais de alguém.
 
@@ -581,8 +593,6 @@ Exemplo inventado: Bento Jatobá morreu em março de 1968, segundo a família. L
 
 ### Filme com vários livros: ache onde cada um começa
 
-**Hungria, filmes mistos do [FamilySearch](https://www.familysearch.org/pt/search/catalog/).** Se faltarem óbitos de um ano fictício e aparecerem dois livros de casamentos, confira o título das folhas de cada item. *Halotti* indica óbitos e *Házasultak*, casamentos. Conferi três anos de óbitos num item descrito como casamentos. Um filme pode reunir atos diferentes. Testado em 30/12/2026.
-
 Um filme de cartório pode juntar dez ou mais livros, com milhares de imagens. Você tem o número do livro e da folha, tirados da margem de outro registro (caminho 115 de [caminhos](01-caminhos.md), do [PR 114](https://github.com/jotage0410/genealogia-brasil/pull/114)), e precisa chegar lá sem passar imagem por imagem.
 
 1. Abra o filme pelo número: `https://www.familysearch.org/search/film/NÚMERO`. Ele abre em grade, com as miniaturas.
@@ -611,6 +621,8 @@ Testado em 28/12/2026, num filme de óbitos de registro civil da Paraíba, com 3
 **Quando engana:** o código só aparece no título da aba, e algumas imagens abrem com "Não é possível exibir a imagem". Abrir pelo link curto resolve. Itens do mesmo ano em livros diferentes, como batismos de livres e de filhos de escravizadas, podem ter numeração própria: leia o título da página.
 
 Testado em 29/12/2026, num filme paroquial de 761 imagens com três livros de batismo: entre o item 1 e o 2 havia cadeados, entre o 2 e o 3 não havia nada, e o código mudou entre as imagens 290 e 331. Dica de [marproducoes](https://github.com/marproducoes).
+
+**Na Hungria, o item pode estar com o ato trocado.** Faltam os óbitos de um ano, e o filme mostra dois livros de casamentos? Leia o título impresso nas folhas de cada um: *Halotti* é óbito, *Házasultak* é casamento. Testado em 30/12/2026: três anos de óbitos estavam num item descrito como casamentos. Dica de [rugged97](https://github.com/rugged97).
 
 ### A margem do óbito leva ao casamento, e a do casamento confirma
 O óbito de quem morreu casado costuma dar só os pais do falecido. O casamento dá os pais dos dois. Quando a busca por nome não acha o casamento, a margem do óbito pode dizer em que livro ele está (é o caminho 115 de [caminhos](01-caminhos.md), no sentido contrário ao do exemplo de lá).

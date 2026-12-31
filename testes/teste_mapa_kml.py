@@ -48,6 +48,15 @@ class Base(unittest.TestCase):
 class Mapa(Base):
     NS = "{http://www.opengis.net/kml/2.2}"
 
+    def test_guarda_o_mapa_que_a_pessoa_mexeu(self):
+        self.grava(gente(4, "Bento Jatobá", (1880, "ipe"), (1950, "ipe")))
+        destino = self.pasta / "lugares.kml"
+        destino.write_text("pontos da Rita", "utf-8")
+        self.assertIn("lugares-antes-1.kml", self.roda("--saida", str(destino)))
+        self.assertEqual((self.pasta / "lugares-antes-1.kml").read_text("utf-8"), "pontos da Rita")
+        self.roda("--saida", str(destino))
+        self.assertFalse((self.pasta / "lugares-antes-2.kml").exists())
+
     def pontos(self, *args):
         """{nome do ponto: (coordenadas, descrição)}, lido como o Google Earth lê."""
         self.saiu = self.roda("--saida", str(self.pasta / "x.kml"), *args)

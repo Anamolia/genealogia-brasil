@@ -296,12 +296,13 @@ Vale ler mesmo, porque a máquina erra bastante. Peguei uma página de cada volu
 Testado em 29/12/2026. Dica de [t1zzo](https://github.com/t1zzo), no [PR 450](https://github.com/jotage0410/genealogia-brasil/pull/450).
 
 ## Conferir uma parcela rural no SIGEF e no SNCR
+Serve para ligar a fazenda de uma escritura antiga ao imóvel de hoje, e saber em que cartório e matrícula começar a voltar no tempo. É cadastro de agora: o dono atual está vivo, então não anote o nome dele nem pesquise a pessoa.
 
 O [manual do SIGEF](https://sigef.incra.gov.br/documentos/manual/) descreve o código do imóvel que liga uma parcela certificada ao cadastro do SNCR. Confira município, cartório e matrícula na [camada do SIGEF](https://geoportal.incra.gov.br/datasets/geonode%3Asigef_geo/metadata_detail). Compare os 13 algarismos de `codigo_imovel` com o campo Código do imóvel da [tabela municipal do SNCR](https://sncr.serpro.gov.br/sncr-web/consultaPublica.jsf), preservando zeros iniciais. Volte ao SIGEF e confira quantas parcelas usam a mesma chave. Mantenha dados pessoais e identificadores em privado.
 
 Uma parcela fictícia de 4 hectares pode ter o mesmo código de um cadastro de 20 hectares. Uma parcela pode ser só parte do imóvel cadastrado. Para investigar a propriedade no passado, consulte o registro anterior no cartório.
 
-**Consulta de 30/12/2026.** Conferi nos dois sentidos uma chave comum a áreas diferentes. A consulta foi gratuita e o SNCR pediu verificação de acesso.
+**Consulta de 30/12/2026.** Conferi nos dois sentidos uma chave comum a áreas diferentes. A consulta foi gratuita e o SNCR pediu um código de verificação, que é a pessoa quem digita, e não o Claude.
 
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.

@@ -149,7 +149,11 @@ for i, linha in enumerate(TABELA):
 
 def acha(palavra):
     """{linha da tabela: [línguas em que é assim]}"""
-    return INDICE.get(liso(palavra)) or {i: x for i, x in INDICE.get(som_do_brasil(palavra), {}).items() if "português" in x}
+    r = dict(INDICE.get(liso(palavra)) or {})
+    for i, x in INDICE.get(som_do_brasil(palavra), {}).items():  # "Joanna" e "Anna" eram a escrita comum do Brasil no século 19
+        if "português" in x and "português" not in r.get(i, []):
+            r[i] = ["português", *r[i]] if i in r else x
+    return r
 
 
 def separa(nome):

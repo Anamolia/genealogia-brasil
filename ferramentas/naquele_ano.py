@@ -107,7 +107,7 @@ def familia_em(a, ano):
     for pos in a.mortos():
         p, lugares = a.p[pos], passos(a, pos)
         nasc, morte = limites(p, "nasc"), limites(p, "morte")
-        indicio = [monta.ano_de(f.get("ano")) for f in faltam.fatos_da_ficha(p) if str(f.get("texto") or "")] + faltam.filhos(a, pos)
+        indicio = [monta.ano_de(f.get("ano")) for f in faltam.fatos_da_ficha(p) if str(f.get("texto") or "") and not auditar.POS_MORTE_OK.search(str(f["texto"]))] + faltam.filhos(a, pos)
         certeza = vivo_em(nasc, morte, ano, indicio)
         if certeza:
             texto, perto = onde(lugares, ano)

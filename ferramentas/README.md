@@ -28,6 +28,8 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `familias.py` | Junta os batismos de uma tabela por casal, mesmo com grafia diferente, e avisa quando devem ser dois casais de nome igual |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
+| `filhos.py` | Os buracos entre os irmãos de cada casal, e em que anos procurar o filho que pode estar faltando |
+| `traduz.py` | O nome de batismo em italiano, alemão, polonês, ucraniano, espanhol, francês e latim, e o caminho de volta |
 | `orfaos.py` | Quem perdeu o pai ou a mãe antes dos 21 anos: de quem procurar inventário e tutela, em que ano e onde |
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |

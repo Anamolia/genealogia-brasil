@@ -247,6 +247,22 @@ class Faltam(unittest.TestCase):
         self.assertEqual((linhas[-1]["anotacao"], linhas[-1]["situacao"]), ("pedi no cartório", "não falta mais, ou mudou de nome"))
         self.assertEqual(len(self.planilha()[1]), len(linhas), "rodar de novo não duplica")
 
+    def test_planilha_nao_troca_pai_e_filho_de_mesmo_nome(self):
+        casa = [ficha(1, "Zelda Ximbica", vivo=True), ficha(2, "Bento Jatobá", 1880, 1950), ficha(4, "Bento Jatobá", 1850, 1910)]
+        self.le(casa)
+        _, linhas = self.planilha()
+        obitos = [x for x in linhas if x["titulo"].startswith("Óbito")]
+        self.assertEqual(len(obitos), 2)
+        for x in obitos:
+            x["anotacao"] = x["quando"]
+        tabela_csv.gravar(self.dados / "falta.csv", linhas, faltam.PLANILHA)
+        # chegou o óbito do filho: o do pai continua com a anotação do pai
+        self.le(casa, documentos=[{"slug": "o", "titulo": "Óbito", "tipo": "óbito", "ano": 1950, "lido": "imagem", "papeis": [{"pos": 2, "papel": "o falecido"}]}])
+        _, linhas = self.planilha()
+        fica = [x for x in linhas if x["titulo"].startswith("Óbito") and not x["situacao"].startswith("não falta mais")]
+        self.assertEqual([x["anotacao"] for x in fica], [x["quando"] for x in fica])
+        self.assertEqual(len(fica), 1)
+
     def test_planilha_nao_escreve_por_cima_de_outra(self):
         self.le(self.bento())
         outra = self.dados / "falta.csv"

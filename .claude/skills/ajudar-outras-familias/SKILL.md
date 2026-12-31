@@ -36,7 +36,7 @@ Mostre até cinco pessoas por vez. Uma linha para cada: quem é, o que entra, o 
 
 Siga `/lancar`, uma mudança por vez. Aqui, além do que ele diz:
 
-- Só acrescente. Dado que outro parente pôs e discorda do seu não se troca: escreva a ele pelo site, mostre o papel e espere.
+- Só acrescente. Dado que outro parente pôs e discorda do seu não se troca. Prepare uma mensagem a ele, com o papel, e mostre o texto exato. Só mande pelo site com o sim, e espere a resposta.
 - Toda informação leva a fonte e o motivo. É por eles que quem não conhece vocês consegue conferir.
 - História de família e foto só com um sim próprio: qualquer um vê.
 
@@ -44,4 +44,4 @@ Reabriu e salvou? Anote no diário. Só depois passe à próxima pessoa.
 
 ## 6. No fim
 
-Conte quantas fichas ficaram melhores, o que ficou de fora e por quê, e como desfazer. Alguém contestou depois? Releia o papel antes de responder. Se o erro é nosso, corrija e agradeça.
+Conte quantas fichas ficaram melhores, o que ficou de fora e por quê, e como desfazer. Alguém contestou depois? Releia o papel antes de responder. Se o erro é nosso, mostre a correção e a resposta, e só faça com o sim.

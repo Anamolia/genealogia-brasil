@@ -1644,7 +1644,10 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
         for n in sorted(set(nomes_vivos) & nomes_mortos):
             avisos.append(f'há uma pessoa viva e uma falecida com o mesmo nome ({n}): o nome da falecida ficou na ficha dela')
         pessoas, parentes, docs, historias, arqs = tira_vivos(esc, pessoas, parentes, docs, historias, arqs, avisos, hoje - IDADE)
+        titulo = familia['titulo']
         lugares, descartados, familia = esc.tudo(lugares, ('slug', 'nome', 'regiao')), esc.tudo(descartados), esc.tudo(familia)
+        if familia['titulo'] != titulo:  # tinha o nome de alguém vivo: "Família de uma pessoa viva" não serve de título
+            familia['titulo'] = 'Nossa família'
         novos = {d['_era']: d['slug'] for d in docs}
         for x in descartados:
             x['docs'] = [novos[k] for k in lista(x.get('docs')) if k in novos]

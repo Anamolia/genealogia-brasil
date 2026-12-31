@@ -196,6 +196,15 @@ class Exemplo(Base):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             monta.main([str(self.dados), str(self.fotos), str(self.pasta / 'x.html'), '--sem-vivos', '--com-vivos'])
 
+    def test_titulo_com_nome_de_vivo_vira_o_padrao(self):
+        pessoas = {'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Sabiá', 'anos': '1900 a 1950', 'nivel': 'certo'}]}
+        for titulo, espera in (('Família de Clara Sabiá', 'Nossa família'), ('Família de Otávio Sabiá', 'Família de Otávio Sabiá')):
+            self.grava(pessoas=pessoas, familia={'titulo': titulo})
+            pagina, d, _, _ = self.monta(sem_vivos=True)
+            self.assertEqual(d['familia']['titulo'], espera)
+            self.assertIn(f'<title>{espera}</title>', pagina)
+            self.assertNotIn('Clara', pagina.split('<style>')[0])
+
     def test_sem_vivos_tira_os_nomes_do_arquivo(self):
         saida = self.pasta / 'sem.html'
         with contextlib.redirect_stdout(io.StringIO()):
