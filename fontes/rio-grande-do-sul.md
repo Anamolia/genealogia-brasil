@@ -588,6 +588,25 @@ O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as 
 
 Exemplo inventado: "Fl. 30; Rita, filha de Bento Jatobá". Procure perto da imagem 68. *Engana* porque folha rasgada vira [corr.], e a máquina gruda números. Testado em 29/12/2026: três batismos achados assim e lidos na imagem. Dica de [felipedavila](https://github.com/felipedavila), na issue [505](https://github.com/jotage0410/genealogia-brasil/issues/505).
 
+### Gravataí: qual livro de batismo abrir, de 1783 a 1805
+Serve para abrir logo o livro certo de Nossa Senhora dos Anjos, a antiga Aldeia dos Anjos. No FamilySearch, o filme 004637140 tem livros separados que cobrem os mesmos anos, e o título não diz que são de famílias diferentes. Grátis, com conta.
+
+| Item do filme | Anos | Quem aparece, no que li |
+|---|---|---|
+| 4 | o título diz 1765 a 1816; a página que vi é da década de 1770 | famílias guaranis |
+| 5 | 1783 a 1805, pelo título; li até cerca de 1795 | quase só famílias guaranis |
+| 6 | fevereiro de 1783 a maio de 1796 | famílias brancas, libertas e escravizadas, no mesmo livro |
+| 7 | 1796 ao fim de 1805, embora o título diga 1765 a 1816 | as mesmas do item 6 |
+
+1. Abra [o filme](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004637140) e escolha o item pela tabela.
+2. Passe página por página, com o painel de transcrição aberto. O campo "Imagem" leva direto a um número.
+3. A mãe era escravizada? Procure também o nome de quem a escravizava: o batismo costuma trazer. Alguns têm, no próprio texto, a declaração de que a criança ficava livre.
+4. Leia a margem na imagem. Achei ali a correção do nome de uma mãe, feita anos depois por sentença.
+
+Exemplo inventado: Rita Curió, filha de Joana, escravizada por Bento Jatobá, foi batizada em 1801. Ela está no item 7, e não no 5, que também cobre 1801.
+
+*Engana* porque as folhas estão rasgadas e manchadas, e a transcrição erra muito os nomes: zero não prova ausência. Algumas imagens não têm transcrição, e há páginas fechadas: a 1 do item 4, a 150 e a 151 do item 6, e no item 7 as 1 a 4 e 152 a 155. Testado em 30/12/2026, pela transcrição, com quatro registros conferidos na imagem: item 5, imagens 4 a 81; item 6, 4 a 149; item 7, 9 a 151, com poucas falhas. Do item 4 vi só uma página. Depois de 1805, veja a ficha seguinte. Dica de [bruschu](https://github.com/bruschu).
+
 ### Gravataí: a continuação dos batismos, de 1805 a 1811
 Serve para não concluir que falta um batismo em Nossa Senhora dos Anjos, em Gravataí. No FamilySearch, o item 7 do filme 004637140 aparece como 1765 a 1816, mas acaba em 1805. A continuação está em outro filme: 004637141, item 1, de abril de 1805 a novembro de 1811. Grátis, com conta.
 
