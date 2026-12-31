@@ -13,6 +13,16 @@ memoria.bn.gov.br/DocReader/docmulti.aspx?bib=%5Bcache%5Dhem06_NNNNNNNNNN.DocLst
 
 O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a frase buscada. Então, para procurar o nome seguinte no mesmo acervo inteiro, troque só o que vem depois de `pesq=`, com as aspas escritas como `%22`. Nada de widget. O cache vale enquanto a sessão durar; se der erro, refaça a busca uma vez pelo formulário e pegue o `bib` novo. A lista vem ordenada pela contagem, da maior para a menor, 50 por página: se as 50 primeiras linhas estiverem todas em zero, o total é zero.
 
+**Trocou a palavra pela caixa do alto? Confira se a contagem mudou.** Na lista de jornais, a caixa de busca no alto parece fazer o mesmo que trocar o `pesq=`. Mas, ao trocar uma palavra por outra ali, a coluna "Ocorrências" e o total podem continuar com os números da busca anterior. Aí você gasta um código de verificação numa página que não tem o nome.
+1. Anote o total de ocorrências do alto antes de trocar a palavra.
+2. Trocou, e o total e os números por jornal ficaram idênticos? Desconfie.
+3. Prefira trocar o `pesq=` no endereço, como acima, ou recarregue a página.
+4. Antes de dizer que o nome está num jornal, abra o jornal e repita a palavra na caixa de busca dele. Se não houver, aparece "Sem ocorrências".
+
+**Exemplo inventado:** "Jatobá" deu 61 ocorrências no estado, uma delas na *Gazeta de Curió*. Você troca a caixa do alto para "Sabiá", e a tela segue com 61 e com a *Gazeta* marcando 1. Dentro da *Gazeta*, "Sabiá" responde "Sem ocorrências": o 1 era do Jatobá.
+
+**O que foi testado** (30/12/2026): dois sobrenomes seguidos, trocados pela caixa do alto, numa lista filtrada pelo nome de uma cidade. O total ficou igual nos dois, e o mesmo jornal marcou 1 para os dois. Dentro do jornal, o primeiro sobrenome estava na página e o segundo deu "Sem ocorrências". **Quando engana:** duas palavras podem ter mesmo a mesma contagem, por acaso. Por isso a conferência vale é dentro do jornal.
+
 **Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu, na mesma época, e confira se as ocorrências falam daquele lugar. Muitas ocorrências dizem que o acervo cobre a região, e aí o zero do nome pesa mais. Mesmo assim ele pode esconder uma edição que falta ou um nome mal lido pela máquina. Pouco ou nada quer dizer que o zero do nome pesa bem pouco.
 
 **Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
