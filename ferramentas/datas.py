@@ -259,6 +259,17 @@ def nasceu(de, ate, anos=0, meses=0, dias=0):
     return recua(de, anos, meses + 1) + um if meses else recua(de, anos + 1) + um, recua(ate, anos, meses)
 
 
+def dia_do_mez(p, i):
+    """"Cinco dias do corrente mez" é o dia 5, e não uma idade de cinco dias. `i` é o lugar do número."""
+    k, ditas = i + 2, set()
+    if p[i + 1][0] not in ("dia", "dias") or k >= len(p) or p[k][0] not in ("do", "deste", "d"):
+        return False
+    while k < len(p) and p[k][0] in MEIO | MESMO | PASSADO:
+        ditas.add(p[k][0])
+        k += 1
+    return bool(ditas & {"mez", "mes", "corrente", "proximo", "passado", "findo", "preterito"})
+
+
 def pelo_papel(t, base, usadas):
     """As datas que só se resolvem com a data do papel. `usadas` são as palavras que já entraram em uma data completa."""
     p, r = t.p, []
@@ -279,7 +290,7 @@ def pelo_papel(t, base, usadas):
                 antes = x.startswith("ante") or i > 0 and p[i - 1][0] == "ante"
                 d = base - datetime.timedelta(0 if x == "hoje" else 2 if antes else 1)
                 poe(i, i, d, d, "pela data do papel")
-        elif isinstance(x, int) and j < len(p) and p[j][0] in UNIDADES:
+        elif isinstance(x, int) and j < len(p) and p[j][0] in UNIDADES and not dia_do_mez(p, i):
             idade, k = [0, 0, 0, 0], i  # anos, meses, semanas, dias
             while k + 1 < len(p) and isinstance(p[k][0], int) and p[k + 1][0] in UNIDADES:
                 idade[UNIDADES[p[k + 1][0]]] += p[k][0]

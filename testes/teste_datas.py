@@ -111,6 +111,17 @@ class PelaDataDoPapel(unittest.TestCase):
                 x = self.segunda(resto)
                 self.assertEqual((x["de"], x["ate"], x["como"]), (dia(de), dia(ate), "nascimento, pela idade"))
 
+    def test_dia_do_mez_nao_e_idade(self):
+        for resto, quer in (("nascido aos cinco dias do corrente mez", "05/05/1880"), ("nascido aos cinco dias do dito mez e anno", "05/05/1880"), ("que nasceo aos dous dias deste mez", "02/05/1880"),
+                            ("nascida aos vinte dias do mez proximo passado", "20/04/1880")):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia(quer), dia(quer), "pela data do papel"))
+        for resto in ("com oito dias, do sexo masculino", "nascido ha oito dias"):  # estas são idade
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia("12/05/1880"), dia("13/05/1880"), "nascimento, pela idade"))
+
     def test_obito_de_hontem(self):
         achadas = datas.ler("Aos 02/03/1880 compareceu Tomé Jatobá e declarou que hontem falleceu Rita Curió, com sessenta annos de idade")
         self.assertEqual([datas.mostra(x) for x in achadas], ["02/03/1880, terça-feira", "01/03/1880, segunda-feira (pela data do papel)", "entre 03/03/1819 e 02/03/1820 (nascimento, pela idade)"])
