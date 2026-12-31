@@ -1553,6 +1553,19 @@ A sociedade SGGEE tem três índices de livros luteranos da Volínia, de Kiev e 
 *Engana* porque o índice só tem livros luteranos: família católica ou batista fica de fora. As cópias que foram para São Petersburgo param em 1885, os livros de Varsóvia começam em 1862, e faltam anos nos dois. Zero não prova nada. Muitos registros não têm foto, só o número do filme. Aldeias diferentes tinham o mesmo nome.
 
 Testado em 30/12/2026: um sobrenome comum trouxe 287 páginas de nascimentos, e os links do AGAD abriram uma página de nascimento e uma de casamento. Um dos servidores de fotos não respondeu: tente outro dia. A cobertura dos livros vem da [página da SGGEE](https://sggee.org/research/databases.html). Dica de [Avila237](https://github.com/Avila237).
+### Europa Central e Oriental: onde a família morava, no Archival.name
+Serve quando a busca por nascimento e casamento parou. O [Archival.name](https://archival.name/) junta índices de registros de moradia, de endereço e de registro civil de arquivos da Europa Central e Oriental, dos séculos 19 e 20.
+
+1. Busque o sobrenome, em mais de uma grafia, e a localidade.
+2. A busca é grátis, mas a ficha completa só aparece com uma conta gratuita, que é a pessoa quem cria.
+3. Anote o endereço, quem morava junto e a referência do arquivo.
+4. Com a referência, procure o papel original.
+
+Exemplo inventado: a busca por Jatobá numa cidade traz a transcrição de um registro de moradia, com o número da casa. Na mesma casa está um irmão que ninguém conhecia.
+
+*Engana* porque é transcrição, e não o papel. Ela não cobre todos os países nem todos os anos por igual, e zero não prova nada. Por ter registros do século 20, pode citar gente viva: use só com quem já morreu.
+
+Quem deu a dica achou ali parentes distantes em cidades que não conhecia. Em 30/12/2026 o site recusou programa: abra no navegador. Dica de [israelkitz](https://github.com/israelkitz), na issue [777](https://github.com/jotage0410/genealogia-brasil/issues/777).
 
 ### Ucrânia: da referência do arquivo de Kyiv ao filme do FamilySearch
 
