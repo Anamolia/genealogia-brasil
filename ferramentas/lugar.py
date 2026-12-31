@@ -6,6 +6,7 @@ no município de Sorocaba, e é lá que o papel está. Procurar pelo nome de hoj
 
   python3 ferramentas/lugar.py "Votorantim, SP" --ano 1930    de quem era naquele ano, e onde procurar
   python3 ferramentas/lugar.py "Votorantim, SP"               a história inteira do lugar
+  python3 ferramentas/lugar.py "Votorantim, SP" --perto 25    os municípios em volta, até 25 km, do mais perto ao mais longe
   python3 ferramentas/lugar.py "Villa Platina, MG"            nome antigo: diz que cidade é hoje
 
 Sem internet, responde com a tabela do IBGE que está em ferramentas/lugares/, que vai de 1872 a 2010. Com
@@ -20,6 +21,7 @@ import difflib
 import functools
 import gzip
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -591,6 +593,37 @@ def escolhe(achados):
     return (unicos, []) if len(unicos) <= 3 and not hoje else ([], unicos)
 
 
+def distancia(a, b):
+    """Quilômetros em linha reta entre dois pontos (lat, lon). A estrada e o rio são sempre mais compridos."""
+    (la, lo), (lb, lp) = [tuple(math.radians(float(x)) for x in p) for p in (a, b)]
+    h = math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin((lp - lo) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(min(h, 1)))
+
+
+def vizinhos(x, km):
+    """[(quilômetros, município)] em volta do lugar, contados da sede de um à sede do outro."""
+    m = tabela()[x["codigo"]]
+    aqui = (x["lat"], x["lon"]) if x["como"] == "vila" else (m["lat"], m["lon"])
+    if not all(aqui):
+        return []
+    r = [(distancia(aqui, (v["lat"], v["lon"])), v) for v in tabela().values() if v["existe"] and v["lon"] and (x["como"] == "vila" or v is not m)]
+    return sorted((y for y in r if y[0] <= km), key=lambda y: (y[0], y[1]["nome"]))
+
+
+def conta_perto(x, km, ano=None):
+    achados = vizinhos(x, km)
+    if not achados:
+        return [f"Nenhum município com a sede a até {km} km de {apresenta(x)}. Tente um número maior."]
+    r = [f"Em volta de {apresenta(x)}, até {km} km em linha reta: {len(achados)}"]
+    for d, m in achados:
+        antes = ""
+        if ano:
+            e = pela_tabela(m, ano)
+            antes = f", em {ano} era parte de {e_lista(e['maes'])}" if e["nivel"] == "parte" and e["maes"] else f", pode ainda não ser município em {ano}" if e["nivel"] in ("?", "") else ""
+        r.append(f"  {d:4.0f} km  {m['nome']} ({m['uf']}){antes}")
+    return [*r, "Batismo e casamento às vezes estão na paróquia vizinha. Comece pelas de cima."]
+
+
 def sem_achar(nome, uf):
     nome, uf = separa(nome, uf)
     estado_nome = UFS.get(uf, "")
@@ -607,6 +640,7 @@ def main(argv=None):
     a.add_argument("lugar", help='cidade, vila ou nome antigo, de preferência com o estado: "Votorantim, SP"')
     a.add_argument("--uf", default="", help="sigla ou nome do estado")
     a.add_argument("--ano", type=int, nargs="+", help="ano do papel, ou mais de um")
+    a.add_argument("--perto", type=int, nargs="?", const=30, metavar="KM", help="os municípios em volta, até tantos quilômetros (30)")
     a.add_argument("--so-tabela", action="store_true", help="não acessa a internet")
     a.add_argument("--texto", action="store_true", help="mostra o texto do IBGE inteiro")
     o = a.parse_args(argv)
@@ -614,6 +648,8 @@ def main(argv=None):
         a.error(f"estado desconhecido: {o.uf}. Use a sigla (como SP ou MG) ou o nome do estado")
     if o.ano and not all(1500 <= x <= HOJE for x in o.ano):
         a.error(f"o ano tem que estar entre 1500 e {HOJE}")
+    if o.perto is not None and not 1 <= o.perto <= 500:
+        a.error("--perto vai de 1 a 500 km")
     achados = acha(o.lugar, o.uf)
     if not achados:
         sys.exit("\n".join(sem_achar(o.lugar, o.uf)))
@@ -631,6 +667,11 @@ def main(argv=None):
             falhou.append(codigo)
         return tuple(paragrafos(d)) if d else ()
 
+    if o.perto:
+        for x in mostra:
+            print("\n".join([*conta_perto(x, o.perto, min(o.ano) if o.ano else None), f"Fonte: tabela do IBGE em ferramentas/lugares/. {link(tabela()[x['codigo']])}", ""]))
+        mostra, falou = [], bool(mostra)
+        resto = [] if falou else resto
     for x in mostra:
         m = tabela()[x["codigo"]]
         if x["como"] == "antigo":
