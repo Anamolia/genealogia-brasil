@@ -153,6 +153,20 @@ Quem casava em cartório da capital saía no Diário Oficial, num aviso chamado 
 
 Testado em 29/12/2026: `"pretendem casar"`, entre aspas, trouxe 16.258 páginas. Dica de [luis-braghin](https://github.com/luis-braghin), na issue [299](https://github.com/jotage0410/genealogia-brasil/issues/299). Passo a passo de [t1zzo](https://github.com/t1zzo), no [PR 555](https://github.com/jotage0410/genealogia-brasil/pull/555).
 
+### Capital: declarações de óbito de 1996, um volume por dia
+Serve quando a imagem do cartório está trancada e você sabe o dia da morte. A folha do Serviço Funerário traz pais, estado civil, filhos, hospital e cemitério. É o mesmo tipo de volume que a tabela descreve para 2021, e também não entra na busca de texto.
+
+1. Abra [Imagens no estado de São Paulo, em junho de 1996](https://www.familysearch.org/pt/records/images/search-results?place=5727&startDate=1996-06-01&endDate=1996-06-30), com a conta grátis, e troque as datas no endereço. No teste, a capital não apareceu na lista de lugares, só o estado.
+2. Abra "Cemitérios São Paulo - Declarações de Óbito" do dia da morte e folheie.
+3. Veja também o **dia seguinte**. O volume segue o dia da declaração, e não o da morte.
+4. Vá devagar, uma página por vez, com uns 10 segundos entre elas. Pare se o site deixar de mostrar as imagens.
+
+Exemplo inventado: Rita Curió morreu num dia 10, perto da meia-noite. A folha dela está no volume do dia 11.
+
+*Engana:* só um lado de cada folha é escrito, e ele alterna entre imagem par e ímpar. Não há ordem de nome nem de cartório, e umas poucas folhas estão trancadas. **As folhas citam gente viva:** guarde só o que é de quem morreu.
+
+Testado em 29 e 30/12/2026, com os volumes de 13 a 17/06/1996 na lista: um foi lido inteiro, e o seguinte, no começo. Outros meses de 1996 falta ver. Dica de [anagrecco](https://github.com/anagrecco), na issue [707](https://github.com/jotage0410/genealogia-brasil/issues/707).
+
 ### Fundo SEADE: quem morreu em São Paulo, mesmo morando fora
 São formulários de óbito do estado, com foto, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023" do FamilySearch. Servem para achar quem sumiu dos livros da própria cidade porque morreu num hospital paulista. O que lemos traz nascimento, naturalidade, estado civil, endereço, pais e cemitério.
 
