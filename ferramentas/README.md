@@ -32,6 +32,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
 | `sobrenomes.py` | Os sobrenomes da árvore, com as grafias já vistas, e **quem é o mais antigo de cada um**: é onde a busca continua |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
+| `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `mesma.py` | É a mesma pessoa? Põe dois registros lado a lado e diz o que bate, o que pesa contra e que papel resolve. Compara duas pessoas da árvore, uma da árvore com um papel que você achou, ou dois papéis. Sem nome nenhum, lista quem tem nome repetido na árvore. Nunca junta ninguém |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
