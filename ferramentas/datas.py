@@ -5,6 +5,7 @@
   python3 ferramentas/datas.py ler minha-familia/evidencias/1872_batismo_bento.txt      todas as datas do texto
   python3 ferramentas/datas.py ler "nascido a cinco do corrente" --do-papel 20/05/1880
   python3 ferramentas/datas.py idade 12/05/1870:45 1882:60            quando nasceu quem tinha 45 anos num papel e 60 no outro
+  python3 ferramentas/datas.py quanto 12/05/1880 03/08/1950         quantos anos, meses e dias entre os dois: a idade exata
   python3 ferramentas/datas.py semana 12/02/1787                    em que dia da semana caiu
   python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1795      em que anos o dia 12/02 foi segunda
   python3 ferramentas/datas.py festa 1850                           Cinzas, Ramos, Páscoa, Corpus Christi e as outras daquele ano
@@ -445,6 +446,35 @@ def cmd_idade(o):
     print(f"Para procurar o batismo: de {min(x['de'] for x in base).year - folga} a {max(x['ate'] for x in base).year + folga}.")
 
 
+def intervalo(a, b):
+    """(anos, meses, dias) de a até b. Quem nasceu dia 31 completa o mês no último dia dos meses curtos."""
+    meses = (b.year - a.year) * 12 + b.month - a.month
+    if recua(a, meses=-meses) > b:
+        meses -= 1
+    return meses // 12, meses % 12, (b - recua(a, meses=-meses)).days
+
+
+def cmd_quanto(o):
+    datas = []
+    for pedido in (o.primeira, o.segunda):
+        so_ano = re.fullmatch(r"1[4-9][0-9][0-9]|20[0-9][0-9]", pedido.strip())
+        achada = {"de": datetime.date(int(pedido), 1, 1), "ate": datetime.date(int(pedido), 12, 31)} if so_ano else next((x for x in ler("em " + pedido) if x["de"]), None)
+        if not achada:
+            sys.exit(f"Não entendi \"{pedido}\". Escreva 12/05/1880, \"maio de 1880\" ou só 1880.")
+        datas.append(achada)
+    a, b = datas
+    if a["ate"] > b["ate"] or a["de"] > b["de"]:
+        sys.exit("A segunda data vem antes da primeira. Confira os papéis, ou troque a ordem.")
+    if a["de"] == a["ate"] and b["de"] == b["ate"]:
+        anos, meses, dias = intervalo(a["de"], b["de"])
+        partes = [f"{n} {um if n == 1 else mais}" for n, um, mais in ((anos, "ano", "anos"), (meses, "mês", "meses"), (dias, "dia", "dias")) if n]
+        print(f"{a['de']:%d/%m/%Y} a {b['de']:%d/%m/%Y}: {' e '.join([', '.join(partes[:-1]), partes[-1]] if len(partes) > 1 else partes) or 'o mesmo dia'}.")
+        return
+    menos = intervalo(a["ate"], b["de"])[0] if a["ate"] <= b["de"] else 0
+    mais = intervalo(a["de"], b["ate"])[0]
+    print(f"{o.primeira} a {o.segunda}: {f'entre {menos} e {mais}' if menos != mais else mais} {'ano' if mais == 1 else 'anos'}. Sem o dia certo dos dois, só dá para dizer isso.")
+
+
 def cmd_semana(o):
     pedido = " ".join(o.quando)
     escrita, achadas = le_semana([x[0] for x in Texto(pedido).p], sem_feira=True), ler(pedido)
@@ -521,6 +551,10 @@ def main(argv=None):
     p = sub.add_parser("idade", help="entre que dias nasceu quem tinha tal idade em tal papel")
     p.add_argument("papeis", nargs="+", help="DATA:IDADE, um para cada papel. Exemplos: 12/05/1870:45  1882:60  \"20/05/1880:2 meses\"")
     p.set_defaults(faz=cmd_idade)
+    p = sub.add_parser("quanto", help="quanto tempo passou entre duas datas: a idade exata")
+    p.add_argument("primeira", help="12/05/1880, \"maio de 1880\" ou só 1880")
+    p.add_argument("segunda", help="a data que veio depois")
+    p.set_defaults(faz=cmd_quanto)
     p = sub.add_parser("semana", help="em que dia da semana caiu, ou em que anos ele cai naquele dia")
     p.add_argument("quando", nargs="+", help="12/02/1787, ou segunda 12/02")
     p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
