@@ -96,6 +96,19 @@ Engana quando:
 - **As imagens estão fora de ordem.** O próprio título avisa, em quase todas as caixas de Acaraú.
 - **Idade e lugar de batismo são ditos pela família.** Num processo que lemos, os dois não batiam com o livro da igreja.
 
+### Arrolamentos de bens de Tauá, de 1917 a 1921
+O FamilySearch tem um grupo com 1.246 imagens desses processos, e a busca por texto lê as folhas. Eles podem trazer o dia da morte, a viúva ou o viúvo, os herdeiros, a avaliação dos bens e o imposto. Servem quando não se acha o óbito. Há também processo de Arneiroz.
+
+1. Entre com a conta grátis e abra a [busca por texto completo](https://www.familysearch.org/pt/search/full-text).
+2. Escreva o sobrenome entre aspas, com o sinal de mais na frente, como `+"Jatobá"`. No lugar, ponha `Tauá, Ceará, Brasil`.
+3. Espere uns 30 segundos. Enquanto carrega, a tela mostra (0).
+4. Abra os resultados que começam com **Fortaleza, Ceará, Brasil - Tauá** e trazem *Probate Estate Inventories 1917-1921*. O título dentro da página é "Tauá. Arrolamentos de bens 1917–1921".
+5. Leia também as imagens vizinhas: o processo continua nelas.
+
+Exemplo inventado: ninguém acha o óbito de Bento Jatobá. No arrolamento de 1919, a viúva Rita Curió declara o dia em que ele morreu e o nome dos três filhos.
+
+*Engana* porque a leitura automática erra nomes e o título diz só Tauá, mesmo com processo de outra vila. O filtro de lugar também deixa passar outros livros. Testado em 30/12/2026: a busca por um sobrenome trouxe seis folhas do grupo. Quatro foram lidas na transcrição, todas do mesmo processo. O grupo não foi folheado inteiro.
+
 ## Secretarias paroquiais da Arquidiocese de Fortaleza
 A [lista oficial por região episcopal](https://www.arquidiocesedefortaleza.org.br/arquidiocese/regioes/) (capital, região metropolitana, litoral e serra) traz endereço, telefone, WhatsApp e e-mail das secretarias das paróquias. Serve para pedir certidão ou conferência direta nos livros físicos de batismo, casamento e óbito que continuam guardados na matriz quando o microfilme do FamilySearch tem lacuna, folha apagada ou imagem fechada. Conferido em 28/12/2026: abrimos a ficha de uma matriz do século 19 na região serrana, com telefone e WhatsApp da secretaria; não enviamos pedido. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 180](https://github.com/jotage0410/genealogia-brasil/pull/180).
 
