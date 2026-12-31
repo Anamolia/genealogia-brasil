@@ -1240,6 +1240,30 @@ Quem procura no Antenati um nascimento lombardo de 1830 e não acha nada pode es
 
 **Quando engana:** há exceções dentro da própria Lombardia. Na província de Mântua, o registro civil italiano começa em 1º de setembro de 1866. Na Lomellina e no Oltrepò Pavese, o registro civil do Reino da Sardenha já valia desde 1838. As datas acima vêm da página [Registros civis na Lombardia](https://www.radici-genealogia.com/en/articoli/articoli_lombardia.html), de um serviço particular de pesquisa, lida em 29/12/2026. **Não testado:** só li a página citada, não testei os livros paroquiais de Bergamo nem o estado civil napoleônico.
 
+### Itália: Vittorio Veneto (Treviso), a lista de óbitos de 1882 a 1911, com o pai de cada morto
+Serve para achar o pai de quem ficou na Itália, sem saber o ano da morte. O índice de dez anos do cartório está no FamilySearch: uma lista em ordem alfabética para 1882-1891, outra para 1892-1901 e outra para 1902-1911.
+
+1. Entre com a conta grátis e abra o [filme 005422466](https://www.familysearch.org/search/film/005422466), de 351 imagens.
+2. Escolha a década. De 1892 a 1901, a imagem é o número da página mais 111.
+3. Leia o nome inteiro. "di" antes do nome do pai quer dizer pai vivo. "fu" quer dizer pai já morto. "mar." e "ved." querem dizer casada e viúva, e trazem o marido.
+4. Copie o ano e o número e procure o livro *Morti* daquele ano. O registro inteiro costuma dizer também a mãe.
+
+**Exemplo inventado:** "Jatobá Rita fu Bento ved. Curió, 1895, 40" é Rita, filha do falecido Bento Jatobá e viúva de um Curió. O registro é o 40 de 1895.
+
+**Quando engana:** a lista não diz a mãe nem a idade, e há muitos nomes iguais. Só entra quem morreu em Vittorio: as cidades vizinhas têm livros próprios. Testado em 30/12/2026: folhas de várias letras, lidas na imagem, de casa.
+
+### Itália: Treviso, o registro militar de quem nasceu na província
+Serve quando a família lembra que o avô "lutou na guerra", ou só sabe a província, e não o comune. O [Archivio di Stato di Treviso](https://archiviodistatoditreviso.cultura.gov.it/ricerche-anagrafiche/) guarda os *ruoli matricolari* do distrito militar, de homens nascidos de 1874 a 1945, com índice alfabético; as *liste di leva* dos nascidos de 1902 a 1907 e de 1911 a 1949; e os que faltaram à convocação, nascidos de 1855 a 1873.
+
+1. Tenha o ano de nascimento, mesmo aproximado, e o nome do pai, que é obrigatório. A busca cobre até três anos.
+2. Leia [como pedir por carta ou e-mail](https://archiviodistatoditreviso.cultura.gov.it/ricerche-per-corrispondenza/) e baixe o formulário "ricerca anagrafico-militare" na página de [formulários](https://archiviodistatoditreviso.cultura.gov.it/modulistica/).
+3. A própria pessoa manda, com a cópia do documento de identidade. É um formulário por e-mail.
+4. O arquivo responde com o preço em até 10 dias úteis. Só se paga depois de aceitar.
+
+**Exemplo inventado:** Bento Jatobá nasceu por volta de 1880, filho de Tomé, "na província de Treviso". Pelo índice alfabético, o arquivo chega ao registro, e o registro diz o comune.
+
+**Quando engana:** custa no mínimo 25 euros por meia hora, sem devolução se não acharem, e a cópia é à parte. Só entrou no registro quem foi considerado apto, e quem emigrou antes da convocação costuma faltar. As regras mudaram em 09/11/2026: texto mais antigo pode dizer outra coisa. Em 30/12/2026 lemos as páginas do arquivo e o formulário. O pedido ainda não teve resposta.
+
 ### Itália: Bergamo, os índices militares em PDF do arquivo de Estado
 O [Archivio di Stato di Bergamo](https://asbergamo.cultura.gov.it/servizi-al-pubblico/ricerche-militari-e-portale-antenati) publicou em PDF os índices alfabéticos das listas de alistamento (*liste di leva*) e dos registros de serviço (*ruoli matricolari*). Os PDFs têm texto, então dá para procurar o sobrenome com Ctrl+F, sem folhear. Serve para achar irmãos, o comune de nascimento e para saber se o pai já tinha morrido quando a lista foi feita.
 
