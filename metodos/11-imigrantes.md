@@ -136,6 +136,17 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 
 **Formulário antigo (`portomondo/ricerca.asp`):** em 29/12/2026, o endereço `ciseionline.it/portomondo/ricerca.asp` devolveu "nenhum nominativo" até para um sobrenome muito comum (`Rossi`). Antes de anotar zero em qualquer buscador de embarque ou desembarque, faça o teste de controle com `Rossi` (Itália) ou `Silva` (Brasil e Portugal): veja o caminho 137 de [01-caminhos.md](01-caminhos.md).
 
+**O CISEI tem mais que a Hospedaria.** A mesma busca junta outras listas. A página inicial diz quais: saídas do porto de Gênova (1793 a 1852), chegadas a Nova York, listas de passageiros desembarcados em Buenos Aires (1888 a 1950, com lacunas), a Hospedaria de São Paulo (1887 a 1912), listas de bordo do porto de Santos (1888 a 1965) e registros de estrangeiros do Arquivo Nacional.
+
+1. Deixe marcado **Tutti**, em vez de **Brasile**.
+2. Veja a coluna **Luogo registrazione**: ela diz de que lista veio cada linha, como Genova, Argentina, Brasile, San Paolo ou Stati Uniti.
+3. Abra a ficha. A de Buenos Aires dá idade, profissão, porto de embarque, navio e data do desembarque. A da Hospedaria dá o livro e a página.
+4. Repita com cada grafia do sobrenome.
+
+**Quando engana:** a ficha de Buenos Aires quase nunca diz o comune de origem nem os pais. Idade parecida não basta para dizer que é a mesma pessoa. Uma data de 1885 aparece numa lista que o site descreve como de 1888 a 1950: confira a fonte na ficha.
+
+Testado por Valentim Pizzoni em 25/12/2026 e 28/12/2026, com **Tutti**: um sobrenome e três grafias dele trouxeram chegadas a Buenos Aires, à Hospedaria de São Paulo, a Nova York e saídas de Gênova. Nenhuma ficha deu o comune de origem.
+
 ### O verso da certidão pode mostrar que um primo já juntou os papéis
 Serve antes de gastar com certidão. Uma correção mandada por juiz, anotada na certidão do imigrante, quer dizer que alguém da família já pediu o acerto, muitas vezes para a cidadania. Esse parente pode ter a certidão de fora, a negativa de naturalização e a árvore montada.
 
@@ -153,7 +164,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral). Província de Bergamo: [índices militares em PDF](#itália-bergamo-os-índices-militares-em-pdf-do-arquivo-de-estado) e [índice no FamilySearch](#itália-registro-civil-de-bergamo-no-familysearch-pelo-índice). Lombardia antes de 1866: [livros da paróquia](#itália-lombardia-onde-está-o-registro-antes-de-1866) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
 | Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
@@ -857,6 +868,100 @@ Exemplo inventado: a certidão de Bento Jatobello diz "vol. 370 pag. 7v", batism
 Descobriu a ilha do Sal na habilitação de casamento no Brasil? Abra os [23 livros de Nossa Senhora das Dores](https://atom.arquivonacional.cv/registos-de-nascimentos), de 1839 a 1914. O endereço fala em nascimentos, mas a série é de batismos. Anote as duas datas separadamente quando aparecerem.
 
 Compare *Data(s)* e *Âmbito e conteúdo*. No [primeiro livro](https://atom.arquivonacional.cv/assentos-de-batismos-da-freguesia-de-nossa-senhora-das-dores-ilha-do-sal-1-3), o título indica 1839 a 1848. A descrição menciona cinco folhas de 1839 a 1856. Para um batismo por volta de 1850, confira essas folhas antes de descartar o livro. O intervalo maior também não garante batismos de todos os anos. Visto em 29/12/2026: a série e a descrição do primeiro livro, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 354](https://github.com/jotage0410/genealogia-brasil/pull/354).
+
+### Itália: Lombardia, onde está o registro antes de 1866
+Na Lombardia, o registro civil italiano começa em 1º de janeiro de 1866. Antes disso, o registro passou por duas fases:
+
+- **1806 a 1815, estado civil napoleônico.** O comune registrava nascimentos, casamentos e óbitos.
+- **1816 a 1865, domínio austríaco.** Os párocos voltaram a registrar, com função de oficial do registro civil. Para esses cinquenta anos, o livro da paróquia é a fonte principal.
+
+Quem procura no Antenati um nascimento lombardo de 1830 e não acha nada pode estar olhando o livro errado: o registro daquele ano está na paróquia.
+
+1. Descubra a paróquia do comune. A [wiki do FamilySearch sobre as paróquias da Diocese de Bergamo](https://www.familysearch.org/en/wiki/Diocese_of_Bergamo,_Italy:_Parish_Records) traz uma tabela com os livros de cada paróquia e os anos guardados.
+2. No FamilySearch, procure no catálogo pelo lugar, no formato "Italy, Bergamo, NOME DO COMUNE", e veja se há livros de igreja (*registri parrocchiali*, *church records*).
+3. Veja também se o Antenati tem, para o comune, livros do estado civil napoleônico.
+
+**Exemplo inventado:** Bento Jatobá nasceu por volta de 1832 num comune da província de Bergamo. O Antenati só mostra os livros do comune a partir de 1866. O batismo dele está no livro da paróquia, que cobre desde o século 17.
+
+**Quando engana:** há exceções dentro da própria Lombardia. Na província de Mântua, o registro civil italiano começa em 1º de setembro de 1866. Na Lomellina e no Oltrepò Pavese, o registro civil do Reino da Sardenha já valia desde 1838. As datas acima vêm da página [Registros civis na Lombardia](https://www.radici-genealogia.com/en/articoli/articoli_lombardia.html), de um serviço particular de pesquisa, lida em 29/12/2026. **Não testado:** só li a página citada, não testei os livros paroquiais de Bergamo nem o estado civil napoleônico.
+
+### Itália: Bergamo, os índices militares em PDF do arquivo de Estado
+O [Archivio di Stato di Bergamo](https://asbergamo.cultura.gov.it/servizi-al-pubblico/ricerche-militari-e-portale-antenati) publicou em PDF os índices alfabéticos das listas de alistamento (*liste di leva*) e dos registros de serviço (*ruoli matricolari*). Os PDFs têm texto, então dá para procurar o sobrenome com Ctrl+F, sem folhear. Serve para achar irmãos, o comune de nascimento e para saber se o pai já tinha morrido quando a lista foi feita.
+
+O arquivo guarda as listas de leva dos nascidos de 1822 a 1940 e os ruoli de 1868 a 1947, mas só parte está indexada, e alguns índices existem só em papel.
+
+1. Abra os [índices de leva da província](https://asbergamo.cultura.gov.it/patrimonio-documentario/inventari-digitali/ufficio-di-leva-per-la-provincia-di-bergamo): [1822 a 1885](https://asbergamo.cultura.gov.it/fileadmin/risorse/Inventari/Liste_di_Leva/Cart.1-78__1822-1885_.pdf), [1886 a 1890](https://asbergamo.cultura.gov.it/fileadmin/risorse/Inventari/Liste_di_Leva/Cart.79-93__1886-1890_.pdf) e [1891 a 1899](https://asbergamo.cultura.gov.it/fileadmin/risorse/Inventari/Liste_di_Leva/A_-_Z__1891-1899_.pdf). Para a cidade de Bergamo, há o [índice de 1851 a 1896](https://asbergamo.cultura.gov.it/patrimonio-documentario/inventari-digitali/ufficio-di-leva-di-bergamo-citta).
+2. Abra os [índices dos ruoli de Bergamo](https://asbergamo.cultura.gov.it/patrimonio-documentario/inventari-digitali/distretto-militare-di-bergamo), por classe, a partir de 1868, e os [de Treviglio](https://asbergamo.cultura.gov.it/patrimonio-documentario/inventari-digitali/distretto-militare-di-treviglio).
+3. Procure o sobrenome com Ctrl+F, em todas as grafias.
+4. Leia a linha inteira. Na leva: sobrenome, nome, pai (*Paternità*), mãe (*Maternità*), data e lugar de nascimento, e a *cartella*, que é a pasta onde está a lista. Nos ruoli: os mesmos dados, mais o número de matrícula e o volume.
+5. Veja o pai. ***Fu* antes do nome do pai quer dizer que ele já tinha morrido** quando a lista foi feita. Isso dá um limite para procurar o óbito.
+6. Para ver a lista original, o arquivo informa a *cartella* (leva) ou a matrícula e o volume (ruoli). Para pedir cópia, o arquivo exige esses dados.
+
+**Exemplo inventado:** a lista de leva traz "Jatobá, Bento, fu Simone, Curió Rita, 14/03/1851, Vila do Cedro". Simone já tinha morrido quando a lista foi feita. Procure o óbito de Simone entre o nascimento de Bento e a data da lista.
+
+**Quando engana:**
+- **Zero não prova nada.** Num comune pequeno, o índice de 1822 a 1885 não tinha nenhum rapaz nascido em dois anos seguidos, embora tivesse mais de duzentas entradas do mesmo comune em outros anos.
+- **O índice erra nomes.** A mesma mãe apareceu com sobrenome e nome diferentes na leva e no ruolo. Compare nome, pai, data e lugar antes de descartar.
+- **O pai pode vir diferente de outro papel.** Um índice dava um pai, e o registro civil, outro. Índice é pista: confira no ato.
+- **O nome do comune pode vir sem espaço**, com as duas palavras grudadas. Procure também assim.
+- Há linhas de listas estragadas ou sem inscritos, só com a letra e o comune.
+
+Testado por Valentim Pizzoni em 28/12/2026: os índices de leva da província (1822 a 1885, 1886 a 1890 e 1891 a 1899), o da cidade de Bergamo, o de *irreperibili* e os ruoli de Bergamo e de Treviglio foram baixados e lidos pelo texto. Um irmão apareceu na leva e no ruolo, com o pai marcado *fu*. Dois outros irmãos, de duas classes, não apareceram. Os endereços dos índices foram conferidos de novo em 29/12/2026.
+
+### Itália: o índice de dez anos pode apontar o ato errado
+O índice de dez anos (*indice decennale*) é uma cópia feita depois, e pode errar o ano, o número do ato ou o nome. Antes de aceitar ou descartar um óbito, casamento ou nascimento por causa dele, abra o ato no livro do ano.
+
+1. Anote o ano e o número do ato que o índice dá.
+2. Abra o livro daquele ano e ache o ato pelo número, na margem.
+3. Leia o ato inteiro. Se for de outra pessoa, percorra o livro todo, inclusive o termo de encerramento, antes de concluir que o registro não existe.
+4. Se o ato não estiver ali, releia o índice: o ano ou o número pode ter sido lido errado. Depois procure nos anos vizinhos.
+
+**Exemplo inventado:** o índice de óbitos de 1866 a 1875 diz "Curió, Rita, 1869, n. 9". No livro de óbitos de 1869, o ato 9 é de outra pessoa, e Rita não aparece no livro.
+
+**Quando engana:** o contrário também acontece. O índice pode estar certo e o livro ter o ato em outra parte, como uma *Parte Seconda*. Veja se o livro tem mais de uma parte antes de descartar.
+
+Testado por Valentim Pizzoni em 24/12/2026, num comune da província de Bergamo: o índice de dez anos apontava um óbito que não estava no ato indicado nem no resto do livro daquele ano.
+
+### Itália: a criança nasceu no hospital da cidade
+Uma criança nascida no hospital da capital da província pode estar registrada no livro do comune onde os pais moravam. Nesse caso, o ato do comune copia o registro do hospital e pode ficar numa parte separada, a *Parte Seconda*.
+
+1. No ato de nascimento, veja o lugar onde a criança nasceu e quem fez a declaração. Se foi o hospital, o ato diz o número do registro do hospital.
+2. Procure os irmãos no livro do comune dos pais, inclusive na *Parte Seconda*.
+3. Se o comune dos pais não tiver o ato, procure no registro da cidade do hospital.
+
+**Exemplo inventado:** Rita Curió nasceu no hospital de Bergamo, mas os pais moravam na Vila do Cedro. O nascimento está no livro da Vila do Cedro, na *Parte Seconda*, e copia o ato do hospital.
+
+**Quando engana:** o lugar de nascimento no ato não é o comune do livro. Quem filtra pelo comune de nascimento pode perder o registro.
+
+Testado por Valentim Pizzoni em 24/12/2026: um nascimento ocorrido no hospital de Bergamo foi lido na *Parte Seconda* do livro do comune onde os pais moravam.
+
+### Itália: registro civil de Bergamo no FamilySearch, pelo índice
+A coleção [Italy, Bergamo, Civil Registration (State Archive), 1866-1903](https://www.familysearch.org/en/search/collection/1986789) tem índice por nome do registro civil da província de Bergamo. Serve quando o Portale Antenati responde "403 Forbidden" e não abre.
+
+1. Entre no FamilySearch com a sua conta.
+2. Busque pelo nome e sobrenome, com o lugar "Bergamo".
+3. Anote o comune, o ano, o número do ato e o filme que o índice dá.
+4. Abra a imagem, se ela abrir. Se não abrir, procure o mesmo ato no Antenati quando ele voltar.
+
+**Exemplo inventado:** o Antenati dá 403. No FamilySearch, o índice traz o óbito de Simone Jatobá, com idade, pais e mulher. A imagem ainda precisa ser lida.
+
+**Quando engana:** o índice é pista, não prova. Ele pode juntar dados de registros vizinhos. Só vale depois de ler a imagem.
+
+Testado por Valentim Pizzoni em 28/12/2026: o índice trouxe um óbito com idade, lugar de nascimento, pais e cônjuge, num dia em que o Antenati respondia 403. A imagem desse óbito ainda não foi conferida.
+
+### Itália: o mesmo sobrenome com várias grafias no Brasil
+No Brasil, o escrivão escrevia o sobrenome italiano como ouvia. A mesma família pode aparecer com letra dobrada ou simples, com s ou z, e com a terminação trocada. A busca por uma grafia só deixa registros de fora.
+
+1. Faça a lista das grafias: tire ou dobre letras (s e ss, z e zz, l e ll), troque s por z, e troque a vogal do fim.
+2. Busque cada grafia no [texto completo](03-familysearch-buscar.md#as-quatro-buscas) do FamilySearch, presa ao lugar.
+3. Junte os registros pelos pais, pelo cônjuge e pelas datas, não pela grafia.
+4. Para gerar as variantes, use `python3 ferramentas/grafias.py SOBRENOME`.
+
+**Exemplo inventado:** a família Jatobá aparece como "Jatoba", "Jatobá" e "Jattobá" em casamentos da mesma cidade. A busca só por "Jatobá" não traz o casamento escrito "Jattobá".
+
+**Quando engana:** grafia igual não faz a mesma família, e grafia diferente não separa. Compare pais, cônjuge, idade e lugar.
+
+Testado por Valentim Pizzoni em 28/12/2026, em livros civis e paroquiais de Santa Catarina: a mesma família apareceu com quatro grafias do sobrenome em registros civis e paroquiais.
 
 ### Argentina: italianos que passaram por Buenos Aires antes de São Paulo
 Muita família italiana casou e batizou os primeiros filhos em Buenos Aires, nos anos 1880 e 1890, e só depois veio para São Paulo. Essas famílias não passaram pela Hospedaria, e o rastro da Itália fica na Argentina.
