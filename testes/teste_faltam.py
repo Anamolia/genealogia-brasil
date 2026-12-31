@@ -63,6 +63,13 @@ class Faltam(unittest.TestCase):
         gaspar = self.item(r, 18, "casamento")
         self.assertNotEqual(gaspar["de"], 1926, "1926 é o casamento da filha, em que ele foi testemunha")
 
+    def test_papel_de_quem_esta_em_dois_ramos_conta_nas_duas_posicoes(self):
+        """O papel cita a segunda posição de quem está em dois ramos, e vale para a primeira."""
+        gente = [{"pos": 1, "nome": "Zelda Ximbica", "vivo": True}, ficha(2, "Tomé Jatobá", 1900, 1970), ficha(3, "Rita Curió", 1905, 1980), ficha(4, "Bento Jatobá", 1870, 1930), ficha(6, "Bento Jatobá", 1870, 1930, mesmo_que=4)]
+        docs = [{"slug": "b", "titulo": "Batismo de Bento", "tipo": "batismo", "ano": 1870, "lido": "foto", "papeis": [{"pos": 6, "papel": "o batizado"}, "solto", {"pos": None}]}]
+        r = self.le(gente, docs)
+        self.assertEqual({p["pos"]: p["papeis"].get("nascimento") for p in r["pessoas"]}, {2: "nunca", 3: "nunca", 4: "tem"})
+
     def test_gente_viva_nao_aparece_nem_a_que_pode_estar_viva(self):
         r = self.le([ficha(1, "Clara Jatobá", vivo=True), ficha(2, "Tomé Jatobá", 1950), ficha(3, "Rita Curió", 1930, 1990), ficha(4, "Bento Jatobá", 1901, 1970)])
         texto = json.dumps(r, ensure_ascii=False)
