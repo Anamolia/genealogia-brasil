@@ -25,6 +25,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `viagem.py` | Vai à cidade dos avós? O que pedir no cartório e na igreja e o que ver no cemitério, em uma folha |
 | `datas.py` | Lê a data escrita por extenso, com grafia de época ("dezaseis de 8bro de mil oitocentos e secenta"), e o que depende do dia do papel ("a cinco do corrente"). Confere o ano pelo dia da semana, acha o nascimento pela idade, dá o dia das festas da igreja e converte data francesa, japonesa e russa |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
+| `familias.py` | Junta os batismos de uma tabela por casal, mesmo com grafia diferente, e avisa quando devem ser dois casais de nome igual |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `orfaos.py` | Quem perdeu o pai ou a mãe antes dos 21 anos: de quem procurar inventário e tutela, em que ano e onde |
