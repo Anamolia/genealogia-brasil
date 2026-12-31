@@ -688,6 +688,13 @@ Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu
 3. O que falhou fica para o fim. Tente de novo.
 4. Anote quais páginas ficaram sem ler. **Página que não abriu não é página sem o nome.**
 
+**Continua cinza? Amplie na chegada.** O visor passa a pedir a imagem em pedaços de outro tamanho, e eles costumam vir quando a página inteira não vem.
+1. Volte para a página anterior e avance uma.
+2. Amplie na mesma hora, com o **+** ou com a roda do mouse em cima da imagem.
+3. Espere uns 20 segundos. Para letra miúda, amplie mais um pouco e espere de novo.
+
+Exemplo inventado: a página 4 do índice de Vila do Cedro abre cinza. Volte para a 3, avance e amplie logo: a letra J aparece, com Bento Jatobello. *Engana* porque às vezes um trecho continua cinza ou borrado: anote esse pedaço como não lido. Se aparecer o aviso de bloqueio, isto não serve: pare, como está abaixo. Testado em 30/12/2026, em índices de dez anos de cinco livros: resolveu na maioria das páginas. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
+
 **"Sorry, you have been blocked"? Não abra a imagem fora do visor.** O visor do Antenati busca cada imagem num segundo endereço, que começa com `iiif-antenati.cultura.gov.it`. Se você copia esse endereço e abre numa aba nova, ou deixa um programa ou assistente baixar a imagem por ele, o site pode bloquear o navegador com a tela "Sorry, you have been blocked". Depois disso, as páginas novas param de carregar naquele navegador por um tempo.
 1. Navegue só pelo visor: setas, **Galleria** e o endereço da página do livro (`antenati.cultura.gov.it/ark:/12657/...`).
 2. Já foi bloqueado? Pare e não insista. Peça a outra pessoa que abra a mesma página no navegador dela, ou volte mais tarde.
