@@ -23,6 +23,18 @@ Serve quando o batismo ou o casamento da pessoa não aparece. Em São Paulo, no 
 
 *Engana* porque a maioria dos assentos não traz os avós, e o padre anotava o que ouviu dos noivos. Confira a parte, paterna ou materna, antes de ligar. Testado em dezembro de 2026, em três casamentos paulistas da segunda metade do século 18. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 636](https://github.com/jotage0410/genealogia-brasil/pull/636).
 
+### Averbação de legitimação na margem do batismo: data de casamento perdido e mãe com dois nomes
+Serve quando o livro de casamentos da freguesia se perdeu e um mesmo homem aparece tendo filhos primeiro com uma mulher de sobrenome devocional e depois com outra de mesmo prenome e sobrenome de família (às vezes tratadas décadas depois, em inventários ou sobrepartilhas, como "primeiro e segundo matrimônio").
+
+1. Abra a imagem original dos batismos dos filhos mais velhos — especialmente o primeiro (sob o primeiro nome materno) e o último nascido antes da mudança do sobrenome.
+2. Amplie as entrelinhas da palavra `"natural"` e a margem interna junto à costura do livro (aumente o contraste se houver sombra da encadernação). Quando os pais se casavam anos depois na igreja, o pároco costumava voltar aos assentos antigos, riscar `"natural"`, escrever `"Legitimado"` ou `"Legítimo"` acima e anotar na margem o dia, mês e ano exatos do matrimônio subsequente.
+3. Compare quais filhos foram legitimados por aquele casamento. Pelo Direito Canônico, o matrimônio subsequente só legitima os filhos gerados pelos dois próprios noivos: se tanto o filho batizado sob o primeiro nome da mãe quanto o filho batizado pouco antes da boda já sob o segundo nome da mãe receberam a legitimação daquele mesmo casamento, os dois nomes pertencem à mesma mulher.
+4. Confira depois o casamento religioso desses filhos já adultos: muitas vezes o vigário mistura metade de cada forma num terceiro nome híbrido da mãe ainda viva.
+
+**Exemplo inventado:** o livro de casamentos de 1805 a 1836 da Vila do Riachão sumiu, e uma sobrepartilha tardia diz que Bento Jatobá foi casado duas vezes, com Custódia Sabiá e com Custódia Curió Jatobá. No batismo de 1828 (mãe *"Custódia Sabiá"*), `"natural"` está riscado e a costura traz *"Legitimado por subsequente matrimônio em 14 de junho de 1834"*; no de fevereiro de 1834 (mãe já chamada *"Custódia Curió"*), `"natural"` também foi riscado para `"Legítimo"`; e no casamento desse filho em 1859 a mãe viva é chamada *"Custódia Sabiá Jatobá"*. Apareceu a data exata do casamento perdido e provou-se que era uma mãe só.
+
+*Engana* quando só o filho mais novo traz a nota de legitimação e o mais velho continua como natural (ou de mãe já falecida), quando a costura engole o ano da nota, ou no caso raro de duas irmãs homônimas que casaram em sequência com o mesmo viúvo com dispensa de afinidade. Testado em 30/12/2026, em dois batismos oitocentistas e um duplo casamento lidos na imagem, numa freguesia cujo livro de casamentos de quase quarenta anos se perdera.
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
