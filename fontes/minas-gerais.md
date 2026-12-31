@@ -328,6 +328,25 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 
 **Diocese de Itabira–Coronel Fabriciano:** o [inventário público da Cúria](https://dioceseitabira.org.br/acervo-de-livros-de-registros-na-curia-diocesana/) relaciona livros por município, paróquia, sacramento e período. Em Coronel Fabriciano, lista cópia do livro de batizados de São Sebastião de 1944 a 1951, além de índices e livros posteriores. O inventário ajuda a saber se vale pedir uma busca, mas não oferece consulta às imagens. As [orientações da Diocese](https://dioceseitabira.org.br/publicacoes_oficiais/orientacoes-para-emissao-de-certidoes-declaracoes-e-para-pesquisa-nos-arquivos-paroquiais-e-diocesano/) pedem nome completo, cidade, paróquia e comunidade, data aproximada e filiação; o solicitante também deve apresentar identificação e requerimento assinado com a finalidade. Para certidão de outra pessoa, é exigida comprovação de parentesco. Funcionários consultam os livros, que não ficam nas mãos do requerente; taxa e envio podem ser cobrados. Páginas e regras conferidas em 30/12/2026; não consultei imagem nem assento individual. Dica de [canedoga](https://github.com/canedoga), no [PR 654](https://github.com/jotage0410/genealogia-brasil/pull/654).
 
+### Passos: os livros da matriz, de 1835 a 1903
+Serve para achar o batismo quando a criança só aparece com o primeiro nome e a busca devolve o estado inteiro. A coleção da igreja de Minas, vista **por cidade**, tem de Passos 20 livros de batismo (1835 a 1901), 9 de casamento (1836 a 1902) e 8 de óbito (1836 a 1903), cada um com os anos no nome.
+
+1. Entre com a conta grátis na [coleção da igreja de Minas](https://www.familysearch.org/search/collection/2177275), peça para ver as imagens e escolha a cidade e a igreja.
+2. Escolha o livro pelo ano. Alguns correm juntos no mesmo período: veja os dois.
+3. Faça a conta da idade em cada papel e comece pelos meses em que elas quase se encontram.
+
+Exemplo inventado: Bento Jatobá tinha 30 anos em março de 1890 e 52 em janeiro de 1912. As duas contas se encontram no fim de 1859 e no começo de 1860: comece por ali. *Engana:* na página que li, o padre só pôs pais e padrinhos. Para subir mais um nível, procure o casamento dos pais. Testado em 30/12/2026: a lista abriu, e páginas dos anos 1880 abriram de casa.
+
+### Não está na matriz? O óbito pode dizer o distrito
+Serve quando o casamento só diz o município e você já leu os anos certos da matriz sem achar o batismo. Em Minas, um distrito antigo podia ter paróquia e livros próprios, e hoje eles aparecem com o nome da cidade que o distrito virou.
+
+1. Procure o óbito da pessoa e leia a naturalidade. Muitas vezes ela traz o nome do distrito.
+2. Confira no IBGE a que município o lugar pertencia no ano do nascimento.
+3. Procure o distrito na lista de cidades da [coleção da igreja de Minas](https://www.familysearch.org/search/collection/2177275). Tente variações: "do Glória" e "da Glória" são duas entradas.
+4. Há um índice de batismos? Comece por ele.
+
+Exemplo inventado: Bento Jatobá casou como "natural de Vila Curió". O óbito diz "natural de São Bento do Curió", que era distrito e tem livro próprio. *Engana:* quem declara o óbito pode errar o lugar, e o livro do distrito pode estar fechado para ver de casa. Testado em 30/12/2026: vários anos da matriz deram zero, e o óbito mostrou um distrito com livros dos mesmos anos. O batismo ainda não li.
+
 ### Candeias: o índice de batismos de 1905 a 1911
 No FamilySearch, as folhas de batismo de Candeias pulam de 1898 para maio de 1910. Mas o grupo 102662406, com título de 1910 a 1911, traz no fim um índice dos batismos de **1905 a 1911**: nome, pai ou mãe, ano, folha e livro. Serve para achar quem nasceu nesse intervalo e saber que folha pedir ao Arquivo Diocesano de Oliveira, que guarda os livros.
 
@@ -344,6 +363,18 @@ Para casamento, abra o grupo 004449440. O site diz 1922, mas ele chega pelo meno
 - O grupo 102662417, "Matrimônios Candeias, Livro 1", tem folha de Cristais: a mesma folha de 1926 está no filme de Cristais, assinada pelo vigário de lá. Veja quem é o padre antes de dizer o lugar.
 
 Testado em 30/12/2026: li na imagem as Marias de 1906 a 1911 e a letra S. No livro de casamentos, li pela transcrição automática de 1925 a maio de 1927.
+
+### Luz: o índice de batismos feito pela paróquia
+A paróquia de Nossa Senhora da Luz fez cadernos com os batismos separados pela letra do primeiro nome. Cada linha traz a criança, o pai ou a mãe, a folha e o ano. O [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/koha:343809) dá os anos de 1863 a 1963, que mudam de letra para letra. Serve para achar um batismo sem folhear o livro e para ver quantas crianças de mesmo nome tinham pai de mesmo sobrenome.
+
+1. Com a conta grátis aberta, abra o [filme 004640353](https://www.familysearch.org/pt/search/film/004640353), das letras A a T. De U a Z, o índice está no começo do filme 004640354.
+2. Escreva o número no campo "Imagem". O F começa na 330, o G perto da 344 e o J na 393.
+3. Dê dois cliques na página e leia pela coluna do ano. Anote a folha.
+4. Procure o assento nos livros de batismo, nos filmes 004640354 e 004640355.
+
+Exemplo inventado: para Jacinto, filho de Bento Jatobá, batizado em 1885, leia a letra J nas linhas de 1885.
+
+*Testado em 30/12/2026:* na letra J, um batismo já lido no livro apareceu com o pai e o ano certos. *Engana:* o índice tem falhas, e um batismo de 1884 que está na busca do FamilySearch não apareceu nele. O caderno do F começa em 1894. Muitas imagens têm cadeado. No catálogo, os casamentos de Luz vão só de 1902 a 1919.
 
 ## Cuidados daqui
 
