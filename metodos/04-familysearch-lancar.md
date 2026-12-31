@@ -148,5 +148,16 @@ Serve também depois. O nascimento de Bento entrou como "por volta de 1850" e ho
 
 *Engana* porque ele só sabe o que está no diário. O que outro parente já pôs na ficha aparece como se faltasse: abra a ficha antes e tire da fila com `--ja-estava`. Papel guardado entra pelo nome e pela época, e pode ser de um homônimo.
 
+### A peneira: o que já pode ajudar outras famílias
+A ficha com papel lido ajuda parente que você nem conhece. A ficha errada também se espalha. `python3 ferramentas/verificar.py` só dá alguém como pronto depois de três portas:
+
+1. **A conta.** Já morreu, o parentesco está escrito em papel lido, as datas fecham, nada discorda e nada pesa contra.
+2. **A releitura às cegas.** `verificar.py reler "Bento Jatobá"` dá as perguntas, sem as respostas. Outra pessoa, ou um agente que não viu a pesquisa, lê a imagem, e `verificar.py leu` diz se bateu.
+3. **A procura.** Alguém já olhou se outro parente fez a ficha.
+
+Depois vem o seu sim, e só então o lançamento. Mudou uma data ou o papel? A verificação perde a validade.
+
+*Engana* porque homônimo pode passar pelas três: o papel foi bem lido, e é de outro Bento. Antes do sim, compare lugar, cônjuge e idade.
+
 ## Conferência
 Reabra as fichas no fim, com nome, datas e número de fontes, e compare com o diário. "Ver parentesco" mostra o caminho inteiro até você: é o jeito mais rápido de saber se a linha está ligada.
