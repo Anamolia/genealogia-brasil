@@ -39,6 +39,8 @@ De gente viva, guarde só o recorte dos avós, sem nome e sem CPF.
 
 Transcreva (com o whisper.cpp, se houver: veja "Áudio de parente" em `metodos/06-leitura-de-documentos.md`) e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
 
+Conversa inteira do WhatsApp? Peça para exportar com mídia e rode `python3 ferramentas/conversa.py ARQUIVO.zip`: ele separa as lembranças do bom-dia. Tem assunto de gente viva no meio, então mostre à pessoa antes de guardar.
+
 ## No fim
 
 O que o papel prova, em que nível, o que ele não diz, e os três próximos lugares para procurar.

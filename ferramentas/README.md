@@ -49,6 +49,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
 | `aniversarios.py` | As datas da família nos próximos dias (nascimento, casamento, morte) e quantos anos fazem. `--agenda` grava um arquivo para o Google, o iPhone ou o Outlook |
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
+| `conversa.py` | Acha as lembranças da família na conversa exportada do WhatsApp, com os áudios e as fotos que vieram junto. Só no seu computador |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
 | `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
