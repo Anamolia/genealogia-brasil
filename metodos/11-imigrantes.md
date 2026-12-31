@@ -1462,6 +1462,8 @@ Exemplo inventado. Rita Curió procura o casamento dos bisavós. A lista remete 
 
 **Controle em 27/12/2026.** Para Nowy Secymin, os planos citavam nascimentos a partir de 1868, mas a relação de registros indexados indicava 1857 a 1920. Confira o ano desejado mesmo dentro do intervalo. Na GenBaza, abrimos grátis e sem login o índice de 1864 em polonês e atos de 1874 em russo. Se atingir o limite diário de imagens para visitantes, anote onde parou e volte outro dia. Isso não indica uma lacuna no livro. Respeite as [regras de consulta](https://genbaza.pl/en/regulamin). Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 36](https://github.com/jotage0410/genealogia-brasil/pull/36).
 
+Na Polônia, se o livro de moradores faltar na comuna, confira o [§ 54 do regulamento de 1930](https://eli.gov.pl/api/acts/DU/1930/653/text/O/D19300653.pdf#page=10) e pesquise o fundo distrital por *protokół*, *księgi ludności* e *rewizja*. Para uma aldeia fictícia, compare as inspeções com a relação dos livros guardados. Conferi a norma e títulos de inspeções. A guarda distrital era facultativa. O título não garante que a aldeia esteja no volume. Consulta em 30/12/2026.
+
 ### Polônia: quando a paróquia desaparece do índice de casamentos
 
 O [Poznan Project](https://poznan-project.psnc.pl/) reúne casamentos da Grande Polônia histórica de 1800 a 1899. Se o índice termina logo antes do casamento procurado, veja se outra paróquia passou a atender a vila.
