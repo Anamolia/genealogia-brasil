@@ -223,6 +223,20 @@ Exemplo inventado: em um casamento de 1815, o padre escreve `filia legitima defu
 
 Testado em 29/12/2026: em assentos latinos de casamento e batismo de 1806 a 1816 lidos na imagem, a assinatura original no pé da página reunificou uma variante de sobrenome tratada antes como homônimo distinto, e a fórmula no singular apontou corretamente a mãe viva. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
 
+## Lista de Crisma indexada como batismo
+Em paróquias antigas, cadernos de **Crisma** celebrados durante visita pastoral do bispo foram às vezes encadernados ou indexados como se fossem livros de **Batismo**. Aceitar aquela data como nascimento faz errar a idade da pessoa em até dez ou doze anos e faz irmãos nascidos em anos diferentes parecerem gêmeos.
+
+1. Sempre que um índice de batismos trouxer a pessoa sem data de nascimento, sem idade declarada e com **um único padrinho** (só padrinho para meninos, ou só madrinha para meninas), conte quantos outros registros foram lavrados exatamente no mesmo dia, ou em três a sete dias seguidos.
+2. Há dezenas ou centenas de nomes seguidos sempre com um só padrinho do mesmo sexo? Desconfie de Crisma: o batismo solene costuma trazer casal de padrinhos, enquanto a Crisma exige apenas um padrinho do mesmo sexo do crismando, e no sertão o bispo crismava numa só manhã crianças de dois a doze anos nascidas muito antes.
+3. Volte aos livros regulares de batismo da mesma matriz, de **um a dez anos antes**, para achar o assento verdadeiro com o dia ou a idade do nascimento e o casal de padrinhos.
+4. Olhe também os meses logo seguintes à data coletiva: achar um irmão recém-nascido (de dias ou de um mês) batizado quatro ou seis semanas depois prova de vez que o rol anterior era Crisma de filhos mais velhos.
+
+**Exemplo inventado:** na Matriz da Vila do Cedro, um índice lista em 25 de agosto de 1805 o "batismo" de Tibúrcio e de seu irmão Belmiro, filhos de Gaspar Jatobá e Clara Sabiá, cada um com apenas um padrinho homem e sem idade, no meio de 240 registros do mesmo dia. No livro regular de batismos quase três anos antes aparece o batismo verdadeiro de Tibúrcio, em dezembro de 1802 ("nascido aos nove deste mês", com padrinho e madrinha), e cinco semanas depois de agosto de 1805 o mesmo casal batiza uma menina de um mês. O rol de agosto de 1805 era Crisma.
+
+*Engana* porque em desobrigas de capelas rurais muito distantes o vigário também batizava quinze ou trinta crianças no mesmo dia, e batismos em perigo de vida ou de expostos podem trazer um só padrinho; a diferença é que o batismo de desobriga declara a idade de cada criança ("de três meses", "de um ano") e traz casal de padrinhos na maioria dos termos.
+
+Testado em 30/12/2026: num índice paroquial oitocentista com 483 lançamentos concentrados em sete dias (246 num único dia), todos com um só padrinho do mesmo sexo, as imagens originais do livro regular confirmaram o nascimento verdadeiro de um dos crismandos quase três anos antes e o batismo de uma irmã de um mês cinco semanas após a visita episcopal.
+
 ## Tabelas
 Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha as linhas. Abra a imagem.
 
