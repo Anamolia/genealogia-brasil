@@ -652,7 +652,7 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 2. Tente primeiro **Cerca nei nomi** (busca por nome, cobre só os livros já indexados).
 3. Deu zero? Use **Esplora gli archivi**, depois escolha o **Archivio di Stato** da província, abra o **comune** e escolha o tipo (*Nati*, *Matrimoni*, *Morti*) e o ano. Para o sul, veja também os sites dos arquivos de Estado de Salerno ([assa.cultura.gov.it](https://assa.cultura.gov.it/)), Cosenza ([PosterCosenza](https://postercosenza.cultura.gov.it/)) e Messina ([asmessina.cultura.gov.it](https://asmessina.cultura.gov.it/)), todos do Ministério da Cultura. Desses três, só vimos que abrem.
 4. Quase todo livro anual italiano tem um **índice alfabético no começo ou no fim** (*indice annuale* ou *indice decennale*). Vá direto às últimas imagens do livro antes de folhear página por página.
-5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
+5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no antigo Reino da Sardenha (Piemonte, Ligúria, Sardenha e Vale de Aosta), em **1838**, com a segunda via no arquivo do comune, e não no Antenati — veja [a seção sobre 1838](#itália-no-piemonte-na-ligúria-e-na-sardenha-o-registro-civil-começa-em-1838-não-em-1866); no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
 
 **Direto pelo endereço.** Já sabe o comune, o tipo e o ano? Escreva na barra do navegador, trocando o que está em maiúsculas:
@@ -1911,3 +1911,25 @@ Português no Brasil colonial: [Projeto Resgate](https://resgate.bn.gov.br), com
 
 ## Cuidado
 Não anexe fonte de outro país só porque o nome bate. Exija aldeia, pais ou cônjuge.
+
+### Itália: no Piemonte, na Ligúria e na Sardenha o registro civil começa em 1838, não em 1866
+
+**O que é.** A data de 1866 vale para a Itália unificada, mas não para todo mundo. Quem nasceu, casou ou morreu entre 1838 e 1865 no antigo **Reino da Sardenha** — Piemonte, Ligúria, ilha da Sardenha e Vale de Aosta — tem ato de **stato civile**, vinte e oito anos antes do prazo que o portal anuncia.
+
+As Regias Patentes de 20 de junho de 1837 aprovaram o Regulamento dos registros de stato civile, em vigor com o Código Albertino em **1º de janeiro de 1838**. Quem escrevia continuava sendo o pároco, mas **em duas vias**: uma ficava na igreja e a outra ia para a administração civil. É por isso que hoje, como diz a [Superintendência de Arquivos do Piemonte e do Vale de Aosta](https://sab-piemonte.beniculturali.it/ricerche-on-line/ricerche-genealogiche), cada comune guarda também os registros paroquiais das suas paróquias no período de 1838 a 1865, como antecedentes dos registros italianos de 1866.
+
+**Para que serve.** Evita mandar a pessoa para o arquivo diocesano, ou desistir do ramo, quando existe ato civil pedível por e-mail. E evita anotar um zero falso: esses anos quase nunca estão no Portale Antenati.
+
+**Como fazer.**
+1. Veja em que **Estado pré-unitário** ficava o comune **no ano que você procura**, não em que região ele fica hoje. A fronteira de hoje engana: boa parte da Itália mudou de província depois da unificação.
+2. Era Reino da Sardenha, e o ano está entre **1838 e 1865**? Peça ao **arquivo histórico do comune**, pela PEC, o ato daquele ano. O endereço PEC de cada comune está no site dele e nos diretórios públicos de administrações municipais.
+3. O comune não responde, ou diz que não tem? Peça ao **Archivio di Stato** da província. Vários guardam a série de 1838 a 1900 dos comuni pequenos do território.
+4. **Não conclua pelo Portale Antenati.** Nesses arquivos o portal costuma publicar só a janela napoleônica (os departamentos franceses, de 1805 a 1814). O período de 1838 em diante fica de fora, e o zero do portal não é zero.
+5. Anterior a 1838: aí sim é livro de paróquia, no arquivo histórico diocesano.
+
+**Exemplo inventado.** Bento Jatobello nasceu em 1859 num comune pequeno da província de Novara. A busca por nome no Antenati dá zero, e a ficha do arquivo no portal só anuncia 1805 a 1814. Como aquele comune era do Reino da Sardenha em 1859, o ato civil de nascimento existe no registro de 1838 a 1865 guardado no arquivo do próprio comune: um pedido pela PEC traz a cópia integral, com os nomes dos pais.
+
+**O que testei.** Li a página de pesquisas genealógicas da Superintendência de Arquivos do Piemonte, que descreve a dupla via de 1838 a 1865 e diz que o comune guarda uma delas; e uma ficha de arquivo de Estado do Piemonte que lista a série de stato civile de comuni da província em **1806–1814 e 1838–1900**, enquanto a página do mesmo arquivo no Antenati anuncia apenas **1805–1814**. Em 30/12/2026. **Não testei o pedido pela PEC**, nem li um ato de 1838 a 1865 na imagem.
+
+**Quando engana.** O Vêneto, o Friuli e o Trentino **não** eram Reino da Sardenha: para eles a regra antiga continua valendo. A Lombardia só passou para a Sardenha em 1859, tarde demais para a série. E a dupla via de 1838 a 1865 tem o formato do livro de igreja, não o do registro civil de 1866: procure **por paróquia dentro do comune**, não por "nascimentos" do município inteiro. O comune também pode ter perdido a cópia dele, sem que isso signifique que a da igreja se perdeu.
+
