@@ -33,6 +33,20 @@ Pistas boas, com página para conferir. Os autores copiam uns dos outros: duas o
 
 Blogs de história local de Acaraú e de Bela Cruz às vezes citam livro e folha da freguesia. Use a citação para achar a imagem, não como prova.
 
+### Livros de história municipal, em PDF, da Assembleia Legislativa
+O Inesp, editora da Assembleia do Ceará, dá em PDF livros sobre municípios do estado. Servem para achar filhos, cônjuge e sítio de famílias do interior que não estão em índice nenhum.
+
+- [*História Política da Meruoca*](https://www.al.ce.gov.br/publicacoes-inesp/downloads/pelo-id/1152), 2018, 270 páginas: ano a ano, nascimentos, casamentos e mortes de moradores, dos anos 1700 a 2018, e o texto de lápides.
+- [*História Política de Amontada*](https://www.al.ce.gov.br/publicacoes-inesp/downloads/pelo-id/1697), 2022: listas de descendentes.
+
+1. Procure na internet "Inesp" com o nome do município. Não há livro? Tente o do vizinho.
+2. Baixe o PDF e use Ctrl+F com o sobrenome.
+3. Achou? Anote o ano e o lugar e procure o registro na igreja ou no cartório.
+
+Exemplo inventado: Bento Jatobá é dono de um sítio no recenseamento de 1920. O livro do município diz com quem ele casou e o nome dos filhos. Com isso se pede a certidão.
+
+*Engana* porque é livro, feito de memória e de papéis que nem sempre cita: vale como pista até achar o registro. Traz também gente viva, e esses dados não se copiam. Nem todo município tem livro. Testado em 30/12/2026: quatro PDFs baixados, sem cadastro, todos com texto que se pesquisa. Um dono de sítio de 1920 apareceu no de Meruoca com nascimento, casamento e morte.
+
 ### Revista do Instituto do Ceará: a página de cada ano
 A revista sai desde 1887, e cada artigo é um PDF separado, grátis. Alguns volumes trazem genealogias de famílias do estado, com filhos, cônjuges e anos de morte. O de 1946 tem "Minha Árvore de Família", do padre Azarias Sobreira, sobre famílias do Cariri, e um estudo dos Bezerra de Menezes.
 
