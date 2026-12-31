@@ -41,6 +41,8 @@ Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido 
 
 Quando um avô não bate entre dois irmãos, peça o inteiro teor dos dois antes de mexer na árvore.
 
+**Vai pedir a certidão de uma linha inteira?** Veja antes o que já há e onde o nome muda: `python3 ferramentas/linha.py "Simão Jatobá"` segue a árvore até ele, diz que papel falta de cada pessoa e compara o nome da ficha com o da transcrição. Papel sem transcrição, leia na imagem.
+
 ## O que o escrivão era obrigado a escrever
 A lei dizia, item por item, o que entrava no livro. Serve para duas coisas: saber **que papel pedir** para achar um nome, e desconfiar quando falta algo que tinha de estar ali.
 
