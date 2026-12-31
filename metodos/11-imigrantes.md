@@ -202,6 +202,8 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 
 ## Lá fora
 
+O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde procurar em cada país](../fontes/europa.md).
+
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
