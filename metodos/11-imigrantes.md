@@ -208,7 +208,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral). Província de Bergamo: [índices militares em PDF](#itália-bergamo-os-índices-militares-em-pdf-do-arquivo-de-estado) e [índice no FamilySearch](#itália-registro-civil-de-bergamo-no-familysearch-pelo-índice). Lombardia antes de 1866: [livros da paróquia](#itália-lombardia-onde-está-o-registro-antes-de-1866) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
-| Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
+| Suíça | Não sabe o município? [Registro de sobrenomes](#suíça-o-registro-de-sobrenomes-diz-o-município). [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar). [E se a diocese não está no FamilySearch?](#espanha-a-diocese-não-está-no-familysearch) |
 | Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo |
 | Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre. Século 20: [certidão, edital e aviso fúnebre](#uruguai-parente-do-século-20-que-o-índice-não-tem) |
@@ -1193,6 +1193,21 @@ Exemplo inventado: Bento Jatobá nasceu em 1851, filho de Rita Curió, solteira.
 *Engana:* a idade pode errar em um ano ou mais, e o livro não diz de quem cada criança é filha. O que prova é a soma de nome, idade, lugar e casa.
 
 Testado em 29/12/2026, no primeiro volume de uma aldeia da província de Liège: uma criança apareceu na casa do padrasto, com o sobrenome do pai. Outras aldeias não foram testadas. Dica de [math251](https://github.com/math251), no [PR 217](https://github.com/jotage0410/genealogia-brasil/pull/217).
+
+### Suíça: o registro de sobrenomes diz o município
+Serve quando a família só sabe que "veio da Suíça". Lá a cidadania é do município, e passa de pai para filho. O [Familiennamenbuch der Schweiz](https://familiennamenbuch.ch) lista as famílias que tinham cidadania em algum município suíço em 1962, com cerca de 48.500 sobrenomes. É grátis e sem login, em alemão, francês, italiano, romanche e inglês.
+
+1. Escreva o sobrenome em **Name** e busque. Marque **Exact Match** se vier coisa demais.
+2. Anote o município (*Gemeinde*), o cantão, a época em que a família ganhou a cidadania e o lugar de origem (*Herkunftsort*).
+3. Prefira as linhas de antes de 1800. Quem virou cidadão no século 20 veio de outro lugar.
+4. Repita com outras grafias. No Brasil o trema some e a letra dobrada cai.
+5. Com o município, procure os livros da igreja e do registro civil de lá.
+
+Exemplo inventado: "Jatobahler" aparece em Zurique, com cidadania de 1920 e origem numa vila de Aargau. Comece pela vila.
+
+*Engana* porque a família que emigrou inteira pode não estar em 1962. Sobrenome igual é só pista: o mesmo nome pode ter nascido em vários municípios.
+
+Testado em 30/12/2026: um sobrenome trouxe 11 linhas e outro, 2; outras grafias deram zero. Os livros dos municípios não foram conferidos. Dica de [rigao-alexandre](https://github.com/rigao-alexandre), na issue [795](https://github.com/jotage0410/genealogia-brasil/issues/795).
 
 ### Suíça: recenseamentos do Valais, casa por casa
 Serve quando a família veio do Valais, cantão de onde saiu gente para o Rio Grande do Sul. O [site do arquivo do cantão](https://recensements.vallesiana.ch/) busca por nome nos recenseamentos de 1829, 1837, 1846, 1850, 1870 e 1880 e mostra a página. É grátis e sem cadastro, em francês e alemão.
