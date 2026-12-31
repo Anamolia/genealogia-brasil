@@ -567,6 +567,16 @@ No catálogo, muitos livros aparecem como "desordenado : falta anos". Antes de l
 
 **Quando engana:** livro desordenado pode ter uma folha solta de outro ano no meio. A amostra diz onde está a maior parte, não garante que o ano falta. Escreva "não achei nas amostras", não "não existe". Testado em 28/12/2026, em 4 livros de uma paróquia, com umas 50 imagens abertas: o buraco de anos apareceu sem ler os livros inteiros. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
+**Os meses também saem da ordem.** Mesmo dentro do ano certo, não pare de folhear só porque "já passou do mês". O escrivão pode ter lançado um termo atrasado numa folha de depois, ou a foto pode ter pegado folhas soltas fora do lugar.
+
+1. Na tabela de amostras, anote também o **mês** de cada imagem aberta. Viu o mês voltar (setembro numa imagem, maio duas depois)? O livro está fora de ordem por dentro.
+2. Nesse caso, leia o ano inteiro, até a última imagem dele, e não só o trecho do mês procurado.
+3. Antes de folhear, procure o registro pelo índice e na aba Fontes das fichas da família ([o registro pode estar na ficha de um parente](#o-registro-pode-estar-na-ficha-de-um-parente)). O índice leva direto à imagem, mesmo fora do lugar.
+
+**Exemplo inventado:** procurando o casamento de Bento Jatobá e Rita Curió, de 10 de maio, você vê abril na imagem 32 e setembro na 36, e para. O termo de maio estava na imagem 40.
+
+**Quando engana:** livro bem conservado e numerado costuma seguir a ordem, e aí parar no mês seguinte economiza tempo. Testado em 30/12/2026, num livro de casamentos de cartório da Paraíba de 1890 a 1891, com 52 imagens: abril estava nas imagens 32 e 33, setembro nas 36 e 37 e um termo de 10 de maio na 40. Folheando até a 37, não apareceu; achei pelo índice, anexado à ficha da noiva com outro nome. Num livro de batismos do Ceará de 1904 a 1905, as folhas soltas também estavam misturadas.
+
 ### O índice no fim do livro
 Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o número do registro e a folha. Serve para saber em minutos se um nome está no livro, quando a transcrição automática erra muito.
 
