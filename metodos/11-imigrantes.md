@@ -533,6 +533,19 @@ Exemplo inventado: o inventário de Bento Jatobá, de 1842, lista a viúva Rita 
 
 Exemplo inventado: João Jatobá morreu em 1850. Só o nome traz gente do distrito todo. Com o código e os anos, sobra o "Inventário de menores por óbito de João Jatobá", de 1850, casado com Rita Curió, na freguesia certa. *Engana* porque o sobrenome pode vir pela metade ou em outra ordem: tente mais de uma forma. Quem não deixou menor pode não ter processo com esse título, mas há também "Inventário de maiores". Testado em 30/12/2026, em Ponte de Lima: cinco processos de 1845 a 1856 achados assim, um deles com o dia da morte igual ao do óbito. Nenhum tinha foto, e as cópias ainda não vieram. Dica de [armand1m](https://github.com/armand1m).
 
+### Portugal: o processo de padre de Braga, do índice à imagem
+Serve para subir uma ou duas gerações quando o livro de batismos ou de casamentos da freguesia não está na internet. Quem queria ser padre passava por uma "inquirição de genere", que investigava os pais e os quatro avós. Um padre na família resolve os avós de todos os irmãos dele.
+
+O índice está num site e a imagem está em outro. O que liga os dois é o **número do processo**.
+1. No [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt), grátis e sem login, busque sem acento o sobrenome e o concelho: `jatoba barcelos`. Procure as fichas "Inquirição de genere". O resumo costuma dar os pais, a freguesia e a data.
+2. Anote o último número do código da ficha. Em `PT/UM-ADB/DIO/MAB/006/01234`, é o 1234. Nas fichas que abrimos, esse site não mostrava a imagem.
+3. No FamilySearch, com login grátis, abra a coleção [Portugal, Braga, Processos de Habilitação Sacerdotal (Genere et Moribus), 1596-1911](https://www.familysearch.org/search/collection/2125025). Vá pela navegação das imagens: distrito, concelho e freguesia. Abra a **Pasta** com o mesmo número, que ali aparece sem os zeros da frente.
+4. Leia primeiro a petição, na segunda ou terceira imagem, e depois a comissão, que traz os nomes dos pais e dos avós. As testemunhas confirmam e às vezes dizem o lugar da casa.
+
+Exemplo inventado: a ficha diz "Inquirição de genere de Anselmo Jatobá, 1740, filho de Bento Jatobá e Rita Curió", com o número 01234. No FamilySearch, a "Pasta 1234, 1740" da freguesia dá os quatro avós. Eles são também os avós do irmão, Simão, que veio para o Brasil.
+
+*Engana* de quatro jeitos. O sobrenome abreviado na petição ("Glz", "Frz", "Roiz") só se confirma na comissão ou nas testemunhas. O padre pode usar um sobrenome que não é o do pai nem o da mãe. Ter processo não quer dizer que ele se ordenou. E o processo prova os avós dele: que o seu antepassado era irmão, quem prova é outro papel. Testado em 30/12/2026, em duas freguesias do Minho, com cerca de vinte processos de 1689 a 1826: o número da ficha levou à pasta certa. Alguns foram lidos por dentro; na maioria, só a petição. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
+
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
 
@@ -687,6 +700,13 @@ Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu
 2. Abra cada endereço direto, um por vez, e espere uns 25 segundos.
 3. O que falhou fica para o fim. Tente de novo.
 4. Anote quais páginas ficaram sem ler. **Página que não abriu não é página sem o nome.**
+
+**Continua cinza? Amplie na chegada.** O visor passa a pedir a imagem em pedaços de outro tamanho, e eles costumam vir quando a página inteira não vem.
+1. Volte para a página anterior e avance uma.
+2. Amplie na mesma hora, com o **+** ou com a roda do mouse em cima da imagem.
+3. Espere uns 20 segundos. Para letra miúda, amplie mais um pouco e espere de novo.
+
+Exemplo inventado: a página 4 do índice de Vila do Cedro abre cinza. Volte para a 3, avance e amplie logo: a letra J aparece, com Bento Jatobello. *Engana* porque às vezes um trecho continua cinza ou borrado: anote esse pedaço como não lido. Se aparecer o aviso de bloqueio, isto não serve: pare, como está abaixo. Testado em 30/12/2026, em índices de dez anos de cinco livros: resolveu na maioria das páginas. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
 
 **"Sorry, you have been blocked"? Não abra a imagem fora do visor.** O visor do Antenati busca cada imagem num segundo endereço, que começa com `iiif-antenati.cultura.gov.it`. Se você copia esse endereço e abre numa aba nova, ou deixa um programa ou assistente baixar a imagem por ele, o site pode bloquear o navegador com a tela "Sorry, you have been blocked". Depois disso, as páginas novas param de carregar naquele navegador por um tempo.
 1. Navegue só pelo visor: setas, **Galleria** e o endereço da página do livro (`antenati.cultura.gov.it/ark:/12657/...`).
@@ -961,6 +981,21 @@ Serve quando o nascimento não aparece com o sobrenome do pai. De 1866 em diante
 Exemplo inventado: Bento Jatobá e Rosa Curió casaram no civil em 1895, e a filha é de 1893. Procure a menina como Jatobá e como Curió, e peça a cópia integral do casamento.
 
 *Engana* a idade: o filho pode ter nascido depois do casamento, então confira em mais de um papel. E extrato sem filhos não prova que não houve reconhecimento. Lido em 29/12/2026: os artigos e o relatório de 1894. **Ainda não achamos um nascimento por este caminho**, e o passo 6 é dedução. Dica de [Avila237](https://github.com/Avila237).
+
+### Itália: o noivo era exposto, e a certidão do hospital está nos anexos do casamento
+Serve quando o casamento civil italiano diz que o noivo ou a noiva é *figlio di ignoti*, *di genitori ignoti* ou *esposto*. Exposto é a criança deixada na roda de um hospital, o *Istituto* (ou *Ospizio*) *degli Esposti*, também chamado *brefotrofio*. O hospital dava à criança nome e sobrenome. Por isso não adianta procurar os pais pelo sobrenome: ele foi inventado. E a data de nascimento da árvore on-line costuma estar errada.
+
+1. **Leia o casamento na imagem.** Procure *figlio di ignoti*, *genitori ignoti*, *padre ignoto e madre ignota* ou *esposto*. O índice quase nunca traz essas palavras.
+2. **Abra o maço de anexos do mesmo casamento** (*Matrimoni, allegati*), do mesmo comune e do mesmo ano. A capa do maço traz o número do ato, os nomes dos noivos e quantos papéis há dentro (*Documenti inclusivi N.*). Leia todos. No FamilySearch, os anexos às vezes estão num filme separado do livro de casamentos. Procure no catálogo pelo comune: aparece como "*Comune*. Stato civile", e não na coleção que tem o índice.
+3. **Ache a certidão do hospital.** Ela diz o número de matrícula e o ano de entrada da criança (*iscritto al N. 12 della matricola 1866*, por exemplo) e o dia do nascimento. Costuma vir *in carta libera*, sem selo, com o atestado de pobreza (*certificato di miserabilità*) do prefeito.
+4. **Leia os pedidos de proclama** (*Richiesta di pubblicazioni di matrimonio*). O oficial mandava pregar os proclamas também nos comuni onde o noivo tinha morado antes (*ove lo sposo ebbe prima la sua residenza*). Para um exposto, essa outra vila costuma ser a da família de criação, a quem o hospital entregou o bebê.
+5. **Peça a ficha da matrícula** ao *Archivio di Stato* da província ou ao arquivo do antigo hospital, com o número e o ano. A ficha pode dizer a ama ou família que criou a criança, a vila e o sinal deixado com o bebê (bilhete, medalha, pano).
+
+**Exemplo inventado:** Bento Jatobá casa em 1890, e o ato diz *figlio di ignoti*. A árvore on-line dá nascimento em 1868. No maço de anexos, a certidão do hospital diz "*iscritto al N. 12 della matricola 1866, nacque da genitori ignoti il 5 aprile 1866*". O pedido de proclama vai também para a Vila do Cedro, onde Bento morou antes de casar. É ali que se procura a família que o criou.
+
+**Quando engana:** o dia na certidão costuma vir escrito por extenso e apertado, e é difícil de ler. O sobrenome dado pelo hospital muda de grafia entre os papéis, ganhando ou perdendo letra dobrada. Nem todo *ignoti* é criança de hospital: o filho natural podia ser declarado pela parteira sem os pais (veja [o filho nasceu antes do casamento civil](#itália-o-filho-nasceu-antes-do-casamento-civil-dos-pais)). E a vila do pedido de proclama é residência anterior, que pode ser trabalho de adulto e não a casa de criação: confira nos livros dela.
+
+Testado em 30/12/2026, num casamento de 1890 de um comune da província de Rovigo: o maço tinha nove papéis, lidos todos na imagem do FamilySearch, logado. Vieram a certidão do hospital da província, com matrícula, a certidão de batismo da noiva, os dois proclamas, as certidões de que ninguém se opôs e dois pedidos de proclama, um deles para uma vila que não aparecia em nenhum outro papel. O passo 5, o pedido ao arquivo, **não foi testado**.
 
 ### Itália: Vicenza, quando só há índice decenal, *allegati* e listas militares
 Serve quando o comune da província de Vicenza (Vêneto) não tem os livros principais de 1871 a 1900 no [Portale Antenati](https://antenati.cultura.gov.it). Em várias comunas desse fundo (*Archivio di Stato di Vicenza*, *Stato civile italiano*, a partir de setembro de 1871), estão publicados apenas os *indici decennali* (1871 a 1901), alguns anos soltos depois de 1900 e os volumes de anexos (*Nati, allegati*, *Matrimoni, allegati* e *Morti, allegati*).
