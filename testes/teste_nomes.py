@@ -234,6 +234,32 @@ class Lista(Base):
         }.items():
             self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
 
+    def pares(self, *linhas):
+        return [(a["nome"], b["nome"], c) for a, b, c in nomes.repetidas([nomes.linha(n, **x) for n, x in linhas])]
+
+    def test_repetidos_acha_outra_grafia_e_diz_o_que_combina(self):
+        r = self.pares(("Manoel Jathobá", {"nasceu": "1880", "pais": "Simão Jatobá|Ana Ipê"}), ("Manuel Jatobá", {"nasceu": "c1882", "pais": "Simam Jatobá"}), ("Rita Curió", {"nasceu": "1880"}))
+        self.assertEqual(r, [("Manoel Jathobá", "Manuel Jatobá", ["nascimento", "pais"])])
+
+    def test_repetidos_separa_quem_nao_pode_ser(self):
+        bento = ("Bento Jatobá", {"nasceu": "1880", "pais": "Simão Jatobá", "sexo": "M"})
+        for outro in ({"nasceu": "1910"}, {"nasceu": "1881", "pais": "Tomé Curió"}, {"nasceu": "1880", "tipo": "não é"}, {"nasceu": "1880", "sexo": "F"}):
+            self.assertEqual(self.pares(bento, ("Bento Jatobá", outro)), [], outro)
+        self.assertEqual(self.pares(("Bento Jatobá", {"nasceu": "1880", "onde": "posição 4"}), ("Bento Jatobá", {"nasceu": "1881", "onde": "posição 12"})), [])
+        self.assertEqual(self.pares(("Maria da Silva", {}), ("Maria Silva", {})), [], "nome que meio Brasil tem, sem data")
+        self.assertEqual(self.pares(("Bento Jatobá", {}), ("Bento Jathobá", {})), [("Bento Jatobá", "Bento Jathobá", [])])
+
+    def test_repetidos_nao_mostra_quem_pode_estar_vivo(self):
+        self.assertEqual(self.pares(("Bento Jatobá", {"nasceu": "1990"}), ("Bento Jathobá", {"nasceu": "1990"})), [])
+
+    def test_repetidos_na_linha_de_comando(self):
+        nomes.gravar([nomes.linha("Bento Jatobá", nasceu="1880"), nomes.linha("Bento Jathobá", nasceu="1881"), nomes.linha("Rita Curió")], self.lista)
+        antes = self.lista.read_bytes()
+        s = self.nomes("repetidos")
+        self.assertIn("PODEM SER A MESMA PESSOA: 1", s)
+        self.assertIn("combina: nascimento", s)
+        self.assertEqual(self.lista.read_bytes(), antes, "só mostra, não muda a lista")
+
 
 class Aparece(Base):
     def setUp(self):
