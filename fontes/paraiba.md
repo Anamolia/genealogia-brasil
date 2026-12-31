@@ -29,8 +29,30 @@ Quem testou e quando: [ednancosta](https://github.com/ednancosta), dezembro de 2
 | Biblioteca Britânica, projeto EAP627: [sesmarias](https://eap.bl.uk/collection/EAP627-3-1), do arquivo de João Pessoa | 11 volumes, de 1704 a 1824, com buracos | A ficha de cada volume cita alguns dos que pediram terra: leia antes de folhear. Compare com o Lyra Tavares, acima | abri um volume: 320 fotos. Não procurei nome |
 | Biblioteca Britânica, projeto EAP627: [registros de terra](https://eap.bl.uk/collection/EAP627-3-2), feitos depois da Lei de Terras de 1850 | 9 volumes, 2.896 fotos: Patos (1855 a 1856), João Pessoa (1854 a 1861), Sousa (1854 a 1856 e 1859), Cabaceiras (1855 a 1862), Guarabira (1856 a 1865) e Cuité (1855 a 1856) | Serve para saber quem tinha terra na paróquia e como a ganhou: quando veio de herança, pode dizer de quem. Abra o endereço, clique em "View archives from this collection" e escolha a paróquia. Pode pedir verificação humana, e quem faz é você. A página não fala em índice de nomes: conte com folhear | 29/12/2026: só li a página da coleção, não abri os livros. *Engana:* faltam muitas paróquias, como Piancó, e quem não declarou terra não aparece |
 | Biblioteca Britânica, projeto EAP627: [Instituto Histórico da Paraíba](https://eap.bl.uk/collection/EAP627-2) | Livros de notas (1799 a 1862), cartas de liberdade (1660 a 1665), libertações (1881 a 1884), papéis de tribunal (1816 a 1876) | Igual às outras | só li o catálogo |
+| [*A União*, no site do próprio jornal](https://auniao.pb.gov.br/servicos/copy_of_jornal-a-uniao) | Edições de 1893 a hoje, com muitos buracos. O jornal traz também atos do governo do estado | Grátis, sem conta e sem código de verificação. Escolha a década, o ano, o mês e o dia. Cada edição é um PDF. Veja [o que há e como procurar](#a-união-as-edições-antigas-no-site-do-jornal) | testado em 30/12/2026: um nome achado no texto do PDF foi conferido na imagem |
 | [Hemeroteca Digital da Biblioteca Nacional (PB)](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais antigos da Paraíba (*A União*, *O Publicador*, *O Despertador*, *A Imprensa*). | Grátis, pode exibir código de verificação. | testado em 27/12/2026: página inicial `periodico.aspx` respondeu HTTP 200 com formulário ASP.NET (`__VIEWSTATE`), sem código de verificação na entrada; falta busca manual no navegador |
 | [Cartórios do Brasil / Registro Civil](https://transparencia.registrocivil.org.br/cartorios) | Localiza a serventia responsável por cada município da Paraíba para pedido de 2ª via. | Grátis para consultar; certidão é paga. | conferido |
+
+### *A União*: as edições antigas, no site do jornal
+O [acervo do jornal](https://auniao.pb.gov.br/servicos/copy_of_jornal-a-uniao) serve quando a Hemeroteca não abre. Nele achamos aniversário com o nome do marido e o lugar, comerciante do interior em lista de imposto, nome de juiz municipal e proclama de casamento.
+
+| Década | Anos que aparecem na lista |
+|---|---|
+| Até 1919 | 1893, 1895, 1906, 1914 (janeiro a junho) e 1917 (julho a dezembro) |
+| 1920 | 1920, 1923, 1924, 1925, 1926 e 1928, quase todos com meses faltando |
+| 1930 | todos. Faltam meses em 1936 e 1939 |
+| 1940 | todos, sempre com meses faltando. O de 1943 para em agosto |
+| 1950 | 1951 e 1952 com os doze meses. 1950, 1953, 1954, 1957, 1958 e 1959 só em parte |
+| 1960 e 1970 | só 1967 e 1976 |
+
+1. Abra o acervo e clique na década. As de 1900, 1910 e 1970 e os anos de 1893 e 1895 ficam na **segunda página** da lista: clique em "Próximo".
+2. Clique no ano, no mês e no dia. Baixe o PDF.
+3. Procure com Ctrl+F um pedaço curto do nome, e também o município, na grafia da época (Parahyba, com "h" e "y").
+4. Deu zero? Abra a imagem e olhe as colunas de aniversários, os atos do governo e "Notas do Fôro", onde saem os proclamas. Os de 1943 dizem a profissão, o estado onde cada noivo nasceu e o endereço, mas não os pais.
+
+Exemplo inventado: a família sabe que Rita Curió fazia anos em 3 de maio. Na edição desse dia de 1934, a coluna de aniversários traz "Rita, esposa do sr. Bento Jatobá, proprietário em Vila do Ipê". Agora você tem o marido e o lugar.
+
+*Engana* porque o texto lido por máquina é ruim: mistura colunas e quebra os nomes. Zero no Ctrl+F não quer dizer que a pessoa não está ali. Os proclamas que vimos em junho, julho e agosto de 1943 eram todos do cartório da capital: não achar um casal do interior não prova nada. A busca do próprio site também falhou: não achou uma edição que está na lista. E a nota de aniversário pode ser de um homônimo: confira no registro. Testado em 30/12/2026: olhei a lista de anos e meses, passei o texto das 73 edições desses três meses de 1943 e conferi na imagem 50 páginas com proclamas.
 
 ### Campina Grande: inventários de 1783 a 1890, em foto
 O núcleo de história da UEPB fotografou os [inventários do Fórum Afonso Campos](https://nucleos.uepb.edu.br/nupehl/acervos/comarca-de-campina-grande/inventarios-seculo-xix/), caixa por caixa. Serve para provar viúva, filhos e genros de Campina Grande, Boa Vista, Fagundes e Queimadas antes do cartório.
