@@ -62,6 +62,41 @@ class Assento(unittest.TestCase):
         self.assertEqual(len(linhas), 4)
         self.assertIn("Luzia Bem-te-vi", linhas[1])
 
+    XIMBICA = "Zelda|Zeno|Zilá|Zózimo|Simão|Ximbica"
+
+    def test_obito_recente_nao_mostra_nem_o_morto(self):
+        s = roda("Aos oito de março de 1990 compareceu Zeno Ximbica e declarou que falleceu em casa de Zózimo Ximbica, seu pae Simão Ximbica, de setenta annos.")
+        self.assertNotRegex(s, self.XIMBICA)
+        self.assertIn("Óbito de 1990", s)
+
+    def test_ano_sem_o_dia_tambem_protege(self):
+        for quando in ("Em maio de 1990", "No anno de mil novecentos e noventa", "Aos 3 de maio de 1870, com nota de 1990,"):
+            with self.subTest(quando):
+                s = roda(f"{quando} baptizei a Zelda, filha legitima de Zeno Ximbica e de Zilá Ximbica.")
+                self.assertNotRegex(s, self.XIMBICA)
+                self.assertIn("Batismo de 1990", s)
+
+    def test_sem_ano_nao_mostra_e_pede_o_ano(self):
+        papel = "Aos tres de maio do dito anno baptizei a Bento, filho legitimo de Simão Jatobá e de Rita Curió."
+        s = roda(papel)
+        self.assertNotRegex(s, "Bento|Jatobá|Curió")
+        self.assertIn("--ano 1870", s)
+        self.assertIn("Pai: Simão Jatobá", roda(papel, "--ano", 1870))
+        self.assertNotIn("Jatobá", roda(papel, "--ano", 1990))
+        self.assertNotRegex(roda("Em maio de 1990 baptizei a Zelda, filha legitima de Zeno Ximbica e de Zilá Ximbica.", "--ano", 1870), self.XIMBICA)
+
+    def test_a_tabela_tambem_protege(self):
+        recente = "Em maio de 1990 baptizei a Zelda, filha legitima de Zeno Ximbica e de Zilá Ximbica, moradores nesta villa."
+        sem_ano = "Aos tres de maio do dito anno baptizei a Zelda, filha legitima de Zeno Ximbica e de Zilá Ximbica."
+        with tempfile.TemporaryDirectory() as t:
+            a, b = Path(t) / "livro.txt", Path(t) / "livro.csv"
+            a.write_text("\n\n".join((BATISMO, recente, sem_ano)), "utf-8")
+            s = roda(a, "--csv", b)
+            tabela = b.read_text("utf-8-sig")
+        self.assertIn("Simão Jatobá", tabela)
+        self.assertNotRegex(tabela, "Zelda|Zeno|Zilá|Ximbica")
+        self.assertIn("Sem o ano: 1", s)
+
 
 if __name__ == "__main__":
     unittest.main()

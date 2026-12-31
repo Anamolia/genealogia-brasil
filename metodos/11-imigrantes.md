@@ -204,7 +204,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 
 ## Lá fora
 
-O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde procurar em cada país](../fontes/europa.md).
+O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde procurar em cada país](../fontes/europa.md) e, para o resto do mundo, os [guias por país, comunidade e rota](../fontes/internacionais/README.md).
 
 | País | Comece por |
 |---|---|

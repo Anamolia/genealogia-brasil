@@ -121,11 +121,11 @@ q: que
 qdo: quando
 qm: quem
 qto: quanto
-rdo revdo rmo: reverendo
-revmo rvmo: reverendíssimo
+rdo revdo: reverendo
+revmo rvmo rmo: reverendíssimo
 recebes recebram: receberam
 resid rezte residte: residente
-s: são
+s: são|senhor|senhora
 sa: sua
 sto: santo
 sta: santa
@@ -171,7 +171,7 @@ SOBRENOMES = {"roiz": ["Rodrigues"], "roz": ["Rodrigues"], "rois": ["Rodrigues"]
               "alz": ["Álvares", "Alves"], "alvz": ["Alves", "Álvares"], "lpz": ["Lopes"], "lz": ["Lopes"], "piz": ["Pires"], "pz": ["Peres", "Pires"], "nz": ["Nunes"], "nuz": ["Nunes"], "mez": ["Mendes"], "mdz": ["Mendes"], "gmz": ["Gomes"], "gz": ["Gomes", "Gonçalves"],
               "anto": ["Antônio"], "olivra": ["Oliveira"], "olra": ["Oliveira"], "ferra": ["Ferreira", "Ferraz"], "fra": ["Ferreira"], "pera": ["Pereira"], "pra": ["Pereira"], "teixra": ["Teixeira"], "texra": ["Teixeira"], "vra": ["Vieira"], "viera": ["Vieira"],
               "silvra": ["Silveira"], "siqra": ["Siqueira"], "sequra": ["Sequeira"], "nogra": ["Nogueira"], "mora": ["Moreira"], "carvo": ["Carvalho"], "carvlo": ["Carvalho"], "azdo": ["Azevedo"], "azevdo": ["Azevedo"], "almda": ["Almeida"], 
-              "alma": ["Almeida"], "magaes": ["Magalhães"], "guimes": ["Guimarães"], "guims": ["Guimarães"], "ribro": ["Ribeiro"], "ribo": ["Ribeiro"], "pinhro": ["Pinheiro"], "monto": ["Monteiro"], "montro": ["Monteiro"], "sza": ["Souza"], "sa": ["Silva", "Sá"],
+              "alma": ["Almeida"], "magaes": ["Magalhães"], "guimes": ["Guimarães"], "guims": ["Guimarães"], "ribro": ["Ribeiro"], "ribo": ["Ribeiro"], "pinhro": ["Pinheiro"], "monto": ["Monteiro"], "montro": ["Monteiro"], "sza": ["Souza"], "sa": ["Silva", "Sá", "Senhora"],
               "sva": ["Silva"], "slva": ["Silva"], "stos": ["Santos"], "stas": ["Santos"], "camo": ["Camargo"], "cardo": ["Cardoso"], "cardzo": ["Cardoso"], "machdo": ["Machado"], "macho": ["Machado"], "medos": ["Medeiros"], "medros": ["Medeiros"], "barbza": ["Barbosa"],
               "barba": ["Barbosa"], "corra": ["Correia"], "ferndes": ["Fernandes"], "fernz": ["Fernandes"], "gonsz": ["Gonçalves"], "goncz": ["Gonçalves"], "gonz": ["Gonçalves"], "nascto": ["Nascimento"], "nascimto": ["Nascimento"], 
               "concam": ["Conceição"], "conceipcam": ["Conceição"], "sacramto": ["Sacramento"], "vasclos": ["Vasconcelos"], "vascos": ["Vasconcelos"], "cavte": ["Cavalcante"], "cavalcte": ["Cavalcante"], "albuqe": ["Albuquerque"], "albuquerqe": ["Albuquerque"]}
@@ -185,6 +185,11 @@ ACENTOS = dict(zip("agostinho antonia antonio andre barbara bartolomeu brigida c
 FINAIS = [("mto", "mento"), ("mte", "mente"), ("dade", "dade"), ("cam", "ção"), ("cao", "ção"), ("ssam", "ssão")]
 ALTO = str.maketrans("ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻºª°", "abcdefghijklmnoprstuvwxyzoao")
 PEDACO = re.compile(r"[^\W\d_]{1,10}[.:][^\W\d_]{1,4}(?![^\W\d_])|\d{0,2}[^\W\d_]+(?:\.(?=\s+[a-zà-ú(]|\s*$|,))?|\S", re.U)
+
+# "N. S. da Conceição", "N. S.ª", "N. Sr.ª" e "Nossa S.ª": vem antes das outras, porque sozinho o S. é outra coisa
+NOSSA = re.compile(r"(?<![^\W\d_])(?P<n>[Nn]\.|[Nn]ossa(?=\s))(?P<meio>\s*)(?P<s>[Ss](?:n?r)?\.?a?\.?)(?![^\W\d_])(?=\s+(?:d[aeo]s?\b|[A-ZÀ-Ý]))")
+DO_SENHOR = re.compile(r"\s+(?:Jes[uú]s|J\.|(?:do\s+B[oô][mn]\s?[Ff]im|dos\s+Passos)\b)")
+TUDO = re.compile(NOSSA.pattern + "|" + PEDACO.pattern, re.U)
 
 
 def liso(texto):
@@ -252,12 +257,26 @@ def com_colchetes(escrito, inteira):
     return f"[{inteira}]"
 
 
+def nossa_senhora(m, limpo):
+    """(por extenso, [leituras]) de "N. S.": Nossa Senhora. Antes de Jesus é Nosso Senhor, e antes do Bonfim e dos Passos quase sempre é."""
+    n, s, senhor = m["n"], m["s"], "a" not in m["s"] and "." in m["n"] and DO_SENHOR.match(m.string, m.end())
+    leituras = ["Nosso Senhor", "Nossa Senhora"] if senhor else ["Nossa Senhora"]
+    a, b = (x if y[0].isupper() else x.lower() for x, y in zip(leituras[0].split(), (n, s)))
+    feito = (m["meio"] or " ").join((a, b) if limpo else (com_colchetes(n, a), com_colchetes(s, b)))
+    return feito, leituras if senhor and "Jes" not in senhor[0] and "J." not in senhor[0] else leituras[:1]
+
+
 def por_extenso(texto, limpo=False):
     """(texto por extenso, [(como está, outras leituras)])"""
     duvidas = []
 
     def troca(m):
         x = m.group()
+        if m["n"]:
+            feito, leituras = nossa_senhora(m, limpo)
+            if len(leituras) > 1:
+                duvidas.append((x, leituras))
+            return feito
         r = o_que_e(x)
         if not r:
             return x
@@ -266,7 +285,7 @@ def por_extenso(texto, limpo=False):
         ponto = "." if x.endswith(".") and re.match(r"\s*(?:$|\n)", m.string[m.end():]) else ""
         return (r[0] if limpo else com_colchetes(x, r[0])) + ponto
 
-    return PEDACO.sub(troca, do_alto(texto)), list({x: (x, r) for x, r in duvidas}.values())
+    return TUDO.sub(troca, do_alto(texto)), list({x: (x, r) for x, r in duvidas}.values())
 
 
 def cmd_texto(o):

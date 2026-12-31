@@ -1,7 +1,8 @@
 """conversa.py: lembranças no WhatsApp. A conversa é inventada."""
 import contextlib
-import io
 import datetime
+import io
+import re
 import sys
 import tempfile
 import unittest
@@ -41,6 +42,23 @@ class Conversa(unittest.TestCase):
             conversa.main([str(self.zip), "--casa", str(self.casa), *args])
         return s.getvalue()
 
+    def guarda(self, *args):
+        """Vê a lista e guarda com o código que apareceu nela, como a pessoa faz."""
+        return self.roda(*args, "--guardar", re.search(r"--guardar (\w{4})", self.roda(*args))[1])
+
+    def troca(self, texto, **anexos):
+        with zipfile.ZipFile(self.zip, "w") as z:
+            z.writestr("Conversa do WhatsApp com Tia Iara.txt", texto)
+            for nome, dados in anexos.items():
+                z.writestr(nome, dados)
+
+    def lista(self):
+        nomes = conversa.nomes
+        nomes.gravar([nomes.linha("Bento Jatobá", nasceu="1880", morreu="1950")], self.casa / "nomes.csv")
+
+    def gravados(self):
+        return sorted(p.relative_to(self.casa).as_posix() for p in self.casa.rglob("*") if p.is_file())
+
     def test_separa_a_lembranca_do_bom_dia(self):
         s = self.roda()
         self.assertIn("Rita Curió / veio do Ipê em 1902", s)
@@ -63,19 +81,79 @@ class Conversa(unittest.TestCase):
         self.assertEqual(m[1]["anexo"], "0001-PHOTO.jpg")
 
     def test_guardar_so_escreve_na_pasta_da_familia(self):
-        self.roda("--guardar")
+        self.guarda()
         self.assertEqual(sorted(p.relative_to(self.pasta).as_posix() for p in self.pasta.rglob("*") if p.is_file()),
                          ["Conversa do WhatsApp com Tia Iara.zip", "minha-familia/audios/2024_conversa_tia-iara.txt", "minha-familia/entrada/PTT-0001.opus"])
         self.assertIn("memória da família", (self.casa / "audios/2024_conversa_tia-iara.txt").read_text("utf-8"))
         with self.assertRaises(SystemExit):
-            self.roda("--guardar")
+            self.guarda()
 
     def test_anexo_de_mesmo_nome_nao_apaga_o_que_ja_estava(self):
         (self.casa / "entrada").mkdir()
         (self.casa / "entrada/PTT-0001.opus").write_bytes(b"outro som")
-        self.roda("--guardar")
+        self.guarda()
         self.assertEqual((self.casa / "entrada/PTT-0001.opus").read_bytes(), b"outro som")
         self.assertEqual((self.casa / "entrada/PTT-0001_2.opus").read_bytes(), b"som")
+
+    def test_nada_e_gravado_sem_ver_a_lista(self):
+        for args in (["--guardar"], ["--guardar", "0000"], ["--sobre", "chego", "--guardar", re.search(r"--guardar (\w{4})", self.roda())[1]]):
+            with self.subTest(args), self.assertRaisesRegex(SystemExit, "Nada foi gravado"):
+                self.roda(*args)
+        self.assertEqual(self.gravados(), [])
+
+    def test_o_codigo_so_aparece_com_a_lista_inteira(self):
+        self.troca("".join(f"12/03/2024 14:0{n} - Iara: a mãe da vó falava do caso {n}\n" for n in range(3)))
+        s = self.roda("--max", "2")
+        self.assertIn("Faltam 1 para ver", s)
+        self.assertNotRegex(s, r"--guardar \w{4}")
+        self.assertRegex(self.roda("--max", "3"), r"--guardar \w{4}")
+
+    def test_tirar_deixa_de_fora_a_mensagem_e_a_foto(self):
+        self.troca("12/03/2024 09:00 - Iara: a mãe da vó veio do Ipê\n12/03/2024 09:01 - Iara: IMG-0007.jpg (arquivo anexado)\n12/03/2024 09:02 - Iara: PTT-0002.opus (arquivo anexado)\n"
+                   "12/03/2024 09:03 - Iara: IMG-0008.jpg (arquivo anexado)\nmeu irmão do tio Zeno no hospital\n", **{"IMG-0007.jpg": b"neto", "PTT-0002.opus": b"som", "IMG-0008.jpg": b"hospital"})
+        with self.assertRaisesRegex(SystemExit, "não achei na lista: 9"):
+            self.roda("--tirar", "9")
+        self.guarda("--tirar", "2,IMG-0007.jpg")
+        self.assertEqual(self.gravados(), ["audios/2024_conversa_tia-iara.txt", "entrada/PTT-0002.opus"])
+        self.assertNotRegex((self.casa / "audios/2024_conversa_tia-iara.txt").read_text("utf-8"), "hospital|IMG-000")
+
+    def test_quem_viu_sem_a_mensagem_nao_guarda_com_ela(self):
+        self.troca("12/03/2024 09:00 - Iara: a mãe da vó veio do Ipê\n12/03/2024 11:00 - Iara: a irmã do tio está internada\n")
+        s = self.roda("--tirar", "2")
+        self.assertNotIn("internada", s)
+        with self.assertRaisesRegex(SystemExit, "Nada foi gravado"):
+            self.roda("--guardar", re.search(r"--guardar (\w{4})", s)[1])
+        self.assertEqual(self.gravados(), [])
+
+    def test_sobrenome_sozinho_nao_escolhe_mensagem(self):
+        self.lista()
+        self.troca("12/03/2024 09:00 - Iara: o Pedro Jatobá operou o joelho ontem\n12/03/2024 11:00 - Iara: o Tomé Jatobá veio do Ipê em 1902\n")
+        s = self.roda()
+        self.assertNotRegex(s, "joelho|Pedro")
+        self.assertRegex(s, r"Tom. Jatob. \(fora da lista\); vida antiga; ano")
+
+    def test_foto_mandada_horas_depois_nao_vem_junto(self):
+        self.troca("12/03/2024 09:00 - Iara: a mãe da vó veio do Ipê\n12/03/2024 09:04 - Iara: PTT-0002.opus (arquivo anexado)\n12/03/2024 22:00 - Iara: IMG-0009.jpg (arquivo anexado)\n",
+                   **{"PTT-0002.opus": b"som", "IMG-0009.jpg": b"neto"})
+        self.assertNotIn("IMG-0009", self.roda())
+        self.guarda()
+        self.assertEqual(self.gravados(), ["audios/2024_conversa_tia-iara.txt", "entrada/PTT-0002.opus"])
+
+    def test_hora_do_iphone_em_ingles(self):
+        m = conversa.mensagens("[3/14/24, 12:05:33 AM] Iara: oi\n[3/14/24, 12:06:00 PM] Iara: oi\n[3/14/24, 2:06:00 PM] Iara: oi")
+        self.assertEqual([x["minuto"] for x in m], [5, 12 * 60 + 6, 14 * 60 + 6])
+
+    def test_certidao_com_espaco_no_nome(self):
+        self.troca("12/03/2024 09:00 - Iara: Certidão da vó Rita.pdf (arquivo anexado)\n12/03/2024 11:00 - Iara: boleto de março.pdf (arquivo anexado)\n", **{"Certidão da vó Rita.pdf": b"papel", "boleto de março.pdf": b"conta"})
+        s = self.roda()
+        self.assertIn("documento: Certidão da vó Rita.pdf", s)
+        self.assertNotIn("boleto", s)
+        self.guarda()
+        self.assertEqual((self.casa / "entrada/Certidão da vó Rita.pdf").read_bytes(), b"papel")
+
+    def test_diz_o_anexo_que_nao_veio(self):
+        self.troca("12/03/2024 09:00 - Iara: a mãe da vó veio do Ipê\n12/03/2024 09:01 - Iara: PTT-0002.opus (arquivo anexado)\n")
+        self.assertIn("Não vieram com a conversa: PTT-0002.opus", self.guarda())
 
     def test_arquivo_que_nao_e_conversa(self):
         ruim = self.pasta / "outro.txt"

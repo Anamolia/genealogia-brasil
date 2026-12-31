@@ -20,6 +20,7 @@ De onde vêm os números, conferidos em 30/12/2026:
   os dados do Serviço de Estatística da Produção, do Ministério da Agricultura, de 1946. Só entram aqui as linhas em que a conta fecha;
 - pataca de 320 réis e cruzado de 400: Banco Central (https://www.bcb.gov.br/content/acessoinformacao/museudocs/pub/Cartilha_Dinheiro_no_Brasil.pdf);
 - cruzeiro no lugar do mil-réis, em 1942: Senado (https://www12.senado.leg.br/manualdecomunicacao/guia-de-economia/unidades-monetarias-brasileiras);
+- légua de sesmaria, de 3.000 braças: é a dos papéis antigos de terra, e a da data de sesmaria da mesma tabela (uma légua por três);
 - palmo, vara, vintém e tostão: uso corrente, sem fonte oficial conferida.
 Não acessa a internet e não grava nada.
 """
@@ -66,6 +67,7 @@ data de sesmaria;3000x9000;PI
 SO_AREA = {"tarefa": [("CE", 3630), ("AL SE", 3053)], "quadra de sesmaria": [("MG", 10890000)]}
 COMPRIDO = {"braca": [("todos", 2.2)], "palmo": [("todos", 0.22)], "vara": [("todos", 1.1), ("AC AM MA CE PB PE SE BA PR GO MG", 2.2)],
             "legua": [("todos", 6000), ("CE RN", 5280), ("RS MA", 6600)]}
+SESMARIA = 6600  # a légua de 3.000 braças. A de 6.000 metros é de uma tabela de 1946
 DINHEIRO = {"conto": 1_000_000, "real": 1, "vintem": 20, "tostao": 100, "pataca": 320, "cruzado": 400}
 UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
 BRACA = 2.2
@@ -90,12 +92,12 @@ def le_reis(texto):
 
 def em_reis(n):
     """1200500 vira 1:200$500."""
-    contos, resto = divmod(int(n), 1_000_000)
+    contos, resto = divmod(round(n), 1_000_000)
     return f"{contos}:{resto // 1000:03}${resto % 1000:03}" if contos else f"{resto // 1000}${resto % 1000:03}"
 
 
 def por_extenso(n):
-    contos, resto = divmod(int(n), 1_000_000)
+    contos, resto = divmod(round(n), 1_000_000)
     mil, reis = divmod(resto, 1000)
     partes = [f"{contos} conto{'s' if contos > 1 else ''}"] * bool(contos) + [f"{mil} mil"] * bool(mil) + [str(reis)] * bool(reis)
     if (contos, mil, reis) == (0, 1, 0):
@@ -186,10 +188,17 @@ def le(texto, uf=""):
             if k < i:
                 moedas.append((dito, n * DINHEIRO[x]))
         elif x in COMPRIDO:
-            for estados, metros in COMPRIDO[x]:
+            def tamanho(metros):
+                return f"{numero(float(n) * metros ** 2 / 10000)} hectares" if quadrada else f"{numero(float(n) * metros)} metros"
+
+            dito += " quadradas" if quadrada else ""
+            de_sesmaria = x == "legua" and p[i + 1:i + 3] == ["de", "sesmaria"]
+            for estados, metros in COMPRIDO[x] if not de_sesmaria else ():
                 if do_estado(estados, uf) and not (uf and estados == "todos" and len(COMPRIDO[x]) > 1 and any(e != "todos" and uf in e.split() for e, _ in COMPRIDO[x]) and x == "legua"):
-                    onde = "" if uf or estados == "todos" else f" (em {estados.replace(' ', ', ')})"
-                    r.append(f"{dito}{' quadradas' if quadrada else ''}: " + (f"{numero(float(n) * metros ** 2 / 10000)} hectares" if quadrada else f"{numero(float(n) * metros)} metros") + onde)
+                    notas = ["tabela de 1946"] * (x == "legua") + [f"em {estados.replace(' ', ', ')}"] * (not uf and estados != "todos")
+                    r.append(f"{dito}: {tamanho(metros)}" + (f" ({', '.join(notas)})" if notas else ""))
+            if x == "legua" and (de_sesmaria or not do_estado("RS MA", uf) or not uf):  # nesses dois a da tabela já é a de sesmaria
+                r.append(f"{dito}: {tamanho(SESMARIA)} (légua de sesmaria, de 3.000 braças, a dos papéis antigos de terra)")
         elif any(t.split()[0] == x for t, _, _ in TERRA):
             tipo = next((t for t, _, _ in TERRA if " " in t and " ".join(p[i:i + len(t.split())]).replace("alqueires", "alqueire").replace("tarefas", "tarefa").rstrip("s") == liso(t)), None)
             if x == "quadra" and p[i + 1:i + 3] == ["de", "sesmaria"]:
@@ -229,7 +238,7 @@ def main(argv=None):
         sys.exit(f'Não conheço o estado "{o.uf}". Use a sigla: MG, SP, BA')
     if o.texto[0].lower() == "soma":
         if len(o.texto) < 3:
-            sys.exit('Diga pelo menos dois valores: soma "1:200$000" "350$500"')
+            sys.exit("Diga pelo menos dois valores, entre aspas simples: soma '1:200$000' '350$500'")
         print("\n".join(soma(o.texto[1:], o.total)))
         return
     r = [linha for t in o.texto for linha in le(t, uf)]

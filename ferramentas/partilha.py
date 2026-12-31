@@ -11,7 +11,8 @@ bens) saem as dívidas. O que sobra se divide ao meio: metade da viúva ou do vi
 igual entre os filhos, e cada parte se chama legítima. Se o monte é 4:800$000 e cada filho levou 300$000, eram oito filhos.
 
 --partes compara os quinhões da lista. Metade, um terço ou um quarto da parte dos outros quer dizer que ali entraram netos, no
-lugar de um filho que já tinha morrido: é um filho que não aparece com o nome dele.
+lugar de um filho que já tinha morrido: é um filho que não aparece com o nome dele. A parte inteira é a maior da lista, se as
+outras são pedaços dela. Se não são, é a que mais se repete.
 
 Quem fez testamento podia separar um pedaço antes. Até 1907 era a terça, um terço da metade dele. O Decreto 1.839, de
 31/12/1907, passou para a metade (art. 2º: https://www2.camara.leg.br/legin/fed/decret/1900-1909/decreto-1839-31-dezembro-1907-580742-publicacaooriginal-103597-pl.html,
@@ -21,21 +22,15 @@ Engana quando houve dote (o filho dotado já tinha recebido, e a parte dele sai 
 desistiu, ou bem que ficou fora da conta. É pista de quantos procurar, e não prova. Não acessa a internet e não grava nada.
 """
 import argparse
-import re
 import sys
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from medidas import em_reis, le_reis  # noqa: E402
 
 FOLGA = Fraction(6, 100)  # quinhão pago em bens nunca sai redondo
-
-
-def le_reis(texto):
-    """ "4:800$000", "350$500" e "80$" em réis. None quando não é valor."""
-    m = re.fullmatch(r"\s*(?:rs\.?\s*)?(?:([\d.]+):)?([\d.]*)[$](\d{3})?\s*(?:r[ée]is|rs\.?)?\s*", texto, re.I)
-    if not m or not any(m.groups()):
-        return None
-    contos, mil, reis = (int((x or "0").replace(".", "") or 0) for x in m.groups())
-    return contos * 1_000_000 + mil * 1000 + reis
 
 
 def valor(texto):
@@ -43,11 +38,6 @@ def valor(texto):
     if not n:
         raise argparse.ArgumentTypeError(f"não entendi \"{texto}\". Escreva como no papel e entre aspas simples: '4:800$000'")
     return n
-
-
-def em_reis(n):
-    contos, resto = divmod(round(n), 1_000_000)
-    return f"{contos}:{resto // 1000:03}${resto % 1000:03}" if contos else f"{resto // 1000}${resto % 1000:03}"
 
 
 def conta(monte, parte, dividas=0, meeiro=True, terca=False, ano=None):
@@ -75,12 +65,19 @@ def certeza(resta, parte, n):
     return ("firme" if perto == [n] else "em dúvida"), perto
 
 
+def pedaco_de(inteira, p):
+    """Em quantos a parte inteira foi dividida para dar p: 1, 2, 3... None quando p não é pedaço dela."""
+    return next((k for k in range(1, 16) if abs(Fraction(inteira, k) - p) <= FOLGA / 2 * Fraction(inteira, k)), None)
+
+
 def netos(partes):
     """Lê as partes de uma lista: quem recebeu inteiro e quem dividiu a parte de um filho que já tinha morrido."""
-    inteira = max(Counter(partes).items(), key=lambda x: (x[1] > 1, x[0]))[0]
+    # um filho vivo e três netos: o valor que se repete é o dos netos, e a parte inteira é a maior
+    repetida = max(Counter(partes).items(), key=lambda x: (x[1] > 1, x[0]))[0]
+    inteira = max(partes) if all(pedaco_de(max(partes), p) for p in partes) else repetida
     grupos, sobra = Counter(), []
     for p in partes:
-        k = next((k for k in range(1, 16) if abs(Fraction(inteira, k) - p) <= FOLGA / 2 * Fraction(inteira, k)), None)
+        k = pedaco_de(inteira, p)
         if k:
             grupos[k] += 1
         else:
@@ -97,6 +94,8 @@ def netos(partes):
     for p in sobra:
         r.append(f"{em_reis(p)} não é fração da parte inteira: veja se houve dote, dívida ou legado")
     r.append(f"Filhos do casal, contando os que já tinham morrido: {ramos}")
+    if grupos[1] == 1 and pedaco_de(inteira, repetida) != 1:
+        r.append(f"Só um recebeu {em_reis(inteira)}. Se o testamento deu a mais para ele, a parte inteira é {em_reis(repetida)}, e a conta muda: leia a partilha.")
     return r
 
 

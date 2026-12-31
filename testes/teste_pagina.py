@@ -50,6 +50,23 @@ class Pagina(unittest.TestCase):
             with self.subTest(ruim), self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                 roda(*ruim)
 
+    def test_ano_inteiro_e_um_trecho_e_nao_duas_imagens(self):
+        s = roda("1899", "140=01/07/1899", "141=08/07/1899")
+        self.assertIn("da imagem 114 à 166", s)
+        self.assertIn("começo, abra a imagem 114", s)
+        self.assertNotIn("Leia as duas", s)
+
+    def test_mes_e_ano_com_as_pontas_achadas(self):
+        lidas = ["10=28/12/1898", "11=04/01/1899", "60=28/12/1899", "61=05/01/1900"]
+        self.assertIn("vai da imagem 10 à 61. Leia todas", roda("1899", *lidas))
+        self.assertIn("Para acertar o fim, abra a imagem", roda("1899", *lidas[:3]))
+        self.assertIn("da imagem 10 à", roda("01/1899", *lidas))
+
+    def test_ano_que_comeca_antes_do_livro_ou_fica_fora_dele(self):
+        self.assertIn("vai da imagem 1 à 30", roda("1899", "1=10/05/1899", "29=28/12/1899", "30=04/01/1900"))
+        self.assertIn("vai da imagem 20 à 40", roda("1899", "--imagens", 40, "20=28/12/1898", "21=03/01/1899", "40=10/08/1899"))
+        self.assertIn("depois da última imagem", roda("1950", "--imagens", 40, "1=28/12/1898", "40=10/08/1899"))
+
 
 if __name__ == "__main__":
     unittest.main()

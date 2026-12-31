@@ -23,8 +23,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import auditar  # noqa: E402
 import faltam  # noqa: E402
 import monta  # noqa: E402
+import nomes  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
 MAE, PAI = (12, 52), (14, 80)
@@ -71,22 +73,12 @@ class Contas:
         p = self.a.p[q]
         for o, k in (("N", "nasc"), ("M", "morte")):
             bloco = p.get(k)
-            texto = str(bloco.get("texto") or "") if isinstance(bloco, dict) else str(bloco or "")
-            if not texto and k == "nasc" or re.match(r"\s*(?:antes|depois|entre)", texto, re.I):
-                limites = re.findall(r"(?<!\d)\d{4}(?!\d)", texto)
-                if re.match(r"\s*antes", texto, re.I) and limites:
-                    self.pista(q, o, None, int(limites[0]), f'a ficha diz "{texto}"')
-                    continue
-                if re.match(r"\s*depois", texto, re.I) and limites:
-                    self.pista(q, o, int(limites[0]), None, f'a ficha diz "{texto}"')
-                    continue
-                if len(limites) > 1:
-                    self.pista(q, o, min(map(int, limites)), max(map(int, limites)), f'a ficha diz "{texto}"')
-                    continue
-            ano, aprox = faltam.ano(bloco, p.get("anos"), morte=o == "M")
+            # "morreu antes de 1921" não diz desde quando: a conta de auditar.py respeita antes, depois e entre
+            ano, aprox, _, de, ate = auditar._limites_data(bloco, p.get("anos"), k)
             if ano:
-                f = REGUA if aprox else 0
-                self.pista(q, o, ano - f, ano + f, f"a ficha diz por volta de {ano}" if aprox else "está na ficha")
+                dito = str((bloco.get("texto") if isinstance(bloco, dict) else bloco) or "")
+                dito = (dito if monta.ano_de(dito) else auditar._pedaco_anos(p.get("anos"), k)).strip(" ,;.")
+                self.pista(q, o, de, ate, "está na ficha" if not aprox else f"a ficha diz por volta de {ano}" if (de, ate) == (ano - REGUA, ano + REGUA) else f'a ficha diz "{dito}"')
         for f in faltam.fatos_da_ficha(p):
             ano, texto = monta.ano_de(f.get("ano")), str(f.get("texto") or "")
             if not ano or re.match(r"(?:nasc|é batiz|morr|falec|é sepult|é enterr)", texto, re.I):
@@ -116,7 +108,10 @@ class Contas:
                 if idade and int(idade[1]) <= VIDA:
                     n = int(idade[1])
                     self.pista(q, "N", ano - n - REGUA, min(ano - n + REGUA, ano), f"{titulo} dá {n} anos")
-                if JA_MORTO.search(papel):
+                if O_FALECIDO.search(papel) and faltam.FATOS["óbito"][0].search(str(d.get("tipo") or "")):
+                    self.pista(q, "N", None, ano, titulo)
+                    self.pista(q, "M", ano - 1, ano, titulo)  # quem morreu no fim de dezembro pode estar no livro de janeiro
+                elif JA_MORTO.search(papel):
                     self.pista(q, "M", None, ano, f"{titulo} diz que já tinha morrido")
                 elif O_FALECIDO.search(papel) or DEPOIS_DA_MORTE.search(str(d.get("tipo") or "")):
                     self.pista(q, "N", None, ano, titulo)
@@ -130,15 +125,33 @@ class Contas:
                 elif papel:
                     self.vivia(q, ano, f"{titulo}: era {papel}", adulto=bool(DE_ADULTO.search(papel)))
 
+    def filhos(self, q):
+        """[(ano, de, até)] do nascimento dos filhos do casal: os mesmos de faltam.filhos, com a folga de quem tem data em dúvida."""
+        f = self.a.p.get(q >> 1)
+        if not f or (q >> 1) in self.a.vivas:
+            return []
+        datas = [auditar._limites_data(f.get("nasc"), f.get("anos"))]
+        for i in monta.lista(f.get("irmaos")):
+            if isinstance(i, dict) and not i.get("lado") and i.get("vivo") is not True:
+                nasceu, morreu = nomes.anos_do_resumo(i.get("anos"))
+                if nasceu and (morreu or nasceu <= self.a.hoje - nomes.VIVO):
+                    datas.append(auditar._limites_data(None, i.get("anos")))
+        return sorted(((ano, de, ate) for ano, _, _, de, ate in datas if ano), key=lambda x: x[0])
+
     def pela_familia(self):
         """Repete até parar: a data de um aperta a do outro, e essa aperta a do seguinte."""
-        dos_filhos = {q: faltam.filhos(self.a, 2 * (q >> 1)) for q in self.quem if q > 1}
-        for q, anos in dos_filhos.items():
-            if not anos:
+        for q in self.quem:
+            crias = self.filhos(q) if q > 1 else []
+            if not crias:
                 continue
             novo, velho = (MAE if q % 2 else PAI)
-            self.pista(q, "N", anos[-1] - velho, anos[0] - novo, f"filhos nascidos {'em ' + str(anos[0]) if len(anos) == 1 or anos[0] == anos[-1] else f'de {anos[0]} a {anos[-1]}'}")
-            self.pista(q, "M", anos[-1] - (0 if q % 2 else 1), None, f"filho nascido em {anos[-1]}")
+            primeiro, ultimo = crias[0][0], crias[-1][0]
+            des, ates = [x for x in crias if x[1]], [x[2] for x in crias if x[2]]
+            porque = f"filhos nascidos {'em ' + str(primeiro) if primeiro == ultimo else f'de {primeiro} a {ultimo}'}" + ("" if all(de == ate for _, de, ate in crias) else ", com data em dúvida")
+            self.pista(q, "N", max(x[1] for x in des) - velho if des else None, min(ates) - novo if ates else None, porque)
+            if des:
+                nasceu, de, ate = max(des, key=lambda x: x[1])
+                self.pista(q, "M", de - (0 if q % 2 else 1), None, f"filho nascido {'em' if de == ate else 'por volta de'} {nasceu}")
         for _ in range(60):
             mudou = False
             for q in self.quem:

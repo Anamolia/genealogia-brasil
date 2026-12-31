@@ -43,6 +43,24 @@ class Partilha(unittest.TestCase):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             roda("--monte", "4:800$000")
 
+    def test_um_filho_vivo_e_tres_netos(self):
+        s = roda("--partes", "300$000", "100$000", "100$000", "100$000")
+        self.assertIn("Parte inteira: 300$000, para 1 herdeiro\n", s)
+        self.assertIn("um terço", s)
+        self.assertRegex(s, "já tinham morrido: 2")
+        self.assertIn("Se o testamento deu a mais para ele", s)
+        self.assertRegex(roda("--partes", "300$000", "150$000", "150$000", "100$000", "100$000", "100$000"), "já tinham morrido: 3")
+
+    def test_maior_que_nao_e_a_parte_inteira(self):
+        s = roda("--partes", "350$000", "300$000", "300$000", "150$000", "150$000")
+        self.assertIn("Parte inteira: 300$000", s)
+        self.assertIn("350$000 não é fração", s)
+
+    def test_os_reis_sao_os_de_medidas(self):
+        import medidas
+        self.assertIs(partilha.le_reis, medidas.le_reis)
+        self.assertIs(partilha.em_reis, medidas.em_reis)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -23,6 +23,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import auditar  # noqa: E402
 import faltam  # noqa: E402
 import monta  # noqa: E402
 
@@ -30,6 +31,7 @@ CASA = AQUI.parent / "minha-familia"
 # quem é só citado não estava lá: o pai do noivo podia morar em outra cidade
 NAO_ESTAVA = re.compile(r"^(?:[oa]s? )?(?:pai|m[ãa]e|av[óô]s?|sogr[oa]|vi[úu]v[oa]|herdeir[oa])\b|j[áa] falecid|citad|procurador|destinat", re.I)
 DEPOIS = re.compile(r"invent[áa]ri|testament|partilha|missa|jornal|escritura", re.I)
+FATO_DEPOIS = re.compile(r"invent[áa]rio|partilha|missa|ex[ée]quia", re.I)  # acontece sem a pessoa. Quem faz o testamento está vivo
 
 
 def ordem(data, ano):
@@ -37,21 +39,28 @@ def ordem(data, ano):
     return (int(m[3]), int(m[2]), int(m[1])) if m and int(m[3]) == ano else (ano, 0, 0)
 
 
+def ultimo_dia(p):
+    """O último dia em que a pessoa podia estar viva, na forma de ordem(). Só com o ano, vale o fim dele. Sem notícia da morte, None."""
+    _, aprox, dia, _, ate = auditar._limites_data(p.get("morte"), p.get("anos"), "morte")
+    return None if not ate else (dia.year, dia.month, dia.day) if dia and not aprox else (ate, 12, 32)
+
+
 def paradas(a, q):
     """[(ordem, lugar, o que aconteceu, é certo que estava lá?)] de uma pessoa, na ordem do tempo."""
     p, r = a.p[q], []
+    fim = ultimo_dia(p)
 
-    def poe(ano, slug, oque, data=None, firme=True):
+    def poe(ano, slug, oque, data=None, firme=True, falecido=False):
         if ano and isinstance(slug, str) and slug:
-            r.append((ordem(data, ano), slug, f"{oque} ({ano})", firme))
+            dia = ordem(data, ano)
+            r.append((min(dia, fim) if falecido and fim else dia, slug, f"{oque} ({ano})", firme))  # o registro do óbito é de um dia depois
 
-    for k, oque, morte in (("nasc", "nasceu", False), ("morte", "morreu", True)):
-        if isinstance(p.get(k), dict):
-            ano, aprox = faltam.ano(p[k], p.get("anos"), morte)
-            poe(ano, p[k].get("lugar"), oque, None if aprox else p[k].get("texto"), not aprox)
+    if isinstance(p.get("nasc"), dict):
+        ano, aprox = faltam.ano(p["nasc"], p.get("anos"))
+        poe(ano, p["nasc"].get("lugar"), "nasceu", None if aprox else p["nasc"].get("texto"), not aprox)
     for f in faltam.fatos_da_ficha(p):
         texto = str(f.get("texto") or "").rstrip(". ")
-        if not re.match(r"(?:nasce|nasceu|morre|morreu|falece)\b(?! (?:o|a) )", texto, re.I):
+        if not re.match(r"(?:nasce|nasceu|morre|morreu|falece)\b(?! (?:o|a) )", texto, re.I) and not FATO_DEPOIS.search(texto):
             poe(monta.ano_de(f.get("ano")), f.get("lugar"), texto[:1].lower() + texto[1:], f.get("data"))
     for d in a.docs:
         for x in monta.lista(d.get("papeis")):
@@ -60,12 +69,19 @@ def paradas(a, q):
                 continue
             batismo = re.search(r"batis|nasc", str(d.get("tipo") or ""), re.I)
             if not NAO_ESTAVA.search(papel) or batismo and re.match(r"(?:[oa] )?(?:pai|m[ãa]e)\b", papel, re.I) and not re.search("falecid", papel, re.I):
-                poe(monta.ano_de(d.get("ano")), d.get("lugar"), f"{papel} em {d.get('titulo')}", d.get("data"), not batismo or q % 2 == 1 or papel[:1].lower() != "p")
+                poe(monta.ano_de(d.get("ano")), d.get("lugar"), f"{papel} em {d.get('titulo')}", d.get("data"), not batismo or q % 2 == 1 or papel[:1].lower() != "p", bool(faltam.FATOS["óbito"][1].search(papel)))
     for filho in {f for f in a.p if f in a.p and f not in a.vivas and (a.dono(2 * f) == q or a.dono(2 * f + 1) == q)}:
         x = a.p[filho]
         if isinstance(x.get("nasc"), dict):
             ano, aprox = faltam.ano(x["nasc"], x.get("anos"))
             poe(ano, x["nasc"].get("lugar"), f"nasceu {a.nome(filho)}, {'filha' if filho % 2 else 'filho'}", x["nasc"].get("texto"), q % 2 == 1 and not aprox)
+    # ninguém muda de cidade depois de morto: o que veio depois sai, e a morte é a última parada
+    r = [x for x in r if not fim or x[0] <= fim]
+    if isinstance(p.get("morte"), dict):
+        ano, aprox = faltam.ano(p["morte"], p.get("anos"), True)
+        lugar, dia = p["morte"].get("lugar"), fim if fim and not aprox else (ano, 12, 32)
+        if ano and isinstance(lugar, str) and lugar and all(x[0] <= dia for x in r):  # data em dúvida, com notícia mais nova da pessoa, não serve de ponta
+            r.insert(0, (dia, lugar, f"morreu ({ano})", not aprox))
     # o mesmo acontecimento, dito na ficha, no papel e no filho, conta uma vez
     vistos, unicas = set(), []
     for x in sorted(r, key=lambda x: (x[0], not x[3])):

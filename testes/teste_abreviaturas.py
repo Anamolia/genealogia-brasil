@@ -49,6 +49,25 @@ class Abreviaturas(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 roda("texto", a, "--saida", b)
 
+    def test_nossa_senhora(self):
+        for escrito in ("N. S. da Conceição", "N. S.ª da Conceição", "N. Sr.ª da Conceição", "N.S. da Conceição", "Nossa S.ª da Conceição"):
+            with self.subTest(escrito):
+                self.assertIn("freguezia de Nossa Senhora da Conceição", roda("texto", f"freguezia de {escrito}", "--limpo"))
+        s = roda("texto", "na matriz de N. S. do Rosario")
+        self.assertIn("N[ossa] S[enhora] do Rosario", s)
+        self.assertNotIn("S[ão]", s)
+
+    def test_nosso_senhor(self):
+        self.assertIn("anno de N[osso] S[enhor] Jesus Christo", roda("texto", "anno de N. S. Jesus Christo"))
+        self.assertIn("N. S.: Nosso Senhor ou Nossa Senhora", roda("texto", "capella de N. S. do Bonfim"))
+
+    def test_inicial_de_nome_fica_como_esta(self):
+        self.assertIn("Bento N. Sabiá", roda("texto", "Bento N. Sabiá"))
+
+    def test_s_com_a_pode_ser_senhora_e_rmo_e_reverendissimo(self):
+        self.assertIn("Senhora", roda("uma", "S.ª"))
+        self.assertIn("R[everendíssi]mo P[adr]e", roda("texto", "o R.mo P.e vigario"))
+
 
 if __name__ == "__main__":
     unittest.main()

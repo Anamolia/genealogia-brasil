@@ -5,14 +5,16 @@
   python3 ferramentas/assento.py minha-familia/transcricoes/batismo.txt
   python3 ferramentas/assento.py batismo.txt --conferir     diz quem do papel já está na lista de nomes e quem é novo
   python3 ferramentas/assento.py livro.txt --csv livro.csv  um assento por parágrafo: vira uma tabela que abre no Excel
+  python3 ferramentas/assento.py batismo.txt --ano 1870     quando o assento não diz o ano ("do dito anno")
 
 O padre escrevia sempre na mesma ordem, com as mesmas palavras. O script usa essa fórmula para separar cada pessoa e o papel
 dela, em batismo, casamento e óbito, com a escrita da época ("f.o leg.mo", "baptizei", "receberam em matrimonio"). Os avós e os
 padrinhos, que passam batido em uma leitura rápida, saem na lista.
 
 É um rascunho para você conferir com a foto: o que ele não achou aparece como "não achei", e o que não encaixa fica de fora.
-Transcrição ruim dá nome ruim. Não muda nenhum arquivo e não acessa a internet. O nome de quem pode estar vivo não sai: assento
-de menos de 110 anos mostra só o aviso.
+Transcrição ruim dá nome ruim. Não muda nenhum arquivo e não acessa a internet. O nome de quem pode estar vivo não sai: vale o ano
+mais novo que aparece no texto, mesmo sem o dia, e assento de menos de 110 anos mostra só o aviso, também o de óbito. Sem ano
+nenhum, o script não mostra nomes e pede o ano.
 """
 import argparse
 import datetime
@@ -109,6 +111,7 @@ def le_datas(texto, tipo):
     achadas = [x for x in datas.ler(texto) if x["de"]]
     papel = next((x for x in achadas if x["de"] == x["ate"] and not re.match("nascimento", x["como"])), None)
     r = {"data": f"{papel['de']:%d/%m/%Y}" if papel else ""}
+    anos = [n for n, _, _ in datas.Texto(texto).p if isinstance(n, int) and 1400 <= n <= 2100]  # "em maio de 1990" também conta
     if tipo == "batismo":
         plano = "".join(c for c, _ in datas.reta(texto))
         for x in achadas:
@@ -118,11 +121,11 @@ def le_datas(texto, tipo):
             if re.search(r"nas[cs]\w*[^.;]{0,30}$|\bnat[oa]\b[^.;]{0,20}$", plano[max(0, onde - 45):onde]):
                 r["nascimento"] = f"{x['de']:%d/%m/%Y}"
                 break
-    return r, (papel["de"].year if papel else None)
+    return r, max(anos + [x["ate"].year for x in achadas], default=None)
 
 
-def ler(texto):
-    """{campo: valor} de um assento. Os campos que não apareceram ficam de fora."""
+def ler(texto, ano=None):
+    """{campo: valor} de um assento. Os campos que não apareceram ficam de fora. ano: o do livro, quando o texto não diz."""
     texto = re.sub(r"[-=]\s*\n\s*(?=[a-zà-ú])", "", texto)
     plano = re.sub(r"\s+", " ", texto).strip()
     onde = [(m.start(), t) for t, rx in TIPOS if (m := rx.search(plano))]
@@ -130,9 +133,9 @@ def ler(texto):
         return {}
     tipo = "casamento" if any(t == "casamento" for _, t in onde) and not re.search(r"\bpadrinhos\b", plano, re.I) else min(onde)[1]
     r = {"tipo": tipo}
-    d, ano = le_datas(plano, tipo)
+    d, do_texto = le_datas(plano, tipo)
     r.update({k: v for k, v in d.items() if v})
-    r["_ano"] = ano
+    r["_ano"] = max(do_texto or 0, ano or 0)
     m = LUGAR.search(plano)
     if m:
         r["lugar"] = arruma(m["l"])
@@ -181,9 +184,9 @@ def ler(texto):
 
 
 def protegido(r, hoje):
-    """O assento pode ser de alguém vivo?"""
+    """O assento pode citar alguém vivo? Sem o ano não dá para saber, e vale o sim."""
     ano = r.get("_ano")
-    return bool(ano) and ano > hoje - nomes.VIVO
+    return not ano or ano > hoje - nomes.VIVO
 
 
 def confere(r, familia):
@@ -212,9 +215,11 @@ def mostra(r, hoje, familia=None):
     if not r:
         return ["Não reconheci batismo, casamento nem óbito neste texto. Mande o assento inteiro, como está no papel."]
     if protegido(r, hoje):
-        if r["tipo"] == "óbito":  # quem morreu pode sair; os pais, o cônjuge e quem mais o papel cita podem estar vivos
-            return [f"  {ROTULO[k]}: {r[k]}" for k in ("tipo", "data", "pessoa", "idade") if r.get(k)] + ["  O papel é recente: os parentes citados podem estar vivos, e por isso ficam de fora."]
-        return [f"{r['tipo'].capitalize()} de {r['_ano']}: pode ser de alguém que está vivo, e por isso não mostro os nomes."]
+        if not r.get("_ano"):
+            return [f"{r['tipo'].capitalize()} sem o ano: sem ele não sei se alguém citado está vivo, e por isso não mostro os nomes. Diga o ano do livro: --ano 1870"]
+        # nem o nome do morto: "falleceu em casa de Fulano" engana a leitura, e Fulano pode estar vivo
+        return [f"{r['tipo'].capitalize()} de {r['_ano']}: pode citar alguém que está vivo, e por isso não mostro os nomes.",
+                f"O assento é antigo, e {r['_ano']} é de um carimbo ou de uma nota? Tire esse número do texto e rode de novo."]
     linhas = [f"  {ROTULO[k]}: {r[k].replace('|', ', ')}" for k in CAMPOS if r.get(k)]
     falta = [ROTULO[k].lower() for k in ESPERA[r["tipo"]] if not r.get(k)]
     if falta:
@@ -238,20 +243,26 @@ def main(argv=None, hoje=None):
     ap.add_argument("texto", help="o texto do assento, ou um arquivo .txt")
     ap.add_argument("--conferir", action="store_true", help="procura cada pessoa em minha-familia/nomes.csv")
     ap.add_argument("--csv", type=Path, help="grava uma tabela, com um assento por linha")
+    ap.add_argument("--ano", type=int, help="o ano do livro, para o assento que não diz")
     o = ap.parse_args(argv)
+    if o.ano is not None and not 1400 <= o.ano <= hoje:
+        ap.error(f"--ano vai de 1400 a {hoje}")
     texto = o.texto
     if len(texto) < 260 and "\n" not in texto and Path(texto).is_file():
         from buscar_texto import ler_texto
         texto = ler_texto(Path(texto))
     elif texto.lower().endswith(".txt"):
         sys.exit(f"Não achei {texto}")
-    lidos = [ler(b) for b in assentos(texto)]
+    lidos = [ler(b, o.ano) for b in assentos(texto)]
     if o.csv:
         if o.csv.exists():
             sys.exit(f"Já existe {o.csv}. Escolha outro nome.")
         livres = [r for r in lidos if r and not protegido(r, hoje)]
         tabela_csv.gravar(o.csv, [{k: r.get(k, "") for k in CAMPOS} for r in livres], CAMPOS)
-        print(f"{len(livres)} assentos em {o.csv}" + (f". Ficaram de fora {len(lidos) - len(livres)}, recentes ou sem a fórmula do assento" if len(livres) < len(lidos) else ""))
+        sem_ano = sum(1 for r in lidos if r and not r.get("_ano"))
+        print(f"{len(livres)} assentos em {o.csv}" + (f". Ficaram de fora {len(lidos) - len(livres)}, recentes, sem o ano ou sem a fórmula do assento" if len(livres) < len(lidos) else ""))
+        if sem_ano:
+            print(f"Sem o ano: {sem_ano}. Diga o ano do livro com --ano, e eles entram.")
         return
     familia = nomes.ler() if o.conferir else None
     if o.conferir and not familia:

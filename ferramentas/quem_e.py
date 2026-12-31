@@ -3,16 +3,21 @@
 
   python3 ferramentas/quem_e.py                          junta as fotos sem ninguém anotado em minha-familia/quem-e.html
   python3 ferramentas/quem_e.py fotos/album-1950         só as fotos desta pasta de minha-familia
+  python3 ferramentas/quem_e.py --tirar IMG_2031.jpg     faz a página sem esta foto. Pode repetir
   python3 ferramentas/quem_e.py --max 10                 menos fotos por vez, para não cansar nem pesar (o normal é 20)
   python3 ferramentas/quem_e.py trazer respostas.txt     guarda as respostas ao lado de cada foto
 
-Mande a página como arquivo, ou abra no computador e sente do lado dela. Uma foto por vez, letra grande: ela toca em cada rosto e
+Abra no computador e sente do lado dela, ou mande a página como arquivo. Uma foto por vez, letra grande: ela toca em cada rosto e
 escreve o nome, conta onde e quando foi, ou diz que não sabe. No fim, um botão copia ou manda tudo de volta. Foto sem nome é a que
 some primeiro: só quem conheceu sabe quem é.
 
-A página funciona sem internet, não manda nada sozinha e guarda o que já foi escrito naquele aparelho. As fotos vão dentro do arquivo:
-mande só para quem é da família. "trazer" escreve um .txt com o nome da foto, que o nomes.py já sabe ler, e soma os nomes no
-arquivos.csv. Se o texto já existe, a resposta vai para o fim dele. Nada é apagado, e só minha-familia/ é tocada.
+As fotos vão dentro do arquivo. O script olha só a pasta fotos/ e mostra o nome de cada uma que entrou: abra a página e confira antes
+de mandar. Foto de documento e foto de gente viva não saem do computador: tire com --tirar. Mande só para quem é da família.
+
+No iPhone e no iPad o arquivo abre só como prévia, e a página não funciona: ela mesma avisa. Use um computador ou um Android.
+Ela não precisa de internet, não manda nada sozinha e guarda o que já foi escrito naquele aparelho. "trazer" escreve um .txt com o
+nome da foto, que o nomes.py já sabe ler, e soma os nomes no arquivos.csv. Se o texto já existe, a resposta vai para o fim dele.
+Nada é apagado, e só minha-familia/ é tocada.
 """
 import argparse
 import json
@@ -31,9 +36,13 @@ import tabela_csv  # noqa: E402
 CASA = AQUI.parent / "minha-familia"
 ABRE = {".jpg", ".jpeg", ".png", ".webp"}  # o que todo navegador mostra
 TETO = 15_000_000
+# "não lembro", "sei lá", "acho que é a Rita" e "Rita?" ficam escritos ao lado da foto, mas não viram nome no índice
+SEM_CERTEZA = re.compile(r"(?:nao|nem sei|sei la|esqueci|desconheci\w*|ninguem|sem nome|talvez|acho|parece|sera|nunca vi)\b|.*\?")
 PAGINA = r"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quem é?</title>
+<script>document.documentElement.dataset.js = 'vai'; // a prévia do iPhone e do Mac não roda isto, e aí aparece o aviso de .semjs</script>
 <style>
+html:not([data-js]) body>:not(.semjs),[data-js] .semjs{display:none!important}.semjs{max-width:680px;margin:0 auto;padding:max(32px,8vh) 24px 48px}.semjs ul{padding:0;margin:26px 0;list-style:none;border-top:1px solid var(--fio)}.semjs li{padding:14px 0;border-bottom:1px solid var(--fio)}.semjs li b{display:block}
 :root{color-scheme:light;--fundo:#f6f1e7;--folha:#fffdf8;--tinta:#221d16;--leve:#665d50;--fio:#d9cfbd;--cor:#7a3b22;--sobre:#fff;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#17130e;--folha:#221d16;--tinta:#f5eee2;--leve:#b9ad9a;--fio:#453c30;--cor:#e2a17f;--sobre:#2a1409}}
 *{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:20px/1.5 var(--sans)}button,input,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
@@ -48,7 +57,10 @@ input,textarea{width:100%;min-height:54px;padding:10px 14px;border:1px solid var
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--folha);border-top:1px solid var(--fio);display:flex;gap:12px;justify-content:center;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}nav span{min-width:90px;text-align:center;font-variant-numeric:tabular-nums}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.5 var(--sans);background:var(--folha);border:1px solid var(--fio);border-radius:10px;padding:18px}
 @media (max-width:560px){h1{font-size:36px}h2{font-size:27px}main{padding:14px 14px 110px}.bt{padding:0 16px}nav span{min-width:64px}}
-</style></head><body><main>
+</style></head><body>
+<div class="semjs"><h1>Quem é?</h1><p><b>Aqui é só uma prévia, e nela os botões não funcionam.</b> As fotos estão no arquivo: falta abrir em outro lugar.</p>
+<ul><li><b>No iPhone e no iPad</b>Não dá para usar por aqui. Abra em um computador, ou veja as fotos junto com quem mandou.</li><li><b>No Android</b>Toque no arquivo e escolha o Chrome ou outro navegador.</li><li><b>No computador</b>Salve o arquivo e abra com dois cliques.</li></ul><p>Já está no navegador? Atualize o navegador e abra de novo.</p></div>
+<main>
 <section class="capa" id="capa"><h1>Quem é?</h1><p>A família guardou estas fotos, e ninguém escreveu os nomes atrás. Você conhece alguém?</p>
 <ul class="passos"><li>Toque no rosto da pessoa e escreva quem é. Vale o apelido, ou "a irmã da Rita".</li><li>Não conhece ninguém? Passe para a próxima.</li><li>No fim, mande as respostas de volta. Pode parar e continuar outro dia, neste mesmo aparelho.</li></ul>
 <label for="quem">Seu nome</label><input id="quem" autocomplete="name"><div class="acoes"><button class="bt cheio" id="comeca" type="button">Ver as fotos</button></div></section>
@@ -99,16 +111,29 @@ const diz = t => { $('aviso').textContent = t; };
 async function copia() { try { await navigator.clipboard.writeText(texto()); } catch { const s = getSelection(), g = document.createRange(); g.selectNodeContents($('texto')); s.removeAllRanges(); s.addRange(g); if (!document.execCommand('copy')) return diz('Não deu para copiar sozinho. O texto está marcado embaixo: copie por ali.'); } diz('Copiado. Agora cole na conversa com quem te mandou a página.'); }
 $('copia').onclick = copia; $('manda').onclick = async () => { if (!navigator.share) return copia(); try { await navigator.share({ text: texto() }); } catch (e) { if (e.name !== 'AbortError') copia(); } };
 $('baixa').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto()], { type: 'text/plain' })); a.download = 'respostas.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); diz('Baixei o arquivo respostas.txt.'); };
-</script></body></html>
+document.documentElement.dataset.js = 'pronta';
+</script>
+<script>if (document.documentElement.dataset.js !== 'pronta') delete document.documentElement.dataset.js; // navegador velho: melhor o aviso do que botões que não respondem</script>
+</body></html>
 """
 
 
 def sem_nome(casa, pasta=None):
     """As fotos sem ninguém anotado: nem no índice, nem em um .txt ao lado."""
     indice = {x["arquivo"]: x for x in arquivos.ler(casa)}
-    onde = [pasta] if pasta else ["fotos", "entrada"]
-    todas = [p for p in arquivos.todos(casa, onde) if p.suffix.lower() in arquivos.IMAGEM]
+    # entrada/ tem de tudo que ninguém leu, até documento de gente viva: só entra se a pessoa pedir pelo nome
+    todas = [p for p in arquivos.todos(casa, [pasta or "fotos"]) if p.suffix.lower() in arquivos.IMAGEM]
     return [p for p in todas if not (indice.get(p.relative_to(casa).as_posix()) or {}).get("pessoas") and not p.with_suffix(".txt").exists()]
+
+
+def tira(casa, fotos, nomes_fora):
+    """As fotos sem as que a pessoa tirou, pelo caminho ou só pelo nome do arquivo."""
+    for nome in nomes_fora:
+        saem = [p for p in fotos if nome.replace("\\", "/") in (p.relative_to(casa).as_posix(), p.name)]
+        if not saem:  # um nome errado deixaria na página justo a foto que era para sair
+            sys.exit(f"--tirar: não achei {nome} entre as fotos sem nome. A página não foi feita.")
+        fotos = [p for p in fotos if p not in saem]
+    return fotos
 
 
 def pagina(casa, fotos):
@@ -169,7 +194,7 @@ def trazer(casa, arquivo):
                 f.write(("\n\n" if tinha.strip() else "") + bloco)
             guardadas += 1
             linha = next((x for x in indice if x["arquivo"] == foto.relative_to(raiz).as_posix()), None)
-            novos = [g.replace("|", "/") for g in r["gente"] if not re.search(r"^n[ãa]o (?:sei|conhe)|\?$", g, re.I)]
+            novos = [g.replace("|", "/") for g in r["gente"] if not SEM_CERTEZA.match(nomes.limpo(g))]
             if linha is not None and novos:
                 tem = nomes.partes(linha["pessoas"])
                 linha["pessoas"] = "|".join(tem + [g for g in dict.fromkeys(novos) if nomes.limpo(g) not in {nomes.limpo(t) for t in tem}])
@@ -185,6 +210,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("oque", nargs="?", help='uma pasta de fotos dentro de minha-familia, ou "trazer"')
     ap.add_argument("respostas", nargs="?", type=Path, help="com trazer: o arquivo de texto com as respostas")
+    ap.add_argument("--tirar", metavar="FOTO", action="append", default=[], help="deixa esta foto fora da página. Pode repetir")
     ap.add_argument("--max", type=int, default=20, help="quantas fotos por página (o normal é 20)")
     ap.add_argument("--saida", type=Path, help="o normal é minha-familia/quem-e.html")
     ap.add_argument("--casa", type=Path, default=CASA, help="a pasta da família (padrão: minha-familia)")
@@ -202,19 +228,26 @@ def main(argv=None):
         if not alvo or casa.resolve() not in alvo.resolve().parents:
             sys.exit(f"Não achei a pasta {o.oque} dentro de {casa}.")
         pasta = alvo.resolve().relative_to(casa.resolve()).as_posix()
-    fotos = sem_nome(casa, pasta)
+    fotos = tira(casa, sem_nome(casa, pasta), o.tirar)
+    if o.tirar and not fotos:
+        sys.exit("Você tirou todas. A página não foi feita. Se há uma feita antes, ela ainda tem as fotos: não mande.")
     boas = [p for p in fotos if p.suffix.lower() in ABRE]
     if len(boas) < len(fotos):
         print(f"{len(fotos) - len(boas)} em HEIC, TIF ou GIF ficaram de fora, porque o navegador pode não abrir. Salve como JPG.")
     if not boas:
         if not fotos:
-            print("Nenhuma foto sem nome. Todas têm alguém anotado no arquivos.csv ou um .txt ao lado.")
+            print(f"Nenhuma foto sem nome em {pasta or 'fotos'}/. Todas têm alguém anotado no arquivos.csv ou um .txt ao lado." + ("" if pasta else " As de entrada/ ficam de fora, porque ali pode haver documento: se são retratos, passe para fotos/."))
         return
-    texto = pagina(casa.resolve(), [p.resolve() for p in boas[:o.max]])
+    vao = boas[:o.max]
+    texto = pagina(casa.resolve(), [p.resolve() for p in vao])
     saida = o.saida or casa / "quem-e.html"
     saida.write_text(texto, "utf-8")
-    n = min(len(boas), o.max)
+    n = len(vao)
     print(f"{n} {'foto' if n == 1 else 'fotos'} em {saida}" + (f". Faltam {len(boas) - o.max}: faça outra página depois que as respostas voltarem" if len(boas) > o.max else ""))
+    for p in vao:
+        print(f"  {p.relative_to(casa).as_posix()}")
+    print("Antes de mandar, abra a página e olhe uma por uma. Foto de documento e de gente viva não sai do computador: faça de novo com --tirar e o nome dela.")
+    print("Ela tem iPhone ou iPad? Lá a página não funciona. Mostre no computador, ou use um Android.")
     if len(texto) > TETO:
         print(f"A página ficou com {len(texto) / 1e6:.0f} MB. Para mandar pelo celular, use --max menor.")
     print("Quando a resposta chegar, salve em um arquivo e rode: python3 ferramentas/quem_e.py trazer respostas.txt")

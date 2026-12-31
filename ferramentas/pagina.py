@@ -7,7 +7,7 @@
 Livro de igreja ou de cartório sem índice, com centenas de imagens? Abra uma perto do começo e uma perto do fim, leia a data de
 cada uma e conte aqui: IMAGEM=DATA. O script diz qual abrir agora. Abra, leia a data, acrescente e rode de novo: em geral três
 ou quatro imagens bastam, no lugar de folhear o livro todo. A data pode vir como no papel: "150=dezoito de setembro de 1899".
-Só o ano ou o mês também serve: 150=1899, 150=09/1899.
+Só o ano ou o mês também serve: 150=1899, 150=09/1899. Procurando um mês ou um ano inteiro, ele diz de que imagem a que imagem ler.
 
 Ele avisa quando as datas voltam para trás (dois livros no mesmo filme, ou registro lançado depois), quando o dia fica antes
 da primeira ou depois da última imagem lida, e quanto o livro anda por imagem. É uma estimativa: há meses com muito batismo e
@@ -83,13 +83,37 @@ def ritmo(passo):
     return f"O livro anda {passo:.0f} dia{'s' if passo >= 1.5 else ''} por imagem, em média." if passo >= 1 else f"O livro tem perto de {1 / passo:.0f} imagens por dia."
 
 
+def conta_periodo(pontos, de, ate, total, quer):
+    """Um mês ou um ano ocupa muitas imagens: diz a do começo, a do fim e qual abrir para acertar. None quando o período todo cai fora do livro."""
+    a, b = procura(pontos, de, total), procura(pontos, ate, total)
+    if a["como"] == b["como"] and a["como"] in ("acabou", "comecou"):
+        return None
+    comeco = a["abra"] or (a["de"] if a["como"] == "achou" else 1)
+    fim = b["abra"] or (b["ate"] if b["como"] == "achou" else b["de"])
+    abra = a["abra"] or b["abra"]
+    if not abra:
+        r = [f"{quer}: vai da imagem {comeco} à {fim}. Leia todas, até o fim da última página."]
+    else:
+        r = [f"{quer}: pela conta, vai mais ou menos da imagem {comeco} à {fim}. É o trecho todo para ler, e não uma imagem só.",
+             f"Para acertar o {'começo' if a['abra'] else 'fim'}, abra a imagem {abra}, leia a data e rode de novo com {abra}=DATA."]
+    if b["passo"]:
+        folga = round(31 / b["passo"])
+        r.append(ritmo(b["passo"]))
+        if not abra and folga and (not total or fim < total):
+            r.append(f"Não está ali? O batismo podia vir semanas depois do nascimento: leia até a imagem {min(fim + folga, total or fim + folga)}.")
+    return r
+
+
 def conta(pontos, de, ate, total):
     volta = [f"Atenção: a imagem {b[0]} ({b[1]:%d/%m/%Y}) é mais antiga que a {a[0]} ({a[1]:%d/%m/%Y})." for a, b in fora_de_ordem(pontos)]
     if volta:  # com dois livros no mesmo filme, a conta única mandaria para o lugar errado
         return volta + ["Pode haver dois livros no mesmo filme, folhas fora de ordem ou uma data lida errado. Releia a data; se for isso mesmo, faça a conta em cada parte, só com as imagens dela."]
+    quer = f"{de:%d/%m/%Y}" if de == ate else f"{de:%d/%m/%Y} a {ate:%d/%m/%Y}"
+    periodo = conta_periodo(pontos, de, ate, total, quer) if de != ate else None
+    if periodo:
+        return periodo
     alvo = de + (ate - de) / 2
     r, x = [], procura(pontos, alvo, total)
-    quer = f"{de:%d/%m/%Y}" if de == ate else f"{de:%d/%m/%Y} a {ate:%d/%m/%Y}"
     if x["como"] == "achou":
         r.append(f"{quer}: está na imagem {x['de']} ou na {x['ate']}. Leia as duas, até o fim da página.")
     elif x["como"] == "entre":

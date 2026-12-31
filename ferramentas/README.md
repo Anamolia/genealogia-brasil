@@ -13,13 +13,15 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
 | `perguntas.py` | A mensagem pronta para o parente mais velho, com as perguntas que mais ajudam a sua árvore agora. Não entrega a resposta e não envia nada |
 | `copia.py` | Cópia de segurança de `minha-familia/`, que o git ignora: um `.zip` com data, fora do repositório e conferido na hora |
-| `juntar.py` | Junta a pesquisa do primo com a sua: nomes, buscas feitas e papéis que você não tem. Primeiro só mostra; com `--fazer`, junta, e o seu nunca é trocado |
+| `juntar.py` | Junta a pesquisa do primo com a sua: nomes, buscas feitas e papéis que você não tem. Primeiro só mostra, campo por campo; com `--fazer`, junta. O seu nunca é trocado, e nome igual sozinho não junta ninguém |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
 | `proximo.py` | **E agora?** As poucas coisas que mais destravam a árvore, em ordem: o que já se resolve com os papéis de casa e a busca que decide mais gente, com o motivo, o endereço e o que procurar no mesmo livro. Junta `provas.py`, `faltam.py`, `buscas.py` e `links.py` |
 | `provas.py` | Em que papel está escrito cada passo de filho para pai ou mãe, com as cópias contadas uma vez só: o que já pode subir de nível, o que falta conferir e **quanto vale o caminho até um antepassado** |
 | `linha.py` | A **linha direta** até um antepassado, para quem vai juntar certidão: que papel há de cada pessoa, onde falta gente e onde o nome está escrito de outro jeito. `--tabela` faz a lista para guardar |
 | `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
 | `janela.py` | Em que **anos procurar** o nascimento e a morte de quem não tem data, com todas as pistas da árvore cruzadas |
+| `mudancas.py` | Entre que anos cada um **mudou de cidade ou chegou ao Brasil**, pelo último papel de lá e pelo primeiro daqui |
+| `descendentes.py` | Todos os descendentes de um antepassado, numerados por geração: a lista para a reunião da família |
 | `links.py` | O **endereço pronto** de cada busca, para o papel que falta de cada pessoa: pelo nome, só pelos pais, pelo cônjuge, na folha inteira. `--pagina` faz uma página com um botão por busca. Ainda sem árvore? `--nome` |
 | `pedido.py` | O **e-mail pronto** para perguntar ao cartório ou à igreja que registros eles têm, com o que falta na árvore, separado por cidade. Você põe o seu nome e manda |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
@@ -39,7 +41,6 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
 | `sobrenomes.py` | Os sobrenomes da árvore, com as grafias já vistas, e **quem é o mais antigo de cada um**: é onde a busca continua |
-| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
 | `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `mesma.py` | É a mesma pessoa? Põe dois registros lado a lado e diz o que bate, o que pesa contra e que papel resolve. Compara duas pessoas da árvore, uma da árvore com um papel que você achou, ou dois papéis. Sem nome nenhum, lista quem tem nome repetido na árvore. Nunca junta ninguém |
@@ -50,7 +51,8 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
 | `aniversarios.py` | As datas da família nos próximos dias (nascimento, casamento, morte) e quantos anos fazem. `--agenda` grava um arquivo para o Google, o iPhone ou o Outlook |
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
-| `conversa.py` | Acha as lembranças da família na conversa exportada do WhatsApp, com os áudios e as fotos que vieram junto. Só no seu computador |
+| `conversa.py` | Acha as lembranças da família na conversa exportada do WhatsApp, com os áudios e as fotos que vieram logo depois. Só grava a lista que você já viu. Se é o Claude que roda, as mensagens mostradas entram na conversa com ele |
+| `quem_e.py` | As fotos sem nome de `fotos/` viram uma página: a avó toca no rosto, diz quem é, e a resposta volta para a sua pasta. Mostra quais fotos entraram, para tirar as de gente viva antes de mandar. Não funciona no iPhone |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
 | `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |

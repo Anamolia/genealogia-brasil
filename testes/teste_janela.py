@@ -68,6 +68,31 @@ class Janela(Base):
         with self.assertRaises(SystemExit):
             self.roda("--pessoa", "Quirino")
 
+    def test_morreu_antes_de_nao_diz_desde_quando(self):
+        self.grava(gente(4, "Bento Jatobá", 1885, 1950), gente(8, "Simão Jatobá", anos="cerca de 1859, morreu antes de 1921"))
+        s = self.roda("--pessoa", "Simão Jatobá")
+        self.assertIn("nasceu entre 1854 e 1864", s)
+        self.assertIn("morreu entre 1884 e 1921", s, "o filho de 1885 dá o começo, e não 1916")
+        self.assertIn('não depois de 1921: a ficha diz "morreu antes de 1921"', s)
+
+    def test_o_em_duvida_do_nascimento_nao_mexe_na_morte(self):
+        self.grava(gente(4, "Bento Jatobá", 1885, 1950), gente(8, "Simão Jatobá", anos="entre 1850 e 1860, morreu em 1901"))
+        s = self.roda("--pessoa", "Simão Jatobá")
+        self.assertIn("nasceu entre 1850 e 1860", s)
+        self.assertIn("morreu em 1901", s)
+
+    def test_filho_com_data_em_duvida_nao_vira_briga(self):
+        self.grava(gente(4, "Bento Jatobá", "cerca de 1880", 1950), gente(9, "Rita Curió", None, 1878))
+        s = self.roda("--pessoa", "Rita Curió")
+        self.assertNotIn("não cabem juntas", s)
+        self.assertIn("nasceu entre 1823 e 1866", s)
+
+    def test_o_papel_de_obito_fecha_a_morte(self):
+        self.grava(gente(4, "Bento Jatobá", 1880, 1950), gente(9, "Rita Curió"))
+        papel = {"slug": "o", "titulo": "Óbito de 1901", "tipo": "óbito", "ano": 1901, "papeis": [{"pos": 9, "papel": "a falecida"}]}
+        (self.pasta / "documentos.json").write_text(json.dumps({"documentos": [papel]}), "utf-8")
+        self.assertIn("Rita Curió morreu entre 1900 e 1901", self.roda("--pessoa", "Rita Curió"))
+
 
 if __name__ == "__main__":
     unittest.main()

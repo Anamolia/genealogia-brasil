@@ -10,10 +10,8 @@ Comece pela localidade no catálogo do FamilySearch e compare o nome antigo com 
 
 | Fonte | O que procurar | Idioma | Acesso ao endereço |
 |---|---|---|---|
-| [23andMe](https://23andme.com/) | DNA, índices | inglês | redirecionou |
 | [Academia.edu](https://www.academia.edu/) | estudos, fundos e séries | multilíngue | HTTP 403 |
 | [Ancestry](https://www.ancestry.com/) | parentesco e famílias, índices | multilíngue | HTTP 403 |
-| [AncestryDNA](https://www.ancestry.com/dna/) | parentesco e famílias, DNA, índices | multilíngue | HTTP 403 |
 | [AncientFaces](https://www.ancientfaces.com/) | fotografias, biografias | inglês | HTTP 403 |
 | [BillionGraves](https://billiongraves.com/) | sepultamentos, lugares e mapas | multilíngue | HTTP 403 |
 | [British Library — Endangered Archives Programme](https://eap.bl.uk) | livros e estudos, fundos e séries, índices, manuscritos | inglês | sem título detectado — [Guia do projeto](../nacional.md) |
@@ -27,9 +25,7 @@ Comece pela localidade no catálogo do FamilySearch e compare o nome antigo com 
 | [FamilySearch — Explore Historical Images](https://www.familysearch.org/en/records/images/) | imagens, índices | multilíngue | respondeu |
 | [FamilySearch — árvores e famílias](https://www.familysearch.org/tree/overview) | árvores e famílias | multilíngue | redirecionou |
 | [FamilySearch — inventários e testamentos](https://www.familysearch.org/en/search/full-text/) | inventários e testamentos, terras e imóveis, pesquisa por nome, arquivos digitais | multilíngue | respondeu — [Guia do projeto](../rio-grande-do-sul.md) |
-| [FamilyTreeDNA](https://familytreedna.com/) | índices, DNA | inglês | redirecionou |
 | [Find a Grave](https://www.findagrave.com/) | sepultamentos, estudos de família, fotografias | multilíngue | HTTP 403 |
-| [GEDmatch](https://www.gedmatch.com/) | DNA, índices | multilíngue | respondeu |
 | [Geneanet](https://www.geneanet.org/) | estudos de família, índices, árvores e famílias, arquivos digitais | multilíngue | HTTP 403 |
 | [Geni](https://www.geni.com/) | parentesco e famílias | multilíngue | sem título detectado |
 | [Google Books](https://books.google.com/) | livros e estudos, árvores e famílias, arquivos digitais | multilíngue | respondeu |
@@ -37,8 +33,7 @@ Comece pela localidade no catálogo do FamilySearch e compare o nome antigo com 
 | [HathiTrust Digital Library](https://www.hathitrust.org/) | livros e estudos, arquivos digitais, lugares e mapas, jornais | inglês | HTTP 403 |
 | [Interment.net](https://www.interment.net/) | sepultamentos | inglês | respondeu |
 | [Internet Archive](https://archive.org/) | fundos e séries, árvores e famílias, livros e estudos, arquivos digitais | inglês | respondeu — [Guia do projeto](../lista.md) |
-| [MyHeritage](https://www.myheritage.com/) | jornais, DNA | multilíngue | sem título detectado |
-| [MyHeritage DNA](https://myheritage.com/dna) | DNA, índices | multilíngue | sem título detectado |
+| [MyHeritage](https://www.myheritage.com/) | árvores, jornais | multilíngue | sem título detectado |
 | [NewspaperArchive](https://newspaperarchive.com/) | jornais, fundos e séries | inglês | HTTP 403 |
 | [Newspapers.com](https://newspapers.com/) | jornais, obituários | inglês | HTTP 403 |
 | [Open Library](https://openlibrary.org/) | livros e estudos, história local, parentesco e famílias, arquivos digitais | inglês | respondeu |
