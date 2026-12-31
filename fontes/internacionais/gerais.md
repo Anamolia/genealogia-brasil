@@ -15,7 +15,7 @@ Comece pela localidade no catálogo do FamilySearch e compare o nome antigo com 
 | [AncientFaces](https://www.ancientfaces.com/) | fotografias, biografias | inglês | HTTP 403 |
 | [BillionGraves](https://billiongraves.com/) | sepultamentos, lugares e mapas | multilíngue | HTTP 403 |
 | [British Library — Endangered Archives Programme](https://eap.bl.uk) | livros e estudos, fundos e séries, índices, manuscritos | inglês | sem título detectado — [Guia do projeto](../nacional.md) |
-| [Cyndi’s List](https://www.cyndislist.com/categories/) | lugares e mapas, obras de referência | inglês | respondeu |
+| [Cyndi’s List](https://www.cyndislist.com/categories/) | diretório de links de genealogia do mundo, por país, religião e tipo de documento. Não busca nomes | inglês | respondeu |
 | [Elephind](https://elephind.com/) | jornais | inglês | HTTP 403 |
 | [FamilySearch](https://www.familysearch.org/) | árvores e famílias, catálogos | multilíngue | redirecionou |
 | [FamilySearch Catalog](https://www.familysearch.org/search/catalog) | catálogos, índices, livros e estudos, arquivos digitais | multilíngue | redirecionou |

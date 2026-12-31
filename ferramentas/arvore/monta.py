@@ -1147,8 +1147,8 @@ class Esconde:
     ARTIGO = {'': '', 'a': '', 'o': '', 'da': 'de ', 'do': 'de ', 'na': 'em ', 'no': 'em ', 'pela': 'por ', 'pelo': 'por ', 'ao': 'a ', 'à': 'a '}
     MAIS = re.compile(r"\s+(d[aeo]s?\s+)?([A-ZÀ-Þ][\w'’-]+)")
 
-    def __init__(self, vivos, mortos, lugares=(), ditos=None, papeis=()):
-        """ditos: os que a família disse que vivem; sem isso, todos. papeis: os nomes que os documentos citam."""
+    def __init__(self, vivos, mortos, lugares=(), ditos=None, papeis=(), outras=()):
+        """ditos: os que a família disse que vivem; sem isso, todos. papeis: os nomes que os documentos citam. outras: gente de fora da família, de outras_pessoas()."""
         self.vivos = {v: s for v, s in vivos.items() if v and v != ESCONDIDO}  # nome: sexo
         self.ditos = set(self.vivos) if ditos is None else set(ditos)
         self.mortos = {m for m in mortos if m}
@@ -1171,7 +1171,7 @@ class Esconde:
             liga = r'(?:\s+(?:(?:d[aeo]s?|e)\s+)?(?i:' + '|'.join(resto) + '))' if resto else ''
             if so or liga:
                 self.regras.append((re.compile(self.ANTES + self.SANTO + nome + (liga + ('*' if so else '+') if liga else '') + self.DEPOIS), self.vivos[v], False, False))
-        fixos = {m for n in self.mortos for m in (n, ' '.join(n.split()[:2]))} | {n for n in lugares if ' ' in n}
+        fixos = {m for n in self.mortos for m in (n, ' '.join(n.split()[:2]))} | {n for n in lugares if ' ' in n} | set(outras)
         fixos = sorted((r'\s+'.join(map(re.escape, dobra(m).split())) for m in fixos), key=len, reverse=True)
         self.fixos = re.compile(self.ANTES + '(?:' + '|'.join(fixos) + ')' + self.DEPOIS, re.I) if fixos else None
         # para saber que o nome no texto é de outra pessoa
@@ -1249,6 +1249,25 @@ class Esconde:
     def dentro(self, d, span):  # faz parte do nome de um falecido?
         a, b = span
         return bool(self.fixos) and any(m.start() <= a - max(0, a - 80) and m.end() >= b - max(0, a - 80) and m.end() - m.start() > b - a for m in self.fixos.finditer(d[max(0, a - 80):b + 80]))
+
+
+TRATOS = set(map(som, 'tio tia titio titia primo prima vo avo vovo bisavo trisavo pai mae papai mamae irmao irma filho filha neta sobrinho sobrinha padrinho madrinha compadre comadre cunhado cunhada sogro sogra genro nora marido esposa mulher seu sinha senhor senhora juiz juiza escrivao escriva tabeliao tabelia oficial medico medica advogado advogada professor professora vizinho vizinha'.split()))  # "Tio Renato" não é nome e sobrenome
+
+
+def outras_pessoas(nomes, vivos, avisos):
+    """Os nomes de gente de fora da família que os papéis citam, do familia.json: neles não se mexe.
+    Só vale o nome inteiro, e nunca um que possa ser o de alguém vivo da família."""
+    sons, r = [{som(w) for w in q} for v in vivos for q in pecas(v)], []
+    for n in lista(nomes):
+        n = ' '.join(n.split()) if isinstance(n, str) else ''
+        q = [{som(w) for w in p if som(w) not in TRATOS} for p in pecas(n)] if n else []
+        if not q or any(len(x) < 2 for x in q):
+            avisos.append(f'familia.json: "outras_pessoas" precisa do nome inteiro, com sobrenome: {n or "item vazio"}')
+        elif any(x <= v or len(v) > 1 and v <= x for x in q for v in sons):
+            avisos.append(f'familia.json: {n} está em "outras_pessoas", mas também pode ser alguém vivo da família: continua escondido')
+        else:
+            r.append(n)
+    return r
 
 
 # ---------- a montagem ----------
@@ -1641,6 +1660,9 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
     titulos = bf.get('lados') if isinstance(bf.get('lados'), dict) else {}  # o título de quando a página mostra um lado só
     if any(titulos.get(k) for k in ('pai', 'mae')):
         familia['lados'] = {k: str(titulos[k]) for k in ('pai', 'mae') if titulos.get(k)}
+    outras = outras_pessoas(bf.get('outras_pessoas'), nomes_vivos, avisos)
+    if outras and not sem_vivos:  # a página usa a lista na chave "Esconder vivos"
+        familia['outras_pessoas'] = outras
     descartados = fichas(bp, 'descartados', 'pessoas.json', avisos)
 
     # fotos
@@ -1662,7 +1684,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
 
     esc = None
     if sem_vivos:
-        esc = Esconde(nomes_vivos, nomes_mortos, {str(l[k]) for l in lugares for k in ('nome', 'regiao') if l.get(k)}, ditos, {str(x['nome']) for d in docs for x in d['papeis'] if x.get('nome')})
+        esc = Esconde(nomes_vivos, nomes_mortos, {str(l[k]) for l in lugares for k in ('nome', 'regiao') if l.get(k)}, ditos, {str(x['nome']) for d in docs for x in d['papeis'] if x.get('nome')}, outras)
         for n in sorted(set(nomes_vivos) & nomes_mortos):
             avisos.append(f'há uma pessoa viva e uma falecida com o mesmo nome ({n}): o nome da falecida ficou na ficha dela')
         soltas = {k: f for k, f in arqs.items() if k not in {d.get('foto') for d in docs}}  # os retratos que não saem de um papel

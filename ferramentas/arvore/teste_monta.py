@@ -815,6 +815,32 @@ class Familia(Casa):
         self.assertEqual(r[:3], ['Bento contou a uma pessoa viva que o avô, Joaquim Jequitibá, veio de longe.', 'A vizinha Estella Rezende era outra.', 'Uma pessoa viva guardou a carta.'])
         self.assertNotIn('Sabiá', ' '.join(r))
 
+    def test_gente_de_fora_com_nome_de_vivo(self):
+        """O juiz Tarcísio Renato não é o Renato da família: com o nome dele na lista, o texto e a foto ficam."""
+        (self.fotos / 'a.png').write_bytes(PNG)
+        texto = 'O juiz Tarcísio Renato mandou lavrar. Otávio Jequitibá assinou.'
+        def grava(lista, texto=texto):
+            self.grava(pessoas=[{'pos': 1, 'nome': 'Renato Sabiá Jequitibá', 'sexo': 'M', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Jequitibá', 'sexo': 'M', 'nivel': 'certo', 'anos': '1940 a 2001'}],
+                       documentos=[{'slug': 'obito', 'titulo': 'Óbito de Otávio', 'tipo': 'óbito', 'ano': 2001, 'foto': 'a.png', 'transcricao': texto, 'papeis': [{'pos': 2, 'papel': 'o falecido'}]}], familia={'outras_pessoas': lista})
+        def nas_duas():
+            _, d, avisos, _ = self.monta(True)
+            self.assertNotIn('outras_pessoas', d['familia'])
+            _, self.d, _, self.conta = self.monta()
+            papel = d['documentos'][0]
+            self.assertEqual(self.js(f'estado.esconder = true; return troca({json.dumps(texto)});'), papel['transcricao'] if texto in self.d['documentos'][0]['transcricao'] else texto)
+            return papel['transcricao'], bool(papel['foto']), [a for a in avisos if 'outras_pessoas' in a]
+        grava([])
+        self.assertEqual(nas_duas(), ('O juiz Tarcísio uma pessoa viva mandou lavrar. Otávio Jequitibá assinou.', False, []))
+        grava(['Tarcísio Renato'])
+        self.assertEqual(nas_duas(), (texto, True, []))
+        for ruim in ('Renato', 'Tio Renato', 'Avó Renato', 'o juiz Renato', 'Dr. Renato', 'Renato Jequitibá', 'Renato Sabiá Jequitibá', 'Tarcísio Renato Sabiá Jequitibá', 7):  # não vale: pode ser o da família
+            grava([ruim])
+            r = nas_duas()
+            self.assertEqual((r[0], r[1], len(r[2])), ('O juiz Tarcísio uma pessoa viva mandou lavrar. Otávio Jequitibá assinou.', False, 1), ruim)
+        texto = 'O juiz Tarcísio Renato ouviu Renato e Renato Jequitibá.'  # o da família continua escondido no mesmo papel
+        grava(['Tarcísio Renato'], texto)
+        self.assertEqual(nas_duas()[:2], ('O juiz Tarcísio Renato ouviu uma pessoa viva e uma pessoa viva.', False))
+
     def test_sem_noticia_nao_e_vivo(self):
         """Quem ninguém disse que vive fica protegido, mas a página não afirma que está vivo."""
         ano = datetime.date.today().year

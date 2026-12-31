@@ -333,7 +333,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       const [w] = n.split(' '), sexo = vivos.get(n), so = !primeiros.has(w), l = so ? todos : resto(n).join('|');
       r.push([lim(art + `(${rx(n)})`), sexo, n.includes(' '), n.includes(' ') && ditos.has(n)]); if (so || l) r.push([lim(art + `(?<!(?:São|Santa|Santo|S\\.|Senhora) )(${rx(w)}${l ? `(?: (?:(?:d[aeo]s?|e) )?(?:${l}))${so ? '*' : '+'}` : ''})`), sexo]);
     }
-    const fixos = [...new Set([...[...mortos].flatMap(n => [n, n.split(' ').slice(0, 2).join(' ')]), ...lugares.filter(n => n.includes(' '))])].filter(Boolean).sort((a, b) => b.length - a.length).map(rx);
+    const fixos = [...new Set([...[...mortos].flatMap(n => [n, n.split(' ').slice(0, 2).join(' ')]), ...lugares.filter(n => n.includes(' ')), ...(FAM.outras_pessoas || [])])].filter(Boolean).sort((a, b) => b.length - a.length).map(rx);
     /* É o nome de outra pessoa quando soa igual ao de quem já morreu, ou quando vem com um sobrenome que nenhum vivo tem */
     const soa = n => n.split(/\s+/).filter(w => !lig.test(w)).map(comoSoa).filter(Boolean).join(' '), nomes = l => new Set([...l].map(soa).filter(s => s.includes(' '))), dosMortos = nomes(mortos), dosVivos = nomes(vivos.keys());
     const naoServe = new Set([...[...vivos.keys()].flatMap(fortes), ...lugares.flatMap(n => n.split(' '))].map(comoSoa)), sobrenomes = new Set([...mortos, ...D.documentos.flatMap(d => (d.papeis || []).map(x => x.nome).filter(Boolean))].flatMap(fortes).map(comoSoa)), MAIS = /^\s+(d[aeo]s?\s+)?(\p{Lu}[\p{L}\d'’-]+)/u;

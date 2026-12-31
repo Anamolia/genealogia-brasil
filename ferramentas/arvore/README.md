@@ -415,6 +415,7 @@ Opcional. Sem ele, valem os padrões.
   "ramos": { "4": { "nome": "Jequitibá e Jatobá" } },
   "fora": [10],
   "nomes_curtos": { "17": "Firmina" },
+  "outras_pessoas": ["Tarcísio Renato"],
   "outra_arvore": { "arquivo": "arvore-de-sangue.html", "nome": "Família de sangue" }
 }
 ```
@@ -425,6 +426,7 @@ Opcional. Sem ele, valem os padrões.
 - `nomes_curtos`: um nome menor, para quando o espaço é pouco.
 - `mesma_pessoa`: lista de grupos de posições (como `[[176, 180]]`) que são a mesma pessoa falecida, quando ainda faltam dados para o `monta.py` perceber sozinho.
 - `pessoas_distintas`: lista de pares de posições (como `[[89, 353]]`) de homônimos que não devem ser juntados.
+- `outras_pessoas`: gente de fora da família que os papéis citam, como o juiz e o escrivão, quando o nome dela tem o primeiro nome de alguém vivo. Na família do exemplo há um Renato vivo, e o juiz Tarcísio Renato virava "Tarcísio uma pessoa viva", com **Esconder vivos** ou `--sem-vivos`. Ponha o nome inteiro, como está no papel. Só o primeiro nome não vale ("Tio Renato"), nem um nome que também possa ser de alguém vivo da família: o programa avisa e continua escondendo. Visto por [victorrm](https://github.com/victorrm), na [issue 967](https://github.com/jotage0410/genealogia-brasil/issues/967).
 - `lados`: o título de quando a página mostra um lado só. Veja abaixo.
 - `outra_arvore`: um botão no alto que abre outra página da mesma pasta. Veja abaixo.
 
