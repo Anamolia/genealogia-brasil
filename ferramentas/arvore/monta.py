@@ -1171,20 +1171,21 @@ class Esconde:
         m = self.MAIS.match(s, b)
         return bool(m) and som(m[2]) not in self.sobrenomes_vivos and bool(m[1] or som(m[2]) in self.sobrenomes)
 
-    def acha(self, s, r, inteiro):
-        """Onde a regra r vale em s, sem os nomes que são de outra pessoa."""
-        d = dobra(s)
-        fixos = [m.span() for m in self.fixos.finditer(d)] if self.fixos else []
-        for a, b in (m.span() for m in r.finditer(d)):
+    def acha(self, s, d, r, inteiro):
+        """Onde a regra r vale em s, sem os nomes que são de outra pessoa. d é o mesmo texto sem os acentos."""
+        achados = [m.span() for m in r.finditer(d)]
+        fixos = [m.span() for m in self.fixos.finditer(d)] if achados and self.fixos else []
+        for a, b in achados:
             if not any(x <= a and y >= b and y - x > b - a for x, y in fixos) and (inteiro or not self.e_outro(s, a, b)):
                 yield a, b
 
     def texto(self, s, antigo=False):
+        d = dobra(s)
         for r, sexo, inteiro, dito in self.regras:
             if antigo and not dito:
                 continue
             sai, fim = [], 0
-            for a, b in self.acha(s, r, inteiro):
+            for a, b in self.acha(s, d, r, inteiro):
                 art = re.search(r'(?<![^\W_])([oa]|[dn][oa]|pel[oa]|ao|à) $', s[:a], re.I)
                 i = art.start(1) if art else a
                 comeco = not s[:i].strip() or re.search(r'[.!?:"\u201c]\s*$', s[:i])
@@ -1195,7 +1196,9 @@ class Esconde:
                 sai += [s[fim:i], t]
                 fim = b
                 self.trocas += 1
-            s = ''.join(sai) + s[fim:]
+            if sai:
+                s = ''.join(sai) + s[fim:]
+                d = dobra(s)
         if antigo:
             self.velhos.add(s)
         return s
@@ -1215,7 +1218,8 @@ class Esconde:
             return [n for x in (v.values() if isinstance(v, dict) else v) for n in self.restos(x)]
         if not isinstance(v, str) or v in self.mortos:
             return []
-        return [v[a:b] for r, _, inteiro, dito in self.regras if dito or v not in self.velhos for a, b in self.acha(v, r, inteiro)]
+        d = dobra(v)
+        return [v[a:b] for r, _, inteiro, dito in self.regras if dito or v not in self.velhos for a, b in self.acha(v, d, r, inteiro)]
 
     def no_arquivo(self, texto):
         """A última olhada, no arquivo inteiro: o nome completo de quem a família disse que vive."""
