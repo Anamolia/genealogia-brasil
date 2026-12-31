@@ -38,6 +38,7 @@ function botoes() {
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
   $('#bVivos').setAttribute('aria-checked', estado.esconder); $('#bLegenda').setAttribute('aria-checked', $('#legenda').open);
   $$('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === estado.tema)); $$('[data-origem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.origem === estado.origem));
+  if (!RECORTE && $('#bInicio span').textContent !== tituloFam()) { $('#bInicio span').textContent = document.title = tituloFam(); ajustaTitulo(); }
   ajeitaCtl();
 }
 /* Os comandos da vista ficam embaixo, à esquerda. No celular, ou se não há lugar ao lado das abas, vão para o menu "Como mostrar".
