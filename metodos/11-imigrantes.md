@@ -636,7 +636,7 @@ Testado em 29/12/2026: a busca do passo 2 deu 7 resultados. Cinco eram batismos,
 ### Espanha: por onde começar
 Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
 
-1. **Nasceu de 1871 em diante? Registro civil.** Começou em 1º de janeiro de 1871, e cada município tem o seu. Peça a certidão *literal* de nascimento, que traz pais e avós. Ela é [grátis, segundo o Ministério da Justiça](https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil): site que cobra é intermediário. Em vila pequena, quem atende é o *juzgado de paz*, que [desde 2025](https://www.boe.es/eli/es/rd/2025/06/24/530/con) passou a se chamar *Oficina de Justicia*. Papel antigo pode não sair pela internet: escreva para a vila.
+1. **Nasceu de 1871 em diante? Registro civil.** Começou em 1º de janeiro de 1871, e cada município tem o seu. Peça a certidão *literal* de nascimento, que traz pais e avós. Ela é [grátis, segundo o Ministério da Justiça](https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil): site que cobra é intermediário. Em vila pequena, quem atende é o *juzgado de paz*, que [desde 2025](https://www.boe.es/eli/es/rd/2025/06/24/530/con) passou a se chamar *Oficina de Justicia*. Papel antigo pode não sair pela internet: escreva para a vila. Na [página do pedido](https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento), a certidão eletrônica imediata só vale para quem nasceu de 1950 em diante. Antes disso ela vem pelo correio, e dá para pedir sem a senha *Cl@ve*, que é só de lá. O endereço, o telefone e o e-mail de cada registro civil estão no [diretório do Ministério](https://www.mjusticia.gob.es/BUSCADIR/ServletControlador). Lido em 30/12/2026.
 2. **Nasceu antes? Igreja.** O livro pode estar na paróquia ou no arquivo da diocese. Pergunte aos dois onde está o livro daquele ano, e peça preço e prazo antes de mandar pesquisar.
 3. **Arquivo municipal.** Procure o *padrón de habitantes*, que lista os moradores casa por casa, e os *expedientes de quintas*, o alistamento dos rapazes, com o nome dos pais. A lista do que cada arquivo guarda costuma estar em PDF no site da *diputación provincial*.
 4. **FamilySearch.** Tem coleções por província, muitas só com imagem. Veja quais cidades entram antes de acreditar no zero: a [de Cádiz](https://www.familysearch.org/pt/search/collection/2015325) cita 14 lugares, não a província toda.
@@ -678,6 +678,89 @@ Há dioceses inteiras sem livros de igreja no FamilySearch. A de Zamora é uma: 
 **Exemplo inventado:** a avó Rita Curió veio da "Vila do Cedro, Zamora". O catálogo não tem livros de Zamora. A busca "Curió" com o lugar "Vila do Cedro" exato traz um Bento Curió nascido lá em 1820, casado em Valladolid em 1848, filho de Simão Curió: pode ser tio dela.
 
 **Quando engana:** o índice só traz o lugar quando o padre escreveu, e quem casou na própria vila não aparece. Nome igual não é a mesma pessoa. Testado em 28/12/2026, com uma vila de Zamora: vieram 10 registros de dois sobrenomes, de casamentos em Valladolid e de passaportes. Uma grafia deu zero e a outra deu 6, o que confirmou a leitura do sobrenome. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
+### Espanha: Granada, o registro da prefeitura de 1837 em diante, com os quatro avós
+Serve para subir duas gerações com um papel só, numa época em que o livro da igreja não está na internet. A cidade de Granada fazia registro próprio de nascimentos, casamentos e óbitos antes do registro civil do país, que é de 1871.
+
+1. Entre com a conta grátis na coleção [Espanha, Província de Granada, Registros Municipais, 1607-1955](https://www.familysearch.org/search/collection/2015356).
+2. Busque pelos dois sobrenomes: o primeiro do pai e o primeiro da mãe. O da mãe é raro? A família costuma aparecer inteira. Não achou? Busque em toda a Espanha, e não só na cidade onde a pessoa morava.
+3. Abra a imagem do nascimento. Ele diz os pais, o ofício do pai e os quatro avós, com o lugar de cada um.
+4. Procure o casamento dos pais e o óbito dos avós com esses nomes. Os dois também dizem os pais de cada pessoa.
+
+**Exemplo inventado:** Bento Silva Jequitibá morava em outra província. A busca "Silva Jequitibá" na Espanha toda mostra os irmãos dele em Granada, e o nascimento de um deles diz os avós.
+
+**Quando engana:** nome e sobrenomes iguais em outra cidade é provável, não provado. Falta sempre um papel que ligue as duas. A idade dos óbitos erra por muitos anos. Testado em 30/12/2026: quatro atos dos anos 1840 e 1850 abriram de casa e foram lidos na imagem.
+
+### Espanha: Granada, batismos do século 16 ao 18, com avós no índice
+Serve para subir de cerca de 1780 até perto de 1600. A coleção "Batizados da Espanha, 1502-1940" tem igrejas da cidade de Granada, como Santos Justo y Pastor, San Matías, Santa María Magdalena e San Gil y Santa Ana. Muitos batismos de 1680 a 1735 dizem os quatro avós.
+
+1. Abra a [busca de registros com o lugar já posto](https://www.familysearch.org/pt/search/record/results?q.anyPlace=Granada%2C%20Espanha), com a conta grátis.
+2. Procure a **mãe**: o nome dela na pessoa e o primeiro nome do marido no cônjuge. Aparecem os batismos em que ela é a mãe.
+3. Abra a ficha do batizado e clique em "Abrir todos". Os avós aparecem ali, e não na lista.
+4. No quadro "Registros semelhantes", abra a versão da coleção "Espanha, Registros da Igreja Católica, 1307-2005". Ela pode trazer padrinhos, testemunhas e o dia do nascimento. Padrinho repetido ajuda a separar dois casais de mesmo nome.
+5. Repita o passo 2 com os avós. Repare no nome da igreja: sobrenome raro numa igreja só costuma ser uma família só.
+6. Os casamentos estão em duas coleções: "Casamentos da Espanha, 1565-1950", que às vezes diz os pais dos noivos, e "Arquivos católicos de investigação pré-casamento, 1556-1899", que só dá os noivos e o dia.
+
+**Cada jeito de escrever é uma busca separada.** "do Ipê", "Ipê" e "Doipê" dão listas diferentes, e o índice perde letra. Troque também Z e S, B e V, com e sem H. Antes de anotar um zero, veja se um papel que você já conhece aparece naquela busca. Não apareceu? O zero não vale.
+
+**Exemplo inventado:** Rita del Ipê, mulher de Bento, batiza um filho em 1740. Procure "del Ipê" na mesma igreja, uns 20 a 30 anos antes: o batismo dela diz os pais e os avós.
+
+**Quando engana:** as imagens que tentamos só abrem num centro do FamilySearch, então tudo fica como índice, e não como prova. O mesmo batismo pode estar em duas coleções, lido de jeitos diferentes. Quase nenhum batismo de antes de 1650 diz os avós. Testado em 30/12/2026, com vários casais dos séculos 17 e 18.
+
+### Espanha: Ronda (Málaga), o índice de nascimentos com pai e mãe, de 1841 a 1871
+Serve para achar os pais de quem nasceu em Ronda antes do registro civil, sem folhear o livro inteiro.
+
+1. Entre com a conta grátis na [coleção de Málaga](https://www.familysearch.org/search/collection/2015362), peça para ver as imagens e escolha Ronda.
+2. Abra o índice do ano provável. Existem os de 1841-44, 1851-53, 1853-56, 1855-58, 1861-63 e 1868-71.
+3. A ordem é a letra do **primeiro nome** e, dentro dela, a dos registros. As colunas são criança, pai, mãe e número. Vá à letra e corra a coluna do pai.
+4. Com o ano e o número, abra o livro de nascimentos da mesma época.
+
+A mesma lista tem livros de nascimento de 1836 a 1878, índices de casamento de 1841-44 e 1850-62, listas de moradores de 1806 a 1877 e recrutamento de 1875 a 1899.
+
+**Exemplo inventado:** Rita Jatobá Curió nasceu por volta de 1852. No índice de 1851-53, letra R, procure "Rita" com pai Jatobá e mãe Curió.
+
+**Quando engana:** não vimos índice de 1845 a 1850, de 1859 e 1860 nem de 1864 a 1867. Alguns livros não têm transcrição, então a busca de texto dá zero mesmo quando a pessoa está lá. Testado em 30/12/2026: uma letra de três índices, lida na imagem, de casa.
+
+### Espanha: Almuñécar (Granada), as listas de moradores que sobraram
+Serve para saber se o sobrenome já estava na cidade antes de 1800. Os livros antigos da igreja se perderam na guerra civil, em 1936.
+
+- **1752:** 642 moradores, com o ofício, nos anexos do livro [*Almuñécar ilustrada, 1752-1808*](https://www.comares.com/libro/almunecar-ilustrada-1752-1808_74485/).
+- **1561 e 1587:** [este artigo](https://dialnet.unirioja.es/descarga/articulo/253367.pdf) diz onde estão. A de 1561 saiu num livro de M. Birriel, de 1989. A de 1587 está no Archivo General de Simancas.
+- **1591 a 1806:** livros da câmara e cadastro, no [arquivo municipal](https://www.juntadeandalucia.es/cultura/archivos/DetalleFonColPdf?d=pdf&id=7114).
+
+1. Descubra o ofício da família num papel do século 19.
+2. Escreva à biblioteca ou ao arquivo da cidade, pelo [diretório da prefeitura](https://portaltransparencia.almunecar.es/directorio/), e peça que olhem o sobrenome nas listas.
+3. Compare ofício e bairro, e procure o elo que falta em outro papel.
+
+**Exemplo inventado:** os Jatobá eram ferreiros em 1850. Peça os ferreiros da lista de 1752.
+
+**Quando engana:** sobrenome igual com cem anos de distância é pista, e não parentesco. Em 30/12/2026 lemos a ficha do livro, o artigo e o diretório. As listas em si não vimos.
+
+### Espanha: subir pelo par de sobrenomes, com os irmãos
+Serve quando o papel só dá os dois sobrenomes da pessoa, e não os pais.
+
+1. A pessoa se chama Rita Jatobá Curió? O pai era um Jatobá, e a mãe, uma Curió.
+2. No índice de casamentos da província, procure um Jatobá com uma Curió antes do nascimento dela. Comece pelo sobrenome mais raro e conte quantos casais servem. Granada tem [um índice de 1556 a 1899](https://www.familysearch.org/pt/search/collection/1865748), com noivos, data e lugar, sem os pais.
+3. Procure os irmãos: gente com os mesmos dois sobrenomes, na mesma vila. No [texto completo](https://www.familysearch.org/pt/search/full-text), escreva `+Jatobá +Curió`, sem primeiro nome.
+4. Leia os papéis militares dos irmãos. A *filiación* diz "hijo de... y de...", com o dia e o lugar do nascimento.
+5. Procure um irmão que casou no fim do século 19 em "Casamentos da Espanha, 1565-1950". Alguns registros dessa época trazem os pais e os quatro avós de cada noivo.
+6. Achou os pais pelo irmão? Peça a certidão literal de um filho da pessoa. Ela traz os avós e fecha a prova.
+
+**Exemplo inventado:** o índice tem um só casal Jatobá e Curió, de 1820. Bento Jatobá Curió, da mesma vila, tem processo militar: "hijo de Simão y de Ana". Rita entra como filha **provável** de Simão e Ana, até chegar a certidão.
+
+**Quando engana:** dois sobrenomes comuns dão muitos casais. O índice tem falhas, então "só um casal" não é prova. Primos também podem ter os mesmos dois sobrenomes. Testado em 30/12/2026, com uma vila de Granada: um processo militar deu os pais, e o casamento de um irmão deu os avós.
+
+### Espanha: a caderneta do emigrante, guardada em casa
+A *Cartera de identidad del emigrante* era uma caderneta pequena da Dirección General de Emigración, que a família pode chamar de "passaporte do avô". Num papel só, ela dá as datas e as cidades para pedir as certidões na Espanha.
+
+1. A família veio da Espanha nos anos 1920? Pergunte por "o passaporte" ou por "uma caderneta com foto".
+2. Peça foto de **todas** as páginas, também das que parecem vazias ou só têm carimbo.
+3. Procure, no começo, o retrato, a profissão, onde a pessoa morava, o dia e a cidade do nascimento e o primeiro nome dos pais. Mais para o fim podem vir a mulher, o dia e a cidade do casamento e os filhos, com cidade e data.
+4. Com essas datas, peça a certidão literal ao registro civil de cada cidade.
+
+**Exemplo inventado:** a caderneta de Bento Jatobá diz que ele casou na Vila do Ipê em 1910 e lista dois filhos, cada um nascido numa cidade.
+
+**Quando engana:** dos pais só vem o primeiro nome, a profissão é a que a pessoa declarou, e pode haver emenda. Visto em 30/12/2026, em fotos de quatro páginas de uma caderneta dos anos 1920.
 
 ### Itália: descobrir o comune e usar o Portale Antenati
 Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazione** (distrito/aldeia). No Brasil, procure primeiro na matrícula da Hospedaria de São Paulo, no casamento religioso (onde o padre costumava escrever a diocese ou a terra), no óbito e na certidão de naturalização.
