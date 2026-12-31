@@ -82,6 +82,14 @@ class PorExtenso(unittest.TestCase):
             arquivo.write_text("\ufeffAos vinte e tres de 8bro de 1872", "utf-8")
             self.assertEqual(roda("ler", str(arquivo)), '23/10/1872, quarta-feira\n    "vinte e tres de 8bro de 1872"\n')
 
+    def test_arquivo_salvo_no_windows(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "papel.txt"
+            for formato in ("utf-8", "cp1252", "utf-16"):
+                with self.subTest(formato=formato):
+                    arquivo.write_bytes("Aos vinte e três de março de 1880\r\nbaptizei a Bento".encode(formato))
+                    self.assertEqual(roda("ler", str(arquivo)), '23/03/1880, terça-feira\n    "vinte e três de março de 1880"\n')
+
     def test_sem_data(self):
         with self.assertRaisesRegex(SystemExit, "Não achei data"):
             roda("ler", "Bento Jatobá e Rita Curió")
