@@ -1268,6 +1268,24 @@ Entre 1795 e 1918 a Polônia não existia como país independente: seu territór
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. Na Geneteka já buscamos com nome. Nos outros, ainda não: se você fizer, conte o que deu.
 
+### Volínia: família alemã que chegou como "russa"
+A Volínia fica hoje no noroeste da Ucrânia. No século 19 era do Império Russo e recebeu muitos alemães, em boa parte vindos da Polônia. Serve quando a família falava alemão, era luterana e o papel do Brasil diz "Rússia", "Polônia" ou "Volínia".
+
+A sociedade SGGEE tem três índices de livros luteranos da Volínia, de Kiev e da Podólia. A busca é grátis e sem conta, em inglês: [nascimentos e confirmações](https://sggee.org/stpete/birth/search), [casamentos](https://sggee.org/stpete/marriage/search) e [óbitos](https://sggee.org/stpete/death/search).
+
+1. Comece por nascimentos. Escreva o sobrenome em **Surname** e clique em **Search**.
+2. Veio gente demais? Junte o nome do pai (*Father's Given Name*) ou o sobrenome de solteira da mãe (*Mother's Surname*).
+3. Não veio? Tire o sobrenome e busque pelo nome do pai com o da mãe. O sobrenome alemão mudava muito quando passava pelo russo e pelo polonês.
+4. Anote a aldeia (*Birth Place*), a paróquia (*Parish*) e os pais. Repita com os irmãos.
+5. A linha tem link do **AGAD**, o arquivo de Varsóvia? Ele leva à foto da página do livro. Leia ali antes de concluir.
+6. A família veio da Polônia antes? Veja também as **confirmações** de Rożyszcze, na base de nascimentos: podem dizer onde o jovem nasceu.
+
+**Exemplo inventado:** Bento Curiomann casou no Paraná, e o papel diz "natural da Rússia", filho de Simon e Rosine. Na base, `Curiomann` dá zero. A busca por pai `Simon` e mãe `Rosine` traz três irmãos "Kuriemann" da mesma aldeia. A foto do livro confirma os pais.
+
+*Engana* porque o índice só tem livros luteranos: família católica ou batista fica de fora. As cópias que foram para São Petersburgo param em 1885, os livros de Varsóvia começam em 1862, e faltam anos nos dois. Zero não prova nada. Muitos registros não têm foto, só o número do filme. Aldeias diferentes tinham o mesmo nome.
+
+Testado em 30/12/2026: um sobrenome comum trouxe 287 páginas de nascimentos, e os links do AGAD abriram uma página de nascimento e uma de casamento. Um dos servidores de fotos não respondeu: tente outro dia. A cobertura dos livros vem da [página da SGGEE](https://sggee.org/research/databases.html). Dica de [Avila237](https://github.com/Avila237).
+
 ### Ucrânia: da referência do arquivo de Kyiv ao filme do FamilySearch
 
 Se a certidão brasileira aponta uma vila na Ucrânia, procure o livro pelo lugar e pelo ano. Quando já tiver a referência do arquivo, dá para procurar o número do filme sem saber como o nome foi escrito.
