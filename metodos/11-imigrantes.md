@@ -547,6 +547,22 @@ Testado em 27/12/2026. No mesmo dia o site do governo dos Açores, onde ficam as
 
 *Engana* porque uma ficha pode juntar dois homens de mesmo nome ou trazer data impossível. Compare com o papel do Brasil. Testado em 29/12/2026: Cedros, no Faial, tinha mais de 29 mil registros, e Santa Bárbara, na Terceira, 90. Mesmo assim, havia famílias de Santa Bárbara, por causa dos filhos batizados em Rio Grande. Dica de [bruschu](https://github.com/bruschu).
 
+#### Candelária: há uma em São Miguel e outra no Pico
+Serve para não abrir o livro da ilha errada quando o papel do Brasil diz só "Candelária, Açores".
+
+| Freguesia | Ilha e concelho | O que a página dela conta |
+|---|---|---|
+| [Candelária](https://freguesiacandelaria.net/historia/) | São Miguel, Ponta Delgada | lugar povoado provavelmente antes de 1500 |
+| [Candelária](https://www.jf-candelaria.pt/freguesia/historia) | Pico, Madalena | fundação em 1632 |
+
+1. Procure no papel o nome do **concelho**. "Ponta Delgada" é São Miguel; "Madalena" é Pico.
+2. Não diz? Abra os livros das duas e procure o casal, não só o nome da pessoa.
+3. Copiou uma data da internet? Veja de que ilha é a página.
+
+Exemplo inventado: o óbito de Rita Curió, no Brasil, diz "natural da Candelária, Açores". O batismo de uma Rita aparece no Pico. Antes de ligar, procure também em São Miguel, com os nomes dos pais.
+
+*Engana* porque a busca na internet mistura as duas: a data de 1632, do Pico, aparece ao lado do nome da outra. Vale para qualquer freguesia de nome repetido. As duas páginas foram lidas em 30/12/2026. Dica de [rckmath](https://github.com/rckmath).
+
 ### Madeira: o livro de igreja com foto
 Serve quando você sabe a **freguesia** da Madeira e quer ver o livro.
 
