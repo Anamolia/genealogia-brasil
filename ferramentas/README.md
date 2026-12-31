@@ -10,6 +10,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `circulo.py` | **Quem anda em volta da família**: padrinho, testemunha e vizinho que se repetem nos papéis, mesmo com outra grafia ou só na transcrição, e ainda não têm lugar na árvore. Costumam ser tios e cunhados |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
+| `perguntas.py` | A mensagem pronta para o parente mais velho, com as perguntas que mais ajudam a sua árvore agora. Não entrega a resposta e não envia nada |
 | `copia.py` | Cópia de segurança de `minha-familia/`, que o git ignora: um `.zip` com data, fora do repositório e conferido na hora |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
 | `proximo.py` | **E agora?** As poucas coisas que mais destravam a árvore, em ordem: o que já se resolve com os papéis de casa e a busca que decide mais gente, com o motivo, o endereço e o que procurar no mesmo livro. Junta `provas.py`, `faltam.py`, `buscas.py` e `links.py` |
