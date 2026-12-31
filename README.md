@@ -6,15 +6,11 @@
 
 **Quem eram os pais da sua bisavó?** Você conta o que lembra. O Claude procura, lê o papel antigo, compara e mostra a prova.
 
-[**Começar agora**](#como-usar-mande-o-link-no-claude) · [Ver como funciona](#um-papel-na-prática) · [Guias por estado](fontes/estados.md) · [Privacidade](#segurança-e-privacidade) · [Ajudar](#achou-um-jeito-novo-mande-para-a-lista)
-
-## Um papel, na prática
-
-![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
-
-A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.**
+[**Começar agora**](#como-usar-mande-o-link-no-claude) · [Ver como funciona](#3-mande-a-foto-de-um-papel) · [Guias por estado](fontes/estados.md) · [Privacidade](#segurança-e-privacidade) · [Ajudar](#achou-um-jeito-novo-mande-para-a-lista)
 
 ## Como usar: mande o link no Claude
+
+Você manda o link, conta o que sabe e mostra os papéis que tem. O resto é com ele.
 
 ### 1. Copie e mande isto
 
@@ -36,9 +32,17 @@ Quem manda este link quer pesquisar a própria família, não um resumo do repos
 
 Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula.
 
-### 3. Pergunte ao mais velho
+### 3. Mande a foto de um papel
 
-Com as respostas, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
+Serve qualquer um dos que você citou na primeira pergunta. O Claude faz isto com ele:
+
+![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
+
+A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.** Não tem papel nenhum em casa? Tudo bem: a busca começa pelos nomes que você lembra.
+
+### 4. Pergunte ao mais velho
+
+Com as respostas e os papéis, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
 
 ### Onde mandar
 
@@ -100,7 +104,7 @@ Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: 
 
 | Para | Vá para |
 |---|---|
-| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [um papel, na prática](#um-papel-na-prática), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
+| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [o que ele faz com um papel](#3-mande-a-foto-de-um-papel), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
 | **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
 | **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
 | **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |
