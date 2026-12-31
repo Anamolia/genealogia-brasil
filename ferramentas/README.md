@@ -20,7 +20,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
-| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
+| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
 | `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, `pagina` faz disso uma página com botão de copiar, e `feito` anota no diário o que entrou. Dado que mudou depois volta para a fila. Nada é enviado sozinho |
@@ -50,3 +50,23 @@ python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê
 O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. Em outros sistemas, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
+
+## Conferir um GEDCOM antes de mostrar
+
+`exportar ... --sem-vivos` troca o nome de quem está vivo por "Pessoa viva" e tira os dados dele. Antes de mandar o arquivo a alguém, releia o que saiu:
+
+```sh
+python3 ferramentas/gedcom.py verificar minha-familia/publica.ged --dados minha-familia/arvore/dados
+```
+
+Se o arquivo veio de um `.ged` completo, e não da pasta da árvore, use `--original familia.ged`. Os nomes de quem está vivo saem de lá, pela regra dos 110 anos.
+
+O que ele acusa, com a linha e o registro:
+- o nome de quem está vivo em `NOTE`, `TEXT`, `PAGE`, `TITL`, `SOUR` e outros textos, com ou sem acento;
+- o nome de quem está vivo citado no nome de outro registro;
+- o registro de quem está vivo que ainda traz o nome, ou data, lugar, nota ou fonte;
+- o ponteiro para um registro que não está no arquivo.
+
+Ele sai com erro se achou alguma coisa. Sem nada, ainda vale ler as notas: apelido que não está na árvore, e pista como "a neta que é médica", escapam da busca por nome. Primeiro nome que serve para gente viva e falecida vira aviso, para você conferir.
+
+Testado em 30/12/2026 com a árvore de exemplo e com uma árvore inventada: a versão `--sem-vivos` do exemplo passou limpa, e a versão com os nomes acusou os nomes de quem está vivo.

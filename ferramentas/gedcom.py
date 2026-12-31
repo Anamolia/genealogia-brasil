@@ -3,12 +3,14 @@
 
   importar   lê um arquivo .ged e cria ou completa nomes.csv, e/ou cria arvore/dados/
   exportar   gera um arquivo .ged a partir de arvore/dados/ (com opção --sem-vivos)
+  verificar  relê um .ged exportado e acusa restos de gente viva em notas, fontes e outros textos
 
 Uso:
   python3 ferramentas/gedcom.py importar familia.ged --para-nomes minha-familia/nomes.csv
   python3 ferramentas/gedcom.py importar familia.ged --para-arvore minha-familia/arvore/dados --raiz @I1@
   python3 ferramentas/gedcom.py exportar minha-familia/arvore/dados minha-familia/familia.ged
   python3 ferramentas/gedcom.py exportar minha-familia/arvore/dados minha-familia/publica.ged --sem-vivos
+  python3 ferramentas/gedcom.py verificar minha-familia/publica.ged --dados minha-familia/arvore/dados
 
 Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
@@ -1148,6 +1150,150 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
     }
 
 
+
+# ---------- verificar: restos de gente viva num GEDCOM que vai ser mostrado ----------
+
+# Linhas de texto livre, onde o nome de alguém vivo pode ter sobrado.
+TAGS_DE_TEXTO = {"NOTE", "SNOTE", "TEXT", "PAGE", "TITL", "SOUR", "AUTH", "PUBL", "ABBR", "WWW", "EMAIL",
+                 "PHON", "ADDR", "ADR1", "ADR2", "CITY", "FILE", "OCCU", "RESI", "DSCR", "CAUS", "AGNC", "NICK"}
+# O que pode ficar de quem está vivo, quando o registro dele continua no arquivo com "Pessoa viva".
+SO_NOME_E_SEXO = {"NAME", "SEX", "FAMC", "FAMS", "CHAN", "RIN", "UID", "_UID"}
+PONTEIRO = re.compile(r"^@[^@]+@$")
+
+
+def _nomes_da_arvore(pasta_dados, hoje):
+    """Nomes de quem está vivo e de quem já morreu, pela mesma regra que monta a página e o --sem-vivos."""
+    pasta = Path(pasta_dados)
+    pagina, _, _ = monta.monta(pasta, pasta.parent / "fotos", sem_vivos=False, hoje=hoje)
+    pacote = json.loads(re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.S).group(1))
+    vivos, mortos, ids_vivos = {}, set(), set()
+
+    def junta(x):
+        if not isinstance(x, dict) or not x.get("nome"):
+            return
+        if x.get("vivo"):
+            vivos[str(x["nome"])] = x.get("sexo")
+            for n in x.get("outros_nomes") or []:
+                vivos[str(n)] = x.get("sexo")
+        else:
+            mortos.add(str(x["nome"]))
+            mortos.update(str(n) for n in x.get("outros_nomes") or [])
+
+    for p in pacote["pessoas"]:
+        junta(p)
+        if p.get("vivo"):
+            ids_vivos.add(f"@I{p['pos']}@")
+        for chave in ("irmaos", "conjuge", "filhos", "pares", "outro_lado"):
+            for x in p.get(chave) or []:
+                junta(x)
+                for y in (x.get("filhos") or []) if isinstance(x, dict) else []:
+                    junta(y)
+    lugares = {str(l[k]) for l in pacote.get("lugares") or [] for k in ("nome", "regiao") if l.get(k)}
+    return vivos, mortos, ids_vivos, lugares
+
+
+def _nomes_do_gedcom(caminho, hoje):
+    """O mesmo, a partir de um .ged completo: quem está vivo sai pela regra dos 110 anos."""
+    pessoas, familias, _ = parse_gedcom(decodificar_gedcom(Path(caminho).read_bytes()))
+    if not pessoas:
+        raise ValueError("Nenhuma pessoa (INDI) encontrada no GEDCOM completo.")
+    vivos, mortos, ids_vivos = {}, set(), set()
+    for pid, p in pessoas.items():
+        nomes_p = [n for n in (p["nome"], *p["outros_nomes"]) if n]
+        if _pessoa_viva(p, pessoas, familias, hoje):
+            ids_vivos.add(pid)
+            for n in nomes_p:
+                vivos[n] = p.get("sexo")
+        else:
+            mortos.update(nomes_p)
+    return vivos, mortos, ids_vivos, set()
+
+
+def _registros_ged(texto):
+    """Cada registro de nível 0, com as linhas de dentro. CONT e CONC voltam para a linha de cima."""
+    registros = []
+    atual = None
+    for numero, raw in enumerate(texto.splitlines(), 1):
+        linha = raw.rstrip("\r\n")
+        if not linha.strip():
+            continue
+        m = re.match(r"^\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\S+)(?: (.*))?$", linha)
+        if not m:
+            continue
+        nivel, xref, tag, valor = int(m.group(1)), m.group(2), m.group(3).upper(), m.group(4) or ""
+        if nivel == 0:
+            atual = {"xref": xref, "tag": tag, "linhas": []}
+            registros.append(atual)
+            continue
+        if atual is None:
+            continue
+        if tag in ("CONT", "CONC") and atual["linhas"]:
+            alvo = atual["linhas"][-1]
+            alvo["valor"] += ("\n" if tag == "CONT" else "") + valor
+            continue
+        atual["linhas"].append({"numero": numero, "nivel": nivel, "tag": tag, "valor": valor})
+    return registros
+
+
+def verificar(caminho_ged, dados=None, original=None, hoje=None):
+    """Relê um GEDCOM que vai ser mostrado e acusa restos de gente viva.
+
+    Procura o nome de quem está vivo em NOTE, TEXT, PAGE, TITL, SOUR e outros textos, e em nomes
+    citados dentro de outros registros. Também acusa o registro de quem está vivo que ainda traz
+    data, lugar, nota ou fonte, e o ponteiro para um registro que não está no arquivo.
+    Devolve a lista de problemas, cada um com a linha, o registro, a etiqueta e o que foi achado."""
+    hoje = hoje or datetime.date.today().year
+    if dados:
+        vivos, mortos, ids_vivos, lugares = _nomes_da_arvore(dados, hoje)
+    else:
+        vivos, mortos, ids_vivos, lugares = _nomes_do_gedcom(original, hoje)
+    texto = decodificar_gedcom(Path(caminho_ged).read_bytes())
+    registros = _registros_ged(texto)
+    definidos = {r["xref"] for r in registros if r["xref"]}
+    esc = monta.Esconde(vivos, mortos, lugares)
+    problemas = []
+
+    def onde(reg):
+        return f"{reg['xref']} {reg['tag']}" if reg["xref"] else reg["tag"]
+
+    for reg in registros:
+        if reg["tag"] == "INDI" and reg["xref"] in ids_vivos:
+            for l in reg["linhas"]:
+                if l["nivel"] == 1 and l["tag"] not in SO_NOME_E_SEXO:
+                    problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": l["tag"],
+                                      "achado": "dado de quem está vivo", "trecho": l["valor"][:80]})
+        for l in reg["linhas"]:
+            valor = l["valor"].strip()
+            if PONTEIRO.match(valor):
+                if l["tag"] in ("FAMC", "FAMS", "HUSB", "WIFE", "CHIL", "SOUR", "NOTE", "OBJE", "SUBM") and valor not in definidos:
+                    problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": l["tag"],
+                                      "achado": f"ponteiro para registro que não está no arquivo: {valor}", "trecho": valor})
+                continue
+            nome_de_vivo = reg["tag"] == "INDI" and reg["xref"] in ids_vivos and l["tag"] == "NAME"
+            if nome_de_vivo:
+                if monta.dobra(valor.replace("/", "")).strip().lower() not in ("pessoa viva",):
+                    achados = esc.restos(valor.replace("/", " "), True)
+                    if achados or valor:
+                        problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": "NAME",
+                                          "achado": "nome de quem está vivo no próprio registro", "trecho": valor})
+                continue
+            if l["tag"] == "NAME" or l["tag"] in TAGS_DE_TEXTO:
+                for achado in sorted(set(esc.restos(valor.replace("/", " "), True))):
+                    problemas.append({"linha": l["numero"], "registro": onde(reg), "tag": l["tag"],
+                                      "achado": f"cita quem está vivo: {achado}", "trecho": valor[:80]})
+    # Primeiro nome que serve tanto para gente viva quanto para falecida: a regra não decide, e avisa.
+    ambiguos = sorted(esc.ambiguos)
+    avisos = []
+    if ambiguos:
+        corpo = "\n".join(l["valor"] for r in registros for l in r["linhas"]
+                          if l["tag"] in TAGS_DE_TEXTO and not PONTEIRO.match(l["valor"].strip()))
+        corpo = esc.fixos.sub(" ", monta.dobra(corpo)) if esc.fixos else monta.dobra(corpo)
+        for n in ambiguos:
+            if re.search(monta.Esconde.ANTES + re.escape(n) + monta.Esconde.DEPOIS, corpo):
+                avisos.append(f'os textos citam "{n}" sem sobrenome, e há gente viva e falecida com esse primeiro nome: confira quem é')
+    return {"problemas": problemas, "avisos": avisos, "vivos": len(vivos)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1164,7 +1310,29 @@ def main(argv=None):
     exp.add_argument("saida", help="caminho do arquivo .ged a criar")
     exp.add_argument("--sem-vivos", action="store_true", help="remove nomes e dados de pessoas vivas")
 
+    ver = sub.add_parser("verificar", help="relê um .ged que vai ser mostrado e acusa restos de gente viva")
+    ver.add_argument("arquivo", help="o .ged exportado, de preferência com --sem-vivos")
+    ver.add_argument("--dados", help="a pasta arvore/dados de onde ele saiu")
+    ver.add_argument("--original", help="o .ged completo, com as pessoas vivas, de onde ele saiu")
+
     args = ap.parse_args(argv)
+    if args.cmd == "verificar":
+        if bool(args.dados) == bool(args.original):
+            ap.error("use --dados PASTA ou --original ARQUIVO.ged, um dos dois: é de lá que saem os nomes de quem está vivo")
+        try:
+            r = verificar(args.arquivo, dados=args.dados, original=args.original)
+        except (OSError, ValueError) as e:
+            sys.exit(f"Não deu: {e}")
+        print(f"Conferido {args.arquivo}: {r['vivos']} nome(s) de gente viva procurado(s).")
+        for a in r["avisos"]:
+            print(" aviso:", a)
+        if not r["problemas"]:
+            print("Nenhum resto de gente viva encontrado. Ainda assim, leia as notas: apelido e pista no texto escapam da busca por nome.")
+            return
+        print(f"{len(r['problemas'])} resto(s) de gente viva:")
+        for p in r["problemas"]:
+            print(f"  linha {p['linha']}, {p['registro']}, {p['tag']}: {p['achado']}" + (f" ({p['trecho']})" if p["trecho"] else ""))
+        sys.exit(1)
     if args.cmd == "importar":
         if not args.para_nomes and not args.para_arvore:
             ap.error("use --para-nomes e/ou --para-arvore")
