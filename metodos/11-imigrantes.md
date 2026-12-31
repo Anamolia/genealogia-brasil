@@ -1105,6 +1105,36 @@ Exemplo inventado: um pedido de 1860 diz "Bento Jatobá, 41 anos, e a esposa Rit
 
 Testado em 28/12/2026: famílias que já conhecíamos por registros do Brasil apareceram nas duas listas, com nomes e datas que batiam. Não vimos os papéis em Koblenz. Dica de [math251](https://github.com/math251), no [PR 217](https://github.com/jotage0410/genealogia-brasil/pull/217).
 
+### Alemanha: Reno, Mosela e Sarre, cinco listas só de quem foi para o Brasil
+Serve quando a família veio do Hunsrück, do Mosela, da região de Trier ou do Sarre, e falta a aldeia. São duas fontes em alemão, grátis e sem conta, da associação de genealogia WGfF.
+
+**1. As cinco listas para o Brasil.** São PDFs escritos à mão, com letra clara, tirados dos processos de emigração do arquivo de Koblenz e de listas locais. Estão separados por aldeia. Trazem o ano da saída e, em muitos casos, nascimento, ofício, mulher, filhos e até a colônia de destino.
+
+| Região de origem | Páginas |
+|---|---|
+| [St. Goar](https://www.wgff.de/koblenz/download/PDFBrasilien-01.pdf) | 10 |
+| [Simmern, no Hunsrück](https://www.wgff.de/koblenz/download/PDFBrasilien-02.pdf) | 47 |
+| [Zell, no Mosela](https://www.wgff.de/koblenz/download/PDFBrasilien-03.pdf) | 30 |
+| [Trier](https://www.wgff.de/koblenz/download/PDFBrasilien-04.pdf) | 34 |
+| [Sarre](https://www.wgff.de/koblenz/download/PDFBrasilien-05.pdf) | 55 |
+
+1. Vá direto às últimas páginas: ali está o *Namensregister*, o índice de sobrenomes. Ctrl+F não funciona, porque a página é uma foto.
+2. O número ao lado do sobrenome é a página. `16×2` quer dizer que ele aparece duas vezes na página 16.
+3. Na página, `*` é nascimento, `geb.` vem antes do sobrenome de solteira, `ledig` é solteiro e `J. alt` é a idade.
+4. Leia a aldeia inteira. Irmãos e vizinhos saíam em anos próximos.
+
+**2. A MigraBase.** A [busca](https://www.wgff-migrabase.de/suchen.php) junta 105 mil registros de emigrantes, para vários países.
+
+1. Escolha o campo, escreva a palavra **entre dois sinais de porcentagem** e clique em *Suchen*: `%Simmern%`. Sem eles, o site só mostra o campo que for igual ao que você escreveu.
+2. Não há campo de destino. Escolha *alle Felder* (todos os campos) e escreva `%Brasilien%`. Na segunda linha, com *und*, ponha o sobrenome.
+3. Clique no **i** ao lado do nome. A ficha pode trazer o casamento, os pais de cada um, o destino e o livro de onde o dado saiu.
+
+**Exemplo inventado:** o óbito de Bento Curiomann diz só "Prússia". No índice da lista de Simmern, Curiomann está na página 12. Ali aparece "1846 Curiomann Benedikt, com mulher e 2 filhos", debaixo do nome da aldeia. Com a aldeia, procure o batismo dele no livro da igreja.
+
+*Engana* de quatro jeitos. São resumos, e não o papel. Pedir licença não prova que embarcou, e muita gente saiu sem pedir: zero não prova nada. As listas têm também gente que foi para os Estados Unidos. E o "Trier" da lista é o distrito, com muitas aldeias, e não só a cidade.
+
+Testado em 30/12/2026. Nas listas, abrimos os cinco PDFs e lemos o começo e o fim do índice; nas páginas que conferimos, o número do índice é o mesmo da página do PDF. Na MigraBase, `Brasilien` trouxe 15 registros e `%Brasilien%` trouxe 2.184; `Simmern` deu zero e `%Simmern%` deu 27. Não vimos os papéis em Koblenz. Dica de [Avila237](https://github.com/Avila237).
+
 ### Alemanha: o resto do país
 Antes da unificação alemã (1871), o registro no Brasil frequentemente diz apenas "Prússia", "Hesse", "Baviera", "Pomerânia", "Hannover" ou "Alemanha". O registro civil alemão (*Standesamt*) começou em **1874** na Prússia e em **1876** no Império Alemão inteiro; antes disso, a fonte principal é a igreja.
 
