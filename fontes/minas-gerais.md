@@ -125,6 +125,19 @@ Serve para achar a família que foi para a lavoura em Minas e saber **para qual 
 
 **Testado de novo em 30/12/2026:** a busca de controle "Rossi" trouxe dezenas de fichas, todas no alto da página. Um sobrenome italiano trouxe o chefe, a mulher e três filhos; o nascimento do filho de 3 anos estava no índice italiano do FamilySearch, com os mesmos pais, num comune vizinho ao da filha mais velha. Na mesma lista, a filha saiu como "filho" e a mãe com outro nome. Um sobrenome conhecido da mesma região não apareceu com nenhuma grafia: zero não prova que a família não passou por Minas.
 
+### Base de Imigrantes: deu zero? Busque o sobrenome de solteira da mãe
+Serve para achar a família italiana que não aparece pelo sobrenome do pai. A viúva que veio com os filhos pode ter sido registrada com o nome de solteira, e os filhos saíram com o sobrenome dela.
+
+1. Pegue no papel do Brasil o sobrenome de solteira da mãe do imigrante.
+2. Na [Base de Imigrantes](https://www.siaapm.cultura.mg.gov.br/modules/imigrantes/index.php), busque só esse sobrenome, sem o primeiro nome.
+3. Compare a idade do filho com a data de nascimento, e veja a naturalidade.
+4. Abra a foto do livro. O estado civil da mãe ("V." é viúva), o município, a estação e o fazendeiro só aparecem ali.
+5. Leia também a página anterior e a seguinte. Famílias da mesma terra vinham no mesmo navio, e o futuro cônjuge pode estar na página ao lado.
+
+**Exemplo inventado:** Pietro Jatobelli, filho de Bento Jatobelli e Rita Curioni, dá zero em "Jatobelli". Em "Curioni" vem "Curioni Rita, 45 anos", com "Curioni Pietro, 16 anos, filho". Na foto, ela está como viúva.
+
+*Engana* porque a ficha não traz o sobrenome do pai: a ligação é provável, e não provada, até achar outro papel. Juntar o primeiro nome também engana: por exemplo, "Luisa" dá zero se o índice escreveu "Luiza". Testado em 31/12/2026, em uma família: o sobrenome do pai trouxe 11 fichas, nenhuma dela; o da mãe trouxe a viúva com o filho da idade certa, do comune certo e com destino ao município onde ele casou.
+
 ### Registro de Terras: do índice à foto da folha
 A declaração de 1855 e 1856 diz o lugar, os vizinhos e, às vezes, que a terra veio de herança.
 
