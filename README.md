@@ -169,7 +169,7 @@ Dá para usar sem IA: os guias são para gente.
 | Pedir ou entender uma certidão | [Certidões](metodos/07-certidoes.md) |
 | Achar quem deixou bens ou terra | [Inventários](metodos/08-inventarios-e-escrituras.md) |
 | Achar alguém no jornal | [Jornais](metodos/09-jornais.md) |
-| Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md) |
+| Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md). Para o Exército no século 20, [militar pelos jornais](metodos/25-militar-cabotagem-naturalizacao.md) |
 | Pesquisar pessoas escravizadas, povos indígenas ou cristãos-novos | [Escravidão](metodos/10-escravidao.md), [povos indígenas](metodos/20-povos-indigenas.md) e [Inquisição](metodos/18-inquisicao.md) |
 | Saber de onde veio quem chegou de fora | [Imigrantes](metodos/11-imigrantes.md) |
 | Juntar a linha da família para um pedido de cidadania | [Cidadania](metodos/24-cidadania.md) |

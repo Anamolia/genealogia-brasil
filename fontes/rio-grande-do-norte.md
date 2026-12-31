@@ -8,6 +8,7 @@ Quem testou e quando: [luancavalcanti11](https://github.com/luancavalcanti11), n
 |---|---|---|---|
 | FamilySearch, igreja de Goianinha, grupo de imagens (DGS) 008162722 | Batismos e casamentos de 1853 a 1897, com falhas, inclusive de povoados como Brejinho. **Casamentos também de 1823 a 1855.** O mesmo filme traz batismos de Nísia Floresta | Conta grátis. Passo a passo: [1823 a 1855](#goianinha-casamentos-de-1823-a-1855) e [1890 a 1897](#goianinha-casamentos-dentro-de-um-livro-de-batismos) | testado em 28/12/2026: a busca achou registros que depois foram lidos na imagem, mas deixou passar um batismo que só apareceu folheando |
 | [Recenseamento de 1920, donos de terra do Rio Grande do Norte](https://archive.org/details/recenseamento1920rn), no Internet Archive | Nome do dono, por município. Ajuda também quem tem família na divisa com a Paraíba | Grátis, sem login. Baixe o texto e procure só o sobrenome | baixou em texto em 28/12/2026 |
+| FamilySearch, óbitos do cartório de Natal de 2010, na coleção "Brasil, Rio Grande do Norte, Registros da Igreja Católica, 1755-2019" | Termos de óbito civil de Natal, pelo menos de agosto e setembro de 2010, com índice e imagem aberta. Trazem data de nascimento, cidade natal, pais e lugar do enterro. Gente do interior que morreu em hospital da capital aparece aí | Conta grátis. Passo a passo: [óbitos recentes de Natal](#natal-óbitos-recentes-de-2010-com-a-cidade-natal) | testado em 30/12/2026: um óbito de agosto de 2010 lido na imagem |
 
 ### Goianinha: casamentos de 1823 a 1855
 É o item 23 do mesmo filme, o 008162722. Tem gente de Brejinho, Serra de São Bento e arredores. Em boa parte dele, o casamento diz os pais dos dois noivos, e isso sobe uma geração antes dos batismos de 1853. A busca por nome deixa passar: aqui vale ler em ordem.
@@ -96,6 +97,28 @@ Testado em 30/12/2026: um casamento de 1791 e um batismo de 1803, achados assim 
 
 Sobre a mesma região, também no Internet Archive: [Famílias Seridoenses](https://archive.org/details/familias-seridoenses), de José Augusto, e [Outras Famílias do Seridó](https://archive.org/details/outras-familias-do-serido-macedo), sobre famílias mestiças. Destes dois, o texto baixa inteiro, mas não comparei com os assentos.
 
+### Natal: óbitos recentes, de 2010, com a cidade natal
+Serve para achar um avô ou uma avó que morreu nos anos 2000 e descobrir de que cidade era. Ajuda quando a família lembra o nome do lugar de um jeito torto. O termo de óbito do cartório de Natal diz a data de nascimento, a cidade natal, o nome dos pais e onde foi o enterro. Muita gente do interior morria em hospital da capital, e o óbito ficava em Natal.
+
+O livro está numa coleção com nome de igreja, "Brasil, Rio Grande do Norte, Registros da Igreja Católica, 1755-2019". Mas é registro civil, de cartório.
+
+1. No FamilySearch, abra **Pesquisa**, **Registros**. Preencha o nome e o sobrenome de quem morreu e, em "Cônjuge", o nome do marido ou da mulher. Em lugar, ponha "Rio Grande do Norte".
+2. O resultado certo diz "Certidão de óbito" e "Natal", com o ano.
+3. Abra o resultado e clique em **Ver o documento original**. Leia o termo inteiro: o índice não traz a cidade natal nem o lugar do enterro.
+
+**Exemplo inventado:** a família diz que o avô Bento Jatobá era de "Lagoa Dantas" e que morreu em 2010. A busca por Bento Jatobá, com a esposa Rita Curió, traz um óbito de Natal. O termo diz "natural de Lagoa D'Anta - RN" e que ele foi enterrado lá.
+
+**Quando engana:**
+- O termo traz CPF, RG, endereço e telefone de quem foi ao cartório. Muitas vezes é gente viva: não copie esses números para lugar nenhum.
+- O índice calcula o ano de nascimento pela idade e pode errar por um ano. A data certa está no termo.
+- Quando o pai não foi declarado, o termo põe "***" no lugar do nome.
+- O marido ou a mulher que morreu depois pode ainda não estar no índice. Não achar o segundo óbito não quer dizer que ele não existe.
+
+Testado em 30/12/2026: um óbito de agosto de 2010, achado pela busca com o nome do cônjuge e lido na imagem. Nome, cônjuge e cidade natal bateram com o que a família contava. Não foi conferido até que ano os livros de Natal estão abertos.
+
 ## Falta escrever
 - Arquivo público do estado, cartórios, dioceses e jornais.
 - As outras cidades. É do Rio Grande do Norte? Uma linha já ajuda.
+
+## São José de Mipibu: inventários on-line na UFRN
+O [repositório do LABIM/UFRN](https://repositoriolabim.cchla.ufrn.br) tem a coleção "Inventários e Partilhas" do 1º Cartório de São José de Mipibu, com pastas vistas de 1870 a 1930 (originais sob guarda do LABRE/UFRN). Grátis, sem login. Busque "Inventários e Partilhas", abra a pasta e leia o resumo, que traz inventariante e inventariado. Exemplo inventado: procurar "Bento Jatobá" como inventariado. Testado em 30/12/2026. Quando engana: a busca lê só o resumo, não o manuscrito; nome ausente do resumo pode estar no PDF.

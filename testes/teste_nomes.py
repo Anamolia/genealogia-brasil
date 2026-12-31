@@ -261,6 +261,23 @@ class Lista(Base):
         self.assertEqual(self.lista.read_bytes(), antes, "só mostra, não muda a lista")
 
 
+class LivroGrande(unittest.TestCase):
+    """Com muitas palavras, o Leitor só compara as que começam com uma letra possível: nenhuma grafia pode se perder."""
+
+    def test_a_primeira_letra_cobre_toda_grafia(self):
+        todos = {p for g in nomes.PRENOMES for p in g if p.isalpha()} | nomes.COMUNS | {"elena", "helena", "hyacintha", "queiroz", "zuniga", "wanderley", "yates"}
+        for nome in sorted(todos):
+            fora = {v for v in nomes.variantes(nome, duas=True) if v[0] not in nomes.iniciais(nome)}
+            self.assertEqual(fora, set(), nome)
+
+    def test_grafia_que_troca_a_primeira_letra(self):
+        leitor = nomes.Leitor({"elena", "helena", "pharia", "faria", "guerino", "xaria", "xequitiba"} | {f"termo{i}" for i in range(300)})
+        for nome, grafia in (("elena", "helena"), ("helena", "elena"), ("faria", "pharia"), ("querino", "guerino")):
+            self.assertEqual(leitor.formas(nome).get(grafia), 1, nome)
+        self.assertNotIn("xaria", leitor.formas("faria"))
+        self.assertEqual(leitor.formas("jequitiba"), {"xequitiba": 2}, "letra trocada no começo continua sendo pista")
+
+
 class Aparece(Base):
     def setUp(self):
         super().setUp()

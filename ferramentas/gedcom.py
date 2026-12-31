@@ -514,16 +514,17 @@ def _cita_vivo(pessoas, vivos_ids):
 
     mortos = {tuple(partes(n)) for i, p in pessoas.items() if i not in vivos_ids for n in (p["nome"], *p["outros_nomes"])}
     primeiros_mortos = {m[0] for m in mortos if m}
-    vivos = {}
+    vivos, sobrenomes, tamanhos = {}, {}, {}
     for i in vivos_ids:
         for n in (pessoas[i]["nome"], *pessoas[i]["outros_nomes"]):
             t = tuple(partes(n))
             if t:
                 vivos.setdefault(t[0], set()).add(t)
-    por_inicio = {}
-    for m in mortos:
-        if m:
-            por_inicio.setdefault(m[0], set()).add(m)
+                sobrenomes.setdefault(t[0], set()).update(t[1:])
+    # Quantas palavras têm os nomes que começam assim: olha um trecho por tamanho, e não um por xará
+    for t in (*mortos, *(t for ts in vivos.values() for t in ts)):
+        if len(t) > 1:
+            tamanhos.setdefault(t[0], set()).add(len(t))
 
     def cita(texto):
         achados = [(w.group().lower(), w.group()[0].isupper()) for w in re.finditer(r"[^\W_]+", monta.dobra(str(texto or "")))]
@@ -532,14 +533,14 @@ def _cita_vivo(pessoas, vivos_ids):
             candidatos = vivos.get(palavra)
             if not candidatos:
                 continue
-            cabe = lambda t: tuple(w[i:i + len(t)]) == t
-            do_morto = max((len(m) for m in por_inicio.get(palavra, ()) if len(m) > 1 and cabe(m)), default=0)
-            if any(len(t) > 1 and cabe(t) and len(t) > do_morto for t in candidatos):
+            trechos = [tuple(w[i:i + n]) for n in tamanhos.get(palavra, ()) if i + n <= len(w)]
+            do_morto = max((len(t) for t in trechos if t in mortos), default=0)
+            if any(t in candidatos and len(t) > do_morto for t in trechos):
                 return True
             if do_morto:
                 continue
             perto = {x for x in w[i + 1:i + 5] if len(x) > 1 and x not in monta.LIGACAO}
-            if any(perto & set(t[1:]) for t in candidatos):
+            if perto & sobrenomes[palavra]:
                 return True
             if maiuscula and palavra not in primeiros_mortos:
                 return True
@@ -1037,7 +1038,10 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
                     continue
                 xid = f"@IX{extra_seq}@"
                 extra_seq += 1
-                extras_indi.append((xid, irm, fam["id"]))
+                if monta.outro_parente(irm):  # primo, tio, cunhado: não é filho do casal. Sai solto, com o parentesco em nota
+                    extras_indi.append((xid, irm, _ged_linhas(1, "NOTE", f"Parentesco com {p['nome']}: {irm['rel']}")))
+                    continue
+                extras_indi.append((xid, irm, [f"1 FAMC {fam['id']}"]))
                 fam["chil"].append(xid)
 
     for pos in sorted(ativas):
@@ -1148,7 +1152,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         for fid in fams_por_indi_s.get(iid, ()):
             out.append(f"1 FAMS {fid}")
 
-    for xid, irm, fid in extras_indi:
+    for xid, irm, liga in extras_indi:
         out.append(f"0 {xid} INDI")
         out.append(f"1 NAME {_nome_ged(irm['nome'])}")
         if irm.get("sexo") in ("M", "F"):
@@ -1163,7 +1167,7 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
                 out.append("1 DEAT" + (" Y" if not m_ged else ""))
                 if m_ged:
                     out.append(f"2 DATE {m_ged}")
-        out.append(f"1 FAMC {fid}")
+        out += liga
 
     for fam in fams.values():
         out.append(f"0 {fam['id']} FAM")

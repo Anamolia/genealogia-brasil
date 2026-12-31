@@ -20,6 +20,7 @@ Alvo: $ARGUMENTS
 
 1. **Já existe?** Procure na árvore coletiva se outro parente montou esse pedaço (`/ja-existe`).
 2. **De que cidade era?** `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA` diz de que município o lugar era naquele ano e com que nome. Muita cidade de hoje era distrito de outra, e o livro ficou lá. Pesquise pelos dois nomes.
+   A família mudou de cidade ou veio de fora? `python3 ferramentas/mudancas.py` diz entre que anos, pelo que já está na árvore.
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
 5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
@@ -42,7 +43,9 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 - Abra a imagem de tudo o que sustenta uma conclusão.
 
 - Antes de abrir um livro, `python3 ferramentas/buscas.py ver`. Depois de ler, `anotar`, com a parte lida e a que faltou. Diga "não está no livro" só se leu tudo.
+- Livro sem índice, só em imagem? `python3 ferramentas/pagina.py DIA IMAGEM=DATA IMAGEM=DATA` diz qual imagem abrir agora.
 - A data não bate? Até uns 5 anos não descarta. Veja `metodos/02-prova.md`.
+- Não tem data nenhuma? `python3 ferramentas/janela.py --pessoa "NOME"` cruza idade escrita, filhos, pais e padrinhos e diz em que anos procurar. É período de busca, e não vai para a ficha.
 
 ## A cada achado
 

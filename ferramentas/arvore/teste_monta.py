@@ -196,15 +196,6 @@ class Exemplo(Base):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             monta.main([str(self.dados), str(self.fotos), str(self.pasta / 'x.html'), '--sem-vivos', '--com-vivos'])
 
-    def test_titulo_com_nome_de_vivo_vira_o_padrao(self):
-        pessoas = {'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Sabiá', 'anos': '1900 a 1950', 'nivel': 'certo'}]}
-        for titulo, espera in (('Família de Clara Sabiá', 'Nossa família'), ('Família de Otávio Sabiá', 'Família de Otávio Sabiá')):
-            self.grava(pessoas=pessoas, familia={'titulo': titulo})
-            pagina, d, _, _ = self.monta(sem_vivos=True)
-            self.assertEqual(d['familia']['titulo'], espera)
-            self.assertIn(f'<title>{espera}</title>', pagina)
-            self.assertNotIn('Clara', pagina.split('<style>')[0])
-
     def test_sem_vivos_tira_os_nomes_do_arquivo(self):
         saida = self.pasta / 'sem.html'
         with contextlib.redirect_stdout(io.StringIO()):
@@ -259,6 +250,15 @@ class Exemplo(Base):
             return [x['nome'] for x in self.monta()[1]['familia']['ramos'].values()]
         self.assertEqual(ramos(p6='Nestor Sabiá', p7='Iracema Sabiá'), ['Jequitibá', 'Ipê', 'Sabiá', 'Aroeira'])
         self.assertEqual(ramos(p6='Nestor Aroeira', p7='Iracema Aroeira'), ['Jequitibá', 'Ipê', 'Aroeira (avô, pai da mãe)', 'Aroeira (avó, mãe da mãe)'])
+
+    def test_titulo_com_nome_de_vivo_vira_o_padrao(self):
+        pessoas = {'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Otávio Sabiá', 'anos': '1900 a 1950', 'nivel': 'certo'}]}
+        for titulo, espera in (('Família de Clara Sabiá', 'Nossa família'), ('Família de Otávio Sabiá', 'Família de Otávio Sabiá')):
+            self.grava(pessoas=pessoas, familia={'titulo': titulo})
+            pagina, d, _, _ = self.monta(sem_vivos=True)
+            self.assertEqual(d['familia']['titulo'], espera)
+            self.assertIn(f'<title>{espera}</title>', pagina)
+            self.assertNotIn('Clara', pagina.split('<style>')[0])
 
     def test_sem_vivos_guarda_as_ligacoes(self):
         _, d, _, _ = self.monta(True)
@@ -701,6 +701,68 @@ class Familia(Casa):
           return { n, ruins: ruins.slice(0, 5) };""")
         self.assertGreater(r['n'], 500)
         self.assertEqual(r['ruins'], [])
+
+    def test_quem_e_irmao_pelo_rel(self):
+        """A página e o monta.py leem o campo "rel" do mesmo jeito: vale o primeiro parentesco escrito."""
+        rels = {None: '', '': '', 'irmã': '', 'Meio-irmão': '', 'irmão gêmeo': '', 'gêmea': '', 'caçula': '', 'a mais velha': '', 'adotiva': '', 'irmã, casou com o primo Gil': '', 'irmão a confirmar': '', 'primogênito': '',
+                'primo': 'primo', 'Prima de segundo grau': 'prima', 'primo-irmão': 'primo', 'tia, irmã do pai': 'tia', 'tio-avô': 'tio', 'sobrinha': 'sobrinha', 'cunhado, irmão da mulher': 'cunhado', 'concunhada': 'concunhada', 'parente': 'parente',
+                'Parente a confirmar': 'parente a confirmar', 'a confirmar': 'parente a confirmar', 'primo, falta a confirmar': 'primo'}
+        self.casa()
+        l = [{'rel': x} for x in rels]
+        self.assertEqual([monta.outro_parente(x) for x in l], list(rels.values()), 'monta.py')
+        self.assertEqual(self.js(f'return {json.dumps(l)}.map(outroParente);'), list(rels.values()), 'página')
+
+    def test_as_datas_do_pai_nao_valem_para_o_primo(self):
+        """Quem está em "irmaos" como primo não é filho de quem morreu em 1910, e sem data nenhuma ainda pode estar vivo."""
+        for rel, vivo in ((None, False), ('caçula', False), ('mais velha', False), ('prima', True), ('sobrinha', True), ('parente a confirmar', True)):
+            self.grava(pessoas=[*({**p, 'irmaos': [{'nome': 'Rita Umbu', 'sexo': 'F', 'rel': rel}]} if p['pos'] == 4 else p for p in self.CASA), {'pos': 8, 'nome': 'Tomé Sabiá', 'sexo': 'M', 'nivel': 'certo', 'morte': {'ano': 1910, 'texto': '1910'}}])
+            d = self.monta()[1]
+            self.assertEqual(next(p for p in d['pessoas'] if p['pos'] == 4)['irmaos'][0]['vivo'], vivo, rel)
+
+    def test_o_endereco_acha_o_primo(self):
+        r = self.casa([{'slug': 'neta', 'nome': 'Lia Umbu', 'sexo': 'F', 'anos': '1930 a 1990', 'filho_de': ['p4>Nilo Umbu', '?']}], p4={'irmaos': [{'nome': 'Nilo Umbu', 'sexo': 'M', 'anos': '1890 a 1950', 'rel': 'primo'}]})
+        self.assertEqual(r['s:neta']['filho_de'], ['4:0'])
+        self.assertEqual(self.js("return relacaoCom('s:neta');"), 'filha do primo do avô')
+
+    def test_o_rel_nao_mostra_quem_esta_escondido(self):
+        """O que a família escreveu em "rel" pode dizer o nome de gente viva, ou quando a pessoa viva nasceu."""
+        irmaos = [{'nome': 'Nilo Umbu', 'sexo': 'M', 'anos': '1890 a 1950', 'rel': 'Primo da Marina Ipê'}, {'nome': 'Marina Ipê', 'sexo': 'F', 'vivo': True, 'anos': 'nasceu em 1980', 'rel': 'prima, nascida em 1980 no Recife'}]
+        self.grava(pessoas=[{**p, 'irmaos': irmaos} if p['pos'] == 2 else p for p in self.CASA])
+        ve = "const l = ['2:0', '2:1'].map(id => [noDe(id).deQuem.rel, relacaoCom(id), entre('p2', id).t]); "
+        for com_vivos, aberto in ((False, 'prima'), (True, 'prima, nascida em 1980 no Recife')):
+            self.d = self.monta(com_vivos=com_vivos)[1]
+            for liga in ('', 'relacaoCom("2:0"); relacaoCom("2:1"); estado.esconder = true; '):  # a chave é ligada com a página já aberta
+                r = self.js(liga + ve + 'return l;')
+                nilo, marina = ('Primo de uma pessoa viva', 'prima') if liga else ('Primo da Marina Ipê', aberto)
+                self.assertEqual(r[0], [nilo, nilo.replace('Primo', 'primo') + ' do pai', nilo.replace('Primo', 'primo')], (com_vivos, liga))
+                self.assertEqual(r[1], [marina, marina + ' do pai', marina], (com_vivos, liga))
+
+    def test_entre_passa_pelo_que_a_familia_escreveu(self):
+        self.casa(p4={'irmaos': [{'nome': 'Nilo Umbu', 'sexo': 'M', 'anos': '1890 a 1950', 'rel': 'Primo', 'filhos': [{'nome': 'Lia Umbu', 'sexo': 'F', 'anos': '1920 a 1990'}]}, {'nome': 'Dita Curió', 'sexo': 'F', 'anos': '1885 a 1940', 'rel': 'Parente a confirmar.'}]})
+        r = self.js("const q = n => [...GENTE.values()].find(x => x.nome === n).id, l = ['p1', 'p4', 'p5'], e = (a, b) => { const r = entre(a, b); return [r.t, r.via.map(nomeDe).length]; }; return { nilo: l.map(a => [e(a, q('Nilo Umbu')), e(q('Nilo Umbu'), a)]), lia: l.map(a => [e(a, q('Lia Umbu')), e(q('Lia Umbu'), a)]), dita: [e('p1', q('Dita Curió'))[0], e(q('Dita Curió'), 'p1')[0]], dois: entre(q('Dita Curió'), q('Nilo Umbu')), diz: relacaoCom(q('Lia Umbu')) };")
+        self.assertEqual(r['nilo'], [[['primo do avô', 4], ['neta do primo', 4]], [['primo', 2], ['primo', 2]], [['primo do companheiro', 3], ['companheira do primo', 3]]])
+        self.assertEqual(r['lia'], [[['filha do primo do avô', 5], ['neta do primo do pai', 5]], [['filha do primo', 3], ['primo do pai', 3]], [['filha do primo do companheiro', 4], ['companheira do primo do pai', 4]]])
+        self.assertEqual(r['dita'], ['parente a confirmar do avô', 'neta do parente'])
+        self.assertEqual([r['dois'], r['diz']], [None, 'filha do primo do avô'])
+
+    def test_parente_a_confirmar_nao_vira_irmao(self):
+        """O rel que não diz irmão nem irmã não dá pai, irmãos nem grau de tio a ninguém."""
+        gente = [{'nome': 'Gil Sabiá', 'sexo': 'M', 'anos': '1890 a 1950'}, {'nome': 'Rita Curió', 'sexo': 'F', 'anos': '1888 a 1940', 'rel': 'meia-irmã', 'lado': 'pai'},
+                 {'nome': 'Dita Curió', 'sexo': 'F', 'anos': '1885 a 1940', 'rel': 'Parente a confirmar', 'pares': [{'nome': 'Caio Ipê', 'sexo': 'M', 'anos': '1880 a 1930'}], 'filhos': [{'nome': 'Lia Ipê', 'sexo': 'F', 'anos': '1910 a 1980', 'par': 'Caio Ipê'}]},
+                 {'nome': 'Nilo Jatobá', 'sexo': 'M', 'anos': '1887 a 1940', 'rel': 'primo-irmão', 'irmaos': [{'nome': 'Zeca Jatobá', 'sexo': 'M', 'anos': '1889 a 1941', 'rel': 'irmão gêmeo'}]}]
+        for com_pai in (True, False):
+            casa = [{**p, 'irmaos': gente} if p['pos'] == 4 else p for p in self.CASA if com_pai or p['pos'] < 8]
+            if com_pai and not any(p['pos'] == 8 for p in casa):
+                casa.append({'pos': 8, 'nome': 'Tomé Sabiá', 'sexo': 'M', 'nivel': 'certo', 'anos': '1850 a 1920'})
+            self.grava(pessoas=casa)
+            _, self.d, _, _ = self.monta()
+            r = self.js("""const q = n => [...GENTE.values()].find(x => x.nome === n), nomes = l => l.map(x => nomeDe(x.id || x)), o = {};
+              for (const n of ['Gil Sabiá', 'Rita Curió', 'Dita Curió', 'Caio Ipê', 'Lia Ipê', 'Nilo Jatobá', 'Zeca Jatobá']) o[n] = [relacaoCom(q(n).id), nomes(paisDe(q(n).id)), gerDe(q(n).id)];
+              return { o, irmaos: nomes(irmaosDo('p4')), dela: irmaosDo(q('Dita Curió').id), outros: nomes(noDe('p4').outros), volta: [...GENTE.values()].filter(n => achaRef(refDe(n.id)) !== n.id || caminhoAte(n.id).at(-1) !== n.id).map(n => n.nome) };""")
+            pai = ['Tomé Sabiá'] if com_pai else []
+            self.assertEqual(r['o'], {'Gil Sabiá': ['tio-avô', pai, 2], 'Rita Curió': ['tia-avó', pai, 2], 'Dita Curió': ['parente a confirmar do avô', [], 2], 'Caio Ipê': ['marido da parente a confirmar do avô', [], 2],
+                                      'Lia Ipê': ['filha da parente a confirmar do avô', ['Caio Ipê', 'Dita Curió'], 1], 'Nilo Jatobá': ['primo-irmão do avô', [], 2], 'Zeca Jatobá': ['irmão do primo-irmão do avô', [], 2]})
+            self.assertEqual([sorted(r['irmaos']), r['dela'], r['outros'], r['volta']], [['Gil Sabiá', 'Rita Curió'], [], ['Dita Curió', 'Nilo Jatobá'], []])
 
     def test_casamentos_em_ordem(self):
         self.exemplo()

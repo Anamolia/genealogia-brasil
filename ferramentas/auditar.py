@@ -330,12 +330,14 @@ def auditar(pasta_dados, hoje=None):
             avisos.append(f"pos {pos} ({p.get('nome', '?')}): nível {p['nivel']}, mas o passo se apoia só em documento lido de resumo ou índice ({', '.join(d['slug'] for d in citados)}); leia na imagem ou rebaixe para provável")
 
     # 5. Passos fracos ordenados por quantos antepassados dependem deles
-    def pendurados(alvo):
-        g_alvo = monta.ger(alvo)
-        return sum(
-            1 for q, qp in pessoas.items()
-            if q > alvo and qp.get("nivel") != "pista" and (q >> (monta.ger(q) - g_alvo)) == alvo
-        )
+    pendurados = dict.fromkeys(pessoas, 0)
+    for pos, p in pessoas.items():
+        if p.get("nivel") != "pista":
+            passo = pos >> 1
+            while passo:  # desce até a raiz e conta um em cada passo do caminho, mesmo com ficha faltando no meio
+                if passo in pendurados:
+                    pendurados[passo] += 1
+                passo >>= 1
 
     passos_fracos = []
     for pos, p in sorted(pessoas.items()):
@@ -347,7 +349,7 @@ def auditar(pasta_dados, hoje=None):
                 "pos": pos,
                 "nome": p.get("nome", ""),
                 "nivel": nv,
-                "pendurados": pendurados(pos),
+                "pendurados": pendurados[pos],
             })
     passos_fracos.sort(key=lambda x: (-x["pendurados"], monta.ger(x["pos"]), x["pos"]))
 

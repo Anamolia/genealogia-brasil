@@ -218,13 +218,14 @@ O que cada campo quer dizer:
 - `origem`: de que estado ou país a pessoa é, para a bandeira. Só precisa quando a página não acerta sozinha: ela já olha o nascimento, o batismo, os irmãos, o casamento e os filhos. Escreva `"origem": "Portugal"` ou, se for palpite, `"origem": { "lugar": "Vicenza, Itália", "provavel": true, "porque": "A família conta." }`. Vale também para irmãos, tios e quem está em parentes.json. Quem está vivo fica sem bandeira.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
-- `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `vivo`, `anos`, `nasc`, `morte`, `nivel`, `nota`, `pares`, `filhos` e, em meio-irmão, [`outro_lado`](#família-inteira-ou-um-lado-só). Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`.
+- `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `rel`, `vivo`, `anos`, `nasc`, `morte`, `nivel`, `nota`, `pares`, `filhos` e, em meio-irmão, [`outro_lado`](#família-inteira-ou-um-lado-só). Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`. Em `rel`, escreva o parentesco quando "irmão" não basta. "Meia-irmã", "caçula" e "mais velha" continuam irmãs. Já "primo", "tio", "sobrinho", "cunhado", "parente" e "a confirmar" aparecem com essas palavras, ligados à pessoa, sem ganhar pai, mãe, irmãos nem grau de tio. Vale o primeiro parentesco escrito: "irmã, casou com o primo" é irmã.
 - `pares`: outras pessoas com quem o antepassado casou ou teve filhos. Campos: `nome`, `sexo`, `anos`, `casamento`, `nivel`, `por_que`, `contra`, `falta`, `historia` e `filhos`. Na pessoa 1, `conjuge` é outro jeito de escrever `pares`.
 - `filhos`: os filhos da pessoa. Na 1, é a geração de baixo. Num antepassado, são os que não estão na linha direta.
 - `casamento`: o ano, uma frase ou os dois: `{ "ano": 1926, "texto": "Casa em Campinas." }`. Se faltar, a página usa o fato que começa com "Casa com". Quem casou mais de uma vez diz com quem foi: `"com": "Eulália Pitanga"`.
 - `irmaos_e_filhos`: um jeito rápido de anotar filhos e irmãos, em texto. Campos: `nome`, `relacao` e `nota`. Veja [Quem aparece em mais de um lugar](#quem-aparece-em-mais-de-um-lugar).
 - `alerta`: um recado curto que aparece no alto da ficha.
 - `mesmo_que`: número da posição canônica quando a mesma pessoa aparece em dois ramos (implexo, como casamento entre primos). A ascendência fica na posição canônica, sem precisar duplicar os pais nem as gerações acima, e cada posição mantém a prova do seu próprio `passo`. Se os dois galhos já vieram preenchidos sem `mesmo_que`, o `monta.py` também reconhece sozinho quem é a mesma pessoa falecida (pelo mesmo código `id`, ou pelo mesmo nome completo com datas compatíveis e mesmo cônjuge ou pais) e deixa um atalho no lugar da cópia. Ele avisa quem juntou. Sem data dos dois lados, nome igual não basta. Juntou quem não devia? Use `pessoas_distintas`, no `familia.json`.
+- `retrato`: a foto da pessoa. Vale para antepassado, irmão, par, filho e quem está em `parentes.json`. Veja [Retrato de cada pessoa](#retrato-de-cada-pessoa).
 - `descartados`: quem já foi procurado e não era da família. Evita refazer a mesma busca.
 
 #### Tios, primos e sobrinhos dentro da ficha
@@ -395,6 +396,15 @@ Tipos de bloco:
 | `candidatos` | pessoas que podem ser a mesma | `l` com `n` (nome), `f` (frase), `x` (texto), `v` (conclusão) |
 | `conta` | uma lista de valores | `tit`, `l` com pares `["texto", "valor"]`, `f` (frases) |
 
+**Caso curto, para contar no almoço da família.** História não precisa ser comprida: um parágrafo e uma pergunta já servem. A pergunta ajuda, porque a resposta de um parente pode virar pista. Sem fonte, o caso não entra. A ideia é de [GeSalla27](https://github.com/GeSalla27) (PR 725).
+
+```json
+{"slug": "rasgado-no-nome-da-mae", "titulo": "Rasgado bem no nome da mãe", "anos": "1868", "lugar": "Guimarães", "quem": [16], "liga": [16],
+ "blocos": [{"t": "p", "x": ["O batismo de Manuel perdeu justo o pedaço com o nome da mãe."]},
+            {"t": "saiba", "tit": "Para perguntar na mesa", "x": ["Quem foi a primeira pessoa a falar o nome de Rita?"]}],
+ "fontes": ["Batismo de 1868"]}
+```
+
 ### familia.json
 
 Opcional. Sem ele, valem os padrões.
@@ -468,6 +478,20 @@ Exemplo inventado: Rita Curió nasceu de Serafina Imbuia e foi criada por Bento 
 Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Antes de mostrar a alguém, pergunte à família: essa história pode ainda não ter sido contada.
 
 Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](https://github.com/jotage0410/genealogia-brasil/issues/68).
+
+## Retrato de cada pessoa
+
+O retrato aparece no cartão do antepassado na vista Árvore, no alto da ficha e nas listas, no lugar das letras do nome.
+
+```json
+"retrato": { "foto": "1930_retrato_do_casal.png", "corte": [0.17, 0.143, 0.32], "por": "A legenda do retrato diz quem é." }
+```
+
+- `foto`: o nome do arquivo na pasta de fotos.
+- `corte`: o pedaço da foto, em `[x, y, largura]`, de 0 a 1. A altura sai sozinha, no formato 3 por 4. Só vale em foto que já está na página como documento, e por isso não aumenta o arquivo. Sem `corte`, vale o meio da foto.
+- `por`: quem diz que é aquela pessoa. Quem é quem vem da legenda ou da família, nunca do rosto.
+
+**De quem está vivo o retrato não entra, nem com `--com-vivos`.** O retrato que sai de um documento some junto com a foto dele: com **Esconder vivos** ligado, na imagem salva sem os nomes e na versão `--sem-vivos`. Já a foto que é só do retrato vai inteira para dentro da página, em todas as versões: se for de um grupo, recorte antes e guarde só o rosto de quem interessa.
 
 ## Tamanho do arquivo
 

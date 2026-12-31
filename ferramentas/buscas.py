@@ -189,12 +189,14 @@ def dia_ordenavel(texto):
 
 def ultimas(linhas):
     """Mantém a anotação mais recente de cada busca (respeitando o campo dia em ISO ou DD/MM/AAAA)."""
-    grupos = []
+    grupos, por_chave = [], {}
     for ordem, x in enumerate(linhas):
         tempo = (dia_ordenavel(x.get("dia")), ordem)
-        achou = next((g for g in grupos if mesmo_alvo(g[1], x)), None)
+        iguais = por_chave.setdefault(chave(x), [])  # só compara com as do mesmo livro, nome, anos e modo
+        achou = next((g for g in iguais if mesmo_alvo(g[1], x)), None)
         if achou is None:
             grupos.append([tempo, x])
+            iguais.append(grupos[-1])
         elif tempo >= achou[0]:
             achou[0], achou[1] = tempo, x
     return [x for _, x in grupos]

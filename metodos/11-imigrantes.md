@@ -4,6 +4,8 @@ O que destrava é o **nome na forma original** e a **aldeia ou comune**. Quase n
 
 O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista das duas línguas. Para o nome de batismo, `python3 ferramentas/traduz.py "João"` dá a forma em italiano, alemão, polonês, ucraniano, espanhol, francês e no latim da igreja, e faz também o caminho de volta.
 
+**Em que ano chegou?** Antes de abrir as listas, `python3 ferramentas/mudancas.py` junta o último papel de lá e o primeiro daqui, contando o nascimento dos filhos, e diz o período mais curto em que a viagem cabe.
+
 ## No Brasil
 
 | Fonte | O que tem |
@@ -202,7 +204,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 
 ## Lá fora
 
-O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde procurar em cada país](../fontes/europa.md).
+O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde procurar em cada país](../fontes/europa.md) e, para o resto do mundo, os [guias por país, comunidade e rota](../fontes/internacionais/README.md).
 
 | País | Comece por |
 |---|---|
@@ -686,6 +688,15 @@ Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu
 3. O que falhou fica para o fim. Tente de novo.
 4. Anote quais páginas ficaram sem ler. **Página que não abriu não é página sem o nome.**
 
+**"Sorry, you have been blocked"? Não abra a imagem fora do visor.** O visor do Antenati busca cada imagem num segundo endereço, que começa com `iiif-antenati.cultura.gov.it`. Se você copia esse endereço e abre numa aba nova, ou deixa um programa ou assistente baixar a imagem por ele, o site pode bloquear o navegador com a tela "Sorry, you have been blocked". Depois disso, as páginas novas param de carregar naquele navegador por um tempo.
+1. Navegue só pelo visor: setas, **Galleria** e o endereço da página do livro (`antenati.cultura.gov.it/ark:/12657/...`).
+2. Já foi bloqueado? Pare e não insista. Peça a outra pessoa que abra a mesma página no navegador dela, ou volte mais tarde.
+3. Imagem borrada? Aproxime com a lupa **+** e espere uns 10 segundos: os pedaços nítidos chegam depois. Quem abre pode baixar a imagem pelo menu do visor ou tirar um print só do ato.
+
+Exemplo inventado: um assistente abre direto o endereço `iiif-antenati...` da página 35 do livro de nascimentos de Vila do Cedro e recebe a tela de bloqueio. As páginas 36 a 55 não carregam mais para ele. Rita Curió abre o mesmo livro no navegador dela, vai pelo visor até o ato, aproxima e manda o print, que sai nítido.
+
+*Engana:* o bloqueio não quer dizer que o livro sumiu nem que a página está vazia. Testado em 30/12/2026: o bloqueio veio depois de abrir um endereço de imagem fora do visor. Pelo visor, no navegador de quem pesquisava, o mesmo livro abriu, e o ato saiu legível depois de aproximar.
+
 Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço com `localita=Vila%20do%20Cedro&tipologia=Nati&anno=1871` abre o livro do ano. A página 5 vem cinza no botão, e abre pelo endereço na segunda tentativa. O nome está na margem.
 
 *Engana* quando o sobrenome veio aportuguesado (`Bianqui` para `Bianchi`, `Rosi` para `Rossi`) ou quando a família informou no Brasil o nome da província ou do porto de embarque (Gênova) no lugar do comune de nascimento.
@@ -1055,6 +1066,18 @@ Serve quando o antepassado nasceu na cidade de Bolonha antes de 1866 e você que
 Exemplo inventado: a certidão de Bento Jatobello diz "vol. 370 pag. 7v", batismo em janeiro de 1859. No inventário, o volume 370 é "1859/1, gennaio - giugno": bate. O pai, Pietro, teria nascido entre 1814 e 1839. O pedido ao arquivo é a busca de "Jatobello, Pietro" nos índices desses anos.
 
 *Engana:* os pais podem ter nascido fora da cidade, e aí não estão nesses livros. Casamento e óbito não ficam na catedral, e sim na paróquia de cada um. Os *strazzetti* (rascunhos) têm outra numeração: o mesmo número cai em outro ano. O arquivo fecha no fim do ano (em 2026, de 19/12 a 13/01). Testado em 29/12/2026: o volume de uma certidão de 1859 bateu com o inventário. Não testamos o pedido por e-mail nem os índices. Dica de [leonardocapraranetwork](https://github.com/leonardocapraranetwork), no [PR 538](https://github.com/jotage0410/genealogia-brasil/pull/538).
+
+### Itália: Verona antes de 1871, o batismo está na paróquia
+Serve quando o antepassado nasceu na província de Verona antes de 1871, quando começa o registro civil no Vêneto. Para muitas vilas da Bassa Veronese, o catálogo do FamilySearch só tem registro civil e o [Portale Antenati](https://antenati.cultura.gov.it) não tem nada antes de 1871. O caminho é a igreja, pelo [Archivio Storico Diocesano di Verona](https://archiviostorico.chiesadiverona.it/).
+
+1. **Veja se a diocese tem cópia.** Abra o PDF [registri canonici](https://archiviostorico.chiesadiverona.it/wp-content/uploads/sites/14/2018/07/registri_canonici.pdf) e procure a vila. Ele lista os anos de que o arquivo guarda cópia. Se aparecem só anos do século 20, os livros antigos continuam na paróquia.
+2. **Descubra a paróquia certa.** O [annuario storico delle parrocchie](https://archiviostorico.chiesadiverona.it/wp-content/uploads/sites/14/2018/07/annuario_storico_parrocchie_2019-1.pdf) traz o padroeiro de cada paróquia e de que *pieve* (matriz) ela dependia. Aldeia pequena pode ter paróquia própria, subordinada à vila vizinha: procure as duas.
+3. **Escreva.** Sem o e-mail da paróquia, escreva ao arquivo da diocese (o e-mail e o telefone ficam no rodapé do site). Peça que respondam ou repassem ao pároco. Mande o nome, os pais, a data aproximada e o casamento civil que você já leu, se houver. Pergunte o preço antes.
+4. **Use o casamento civil como ponte.** O casamento de 1871 em diante diz a idade, a vila de nascimento e se os pais estavam vivos. Com isso, o ano do batismo fica estreito (veja [o casamento diz quem ainda estava vivo](#itália-o-casamento-diz-quem-ainda-estava-vivo)).
+
+Exemplo inventado: Bento Jatobello casou em 1875 numa vila da Bassa Veronese, com 23 anos, filho do falecido Ottone. O PDF da diocese mostra cópias da vila só de 1924 a 1960. O pedido vai ao arquivo, com o batismo de Bento por volta de 1852 e o casamento religioso de 1875.
+
+*Engana:* o PDF fala só das cópias guardadas na diocese, não de tudo o que a paróquia tem. Paróquias se juntaram, e o pároco de hoje pode cuidar de várias vilas. Testado em 30/12/2026: lemos os dois PDFs e achamos a vila e a aldeia procuradas. O e-mail ainda não teve resposta.
 
 ### Cabo Verde: o título do livro e as folhas que ele contém
 

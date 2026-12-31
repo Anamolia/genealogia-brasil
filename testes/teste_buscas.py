@@ -165,6 +165,12 @@ class Diario(unittest.TestCase):
         self.assertIn("Fechou", self.anotar(lugar="Matriz de Santa Rita", li="imagens 31 a 50"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_anotacao_sem_site_fecha_a_primeira_e_nao_muda_a_ordem(self):
+        def busca(onde, dia):
+            return {**dict.fromkeys(buscas.COLUNAS, ""), "onde": onde, "dia": dia, "anos": "1890", "procurei": "Rita Curió", "como": "imagem"}
+        a, b, c, d = busca("FS 123456", "01/01/2020"), busca("FS 567890", "02/01/2020"), busca("Ancestry 123456", "03/01/2020"), busca("123456", "04/01/2020")
+        self.assertEqual(buscas.ultimas([a, b, c, d, a]), [d, b, c])
+
     def test_dia_retroativo_nao_reabre_busca_mais_recente(self):
         self.anotar(dia="2026-12-20", li="imagens 1 a 50")
         self.anotar(dia="2026-12-10", li="imagens 1 a 20", falta="21 a 50")

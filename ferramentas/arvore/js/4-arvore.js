@@ -159,9 +159,10 @@ const arvore = {
     if (q.tipo === 'falta') { fora.append(S('g', { class: 'cel vaga', 'data-pos': pos, 'data-ch': q.ch, 'aria-hidden': 'true' }, S('rect', { class: 'alvo', x, y, width: w, height: h, rx: 10 }), S('text', { class: 'duvida', x: 0, y: 6, 'font-size': 17, 'text-anchor': 'middle' }, '?'))); return fora; }
     const vivo = oculto(pos), raiz = pos === 1, e = S('g', { class: `cel t${tr} n-${c.nivel}`, 'data-pos': pos, 'data-ch': q.ch, role: 'button', tabindex: -1, 'aria-label': rotuloFala(pos) }), mi = S('g', { class: 'mi' });
     mi.append(S('rect', { class: `casa n-${c.nivel}`, x: x + .6, y: y + .6, width: w - 1.2, height: h - 1.2, rx: 12 }));
-    const cabe = w - 24, q12 = medeAnos(anos(PES.get(pos)), cabe - (vivo || raiz ? 0 : 14), 12), an = q12.l, sobra = h - 23 - an.length * 14; let m = medeNome(nome(pos), cabe, raiz ? 17 : 14.5, 9, 3); while (m.l.length * m.f * 1.17 > sobra && m.f > 9) m = medeNome(nome(pos), cabe, m.f - .5, 9, 3);
+    const cabe = w - 24, q12 = medeAnos(anos(PES.get(pos)), cabe - (vivo || raiz ? 0 : 14), 12), an = q12.l, sobra = h - 23 - an.length * 14, ret = retratoDe('p' + pos), rh = Math.min(50, sobra), dx = ret ? rh * .75 + 8 : 0; let m = medeNome(nome(pos), cabe - dx, raiz ? 17 : 14.5, 9, 3); while (m.l.length * m.f * 1.17 > sobra && m.f > 9) m = medeNome(nome(pos), cabe - dx, m.f - .5, 9, 3); // com retrato, o nome fica ao lado dele
     const t = S('g', { class: 'txt' }), ya = h / 2 - 12 - Math.max(0, an.length - 1) * 14;
-    t.append(...linhasTexto(m.l, x + 12, y + 10 + m.f * .92, m.f, m.f * 1.17, { class: 'nm' }), ...linhasTexto(an, x + 12 + (vivo || raiz ? 0 : 14), ya, q12.f, 14, { class: 'an' }));
+    if (ret) t.append(retratoSVG(ret, x + 10, y + 10, rh * .75, rh));
+    t.append(...linhasTexto(m.l, x + 12 + dx, y + 10 + m.f * .92, m.f, m.f * 1.17, { class: 'nm' }), ...linhasTexto(an, x + 12 + (vivo || raiz ? 0 : 14), ya, q12.f, 14, { class: 'an' }));
     if (!vivo && !raiz) t.append(seloSVG(c.nivel, x + 16.5, ya - 4.1, 5));
     mi.append(t, longeDe(primeiro(pos), w, h, 27)); const b = marcaOrigem('p' + pos, x, y, w); if (b) mi.append(cantoDaBandeira(b, w, h)); e.append(mi); fora.append(e);
     if (this.temPais(pos)) {
@@ -314,7 +315,7 @@ const arvore = {
       if (f.tipo === 'tronco') {
         const n = 'p' + f.n, x = X(b); poe('f' + f.n, 'fios', `fio t${ramo(f.n)} f-${nivelDe(forte(b))}`, [n, l, y, ...b.meio], (e, P) => { const a = P(n); d(e, desceLinha(x(P), y0(P), ym(P), a.x, topo(a))); });
         if (f.casal) { const g = f.casal.entra; poe('h' + f.ch, 'finos', `fino t${ramo(f.n)}${pista(f.casal.g.itens) ? ' pista' : ''}`, [g, n, l, y, ...b.meio], (e, P) => { const a = P(n), z = P(g); d(e, galho(x(P), ym(P), a.x, z.x, topo(z))); }); }
-      } else if (f.tipo === 'solto') { const n = 'p' + f.g.c; poe('h' + f.ch, 'finos', `fino t${ramo(cor)}`, [f.entra, n, l, y], (e, P) => { const a = P(n), z = P(f.entra), v = ym(P), s = Math.sign(z.x - a.x), r = A_CURVA; d(e, `M${n2(a.x)} ${n2(topo(a))}V${n2(v + r)}Q${n2(a.x)} ${n2(v)} ${n2(a.x + s * r)} ${n2(v)}H${n2(z.x - s * r)}Q${n2(z.x)} ${n2(v)} ${n2(z.x)} ${n2(v + r)}V${n2(topo(z))}`); }); }
+      } else if (f.tipo === 'solto') { const n = 'p' + f.g.c; poe('h' + f.ch, 'finos', `fino t${ramo(cor)}${f.g.outro ? ' pista' : ''}`, [f.entra, n, l, y], (e, P) => { const a = P(n), z = P(f.entra), v = ym(P), s = Math.sign(z.x - a.x), r = A_CURVA; d(e, `M${n2(a.x)} ${n2(topo(a))}V${n2(v + r)}Q${n2(a.x)} ${n2(v)} ${n2(a.x + s * r)} ${n2(v)}H${n2(z.x - s * r)}Q${n2(z.x)} ${n2(v)} ${n2(z.x)} ${n2(v + r)}V${n2(topo(z))}`); }); }
       else if (f.tipo === 'filhos2') { // dos filhos de um parente: a linha sai de baixo do casal dele e chega a cada coluna. Com canal, passa antes entre os casais da faixa
         const [usa, x] = entre(f.usa), cols = f.set.cols.map(colunaDe), can = f.canal && [`x${f.ch}`, 'l' + f.canal, 'y' + f.kc];
         poe('h' + f.ch, 'finos', `fino t${f.ramo}${pista(f.ids) ? ' pista' : ''}`, [...usa, l, y, ...(can || []), ...cols.flatMap(c => c.itens.map(q => q.ch))], (e, P) => {

@@ -21,6 +21,18 @@ class Auditar(unittest.TestCase):
         for nome, conteudo in arquivos.items():
             (self.dados / f"{nome}.json").write_text(json.dumps(conteudo, ensure_ascii=False), "utf-8")
 
+    def test_pendurados_atravessam_ficha_que_falta_e_nao_contam_pista(self):
+        self.grava(pessoas={"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Bento Jatobá", "nivel": "provavel"},
+            {"pos": 3, "nome": "Rita Curió", "nivel": "familia"},
+            {"pos": 4, "nome": "Bento Sabiá", "nivel": "pista"},
+            {"pos": 8, "nome": "Tomé Jatobá", "nivel": "familia"},
+            {"pos": 10, "nome": "Davi Sabiá", "nivel": "familia"},  # falta a ficha 5
+        ]})
+        passos = auditar.auditar(self.dados, hoje=2026)["passos_fracos"]
+        self.assertEqual([(p["pos"], p["pendurados"]) for p in passos], [(2, 2), (4, 1), (3, 0), (8, 0), (10, 0)])
+
     def test_exemplo_sem_erros_e_com_passos_fracos(self):
         r = auditar.auditar(EXEMPLO, hoje=2026)
         self.assertEqual(r["erros"], [])

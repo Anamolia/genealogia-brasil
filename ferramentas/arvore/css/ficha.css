@@ -25,6 +25,10 @@
 .alca{display:none}
 
 /* ---- Quem é ---- */
+.retP{display:flex;align-items:flex-end;gap:14px;margin:0 44px 16px 0}
+.retP button{flex:none;border-radius:14px}
+.retP img{display:block;flex:none;width:96px;height:128px;border-radius:14px;background:var(--folha2);object-fit:cover}
+.retP figcaption{font-size:13.5px;line-height:1.4;color:var(--tinta2);text-wrap:balance}
 .fichaP .pcab{margin:0;padding:0}
 .nomeP,.fichaP .pcab>h2{padding-right:44px;font:600 34px/1.07 var(--nome);letter-spacing:-.01em;text-wrap:balance;color:var(--tinta);transform-origin:0 0}
 .comVolta .nomeP,.comVolta .pcab>h2{padding-right:0}
@@ -89,6 +93,7 @@
 .ge small{display:block;margin-top:1px;font-size:13.5px;line-height:1.35;color:var(--tinta2)}
 .rosto{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:var(--f);font:600 15px/1 var(--nome);letter-spacing:.01em}
 .rosto .ic{width:22px;height:22px}
+.rosto img{width:inherit;height:inherit;border-radius:50%;object-fit:cover;object-position:50% 25%}
 .g-provavel .rosto{background:var(--c2)}
 .g-familia .rosto{background:var(--folha);box-shadow:inset 0 0 0 1.3px var(--t)}
 .g-pista .rosto,.vaga .rosto{background:none;border:1.4px dashed var(--t)}

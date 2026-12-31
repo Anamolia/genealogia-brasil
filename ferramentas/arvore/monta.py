@@ -10,7 +10,7 @@ saida = arvore.html, também ao lado da pasta dos dados. Com --sem-vivos, a saí
 Não altera os dados. O que vier fora do formato é pulado e avisado na tela.
 De quem está vivo, só o nome, o sexo e o lugar na família entram na página. Com --sem-vivos, nem o nome.
 """
-import argparse, base64, datetime, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zlib
+import argparse, base64, datetime, hashlib, html, json, pathlib, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zlib
 
 AQUI = pathlib.Path(__file__).resolve().parent
 TETO = 15 * 1024 * 1024  # tamanho máximo do arquivo, antes de encolher as fotos
@@ -522,6 +522,22 @@ def casamentos(x):
     return r
 
 
+NAO_IRMAO = re.compile(r'\b(?:irma(?:o|os|s)?|geme[oa]s?|prim[oa]s?|ti[oa]s?|sobrinh[oa]s?|(?:con)?cunhad[oa]s?|parentes?|a confirmar)\b')
+
+
+def outro_parente(x):
+    """A palavra que diz que alguém escrito em "irmaos" não é irmão: "primo", "tia", "parente". Vazia para quem é.
+
+    Vale o primeiro parentesco escrito em "rel": "irmã, casou com o primo" é irmã, e "primo-irmão" é primo.
+    "Caçula" e "mais velha" continuam irmãs. A página (outroParente, em js/1-base.js) faz a mesma conta."""
+    t = dobra(str(x.get('rel') or '')).lower()
+    m = NAO_IRMAO.search(t)
+    p = m[0] if m else ''
+    if p.startswith(('irma', 'geme')):
+        return ''
+    return 'parente a confirmar' if p.startswith(('parente', 'a ')) and re.search(r'\ba confirmar\b', t) else p
+
+
 def fichas_de(x, k):
     """Os parentes escritos dentro de uma ficha. O lugar nesta lista é o número que a página usa no endereço."""
     return [y for y in lista(x.get(k)) if isinstance(y, dict) and y.get('nome')]
@@ -561,7 +577,7 @@ def parente(x, geracao, hoje, tratados, nomes, com_vivos=False):
         x = {k: x[k] for k in SO_DO_VIVO if x.get(k)}
         for k in ('rel', 'relacao'):
             if re.search(r'\d', str(x.get(k) or '')):  # "filho, nascido em 1980" conta quando a pessoa nasceu
-                x[k] = 'parente' if re.search(r'\d', re.split('[,;(]', x[k])[0]) else re.split('[,;(]', x[k])[0].strip()
+                x[k] = (outro_parente(x) if k == 'rel' else 'parente') if re.search(r'\d', re.split('[,;(]', x[k])[0]) else re.split('[,;(]', x[k])[0].strip()
         for y in x.get('pares') or []:
             y.pop('casamento', None)
     x['vivo'] = vivo
@@ -683,7 +699,7 @@ class Gente:
         """Põe a pessoa e os pares dela. Os filhos e irmãos vêm depois, em desce(), porque apontam para os pares."""
         if not POSICAO.fullmatch(id):
             self.arruma(x, e_par)
-        self.nos[id] = {'x': x, 'pais': [], 'pares': [], 'soltos': [], 'g': None}
+        self.nos[id] = {'x': x, 'pais': [], 'pares': [], 'soltos': [], 'outros': [], 'g': None}
         for i, y in enumerate(fichas_de(x, 'pares')):
             k = self.dentro(id, f'p{i}')
             self.planta(k, y, True)
@@ -821,6 +837,10 @@ class Gente:
         for i, y in enumerate(fichas_de(x, 'irmaos')):
             k = self.dentro(id, i if posicao else f'i{i}')
             self.planta(k, y)
+            if outro_parente(y):  # primo, tio, parente a confirmar: fica ligado à ficha, e as datas dos pais dela não valem para ele
+                self.liga('outros', k, id)
+                self.desce(k, y)
+                continue
             q = 2 * int(self.c(id)[1:]) if posicao else 0
             donos = [f'p{q + n}' for n, l in enumerate(('pai', 'mae')) if posicao and f'p{q + n}' in self.nos and y.get('lado') in (None, '', l)]
             par = posicao and y.get('par') and self.do_par(y, donos, f'{id}, irmão {y["nome"]}')
@@ -946,7 +966,7 @@ class Gente:
             iguais = [f'"{self.endereco(q)}"' for q in self.nos if q not in self.igual and s and mesmo_nome(s, self.nome(q)) == 2][:3]
             return None, f'Não achei "{s}". ' + (f'Você quis dizer {" ou ".join(iguais)}?' if iguais else 'Use a posição ("p4"), alguém ao lado dela ("p4>Nome") ou o slug de quem está neste arquivo')
         for t in partes[1:]:
-            volta = self._une(id, self.irmaos(id) + self.pares(id) + self.filhos(id))
+            volta = self._une(id, self.irmaos(id) + self.pares(id) + self.filhos(id) + self._todos(id, 'outros'))
             l = next((l for l in ([q for q in volta if mesmo_nome(t, self.nome(q)) >= n] for n in (2, 1)) if l), [])
             if len(l) != 1:
                 nomes = ', '.join(map(self.nome, l or volta)) or 'ninguém'
@@ -1052,7 +1072,7 @@ class Gente:
         viz = {k: [] for k in self.nos}
         for k, n in self.nos.items():
             n['g'] = ger(int(k[1:])) if POSICAO.fullmatch(k) else None
-            for q, d in [(q, 1) for q in n['pais']] + [(q, 0) for q in n['pares'] + n['soltos'] + [self.c(k)] * (k in self.igual)]:
+            for q, d in [(q, 1) for q in n['pais']] + [(q, 0) for q in n['pares'] + n['soltos'] + n['outros'] + [self.c(k)] * (k in self.igual)]:
                 viz[k].append((self.c(q), d))
                 viz[self.c(q)].append((k, -d))
         fila = [k for k, n in self.nos.items() if n['g'] is not None]
@@ -1362,6 +1382,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
     gente = Gente(validas, avisos)
     gente.entra(lados)
     gente.vidas(lambda pos: (resumo[raiz_grupo[pos]], geracao[raiz_grupo[pos]]), hoje)
+    retrato_no_lugar(gente, avisos)
     vida = {r: decide(v, geracao[r], hoje) for r, v in resumo.items()}  # vale para quem está em "fora". Dos outros, os parentes também contam
     vida.update({raiz_grupo[p['pos']]: gente.vida[f'p{p["pos"]}'] for p in validas})
     grupo_vivo = {r: v != 'nao' for r, v in vida.items()}
@@ -1408,7 +1429,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
         raiz_g = raiz_grupo[pos]
         canon = por_pos_todos[raiz_g]
         if pos != raiz_g and not grupo_vivo[raiz_g]:
-            for k in ('sexo', 'anos', 'nasc', 'morte', 'titulo', 'id'):
+            for k in ('sexo', 'anos', 'nasc', 'morte', 'titulo', 'id', 'retrato'):
                 if not p.get(k) and canon.get(k):
                     p[k] = dict(canon[k]) if isinstance(canon[k], dict) else canon[k]
             if not p.get('outros_nomes') and canon.get('outros_nomes'):
@@ -1637,18 +1658,29 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
             d['foto'] = None
         else:
             arqs[d['foto']] = f
+    arqs.update(poe_retratos(pessoas, parentes, docs, brutos, arqs, fotos, avisos))
 
     esc = None
     if sem_vivos:
         esc = Esconde(nomes_vivos, nomes_mortos, {str(l[k]) for l in lugares for k in ('nome', 'regiao') if l.get(k)}, ditos, {str(x['nome']) for d in docs for x in d['papeis'] if x.get('nome')})
         for n in sorted(set(nomes_vivos) & nomes_mortos):
             avisos.append(f'há uma pessoa viva e uma falecida com o mesmo nome ({n}): o nome da falecida ficou na ficha dela')
+        soltas = {k: f for k, f in arqs.items() if k not in {d.get('foto') for d in docs}}  # os retratos que não saem de um papel
         pessoas, parentes, docs, historias, arqs = tira_vivos(esc, pessoas, parentes, docs, historias, arqs, avisos, hoje - IDADE)
         titulo = familia['titulo']
         lugares, descartados, familia = esc.tudo(lugares, ('slug', 'nome', 'regiao')), esc.tudo(descartados), esc.tudo(familia)
         if familia['titulo'] != titulo:  # tinha o nome de alguém vivo: "Família de uma pessoa viva" não serve de título
             familia['titulo'] = 'Nossa família'
         novos = {d['_era']: d['slug'] for d in docs}
+        com_foto = {d['_era'] for d in docs if d.get('foto')}
+        for x in [y for p in pessoas + parentes for y in cada(p) if y.get('retrato')]:
+            r = x['retrato']
+            if not set(r.get('docs') or []) <= com_foto:  # a foto de onde ele sai não entrou nesta versão
+                x.pop('retrato')
+            elif r.get('docs'):
+                r['docs'] = [novos[k] for k in r['docs']]
+            elif r['foto'] in soltas:
+                arqs[r['foto']] = soltas[r['foto']]
         for x in descartados:
             x['docs'] = [novos[k] for k in lista(x.get('docs')) if k in novos]
         for n in sorted(esc.ambiguos):
@@ -1720,6 +1752,66 @@ QUEM_CONTOU = re.compile(r'Quem contou\b')
 def sem_contou(x):
     """Quem contou quase sempre está vivo, e pode nem estar na árvore: nesta versão, sai."""
     return {k: v for k, v in x.items() if k != 'contou' and not (k == 'por_que' and QUEM_CONTOU.match(str(v or '')))}
+
+
+def retrato_no_lugar(gente, avisos):
+    """De quem está vivo o retrato sai, nem com --com-vivos fica. De quem está em dois lugares da árvore, vai para a ficha que vale."""
+    for k, n in gente.nos.items():
+        if n['x'].get('retrato') and gente.vivo[k]:
+            n['x'].pop('retrato')
+            avisos.append(f'{gente.endereco(k)} {n["x"]["nome"]}: o retrato não entrou, porque a pessoa está viva ou pode estar')
+        elif n['x'].get('retrato') and k in gente.igual:
+            gente.nos[gente.c(k)]['x'].setdefault('retrato', n['x']['retrato'])
+
+
+def poe_retratos(pessoas, parentes, docs, brutos, arqs, fotos, avisos):
+    """Confere o campo "retrato" e deixa nele só o que a página usa. Devolve as fotos que não são de documento: {nome na página: arquivo}.
+
+    O corte só vale em foto de documento que já está na página: a foto vai inteira para dentro do arquivo, e um grupo cortado
+    só na tela levaria junto quem não devia aparecer. Quem diz se é a mesma foto é o conteúdo, não o nome: copiada com outro nome,
+    ela continua presa ao documento, e some junto com ele quando os vivos se escondem."""
+    todos = [y for p in pessoas + parentes for y in cada(p) if y.get('retrato')]
+    if not todos:
+        return {}
+    marca = lambda f: hashlib.sha256(f.read_bytes()).digest()
+    donos, soltas, fora = {}, {}, set()  # donos: os documentos de cada foto. fora: a foto de papel que não entrou na página
+    for d in docs:
+        if d.get('foto'):
+            donos.setdefault(marca(arqs[d['foto']]), []).append(d['slug'])
+    for d in brutos:
+        f = fotos / pathlib.Path(str(d.get('foto') or '')).name
+        if d.get('foto') and f.is_file():
+            fora.add(marca(f))
+    fora -= set(donos)
+    nas_linhas = {id(x) for p in pessoas for x in p.get('irmaos_e_filhos') or []}
+    for x in todos:
+        r = x.pop('retrato')
+        r = {'foto': r} if isinstance(r, str) else r if isinstance(r, dict) else {}
+        nome, c, erro = pathlib.Path(str(r.get('foto') or '')).name, r.get('corte'), None
+        f = fotos / nome
+        if id(x) in nas_linhas:
+            erro = 'ponha a pessoa em "irmaos", "filhos" ou parentes.json. Em "irmaos_e_filhos" ele não aparece'
+        elif x.get('vivo'):
+            erro = 'a pessoa está viva ou pode estar'
+        elif not nome or not f.is_file():
+            erro = f'não achei a foto {nome}'
+        elif not mime(f.read_bytes()[:16]):
+            erro = f'a foto não é JPG, PNG nem WebP: {nome}'
+        elif c is not None and not (isinstance(c, list) and len(c) == 3 and all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in c) and min(c[:2]) >= 0 and c[1] < 1 and 0 < c[2] <= 1 - c[0] + 1e-6):
+            erro = 'o corte precisa ser [x, y, largura], de 0 a 1'
+        elif marca(f) in fora:
+            erro = f'{nome} é a foto de um papel que não entrou na página'
+        elif c is not None and marca(f) not in donos:
+            erro = f'o corte só vale em foto de documento que já está na página. {nome} iria inteira para dentro do arquivo: recorte antes e use o recorte'
+        if erro:
+            aviso = f'{x.get("pos") or ""} {x["nome"]}: o retrato não entrou: {erro}'.strip()
+            avisos += [aviso] if aviso not in avisos else []
+            continue
+        achado = donos.get(marca(f))
+        if not achado:
+            soltas.setdefault(marca(f), (f'retrato-{len(soltas) + 1}', f))  # o nome do arquivo pode dizer quem é
+        x['retrato'] = {**({'docs': achado} if achado else {'foto': soltas[marca(f)][0]}), **({'corte': c} if c is not None else {}), **({'por': str(r['por'])} if r.get('por') else {})}
+    return dict(soltas.values())
 
 
 def foto_sem_leitura(d, limite):

@@ -22,13 +22,7 @@ function legenda() {
   $('#legendaCorpo').innerHTML = (v.legenda ? v.legenda() : casas()) + legendaOrigem();
 }
 const dedo = new Mola({ valor: MODOS.indexOf(estado.modo), resposta: .34, aoMudar: x => { $('.vistas .dedo').style.transform = `translateX(${n2(x * 100)}%)`; } });
-/* O título pode ter o nome de quem está vivo: escondido, vira o título padrão. Num lado só, quem escreve o título é o recorte */
-function poeTitulo() {
-  if (RECORTE) return; const s = $('#bInicio span'), t = troca(FAM.titulo), tit = t === aspas(String(FAM.titulo)) ? t : 'Nossa família';
-  if (s.textContent !== tit) { s.textContent = document.title = tit; ajustaTitulo(); }
-}
 function botoes() {
-  poeTitulo();
   $$('.vistas [data-modo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === estado.modo));
   document.body.dataset.modo = estado.modo;
   $$('[data-ctl]').forEach(e => { e.hidden = e.dataset.ctl !== estado.modo; }); $('#mapinha').hidden = estado.modo !== 'arvore';
@@ -38,6 +32,7 @@ function botoes() {
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
   $('#bVivos').setAttribute('aria-checked', estado.esconder); $('#bLegenda').setAttribute('aria-checked', $('#legenda').open);
   $$('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === estado.tema)); $$('[data-origem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.origem === estado.origem));
+  if (!RECORTE && $('#bInicio span').textContent !== tituloFam()) { $('#bInicio span').textContent = document.title = tituloFam(); ajustaTitulo(); }
   ajeitaCtl();
 }
 /* Os comandos da vista ficam embaixo, à esquerda. No celular, ou se não há lugar ao lado das abas, vão para o menu "Como mostrar".

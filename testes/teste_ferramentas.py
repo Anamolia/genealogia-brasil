@@ -7,12 +7,13 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "ferramentas"))
+sys.path[:0] = [str(RAIZ / "ferramentas"), str(RAIZ / "ferramentas" / "lugares")]
 import buscar_texto  # noqa: E402
 import confere  # noqa: E402
 import grafias  # noqa: E402
 import indice_apeb  # noqa: E402
 import matricula  # noqa: E402
+import monta_tabela  # noqa: E402
 import processo  # noqa: E402
 
 
@@ -306,6 +307,15 @@ class Indice(unittest.TestCase):
                 self.roda(self.PAGINA, "--anos", ruim)
 
 
+class TabelaDeMunicipios(unittest.TestCase):
+    def test_fato_antes_do_primeiro_codigo_diz_qual_e(self):
+        fato, codigo = "1890 a 1900   Vila Velha do Ipê", "2999999 Vila do Ipê"
+        self.assertEqual(monta_tabela.genealogia(f"Código e ano\n{codigo}\n{fato}"), {"2999999": ("Vila do Ipê", [[1890, 1900, "Vila Velha do Ipê"]])})
+        for linha in (fato, "desmembrado de Jatobá", "Vila Velha do Ipê"):
+            with self.assertRaisesRegex(ValueError, "fato antes do primeiro código"):
+                monta_tabela.genealogia(f"Código e ano\n{linha}\n{codigo}")
+
+
 class Confere(unittest.TestCase):
     def test_acha_dado_pessoal(self):
         # partido em dois para o próprio teste não ser apontado
@@ -333,6 +343,15 @@ class Confere(unittest.TestCase):
         # Gente que trabalha em tribunal, câmara ou arquivo, e domínio de família
         for quem, onde in (("joao.silva", "tjsp.jus.br"), ("ana", "camara.leg.br"), ("rita", "arquivos.pt"), ("contato", "familiajatoba.org.br")):
             self.assertIn("e-mail", confere.dados_pessoais(f"{quem}@{onde}"), onde)
+
+    def test_varios_alertas_na_mesma_linha(self):
+        # inclusive com algarismo que não é o do teclado comum
+        fone, email, codigo = "１２ ３４５６" + "-７８９０", "curio" + "@invalid.test", "ABC1" + "-DEF"
+        linha = f"{codigo} {email} {fone}"
+        self.assertEqual(confere.dados_pessoais(linha), ["telefone", "e-mail", "código de ficha do FamilySearch"])
+        self.assertEqual(confere.dados_pessoais(linha, codigo=False), ["telefone", "e-mail"])
+        self.assertEqual(confere.dados_pessoais("٥٢٩.٩٨٢." + "٢٤٧-٢٥"), ["CPF"])
+        self.assertEqual(confere.dados_pessoais("55 - @ sem dados"), [])
 
     def test_nao_reclama_a_toa(self):
         for linha in (

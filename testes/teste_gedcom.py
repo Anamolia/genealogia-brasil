@@ -462,6 +462,42 @@ class Gedcom(unittest.TestCase):
         self.assertIn("1 MARR\n2 DATE 1890", fam_rita)
         self.assertIn("1 MARR\n2 DATE 1905", fam_ana)
 
+    def test_homonimos_na_nota_que_cita_vivo(self):
+        gente = {"1": ("Rita Curió", "Rita Ipê Jatobá", "Clara Bem-te-vi"), "2": ("Rita Curió da Mata", "Rita Ipê", "Rita Curió")}
+        cita = gedcom._cita_vivo({i: {"nome": n, "outros_nomes": outros} for i, (n, *outros) in gente.items()}, {"1"})
+        for texto in ("Rita Curió da Mata", "Rita Curió", "Rita Ipê", "Rita de outra família", "fala só de Rita"):
+            self.assertFalse(cita(texto), texto)
+        for texto in ("Rita Ipê Jatobá", "Rita Curió e Clara", "rita de curio", "Rita Ipê, e depois Rita Jatobá"):
+            self.assertTrue(cita(texto), texto)
+
+    def test_exportar_primo_e_tio_nao_viram_filhos_do_casal(self):
+        dados = self.pasta / "dados"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True, "irmaos": [{"nome": "Ciro Ipê", "anos": "1900 a 1960", "rel": "tio da Clara"}]},
+            {"pos": 2, "nome": "Bento Jatobá", "anos": "1880 a 1950", "nivel": "certo", "irmaos": [
+                {"nome": "Tomé Jatobá", "sexo": "M", "anos": "1890 a 1960", "rel": "caçula"},
+                {"nome": "Olívia Jatobá", "sexo": "F", "anos": "1885 a 1950", "rel": "irmã, casou com o primo"},
+                {"nome": "Gaspar Imbuia", "sexo": "M", "anos": "1882 a 1940", "rel": "primo"},
+                {"nome": "Davi Curió", "sexo": "M", "vivo": True, "rel": "cunhado"},
+            ]},
+            {"pos": 4, "nome": "Joaquim Jatobá", "anos": "1850 a 1920", "nivel": "certo"},
+        ]}, ensure_ascii=False), "utf-8")
+        saida = self.pasta / "out.ged"
+        self.assertEqual(gedcom.exportar(dados, saida, hoje=HOJE)["pessoas"], 8)
+        pessoas, familias, _ = gedcom.parse_gedcom(saida.read_text("utf-8"))
+        por_nome = {p["nome"]: p for p in pessoas.values()}
+        filhos = {pessoas[c]["nome"] for f in familias.values() for c in f["chil"]}
+        self.assertEqual(filhos, {"Clara Sabiá", "Bento Jatobá", "Tomé Jatobá", "Olívia Jatobá"})
+        self.assertEqual(por_nome["Gaspar Imbuia"]["notas"], ["Parentesco com Bento Jatobá: primo"])
+        self.assertEqual((por_nome["Gaspar Imbuia"]["famc"], por_nome["Gaspar Imbuia"]["morte"]["ano"]), ([], 1940))
+        # sem os vivos, a nota não conta de quem é o parentesco
+        gedcom.exportar(dados, saida, sem_vivos=True, hoje=HOJE)
+        texto = saida.read_text("utf-8")
+        self.assertIn("NOTE Parentesco com Pessoa viva: tio", texto)
+        self.assertNotRegex(texto, "Clara|Davi")
+        self.assertEqual(gedcom.verificar(saida, dados=dados, hoje=HOJE)["problemas"], [])
+
     def test_raiz_no_empate_e_a_primeira_do_arquivo(self):
         def raiz(*datas):
             ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Rita{i} /Curió/\n1 BIRT\n2 DATE {d}\n" for i, d in enumerate(datas, 1)) + "0 TRLR\n"

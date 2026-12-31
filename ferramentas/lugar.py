@@ -50,6 +50,7 @@ MESES = {m: i for i, m in enumerate("janeiro fevereiro março abril maio junho j
 
 # ---------- nomes ----------
 
+@functools.lru_cache(maxsize=8192)  # a tabela repete o nome do município a cada censo
 def chave(nome):
     """O nome sem o que mudou com o tempo: Villa Platina = Vila Platina, Manhuassú = Manhuaçu, Nictheroy = Niterói."""
     s = unicodedata.normalize("NFC", str(nome or "").lower()).replace("ç", "s")  # antes de tirar os acentos, senão o cedilha some junto
