@@ -386,6 +386,13 @@ def pelo_texto(evs, ano, hoje):
     return est
 
 
+def volta_sem_queda(evs, ano):
+    """O IBGE às vezes conta só a volta: o lugar já era município e é "elevado" outra vez, "desmembrado de" outro.
+    Entre as duas leis ele foi distrito, sem a palavra "extinto". Devolve o fato da volta, se for o próximo."""
+    prox = next((e for e in evs if e["ano"] > ano and e["tipo"] in ("município", "extinto")), None)
+    return prox if prox and prox["tipo"] == "município" and prox["mae"] and re.search(r"(?i)desmembrad", prox["frase"]) else None
+
+
 def do_distrito(linhas, nome, municipio):
     """Os fatos de um distrito, tirados do texto do município a que ele pertence hoje."""
     trocas, meus, r = [x for x in trocas_de_nome(linhas, municipio) if x[1] in ("distrito", "topônimo", "freguesia")], {chave(nome)}, []
@@ -440,6 +447,10 @@ def estado(codigo, ano, textos, vila=""):
         if sabe and (tab["nivel"] == "município") != (r["nivel"] == "município") and abs((r["desde"] or r["antes_de"] or 0) - ano) > 2:
             de = f"parte de {' e '.join(tab['maes'])}" if tab["maes"] else "parte de outro"
             r["aviso"] = f"o texto do IBGE diz {'município' if r['nivel'] == 'município' else 'distrito'}, e a tabela dos censos diz {'município' if tab['nivel'] == 'município' else de}: procure dos dois jeitos"
+        volta = volta_sem_queda(evs, ano) if tab["nivel"] == "?" and r["nivel"] == "município" else None
+        if volta:
+            r["aviso"] = f"em {volta['ano']} o lugar saiu de {volta['mae']}, então antes disso tinha deixado de ser município, e não achei no texto do IBGE em que ano. Procure também em {volta['mae']}"
+            r["frases"] = [*(r["frases"] or []), volta]
         if tab["nivel"] == "município" and r["nivel"] == "município" and chave(x["nome"]) not in (chave(tab["nome"]), chave(tab.get("outro"))):
             r["nomes"] = [tab["nome"], tab.get("outro") or "", x["nome"] if nome_certo else ""]  # o nome que o censo usava vem primeiro
     else:

@@ -17,6 +17,10 @@ VOTORANTIM, SOROCABA, ITUIUTABA, CAXIAS_DO_SUL, MECEJANA, PRAINHA, BREJOLANDIA, 
 TEXTO_VOTORANTIM = """Distrito criado com a denominação de Votorantim, pela Lei Estadual n.º 1.250, de 18-08-1911, subordinado ao município de Sorocaba.
 Em divisão administrativa referente ao ano de 1911, o distrito de Votorantim figura no município de Sorocaba.
 Elevado à categoria de município com a denominação de Votorantim, pela Lei Estadual n.º 8.092, de 28-02-1964, desmembrado de Sorocaba. Sede no atual distrito de Votorantim. Constituído do distrito sede. Instalado em 27-03-1965."""
+PEDRAS_DE_FOGO = "2511202"
+TEXTO_PEDRAS = """Elevado à categoria de vila, com a denominação de Pedras de Fogo, pela lei provincial nº 10, de 06-08-1860, desmembrado de Pilar. Instalado em 29-01-1861.
+Pelo decreto-lei estadual nº 1010, de 30-03-1938, o município aparece com a denominação de Espírito Santo e Pedras de Fogo é distrito do Espírito Santo.
+Elevado à categoria de município, com a denominação de Pedras de Fogo, pela lei estadual nº 895, de 11-03-1953, desmembrado de Cruz do Espírito Santo. Instalado em 01-05-1954."""
 TEXTO_PRAINHA = """Distrito criado com a denominação de Prainha, em 1758.
 Elevado à categoria de vila com a denominação de Prainha, pela Lei Provincial n.º 941, de 14-08-1879, desmembrada do município de Monte Alegre. Instalado em 07-01-1881.
 Pelo Decreto Estadual n.º 78, de 27-12-1930, é extinto o município de Prainha, sendo seu território anexado ao município de Monte Alegre.
@@ -184,6 +188,14 @@ class Juntar(unittest.TestCase):
     def test_texto_sem_o_fim_da_historia_nao_rebaixa_o_municipio(self):
         so_o_distrito = lambda c: ("Distrito criado com a denominação de Sorocaba, pela Lei n.º 5, de 02-03-1800, subordinado ao município de Itu.",) if c == SOROCABA else ()
         self.assertEqual(lugar.estado(SOROCABA, 1950, so_o_distrito)["nivel"], "município")
+
+    def test_volta_a_ser_municipio_sem_o_ibge_contar_a_queda(self):
+        volta = lambda codigo: lugar.paragrafos({"FORMACAO_ADMINISTRATIVA": TEXTO_PEDRAS})
+        for ano in (1890, 1950):
+            e = lugar.estado(PEDRAS_DE_FOGO, ano, volta)
+            self.assertIn("Procure também em Cruz do Espírito Santo", e["aviso"], ano)
+        for ano in (1872, 1953, 1980):
+            self.assertEqual(lugar.estado(PEDRAS_DE_FOGO, ano, volta)["aviso"], "", ano)
 
     def test_fontes_que_brigam_saem_com_aviso(self):
         antes_do_censo = lambda c: ("Elevado à categoria de município com a denominação de Votorantim, pela Lei n.º 5, de 02-03-1905, desmembrado de Sorocaba.",) if c == VOTORANTIM else ()
