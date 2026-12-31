@@ -1,20 +1,16 @@
 # Genealogia Brasil
 
-![Genealogia Brasil. Sua família deixou rastro nos papéis. Mande um link no Claude e vá atrás dela. Ao lado, um mapa liga Manaus, Ouro Preto, Curitiba, Caxias do Sul e a Europa a São Paulo, os lugares de uma família inventada.](docs/capa.png)
-
-[![Estrelas](https://img.shields.io/github/stars/jotage0410/genealogia-brasil?style=flat&label=estrelas&color=17336f)](https://github.com/jotage0410/genealogia-brasil/stargazers) [![Quem ajudou](https://img.shields.io/github/contributors/jotage0410/genealogia-brasil?style=flat&label=quem%20ajudou&color=17336f)](https://github.com/jotage0410/genealogia-brasil/graphs/contributors) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17336f?style=flat)](LICENSE)
+![Genealogia Brasil. Sua família deixou rastro nos papéis. Mande um link no Claude e vá atrás dela. Ao lado, um mapa liga Manaus, Ouro Preto, Curitiba, Caxias do Sul e o outro lado do mar até você: são os lugares de uma família inventada.](docs/capa.png)
 
 **Quem eram os pais da sua bisavó?** Você conta o que lembra. O Claude procura, lê o papel antigo, compara e mostra a prova.
 
-[**Começar agora**](#como-usar-mande-o-link-no-claude) · [Ver como funciona](#um-papel-na-prática) · [Guias por estado](fontes/estados.md) · [Privacidade](#segurança-e-privacidade) · [Ajudar](#achou-um-jeito-novo-mande-para-a-lista)
+[<img src="docs/botoes/comecar.png" height="42" alt="Começar agora">](#como-usar-mande-o-link-no-claude)&nbsp; [<img src="docs/botoes/como-funciona.png" height="42" alt="Ver como funciona">](#3-mande-a-foto-de-um-papel)&nbsp; [<img src="docs/botoes/estados.png" height="42" alt="Guias por estado">](fontes/estados.md)&nbsp; [<img src="docs/botoes/privacidade.png" height="42" alt="Privacidade">](#segurança-e-privacidade)&nbsp; [<img src="docs/botoes/ajudar.png" height="42" alt="Ajudar">](#achou-um-jeito-novo-mande-para-a-lista)
 
-## Um papel, na prática
-
-![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
-
-A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.**
+[<img src="docs/botoes/estrela.png" height="32" alt="Dar uma estrela">](https://github.com/jotage0410/genealogia-brasil/stargazers)&nbsp; [<img src="docs/botoes/quem-ajudou.png" height="32" alt="Mais de 130 pessoas já ajudaram">](https://github.com/jotage0410/genealogia-brasil/graphs/contributors)&nbsp; [<img src="docs/botoes/licenca.png" height="32" alt="Licença MIT">](LICENSE)
 
 ## Como usar: mande o link no Claude
+
+Você manda o link, conta o que sabe e mostra os papéis que tem. O resto é com ele.
 
 ### 1. Copie e mande isto
 
@@ -36,9 +32,17 @@ Quem manda este link quer pesquisar a própria família, não um resumo do repos
 
 Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula.
 
-### 3. Pergunte ao mais velho
+### 3. Mande a foto de um papel
 
-Com as respostas, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
+Serve qualquer um dos que você citou na primeira pergunta. O Claude faz isto com ele:
+
+![Três passos. Um: você manda a foto de um batismo de 1868, rasgado no nome da mãe. Dois: o Claude separa quem é quem e não inventa a mãe. Três: diz que o pai está provado, que a mãe é só memória da família e que o próximo passo é o casamento de Manuel.](docs/do-papel-a-prova.png)
+
+A família é inventada, mas o jeito é este: **o que está escrito vale, o que falta fica marcado, e sempre há um próximo passo.** Não tem papel nenhum em casa? Tudo bem: a busca começa pelos nomes que você lembra.
+
+### 4. Pergunte ao mais velho
+
+Com as respostas e os papéis, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
 
 ### Onde mandar
 
@@ -78,9 +82,9 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 
 ### No fim, a árvore da família
 
-Sai em um arquivo que abre sem internet, para mostrar no almoço de domingo. A cor é o ramo, e o tom diz o que está provado. Esta é de uma família inventada:
+Sai em um arquivo que abre sem internet, para mostrar no almoço de domingo. A cor é o ramo, e a bolinha diz o que está provado: cheia tem papel, pela metade é provável, vazia é só memória da família. Esta é de uma família inventada:
 
-![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
+![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e a bolinha ao lado do nome mostra se o parentesco está provado, é provável ou é só memória. Onde falta alguém, aparece a pergunta: quem eram os pais?](docs/arvore.png)
 
 ## Por que é diferente
 
@@ -100,7 +104,7 @@ Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: 
 
 | Para | Vá para |
 |---|---|
-| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [um papel, na prática](#um-papel-na-prática), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
+| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [o que ele faz com um papel](#3-mande-a-foto-de-um-papel), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
 | **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
 | **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
 | **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |
@@ -150,7 +154,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | Como pesquisar: 23 guias. [Veja qual abrir](#qual-guia-abrir) |
+| [`metodos/`](metodos/) | Como pesquisar: 24 guias. [Veja qual abrir](#qual-guia-abrir) |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
