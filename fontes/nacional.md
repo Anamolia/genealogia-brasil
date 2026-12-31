@@ -52,6 +52,29 @@ Mais coisas vistas nos testes:
 
 **Quando engana:** a pessoa parece não existir quando só faltou escrever o nome desde o início. E o zero de uma cidade pequena parece prova de que não houve óbito, e não é. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245).
 
+### Base de Dados de Pessoas Falecidas: o óbito recente, com cartório, livro e folha
+Serve para achar o dia da morte de quem morreu há pouco tempo e pedir a segunda via sem saber o cartório. Serve também para achar os irmãos pelo nome da mãe. É uma [coleção do FamilySearch](https://www.familysearch.org/pt/search/collection/5000754), grátis, com conta. O título diz 1800 a 2026, mas o que achei é de 1999 em diante.
+
+1. Busque o nome completo do falecido.
+2. Abra a ficha e copie da anotação o cartório, o livro, a folha e o termo.
+3. Busque só o sobrenome da família, com o primeiro nome da mãe. Podem aparecer os irmãos.
+4. Confira a data com outro papel.
+
+**Exemplo inventado:** sobrenome "Jatobá", mãe "Benta". Aparecem três irmãos, cada um com o seu cartório.
+
+**Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
+
+### Diário de Justiça Eletrônico Nacional: o falecido que foi servidor ou parte em processo
+As publicações dos tribunais do país têm busca pelo nome da parte, no [site do CNJ](https://comunica.pje.jus.br). Ação coletiva de servidores lista os autores pelo nome completo, e o texto costuma dizer o cargo e a época. Também aparecem inventário e habilitação de herdeiros.
+
+1. Busque o nome completo do falecido. O site também responde por endereço: `https://comunicaapi.pje.jus.br/api/v1/comunicacao?nomeParte=NOME&itensPorPagina=50&pagina=1`.
+2. Anote o número do processo e leia o texto da decisão.
+3. A mesma decisão se repete? Filtre pela data ou pelo processo.
+
+**Exemplo inventado:** Bento Jatobá, que foi técnico de um ministério, aparece como autor numa ação dos anos 1990. A decisão diz o cargo dos autores.
+
+**Quando engana:** há homônimo, e o diário não diz se a pessoa morreu. A lista traz muita gente viva: não anote os outros nomes. Na busca que fiz, a publicação mais antiga era de 2025, mas de processos bem mais velhos. Testado em 30/12/2026 pelo segundo endereço, sem login. A página, não testei.
+
 ## Arquivos e bibliotecas
 
 | Fonte | Para quê | Situação |

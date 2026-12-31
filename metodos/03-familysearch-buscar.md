@@ -158,6 +158,16 @@ Exemplo inventado: o índice destaca 1925 e guarda também 12/05/1921. Bento Jat
 
 *Engana:* a idade era dita na hora e erra alguns anos. E se o nascimento que você tem foi calculado por esse mesmo registro, a conta anda em círculo. Testado em 30/12/2026, em um casamento de Minas, ainda sem a imagem. Dica de [guilhermevlima-gif](https://github.com/guilhermevlima-gif), na [issue 947](https://github.com/jotage0410/genealogia-brasil/issues/947).
 
+### O mesmo casamento em dois registros: um tem a foto, o outro tem a idade dos pais
+Serve para achar o ano de nascimento dos pais dos noivos, quando a imagem do casamento não diz.
+
+1. Na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", busque a **mãe** pelo nome, e não os noivos.
+2. Veja se o mesmo casamento aparece em duas linhas: uma com a câmera, outra só com a folha.
+3. Abra a folha da linha sem câmera. Ela pode trazer a idade do pai e da mãe no dia do casamento.
+4. Faça a conta pela idade, e não pelo ano de nascimento que o site mostra.
+
+Exemplo inventado: o casamento de uma filha de Rita Curió, em 1930, tem uma linha com foto, sem idades, e outra sem foto, que diz que a mãe tinha 50 anos. Rita nasceu por volta de 1880, embora o site mostre outro ano. *Engana* porque o índice pode trocar os noivos entre si e errar datas: confira o dia do casamento e o nome dos pais nas duas linhas. Testado em 30/12/2026, em um casamento dos anos 1940: a idade do pai bateu com o nascimento dele.
+
 ### Todos do mesmo sobrenome, numa cidade só: acha irmão e tio
 Serve quando o nome inteiro não aparece e você já sabe os pais de alguém.
 

@@ -176,6 +176,17 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 **Quando engana:** a ficha de Buenos Aires quase nunca diz o comune de origem nem os pais. Idade parecida não basta para dizer que é a mesma pessoa. Uma data de 1885 aparece numa lista que o site descreve como de 1888 a 1950: confira a fonte na ficha.
 
 Testado por [vpizzoni](https://github.com/vpizzoni) em 25/12/2026 e 28/12/2026, com **Tutti**: um sobrenome e três grafias dele trouxeram chegadas a Buenos Aires, à Hospedaria de São Paulo, a Nova York e saídas de Gênova. Nenhuma ficha deu o comune de origem.
+### Sobrenome comum: procure pelo sobrenome raro da mulher
+O sobrenome do marido traz milhares de resultados e pode estar traduzido. O da mulher, quando é raro, traz só a família. Vale para o índice do FamilySearch no Brasil todo, e deu certo em São Paulo.
+
+1. Ache o sobrenome de solteira da mulher na lista do navio ou na matrícula da Hospedaria.
+2. Na [busca de registros](https://www.familysearch.org/pt/search/record), ponha só esse sobrenome, com o lugar "Brasil", sem nome e sem ano.
+3. É composto? Busque cada parte sozinha. No Brasil costuma sobrar uma delas.
+4. Abra o casamento e o óbito dos filhos: dizem os pais e a cidade. O óbito da própria mulher diz os pais dela.
+5. Veja se o sobrenome é também nome de aldeia. Isso pode apontar a vila de origem.
+
+Exemplo inventado: Pietro Rossi e Anna Jequitibá Curió. Busque "Jequitibá" e depois "Curió", no Brasil. *Engana* porque o índice troca letras, e só o índice não prova: anote o filme e a imagem. Testado em 30/12/2026: um sobrenome assim trouxe o óbito da mulher, com os pais, e o casamento de duas filhas.
+
 ### "De Napoli" no papel brasileiro pode ser o sul inteiro da Itália
 Serve quando o batismo, o casamento ou o óbito diz "de Napoli", "napolitano" ou "natural de Nápoles", e na província de Nápoles não há ninguém.
 
