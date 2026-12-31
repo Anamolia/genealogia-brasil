@@ -1272,6 +1272,23 @@ Exemplo inventado: Bento Jatobá chega a São Leopoldo em dezembro, com dois fil
 
 Testado em 28/12/2026, com uma família de 1827: vieram a lista da fronteira, o navio, a aldeia e as mortes na viagem. O sobrenome da mulher e o ano de nascimento do marido não batiam com outras fontes. Procurei outros sobrenomes de imigrantes e vários não estavam. Dica de [bruschu](https://github.com/bruschu), no [PR 157](https://github.com/jotage0410/genealogia-brasil/pull/157).
 
+### Holanda: a criança do navio com outro sobrenome
+Serve quando a lista de chegada traz uma família holandesa e, no meio dela, uma criança com **outro sobrenome**. Ela pode ser filha do primeiro marido da mãe. Na Holanda, a criança continuava com o sobrenome do pai morto, e a viúva aparecia nos registros com o nome de solteira.
+
+1. Na lista, anote o sobrenome do chefe, o da criança e a idade dos dois. Veja também a idade do filho mais velho do casal: o segundo casamento costuma ser de pouco antes.
+2. No [Open Archives](https://www.openarchieven.nl), grátis e sem conta, busque os dois sobrenomes juntos, com `&` no meio: `Sabiá & Jatobá`.
+3. Procure o **casamento** (*Huwelijk*) do chefe. A noiva viúva costuma ter o nome do marido morto no ato: *weduwe van* quer dizer "viúva de".
+4. Com o nome da mãe e o do primeiro marido, procure o **nascimento** (*Geboorte*) da criança e o **óbito** (*Overlijden*) do pai.
+5. Abra a foto, quando houver, e confira a idade da criança com a da lista.
+
+**Exemplo inventado:** em 1862 chega Simão Sabiá, com a mulher, dois filhos pequenos e Rita Jatobá, de 9 anos. A busca `Sabiá & Jatobá` traz o casamento de Simão, em 1856, com a viúva de Bento Jatobá. Rita nasceu em 1853, filha de Bento.
+
+**O nome mudava aqui.** O apelido holandês virava o nome inteiro, na forma do padre: *Grietje* é Margaretha e *Trijntje* é Catharina. Procure pelas duas formas.
+
+*Engana* porque a criança também pode ser sobrinha, órfã ou criada. Só o papel diz. O óbito do pai pode estar em outra cidade, ou não estar no índice. E nem todo arquivo mostra a foto. Um deles parou de responder depois de vários pedidos seguidos: vá devagar, um registro de cada vez.
+
+Testado em 30/12/2026, com uma família: o segundo casamento, o nascimento da criança e o óbito do pai apareceram, e foram lidos na imagem. A busca com `&` também foi testada com dois sobrenomes comuns. Dica de [Avila237](https://github.com/Avila237).
+
 ### Polônia: do índice ao livro
 Se a busca pelo nome não trouxer nada, procure a paróquia. O índice de nomes pode cobrir menos anos que as imagens. Para a mesma vila, confira a religião e a época antes de escolher o livro.
 
