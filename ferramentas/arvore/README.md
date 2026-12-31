@@ -12,6 +12,8 @@ A página tem cinco jeitos de ver a família:
 
 Quando você troca de vista, cada pessoa voa para o lugar novo dela. Tem também histórias, documentos, ano a ano, dúvidas e resumo.
 
+Em **Ano a ano**, o botão **No Brasil, nesses anos** põe no meio da história da família o que mudou no país e nos papéis: a Lei do Ventre Livre, o começo do registro civil, o casamento civil, o fim do mil-réis. Cada um tem a fonte. Começa desligado.
+
 A busca acha por nome, por parentesco ("bisavó", "vó Dalva"), por papel e por lugar. Letra trocada não atrapalha: "Manoel" acha Manuel.
 
 No computador, a tecla Ctrl (ou ⌘) com K abre a busca, as setas andam de pessoa em pessoa e Esc fecha. O **Voltar** do celular e do navegador fecha o que está aberto, uma coisa por vez, antes de sair da página.
