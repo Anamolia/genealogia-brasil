@@ -246,6 +246,17 @@ Serve para saber, antes de começar, se vale procurar on-line ou se é melhor pe
 Exemplo inventado: Bento Jatobá Curió batizou filhos por volta de 1910. Com o sobrenome Curió vêm dois batismos. Com Jatobá, no lugar Imperatriz, vem mais um, num livro de Itapajé. Já uma filha casada em 1970 não está nos filmes: peça a certidão em inteiro teor.
 
 *Engana* porque a transcrição erra muito nome, e zero não prova ausência. O padre também trocava o sobrenome da mãe de um filho para outro. Não testamos os batismos de 1928 a 1937, de junho a dezembro de 1942, de 1944 a 1945 e de 1946 a 1950. Nos livros mais novos há gente viva: use só para quem já morreu. Testado em 29 e 30/12/2026, com conta grátis, em casa. Como controle, dois batismos já conhecidos voltaram na mesma busca. Dica de [gabeldev](https://github.com/gabeldev).
+## Várzea Alegre: casamentos de 1902 a 1917 em livro de batismo
+Serve para quem procura um casamento em Várzea Alegre, ou no antigo povoado do Junco, e acha que o livro não existe. Os livros com título de casamento vistos na busca vão de 1882 a 1902 e recomeçam em 1917. Muitos casamentos desse intervalo estão em dois livros que o FamilySearch chama de "Registros de Batismo": 1902 a 1905 e 1909 a 1917.
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis, e ponha "Várzea Alegre, Ceará" como lugar.
+2. Escreva o primeiro nome do noivo ou da noiva e a palavra "compareceram", as duas com o sinal de mais: `+Bento +compareceram`. Ela é comum nos termos de casamento desses livros e ajuda a separar dos batismos.
+3. Abra também os resultados chamados "Registros de Batismo" e confira na imagem.
+4. A família era do Junco? É a cidade de [Granjeiro](https://cidades.ibge.gov.br/brasil/ce/granjeiro/historico), que ganhou esse nome em 1938. A capela aparece nos livros da igreja de Várzea Alegre. O cartório era o de São Pedro do Cariri, hoje [Caririaçu](https://cidades.ibge.gov.br/brasil/ce/caririacu/historico): procure lá os nascimentos de 1889 a 1922.
+
+Exemplo inventado: Bento Jatobá casou em 1910 na capela do Junco. O termo está no livro de batismo de 1909 a 1917.
+
+*Engana* porque a leitura automática erra muito nesses dois livros: zero não prova nada. E o título não cobre todos os anos que estão dentro: há termos de 1907 no livro de 1902 a 1905, e de 1902 no de 1909 a 1917. Testado em 30/12/2026: mais de 20 páginas de casamento abertas pela transcrição, com termos de 1902 a 1916. O casamento procurado não apareceu, e não se sabe se todos os anos estão completos. Do cartório de Caririaçu, um registro foi lido na imagem. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [864](https://github.com/jotage0410/genealogia-brasil/issues/864).
 
 ## Cuidados daqui
 
