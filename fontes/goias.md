@@ -116,6 +116,20 @@ Exemplo inventado: Rita Curió foi batizada em Meia Ponte em 1840. O livro é o 
 
 Para Corumbá, o arquivo histórico do Tribunal de Justiça tem a série [Comarca de Corumbá de Goiás](https://atom.tjgo.jus.br/index.php/comarca-de-corumb-de-goi-s), de 1739 a 1937, com inventários, testamentos e partilhas. Quem guarda é o Centro de Memória e Cultura do Poder Judiciário. Em 29/12/2026 só três processos dela estavam no catálogo da internet: não achar o nome ali não quer dizer que o processo não existe. Pergunte ao Centro de Memória. Não achamos série de Pirenópolis. O site às vezes sai do ar; tente de novo mais tarde.
 
+## Sul de Goiás: de que cidade de Minas a família pode ter vindo
+Serve quando a família para no sul de Goiás no século 19, ou por volta de 1900, e ninguém sabe em que cidade de Minas continuar.
+
+Hamilton Afonso de Oliveira juntou inventários, testamentos, processos e casamentos e viu de onde eram os primeiros moradores, de 1800 a 1850. A lista de cidades está na página 168 de [*A marcha das migrações: a ocupação e colonização da região sul de Goiás*](https://revistas.ufg.br/historia/article/view/5421) (História Revista, UFG, v. 13, n. 1, 2008, p. 157 a 176). Entre elas: **Sacramento, Piumhi, Araxá, Formiga, Passos, Campanha, Varginha, Pitangui e São João del-Rei**.
+
+1. Abra o artigo e baixe o PDF, grátis e sem login. Vá à página 168.
+2. Comece pelas cidades da lista que ficam mais perto da divisa. Veja quais têm livro de igreja aberto no FamilySearch.
+3. Procure ali o **casamento dos pais**, e não o batismo do filho: o casal pode ter casado em Minas e batizado em Goiás.
+4. Achou o sobrenome? Compare cônjuge, padrinhos e data antes de ligar.
+
+Exemplo inventado: Bento Jatobá nasceu por volta de 1890 em Morrinhos, e o óbito dá os pais, Elpidio Jatobá e Rita Curió. Nada em Goiás. O casamento dos dois se procura em Sacramento, Araxá e Piumhi, de 1870 a 1890.
+
+*Engana* porque fala da região, não da sua família: é pista de onde procurar, não prova. O estudo vai até 1850, e quem chegou depois pode ter vindo de outro lugar. O PDF é imagem: Ctrl+F não acha palavra dentro dele. Lido em 30/12/2026, por reconhecimento de texto. Dica de [rckmath](https://github.com/rckmath).
+
 ## Goiás colônia: papéis de Lisboa e sesmarias
 **Projeto Resgate.** O [catálogo dos avulsos de Goiás](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/novos-instrumentos-de-pesquisa/catalogo-de-verbetes-dos-documentos-manuscritos-avulsos-da-capitania-de-goias-existentes-no-arquivo-historico-ultramarino), da Biblioteca Nacional, resume papéis de 1731 a 1822 guardados em Lisboa, como cartas, pedidos e sesmarias. É grátis e sem login.
 
