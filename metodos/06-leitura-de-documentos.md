@@ -140,6 +140,16 @@ Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá
 
 *Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 305](https://github.com/jotage0410/genealogia-brasil/pull/305).
 
+**Faixas azuis tampando a letra no visor do FamilySearch? Abra a foto sozinha.** Em imagens que têm índice, o visor às vezes pinta faixas azuis e brancas por cima dos assentos (é o realce das linhas do índice), e a letra fica ilegível. Fechar o painel **Índice de imagens** e recarregar a página não tira o realce. Serve para ler a foto limpa de uma imagem que **já abre na sua conta**.
+
+1. Com a imagem aberta no visor, olhe o endereço. Copie o código que vem depois de `ark:/61903/`, que começa com `3:1:`, até o `?`.
+2. Na mesma janela, com a conta aberta, vá a `https://www.familysearch.org/service/records/storage/deepzoomcloud/dz/v1/CÓDIGO/dist.jpg`, trocando `CÓDIGO` pelo que você copiou.
+3. A foto aparece sozinha, sem realce. Clique uma vez nela para ver no tamanho real e leia em faixas, como acima.
+
+Exemplo inventado: o batismo de Bento Jatobá está numa imagem coberta de azul, cujo código no endereço é `3:1:XXXX`. Trocando `CÓDIGO` por `3:1:XXXX` no endereço do passo 2, a foto abre limpa, e dá para ler os pais e os padrinhos.
+
+*Engana* porque não abre imagem com cadeado, e não se deve tentar: imagem fechada é no [centro FamilySearch](03-familysearch-buscar.md#porta-fechada). O endereço é interno do site e pode mudar sem aviso; se parar de funcionar, volte ao visor e tente ler aproximando a imagem. Testado em 30/12/2026, numa imagem aberta de um livro de batismos de 1925 da Diocese de Registro (SP): no visor o realce cobria os três assentos da página, e pela foto sozinha os três ficaram legíveis.
+
 ## Varrer um livro inteiro pela coluna da margem
 
 Serve quando você precisa achar um sobrenome num livro de dezenas ou centenas de imagens, e esse livro não tem índice, não tem transcrição e não entra na busca por texto.
