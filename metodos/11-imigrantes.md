@@ -1557,6 +1557,10 @@ Se o batismo traz a aldeia e o número da casa, abra a [mapoteca do Gesher Galic
 
 Para localizar uma casa nesse mapa, procure um cadastro da mesma época que associe a casa à parcela. Sem essa correspondência, use o mapa para reconhecer a aldeia e compare os números de casa entre os batismos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
 
+### Romênia · conferir as folhas puladas pelo índice
+
+[Descoperă Arhivele Naționale](https://descopera.arhivelenationale.ro/). Compare números do índice com a sequência de imagens. Verifique folhas puladas e o fecho do livro. Duas crianças de uma aldeia fictícia podem constar sob topônimos diferentes porque o nome mudou entre os registros. Encontrei uma anotação assim e a certificação de origem de uma cópia. O nome da repartição não basta para identificar a naturalidade. (30/12/2026)
+
 ### Croácia: quando a paróquia mudou de nome
 
 Na [lista de livros do Arquivo Estatal Croata](https://www.arhiv.hr/hr-hr/Pretraga-mati%C4%8Dnih-knjiga), use a busca da página para localizar `ZAPRUDJE`. A entrada fica em *Zagreb – Sv. Klara*. A palavra *ranije* indica o nome anterior. Anote também a forma *Zaprudje aliter Sv. Klara* para procurar no catálogo. Se o papel brasileiro diz apenas Zagreb, confira a paróquia e a religião antes de escolher o livro. Visto em 29/12/2026, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 359](https://github.com/jotage0410/genealogia-brasil/pull/359).
