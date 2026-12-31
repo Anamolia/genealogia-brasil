@@ -875,6 +875,21 @@ Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1890. O casamento diz 
 
 Testado em 28/12/2026, num comune do sul, com livros da segunda metade do século 19, tudo lido na imagem. Dica de [gabriellorencetti](https://github.com/gabriellorencetti), no [PR 164](https://github.com/jotage0410/genealogia-brasil/pull/164).
 
+### Itália: achar o comune pelo casal, no texto completo
+Serve quando nenhum papel do Brasil diz a vila, mas algum diz os pais do imigrante. O casal que teve vários filhos aparece várias vezes no registro civil do mesmo comune.
+
+1. Pegue no papel do Brasil o nome do pai e o sobrenome de solteira da mãe.
+2. No [texto completo](https://www.familysearch.org/pt/search/full-text) do FamilySearch, busque os dois com `+`, na grafia italiana. **Não ponha lugar nem ano:** no teste, com esses filtros veio um zero falso.
+3. Troque a grafia: *i* por *j*, uma letra por duas.
+4. Veja em que vila o casal se repete. Abra na imagem os proclamas e os nascimentos dos filhos.
+5. Falta um ano no livro? Olhe o rolo inteiro, porque o ano pode estar fora de ordem.
+
+Exemplo inventado: o papel de São Paulo diz "filho de Bento Jatobá e Rita Curió". O casal aparece em três nascimentos da mesma vila. É por ela que se começa.
+
+*Engana* porque nome comum junta famílias diferentes, e a transcrição erra sobrenome. Só aceite a vila quando o nascimento do próprio imigrante, ou de um irmão conhecido, bater na imagem.
+
+Testado em 29/12/2026, nas coleções "Tribunale" da província de Agrigento, de 1866 a 1910: um casal foi achado assim, com dois papéis lidos na imagem, e um ano estava cerca de 160 imagens antes do lugar dele. Dica de [anagrecco](https://github.com/anagrecco), na issue [706](https://github.com/jotage0410/genealogia-brasil/issues/706).
+
 ### Itália: achar a vila pelos sobrenomes dos compadres
 Serve quando nenhum papel diz de onde a família veio. Muita gente da mesma vila vinha para o mesmo lugar e se chamava para padrinho. O [Italy Heritage](https://www.italyheritage.com/genealogy/surnames/regions/) lista os sobrenomes de cada município, com o número de assinantes da lista telefônica de meados dos anos 1990.
 
