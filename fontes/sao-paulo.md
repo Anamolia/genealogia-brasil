@@ -78,6 +78,33 @@ Exemplo inventado: a ficha de Bento Jatobá, filho, não diz nada. A do chefe di
 
 **O botão "Visualizar" deu erro 404?** O problema é do site, e não seu. No livro 09A, as páginas testadas até a 30 abriram, e as da 35 em diante, não. Tente de novo outro dia. Enquanto isso, leia a ficha do chefe e peça a cópia da página ao museu, em `pesquisa@museudaimigracao.org.br`. Testado em 30/12/2026. Dica de [krustbr](https://github.com/krustbr), na [issue 941](https://github.com/jotage0410/genealogia-brasil/issues/941).
 
+### Navio para Santos: a lista tem a família, a cidade e a fazenda
+Serve quando a família lembra o nome do navio e não a data, quando ela não aparece na Hospedaria, ou quando a matrícula só diz "italiano". O Museu da Imigração tem [listas de passageiros](https://www.museudaimigracao.org.br/acervo/passageiros) de navios que chegaram a Santos de 1888 a 1973, com falhas. Cada uma é um PDF grátis, sem login.
+
+1. **Sabe só o navio?** Abra `https://www.museudaimigracao.org.br/acervo/passageiros?navio=NOME`. Vêm as datas das viagens guardadas, cada uma com o PDF.
+2. **Já achou a família na Hospedaria?** Anote o navio e o dia da chegada, e abra a lista daquela viagem. Na matrícula, o campo do navio também funciona sozinho, sem acento.
+3. A lista não tem busca por nome de gente, e a ordem não é alfabética. Leia folha por folha: nome, idade e parentesco.
+4. **Leia até a borda direita.** Algumas listas têm a coluna "último domicílio", com a cidade.
+5. **Vá até a última folha do PDF.** Em navios dos anos 1920 pode haver ali a relação dos imigrantes com passagem paga pelo Estado: "Immigrantes chamados de... e embarcados no vapor...". Ela diz a última residência, o nome da fazenda e a estação de trem. Pode haver duas cópias, e a fazenda estar só em uma, em Observações.
+6. Leia os vizinhos. Gente da mesma cidade e para a mesma fazenda costuma ser parente.
+7. Compare o sobrenome da mulher nos dois papéis: cada escrivão errou de um jeito.
+
+**Exemplo inventado:** a família Jatobá só lembra "vapor Aurora". A busca dá três viagens. Na segunda, Bento aparece com a mulher e dois filhos, sem cidade. No fim do mesmo PDF está o resto: Vila do Ipê, fazenda Curió, estação Boa Vista.
+
+**Quando engana:** de 1924 a 1930 quase só há lista de navio japonês. O nome do navio pode estar com outra grafia. Último domicílio não é lugar de nascimento. A fazenda é o destino previsto, e a família podia sair logo. Não achar não prova que ela não veio nele. Testado em 30/12/2026, com navios dos anos 1890 e 1920.
+
+### A estação da fazenda não existe mais: os relatórios da Sorocabana
+A lista do navio ou a Hospedaria diz só o nome da estação. O relatório de 1923 da Estrada de Ferro Sorocabana lista as estações com ramal, quilômetro e altitude: pelas vizinhas, dá para achar a cidade.
+
+1. Baixe o [relatório de 1923](https://memoriaferroviaria.assis.unesp.br/memoriaferroviaria/documentos/ESTRADA%20DE%20FERRO%20SOROCABANA/BR_APESP_003REL_EFS_1923.pdf), no acervo [Memória Ferroviária, da Unesp](https://memoriaferroviaria.assis.unesp.br/).
+2. Procure o nome da estação no PDF, que tem texto.
+3. Veja o ramal e as estações antes e depois.
+4. Procure o cartório e a igreja da cidade a que o lugar pertencia naquele ano.
+
+**Exemplo inventado:** "estação Boa Vista" aparece entre duas estações do ramal da Vila do Ipê. O nascimento dos filhos estava no cartório da vila.
+
+**Quando engana:** o texto automático erra letras, e o mesmo nome de estação se repete em outras ferrovias. Vale só para a Sorocabana. Testado em 30/12/2026, com uma estação de ramal extinto.
+
 ### Pirassununga: os livros da igreja, de casa
 
 Serve para achar família da região antes do cartório, ou quando o livro do cartório está fechado: os dois filmes de cartório da cidade que tentamos, 008154960 e 008154961, estavam com cadeado.
@@ -325,6 +352,26 @@ Em 29/12/2026, de casa e com conta grátis, também demos com cadeado nestes fil
 | Capivari | 004001507 | só o começo |
 
 Lemos a página do arquivo e o formulário em 29/12/2026. Não fizemos pedido nem testamos o filme num centro. Dica de [barbararezzo](https://github.com/barbararezzo), no [PR 624](https://github.com/jotage0410/genealogia-brasil/pull/624).
+
+### São José do Rio Preto e distritos: os livros antigos estão na outra entrada
+No FamilySearch, a cidade tem mais de uma entrada na [lista de livros](https://www.familysearch.org/pt/records/images/search-results?place=10978080). A de nome "São José do Rio Preto, município, 1944 - atual" só traz cartório de 1920 em diante. Os antigos estão em **"Rio Preto, São Paulo, município, 1906 - 1944"**:
+
+| Livro | O que tem |
+|---|---|
+| 004003457 | batismos de 1888 a 1889 e de 1896 a 1910 |
+| 004634152 | batismos de 1910 a julho de 1915, e um trecho de 1920 (o título diz 1888 a 1921) |
+| 004634153 a 004634156 | batismos de 1914 a 1921 |
+| 004003458 | casamentos de 1896 a 1918 |
+| 004003459 | casamentos e óbitos de 1914 a 1921 |
+| 102295973 | fichas de óbito em ordem de letra, de 12/1937 a 02/1939 |
+
+A mesma entrada tem cartório de Rio Preto, Cedral, Uchoa, Nova Aliança, Tanabi e outros, de 1929 em diante. **Guapiaçu se chamava Ribeirão Claro** e aparece assim na lista. Os livros dela de 1945 em diante estão guardados por engano em "Guapiaçu, Guapiara".
+
+1. Abra a lista pela entrada certa, com a conta grátis.
+2. Copie o número do livro e use a busca de texto completo só dentro dele.
+3. Ponha a frase entre aspas, com o nome da mãe ou da madrinha.
+
+Exemplo inventado: `"Rita Maria do Curió"`, entre aspas, no livro 004634152. *Engana* porque faltam os batismos de 1890 a 1895, algumas folhas têm cadeado e o título do livro erra os anos. Testado em 30/12/2026: abri os batismos e os casamentos; dos livros 004634153 em diante, só vi os anos na lista.
 
 ### Itaporanga e Coronel Macedo: a igreja abre, o cartório tem cadeado
 Serve para famílias do sudoeste do estado, na divisa com o Paraná. Coronel Macedo foi distrito de Itaporanga até 1964, então os batismos da capela de lá estão nos livros de Itaporanga.
