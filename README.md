@@ -82,9 +82,9 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 
 ### No fim, a árvore da família
 
-Sai em um arquivo que abre sem internet, para mostrar no almoço de domingo. A cor é o ramo, e a bolinha diz o que está provado: cheia tem papel, pela metade é provável, vazia é só memória da família. Esta é de uma família inventada:
+Sai em um arquivo que abre sem internet, para mostrar no almoço de domingo. A cor é o ramo, e a bolinha diz o que está provado: cheia tem papel, pela metade é provável, vazia é só memória da família. A bandeira é de onde a pessoa veio. Esta é de uma família inventada:
 
-![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e a bolinha ao lado do nome mostra se o parentesco está provado, é provável ou é só memória. Onde falta alguém, aparece a pergunta: quem eram os pais?](docs/arvore.png)
+![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e a bolinha ao lado do nome mostra se o parentesco está provado, é provável ou é só memória. As bandeiras dizem de que estado ou país cada um veio. Onde falta alguém, aparece a pergunta: quem eram os pais?](docs/arvore.png)
 
 ## Por que é diferente
 
