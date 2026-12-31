@@ -631,6 +631,26 @@ Exemplo inventado: ninguém sabe de onde veio Bento Curiolo. A busca só por `Cu
 
 Testado em 23/12/2026, no navegador, sem login. Um sobrenome raro trouxe 75 resultados, a maioria em três comuni do nordeste, e entre eles um filho já conhecido do casal procurado. Vimos esse só no índice. Num comune do norte, o nome deu zero, e o portal também não mostrou livro nenhum de lá. No comune vizinho havia casamentos de 1866 a 1868 e nada de 1869 a 1876; lemos os sete atos de um ano e o índice dos outros dois, e o casal não apareceu. As regras de publicação e a quem escrever, só lemos: não fizemos nenhum pedido. Dica de [guiqui-24](https://github.com/guiqui-24).
 
+### Itália: o comune não tem livro no portal? Procure quem saiu de lá
+Serve quando você sabe o comune, mas os livros dele não estão no [Portale Antenati](https://antenati.cultura.gov.it). Quem nasceu ali e casou ou morreu em outra cidade ficou no livro **dessa outra cidade**. O registro pode dizer onde a pessoa nasceu e quem eram os pais.
+
+1. Abra `https://antenati.cultura.gov.it/search-nominative/?cognome=SOBRENOME&s_size=100`. O `s_size=100` mostra cem nomes por página.
+2. À esquerda, veja em que cidades o sobrenome aparece. Comece pelas vizinhas e pela cidade grande mais próxima. Depois veja Roma, Milão, Turim e Gênova, para onde muita gente ia trabalhar.
+3. Aperte a busca no próprio endereço, com `&nome=`, `&localita=` e `&anno=`. Exemplo: `?cognome=Curiolo&nome=Simone&localita=Torino&anno=1905&s_size=100`.
+4. Abra primeiro os **óbitos** e os **casamentos**. Na imagem, procure *nato a* ou *nata in* (nascido em), *figlio di* (filho de) e *vedovo di* (viúvo de).
+5. Achou alguém do comune? Anote os pais. São um casal que vivia lá quando essa pessoa nasceu, mesmo que você nunca veja o livro.
+6. Guarde o endereço que começa com `ark:`. Ele é fixo. O da busca muda.
+
+**Exemplo inventado:** os livros de Vila Tal não estão no portal. Simone Curiolo morreu em Turim, em 1905, com 60 anos. O óbito diz "nato a Vila Tal", filho de Bento e Rita Imbuia. Já se sabe que havia um casal Curiolo e Imbuia em Vila Tal por volta de 1845.
+
+*Engana* de quatro jeitos:
+- Sobrenome igual do mesmo lugar **não prova parentesco**. É pista, até um papel ligar as duas famílias.
+- Quando só há um resultado, o site abre a ficha direto, e parece que a busca deu errado.
+- O índice é incompleto. O pai muitas vezes aparece sem o nome do filho. Zero não prova nada.
+- A idade no óbito é dita por outra pessoa, e pode errar alguns anos.
+
+Testado em 30/12/2026, no navegador, sem conta. Os filtros no endereço funcionaram juntos. Um óbito em cidade grande, lido na imagem, deu a terra natal, num comune sem livros no portal, e os nomes dos pais. A ligação com a família procurada não ficou provada. Dica de [Avila237](https://github.com/Avila237).
+
 ### Itália: o livro existe no FamilySearch, mas a busca não mostra
 Serve quando o nome dá zero e você não sabe em qual cidade vizinha procurar.
 
