@@ -962,6 +962,21 @@ Exemplo inventado: Bento Jatobá e Rosa Curió casaram no civil em 1895, e a fil
 
 *Engana* a idade: o filho pode ter nascido depois do casamento, então confira em mais de um papel. E extrato sem filhos não prova que não houve reconhecimento. Lido em 29/12/2026: os artigos e o relatório de 1894. **Ainda não achamos um nascimento por este caminho**, e o passo 6 é dedução. Dica de [Avila237](https://github.com/Avila237).
 
+### Itália: o noivo era exposto, e a certidão do hospital está nos anexos do casamento
+Serve quando o casamento civil italiano diz que o noivo ou a noiva é *figlio di ignoti*, *di genitori ignoti* ou *esposto*. Exposto é a criança deixada na roda de um hospital, o *Istituto* (ou *Ospizio*) *degli Esposti*, também chamado *brefotrofio*. O hospital dava à criança nome e sobrenome. Por isso não adianta procurar os pais pelo sobrenome: ele foi inventado. E a data de nascimento da árvore on-line costuma estar errada.
+
+1. **Leia o casamento na imagem.** Procure *figlio di ignoti*, *genitori ignoti*, *padre ignoto e madre ignota* ou *esposto*. O índice quase nunca traz essas palavras.
+2. **Abra o maço de anexos do mesmo casamento** (*Matrimoni, allegati*), do mesmo comune e do mesmo ano. A capa do maço traz o número do ato, os nomes dos noivos e quantos papéis há dentro (*Documenti inclusivi N.*). Leia todos. No FamilySearch, os anexos às vezes estão num filme separado do livro de casamentos. Procure no catálogo pelo comune: aparece como "*Comune*. Stato civile", e não na coleção que tem o índice.
+3. **Ache a certidão do hospital.** Ela diz o número de matrícula e o ano de entrada da criança (*iscritto al N. 12 della matricola 1866*, por exemplo) e o dia do nascimento. Costuma vir *in carta libera*, sem selo, com o atestado de pobreza (*certificato di miserabilità*) do prefeito.
+4. **Leia os pedidos de proclama** (*Richiesta di pubblicazioni di matrimonio*). O oficial mandava pregar os proclamas também nos comuni onde o noivo tinha morado antes (*ove lo sposo ebbe prima la sua residenza*). Para um exposto, essa outra vila costuma ser a da família de criação, a quem o hospital entregou o bebê.
+5. **Peça a ficha da matrícula** ao *Archivio di Stato* da província ou ao arquivo do antigo hospital, com o número e o ano. A ficha pode dizer a ama ou família que criou a criança, a vila e o sinal deixado com o bebê (bilhete, medalha, pano).
+
+**Exemplo inventado:** Bento Jatobá casa em 1890, e o ato diz *figlio di ignoti*. A árvore on-line dá nascimento em 1868. No maço de anexos, a certidão do hospital diz "*iscritto al N. 12 della matricola 1866, nacque da genitori ignoti il 5 aprile 1866*". O pedido de proclama vai também para a Vila do Cedro, onde Bento morou antes de casar. É ali que se procura a família que o criou.
+
+**Quando engana:** o dia na certidão costuma vir escrito por extenso e apertado, e é difícil de ler. O sobrenome dado pelo hospital muda de grafia entre os papéis, ganhando ou perdendo letra dobrada. Nem todo *ignoti* é criança de hospital: o filho natural podia ser declarado pela parteira sem os pais (veja [o filho nasceu antes do casamento civil](#itália-o-filho-nasceu-antes-do-casamento-civil-dos-pais)). E a vila do pedido de proclama é residência anterior, que pode ser trabalho de adulto e não a casa de criação: confira nos livros dela.
+
+Testado em 30/12/2026, num casamento de 1890 de um comune da província de Rovigo: o maço tinha nove papéis, lidos todos na imagem do FamilySearch, logado. Vieram a certidão do hospital da província, com matrícula, a certidão de batismo da noiva, os dois proclamas, as certidões de que ninguém se opôs e dois pedidos de proclama, um deles para uma vila que não aparecia em nenhum outro papel. O passo 5, o pedido ao arquivo, **não foi testado**.
+
 ### Itália: Vicenza, quando só há índice decenal, *allegati* e listas militares
 Serve quando o comune da província de Vicenza (Vêneto) não tem os livros principais de 1871 a 1900 no [Portale Antenati](https://antenati.cultura.gov.it). Em várias comunas desse fundo (*Archivio di Stato di Vicenza*, *Stato civile italiano*, a partir de setembro de 1871), estão publicados apenas os *indici decennali* (1871 a 1901), alguns anos soltos depois de 1900 e os volumes de anexos (*Nati, allegati*, *Matrimoni, allegati* e *Morti, allegati*).
 
