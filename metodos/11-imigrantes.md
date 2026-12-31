@@ -533,6 +533,19 @@ Exemplo inventado: o inventário de Bento Jatobá, de 1842, lista a viúva Rita 
 
 Exemplo inventado: João Jatobá morreu em 1850. Só o nome traz gente do distrito todo. Com o código e os anos, sobra o "Inventário de menores por óbito de João Jatobá", de 1850, casado com Rita Curió, na freguesia certa. *Engana* porque o sobrenome pode vir pela metade ou em outra ordem: tente mais de uma forma. Quem não deixou menor pode não ter processo com esse título, mas há também "Inventário de maiores". Testado em 30/12/2026, em Ponte de Lima: cinco processos de 1845 a 1856 achados assim, um deles com o dia da morte igual ao do óbito. Nenhum tinha foto, e as cópias ainda não vieram. Dica de [armand1m](https://github.com/armand1m).
 
+### Portugal: o processo de padre de Braga, do índice à imagem
+Serve para subir uma ou duas gerações quando o livro de batismos ou de casamentos da freguesia não está na internet. Quem queria ser padre passava por uma "inquirição de genere", que investigava os pais e os quatro avós. Um padre na família resolve os avós de todos os irmãos dele.
+
+O índice está num site e a imagem está em outro. O que liga os dois é o **número do processo**.
+1. No [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt), grátis e sem login, busque sem acento o sobrenome e o concelho: `jatoba barcelos`. Procure as fichas "Inquirição de genere". O resumo costuma dar os pais, a freguesia e a data.
+2. Anote o último número do código da ficha. Em `PT/UM-ADB/DIO/MAB/006/01234`, é o 1234. Nas fichas que abrimos, esse site não mostrava a imagem.
+3. No FamilySearch, com login grátis, abra a coleção [Portugal, Braga, Processos de Habilitação Sacerdotal (Genere et Moribus), 1596-1911](https://www.familysearch.org/search/collection/2125025). Vá pela navegação das imagens: distrito, concelho e freguesia. Abra a **Pasta** com o mesmo número, que ali aparece sem os zeros da frente.
+4. Leia primeiro a petição, na segunda ou terceira imagem, e depois a comissão, que traz os nomes dos pais e dos avós. As testemunhas confirmam e às vezes dizem o lugar da casa.
+
+Exemplo inventado: a ficha diz "Inquirição de genere de Anselmo Jatobá, 1740, filho de Bento Jatobá e Rita Curió", com o número 01234. No FamilySearch, a "Pasta 1234, 1740" da freguesia dá os quatro avós. Eles são também os avós do irmão, Simão, que veio para o Brasil.
+
+*Engana* de quatro jeitos. O sobrenome abreviado na petição ("Glz", "Frz", "Roiz") só se confirma na comissão ou nas testemunhas. O padre pode usar um sobrenome que não é o do pai nem o da mãe. Ter processo não quer dizer que ele se ordenou. E o processo prova os avós dele: que o seu antepassado era irmão, quem prova é outro papel. Testado em 30/12/2026, em duas freguesias do Minho, com cerca de vinte processos de 1689 a 1826: o número da ficha levou à pasta certa. Alguns foram lidos por dentro; na maioria, só a petição. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
+
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
 
