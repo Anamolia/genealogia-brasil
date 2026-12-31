@@ -75,3 +75,5 @@ Cada resultado volta para o lado da frase: **confirmado**, **não bate** ou **se
 
 ## Conte de volta
 Leve o achado para quem lembrou, com a foto do documento. É justo, e puxa a próxima lembrança.
+
+Uma data também puxa conversa: "hoje faz 100 anos que a vó nasceu". `python3 ferramentas/aniversarios.py` mostra as dos próximos dias.
