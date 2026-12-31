@@ -103,6 +103,19 @@ Exemplo inventado: Bento Jatobá, 30 anos, entrou no Rio Grande do Sul em 20 de 
 
 A lista prova a chegada, não o nascimento, e a que lemos não dizia a cidade. Abra poucos PDFs por vez, no navegador. Testado em 29/12/2026, com uma família: nomes iguais, e uma idade com um ano de diferença. Dica de [Avila237](https://github.com/Avila237).
 
+### O imigrante trocou de nome? Ache o casamento pelo sogro
+Serve para quando a família só conhece o nome abrasileirado, e a busca por ele não traz o casamento. No papel, o noivo pode estar com o nome de origem, árabe por exemplo. O nome do pai da noiva não mudou.
+
+1. Descubra os pais da esposa. O óbito dela e o inventário deles costumam dizer.
+2. Na [busca de registros do FamilySearch](https://www.familysearch.org/pt/search/), com conta grátis, ponha em nome e sobrenome o **pai da noiva**. Em cônjuge, ponha a **mãe da noiva**. Deixe o noivo de fora.
+3. O índice mostra esse homem também nos casamentos das filhas, em que ele é só o sogro. Abra cada casamento até achar o nome da noiva.
+4. Leia a imagem: o nome do noivo, os pais dele, o lugar onde nasceu e a assinatura.
+5. Confira se é a mesma pessoa. Compare idade, profissão, cidade e o nascimento do primeiro filho.
+
+**Exemplo inventado:** a família conhece José Naves, marido de Rita Curió. "José Naves" não traz casamento nenhum. A busca por Bento Curió, com a esposa Ana Jatobá, mostra três casamentos de filhas. Num deles, Rita casa com "Yussef Nahas", negociante, nascido no Líbano.
+
+*Engana* quando a noiva casou duas vezes, ou quando há duas irmãs ou primas com o mesmo nome. Trocar de nome é uma hipótese até outro papel ligar os dois: sem isso, fica como provável. Testado em 30/12/2026, em um casamento do começo do século 20 no Estado do Rio: o nome abrasileirado não trouxe o casamento, e o do sogro trouxe. Dica de [yagov93](https://github.com/yagov93).
+
 ### Espírito Santo: a ficha diz a comuna, e o zero pode ser falso
 O [Projeto Imigrantes](https://imigrantes.es.gov.br/), do Arquivo Público do estado, é grátis e não pede login. Serve quando a família foi para o Espírito Santo e falta saber de que lugar da Europa saiu.
 
