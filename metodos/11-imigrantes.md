@@ -605,6 +605,20 @@ Exemplo inventado: o casamento de Bento Curiolo, entre 1900 e 1909. Sem índice 
 
 *Engana* de quatro jeitos. Dentro da letra, os nomes podem seguir o número do ato, e não o alfabeto: leia a letra inteira. O sobrenome pode estar na letra de outra grafia, como Sciabica em C, de Chiabica. A imagem abre borrada e só depois fica nítida: espere antes de dizer que não dá para ler. E no fim do livro pode haver ato celebrado fora da Itália e copiado ali: leia o ato antes de dizer que casou no comune. Testado em 29/12/2026, num comune do sul com 107 livros de casamento e nenhum índice de dez anos: num livro de 170 imagens, o índice do ano começava na 166. Dica de [armand1m](https://github.com/armand1m).
 
+### Itália: ir direto a uma página do Antenati, sem abrir a imagem solta
+Serve quando você já sabe o número do ato e não quer passar o livro folha por folha. Serve também para não ser bloqueado: o que dispara o bloqueio é abrir o endereço da **imagem** sozinho.
+
+1. No [Portale Antenati](https://antenati.cultura.gov.it), abra o livro do comune e do ano. O endereço fica assim: `antenati.cultura.gov.it/ark:/12657/an_uaNNNN/CÓDIGO`. O último pedaço é o código da página.
+2. Calcule a página. O número do ato fica na margem: num livro de 100 páginas com 160 atos, o 80 fica perto da página 50.
+3. Vá até ela pela "Galleria" do visor. Prefere o endereço? A lista das páginas do livro está no manifesto, um endereço terminado em `/manifest` que aparece no código da página. Cada página tem ali o seu código: troque só o último pedaço do endereço do livro por ele.
+4. O visor mostra "NN di TOTAL". Leia ali mesmo, com o zoom, e ande uma página para cada lado até achar o ato.
+
+**Não abra `iiif-antenati.cultura.gov.it/...` numa aba.** É o endereço da imagem solta.
+
+Exemplo inventado: Rita Curió nasceu em 1890, ato 60, e o livro tem 80 páginas e 160 atos. Você abre a página 29, vê o ato 58 na margem e avança uma.
+
+*Engana* a imagem borrada, sem zoom: pode ser o bloqueio, e não a folha ruim. Apareceu "Sorry, you have been blocked"? **Pare e volte outro dia.** Não tente contornar. Não serve para baixar o livro inteiro. Testado em 30/12/2026, num livro de 1892 da província de Benevento: a troca do código abriu a página 43 de 99; a imagem aberta sozinha deu o bloqueio, e depois disso o visor só mostrou borrado. Dica de [brurissi](https://github.com/brurissi), na [issue 692](https://github.com/jotage0410/genealogia-brasil/issues/692).
+
 ### Itália: a vila saiu torta no índice? Compare com as aldeias do comune
 O escrivão escreveu o lugar como ouviu, e quem fez o índice piorou. Serve quando outro papel da família já deu o comune.
 
