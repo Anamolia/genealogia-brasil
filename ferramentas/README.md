@@ -64,7 +64,7 @@ Para uma palavra ou frase:
 python3 ferramentas/buscar_texto.py minha-familia/livros/livro.txt "Vila do Ipê" --grafias
 ```
 
-O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. Em outros sistemas, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
+O `--ocr` usa o leitor do próprio Mac (precisa das ferramentas de desenvolvedor da Apple). Com `--rapido` sai em segundos, mas erra mais; com `--sem-cortar` não divide páginas deitadas ao meio. No Windows 10 e 11, usa o leitor do próprio Windows, também sem instalar nada: se os acentos saírem errados, adicione Português (Brasil) em Configurações, Hora e idioma, Idioma. No Linux, instale o [OCRmyPDF](https://ocrmypdf.readthedocs.io) (para PDF) ou o `tesseract` (para fotos avulsas) com o idioma português. Para PDFs grandes, use `--de` e `--ate` para ler só o trecho que interessa.
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
 
