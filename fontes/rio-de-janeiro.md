@@ -131,6 +131,17 @@ Serve para achar um nascimento, casamento ou óbito quando a busca por nome dá 
 **Exemplo inventado:** Rita Curió dá zero na busca. No índice, letra R, está "Rita, pai Bento Curió, termo 40, folha 21".
 
 *Engana* de quatro jeitos. O índice é cópia e pode trocar a letra final do nome. O número do termo recomeça todo ano, então confira pela folha. A pasta mistura distritos sem avisar: o "Índice de Matrimônios 1929, Maio-1936, Nov" é de Sebastiana, o 3º, e o livro "Matrimônios 1925, Set-1936, Out" é do 2º; o termo de abertura diz qual é. E o índice pode abrir com o livro fechado: "Nascimentos 1918, Jan-1920, Fev" e "Matrimônios 1929, Maio-1931, Jan" estavam com imagem restrita. Testado em 30/12/2026 no índice de nascimentos 1918-1933, em uma letra: três irmãos achados pelo nome do pai. Os outros índices, só vi os títulos e a primeira folha de dois. Dica de [yagov93](https://github.com/yagov93).
+### Niterói: óbito que aparece como "Canoas, Rio Grande do Sul"
+Serve quando o óbito de Niterói some ao filtrar por Rio de Janeiro. No texto completo do FamilySearch, ao menos um livro de óbitos da cidade, de 1980 e 1981, está com o lugar "Niterói, Canoas, Rio Grande do Sul".
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis.
+2. Escreva o nome inteiro entre aspas, com o sinal de mais: `+"Bento Jatobá"`. Tente também o nome da mãe.
+3. Não filtre por Rio de Janeiro. Veio gente demais? Filtre só por Brasil.
+4. Abra também o que vier como "Niterói, Canoas", e decida a cidade pelo papel: rua, bairro e cartório.
+
+Exemplo inventado: `+"Bento Jatobá"` com filtro no Rio de Janeiro dá zero. Sem o filtro, vem um óbito de "Niterói, Canoas", e o papel diz que ele morava em Icaraí. O livro é de Niterói, RJ.
+
+*Engana* porque também pode haver livro que seja mesmo de Canoas. Não se sabe quantos têm o erro, e o site pode corrigir. Testado em 30/12/2026, em um caso só: a busca pelo nome da mãe trouxe um óbito de 1981 que já se sabia ser de Niterói. Dica de [mariaeduardarangel-code](https://github.com/mariaeduardarangel-code), na issue [877](https://github.com/jotage0410/genealogia-brasil/issues/877).
 
 ### Paracambi: livros de dois municípios na mesma pasta
 Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
