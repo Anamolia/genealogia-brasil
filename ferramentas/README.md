@@ -13,6 +13,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
 | `perguntas.py` | A mensagem pronta para o parente mais velho, com as perguntas que mais ajudam a sua árvore agora. Não entrega a resposta e não envia nada |
 | `copia.py` | Cópia de segurança de `minha-familia/`, que o git ignora: um `.zip` com data, fora do repositório e conferido na hora |
+| `juntar.py` | Junta a pesquisa do primo com a sua: nomes, buscas feitas e papéis que você não tem. Primeiro só mostra; com `--fazer`, junta, e o seu nunca é trocado |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
 | `proximo.py` | **E agora?** As poucas coisas que mais destravam a árvore, em ordem: o que já se resolve com os papéis de casa e a busca que decide mais gente, com o motivo, o endereço e o que procurar no mesmo livro. Junta `provas.py`, `faltam.py`, `buscas.py` e `links.py` |
 | `provas.py` | Em que papel está escrito cada passo de filho para pai ou mãe, com as cópias contadas uma vez só: o que já pode subir de nível, o que falta conferir e **quanto vale o caminho até um antepassado** |
