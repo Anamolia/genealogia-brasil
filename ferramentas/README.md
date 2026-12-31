@@ -8,6 +8,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `caminhos.py` | Procura nos guias com as suas palavras: "morte sem data" acha o que está escrito como "óbito". Mostra o caminho, o arquivo e a linha. Serve também para ver se uma ideia nova já está aqui |
 | `pdf_texto.py` | Tira o texto de um PDF (todo ou com `--de`/`--ate`) ou de uma foto avulsa. Com `--ocr`, lê PDF que é foto (e `--sem-cortar` evita partir páginas largas ao meio) |
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
+| `circulo.py` | **Quem anda em volta da família**: padrinho, testemunha e vizinho que se repetem nos papéis, mesmo com outra grafia ou só na transcrição, e ainda não têm lugar na árvore. Costumam ser tios e cunhados |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
 | `copia.py` | Cópia de segurança de `minha-familia/`, que o git ignora: um `.zip` com data, fora do repositório e conferido na hora |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |

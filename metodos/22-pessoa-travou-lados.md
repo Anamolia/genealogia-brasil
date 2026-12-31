@@ -16,7 +16,7 @@ Este guia junta, em uma ordem só, caminhos que já estão em [o roteiro](01-cam
 ## 1. Monte a lista dos lados
 Antes de buscar, escreva em `minha-familia/nomes.csv` (veja [lista de nomes](15-nomes-e-arquivos.md)) todos os parentes que já apareceram, com `tipo` = `ligado` e, em `quem_e`, o grau: irmão, meio-irmão, cunhado, tio, sobrinho, primo, padrinho, compadre.
 
-Os que apareceram **sem grau** também entram, com "ligação: ?". Testemunha repetida e padrinho repetido são o começo de uma lista de tios e cunhados.
+Os que apareceram **sem grau** também entram, com "ligação: ?". Testemunha repetida e padrinho repetido são o começo de uma lista de tios e cunhados. Com a árvore montada, `python3 ferramentas/circulo.py` faz essa lista com os papéis que você já guardou.
 
 ## 2. Ache os irmãos
 1. Busque só pelos pais, sem o nome da pessoa (caminho 14).
