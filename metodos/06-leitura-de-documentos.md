@@ -242,3 +242,17 @@ Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha 
 
 ## Áudio de parente
 Transcreva e separe o que a pessoa viu, o que ouviu contar e o que acha. Depois compare com os papéis.
+
+**Transcrever no próprio computador.** O Claude não ouve áudio. Para virar texto, use o [whisper.cpp](https://github.com/ggml-org/whisper.cpp), programa livre que roda na máquina: o áudio não sai do computador.
+
+1. No Mac com Homebrew: `brew install whisper-cpp ffmpeg`.
+2. Baixe o modelo uma vez (1,6 GB): `mkdir -p ~/.whisper-models && curl -L -o ~/.whisper-models/ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin`
+3. Converta o áudio do WhatsApp: `ffmpeg -i AUDIO.ogg -ar 16000 -ac 1 audio.wav`
+4. Transcreva em português: `whisper-cli -m ~/.whisper-models/ggml-large-v3-turbo.bin -l pt -nt -f audio.wav`
+5. Guarde o texto ao lado do áudio (`audios/NOME.txt`), com a nota "transcrição automática", e passe os nomes pela lista (`nomes.py texto`).
+
+*Exemplo:* a tia Rita Curió manda um áudio de um minuto: "o pai do meu pai, acho que era Bento Jatobá". Em segundos sai o texto, e Bento Jatobá entra na lista como "família", com o "acho".
+
+*Engana:* nome próprio raro sai trocado (um apelido virou outra palavra). Confira cada nome com quem falou. Sotaque forte e barulho pioram. No Windows e no Linux há versões prontas na página do projeto (não testei).
+
+Testado em 31/12/2026, num Mac com chip M4: um áudio de WhatsApp de cerca de um minuto saiu em poucos segundos, quase todo certo.

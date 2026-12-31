@@ -34,7 +34,7 @@ De gente viva, guarde só o recorte dos avós, sem nome e sem CPF.
 
 ## Áudio ou conversa
 
-Transcreva e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
+Transcreva (com o whisper.cpp, se houver: veja "Áudio de parente" em `metodos/06-leitura-de-documentos.md`) e separe três coisas: o que a pessoa **viu**, o que **ouviu contar** e o que ela **acha**. Compare com os papéis. O que não tem papel é "memória da família", com quem disse e o dia.
 
 ## No fim
 
