@@ -15,6 +15,34 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 4. Sobrou vínculo repetido? Remova pelo lápis do quadro repetido.
 5. **Tradução perigosa:** "Excluir pessoa" ali é só o vínculo ("Remove Person"). Na dúvida, troque `/pt/` por `/en/` no endereço e releia.
 
+## Família de criação: padrasto, madrasta, avó que criou
+Serve para montar também a árvore de quem criou a pessoa, sem misturar com os pais de sangue, e para entender o filho de outro casamento que aparece na casa.
+
+**Nas suas anotações.** Duas linhas separadas, cada uma com o nome certo. No [dossiê](../modelos/DOSSIE.md) há um quadro só para isso. Na [árvore em HTML](../ferramentas/arvore/README.md), a posição de pai e a de mãe são dos pais de sangue. Quem criou entra em `irmaos_e_filhos`, com `"relacao": "padrasto"`. Se ele teve filhos com a mãe, entra em `pares` dela. Quer a árvore inteira dele? Monte outra pasta de dados, partindo dele.
+
+**Na árvore coletiva.** O filho pode ter mais de um casal de pais, e cada ligação diz de que tipo é. Quem já morreu, só com o seu sim:
+1. Ligue o padrasto como pai, sem tirar o pai de sangue. O site supõe que toda ligação nova é "Biológico".
+2. Na ficha do filho, aba Detalhes, em "Pais e irmãos", clique no lápis ao lado do nome **dele**.
+3. Embaixo do nome do padrasto, troque o tipo. A [ajuda do site, em inglês](https://www.familysearch.org/en/help/helpcenter/article/how-do-i-specify-biological-step-adopted-and-foster-relationships-in-family-tree), lista cinco: biológico, adotivo, guarda, criação e padrasto ou madrasta. Escreva o motivo e salve.
+
+**Onde o papel mostra a criação:**
+
+| Papel | O que ver |
+|---|---|
+| Segundo casamento do viúvo ou da viúva | quem passou a morar na casa, e desde quando |
+| Óbito | a lista de filhos: some a idade de cada um e compare com a data do casamento |
+| Inventário e tutela | quem ficou com os menores. Veja [em que folha está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa) |
+| Testamento | "a quem criei", "meu enteado", "meu afilhado" |
+| Nascimento e batismo | os pais de sangue. É por ele que se tira a dúvida |
+
+Adoção com papel é outro caminho: veja [filho adotivo](07-certidoes.md#filho-adotivo-onde-está-o-papel-em-cada-época).
+
+Exemplo inventado: Rita Curió foi criada pelo padrasto, Simão Jatobá, e quer as duas árvores. O pai dela continua como pai. Simão aparece como padrasto, e os antepassados dele ficam numa árvore à parte.
+
+*Engana* porque o papel quase nunca escreve "criado por". O óbito do padrasto pode chamar de "filho" quem era enteado, e aí parece filho de sangue. **Padrasto, madrasta e meio-irmãos costumam estar vivos:** nesse caso ficam só na sua anotação, sem pesquisa.
+
+Duas famílias assim já foram montadas nas anotações, por quem deu a ideia. **A troca do tipo no site não foi testada:** os passos vêm da ajuda do FamilySearch, vista pela busca em 30/12/2026, e o nome do botão pode mudar. Ideia de [almeidafb](https://github.com/almeidafb), na [issue 678](https://github.com/jotage0410/genealogia-brasil/issues/678).
+
 ## Começar uma família que ainda não se liga a ninguém
 Serve quando um documento prova um casal e os filhos, mas nenhum deles está ligado à sua linha.
 
