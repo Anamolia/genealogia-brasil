@@ -29,6 +29,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
 | `familias.py` | Junta os batismos de uma tabela por casal, mesmo com grafia diferente, e avisa quando devem ser dois casais de nome igual |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
+| `partilha.py` | Pelo total do inventário e pela parte de um filho, diz **quantos herdeiros havia** e se falta algum na sua lista |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `filhos.py` | Os buracos entre os irmãos de cada casal, e em que anos procurar o filho que pode estar faltando |
 | `traduz.py` | O nome de batismo em italiano, alemão, polonês, ucraniano, espanhol, francês e latim, e o caminho de volta |

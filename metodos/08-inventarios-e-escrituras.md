@@ -14,7 +14,7 @@
 
 Índice em PDF quebra um processo em várias linhas. Achou o nome? Leia as três linhas seguintes antes de dizer quem é: "Bento Jatobá" numa linha pode continuar com "Curió, inventariante" na outra. `ferramentas/indice_apeb.py` mostra como juntar tudo em uma linha e buscar (feito para o índice da Bahia, serve de base para outros).
 
-**Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal.
+**Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal. Para o caminho contrário, `python3 ferramentas/partilha.py --monte '4:800$000' --parte '300$000'` diz quantos filhos eram, e se falta um na sua lista.
 
 ### Em que folha está cada coisa
 Processo grande cansa, e a folha que prova a família pode estar no começo ou lá no fim. Comece por estas:
