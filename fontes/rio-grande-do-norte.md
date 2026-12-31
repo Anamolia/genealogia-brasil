@@ -69,3 +69,6 @@ Exemplo inventado: Rita Curió foi batizada em Brejinho em 1892. Quem procura no
 ## Falta escrever
 - Arquivo público do estado, cartórios, dioceses e jornais.
 - As outras cidades. É do Rio Grande do Norte? Uma linha já ajuda.
+
+## São José de Mipibu: inventários on-line na UFRN
+O [repositório do LABIM/UFRN](https://repositoriolabim.cchla.ufrn.br) tem a coleção "Inventários e Partilhas" do 1º Cartório de São José de Mipibu, com pastas vistas de 1870 a 1930 (originais sob guarda do LABRE/UFRN). Grátis, sem login. Busque "Inventários e Partilhas", abra a pasta e leia o resumo, que traz inventariante e inventariado. Exemplo inventado: procurar "Bento Jatobá" como inventariado. Testado em 30/12/2026. Quando engana: a busca lê só o resumo, não o manuscrito; nome ausente do resumo pode estar no PDF.
