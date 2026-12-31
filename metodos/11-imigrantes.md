@@ -4,6 +4,8 @@ O que destrava é o **nome na forma original** e a **aldeia ou comune**. Quase n
 
 O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista das duas línguas. Para o nome de batismo, `python3 ferramentas/traduz.py "João"` dá a forma em italiano, alemão, polonês, ucraniano, espanhol, francês e no latim da igreja, e faz também o caminho de volta.
 
+**Em que ano chegou?** Antes de abrir as listas, `python3 ferramentas/mudancas.py` junta o último papel de lá e o primeiro daqui, contando o nascimento dos filhos, e diz o período mais curto em que a viagem cabe.
+
 ## No Brasil
 
 | Fonte | O que tem |
