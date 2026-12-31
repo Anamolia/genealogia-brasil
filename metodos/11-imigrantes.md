@@ -1779,6 +1779,19 @@ O [jornal de 22 de abril](https://paperspast.natlib.govt.nz/newspapers/NZTIM1909
 
 No [exemplo do Antigone](https://www.archives.gov/research/immigration/passenger-manifest-annotations), em Nova York, em 1º de janeiro de 1920, siga a linha 14 da folha 3 da lista de cidadãos até a linha 8 da folha 1 da lista de estrangeiros. A anotação de volta liga as duas entradas. Cite as duas folhas e conte uma viagem. Visto em 29/12/2026: as três notícias, a linha do *Adriatic* e o exemplo do *Antigone*, sem buscar nome. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 358](https://github.com/jotage0410/genealogia-brasil/pull/358).
 
+### Europa: jornais, livros e fotos da cidade, na Europeana
+Serve quando você já sabe a cidade e quer o que os registros não contam: um anúncio de jornal, um livro escrito por alguém da família, uma foto da rua. A [Europeana](https://www.europeana.eu/pt) junta o acervo digital de bibliotecas, arquivos e museus da Europa. É grátis, sem cadastro, e tem a página em português.
+
+1. Busque o sobrenome raro entre aspas. Se for comum, busque a cidade, com o nome que ela tinha na época.
+2. Filtre pelo tipo (texto ou imagem), pelo país e pela língua.
+3. Clique no link da instituição de origem. É lá que está o documento inteiro e a citação certa.
+
+Exemplo inventado: Bento Curió era músico numa cidade alemã. A busca traz um jornal de lá com o anúncio das aulas dele, a rua e o nome do irmão.
+
+*Engana* porque não é registro civil nem de igreja, e a cobertura muda muito de um país para outro. Em jornal antigo, mais ainda em letra gótica, a leitura automática erra bastante: zero não prova nada.
+
+Quem deu a dica achou ali livros publicados por parentes. Em 30/12/2026, sem cadastro, a frase `"Auswanderung nach Brasilien"` (emigração para o Brasil) trouxe 4 resultados. Dica de [israelkitz](https://github.com/israelkitz), na issue [779](https://github.com/jotage0410/genealogia-brasil/issues/779).
+
 ## Antes de 1822
 Português no Brasil colonial: [Projeto Resgate](https://resgate.bn.gov.br), com papéis do Arquivo Histórico Ultramarino por capitania. A base "Movimentação de Portugueses no Brasil", do [Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases), tem 64 mil registros de 1808 a 1842, com idade, profissão e até descrição física.
 
