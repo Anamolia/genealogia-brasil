@@ -1,12 +1,12 @@
 # Genealogia Brasil
 
-![Genealogia Brasil. Sua família deixou rastro nos papéis. Mande um link no Claude e vá atrás dela. Ao lado, um mapa liga Manaus, Ouro Preto, Curitiba, Caxias do Sul e a Europa a São Paulo, os lugares de uma família inventada.](docs/capa.png)
-
-[![Estrelas](https://img.shields.io/github/stars/jotage0410/genealogia-brasil?style=flat&label=estrelas&color=17336f)](https://github.com/jotage0410/genealogia-brasil/stargazers) [![Quem ajudou](https://img.shields.io/github/contributors/jotage0410/genealogia-brasil?style=flat&label=quem%20ajudou&color=17336f)](https://github.com/jotage0410/genealogia-brasil/graphs/contributors) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17336f?style=flat)](LICENSE)
+![Genealogia Brasil. Sua família deixou rastro nos papéis. Mande um link no Claude e vá atrás dela. Ao lado, um mapa liga Manaus, Ouro Preto, Curitiba, Caxias do Sul e o outro lado do mar até você: são os lugares de uma família inventada.](docs/capa.png)
 
 **Quem eram os pais da sua bisavó?** Você conta o que lembra. O Claude procura, lê o papel antigo, compara e mostra a prova.
 
-[**Começar agora**](#como-usar-mande-o-link-no-claude) · [Ver como funciona](#3-mande-a-foto-de-um-papel) · [Guias por estado](fontes/estados.md) · [Privacidade](#segurança-e-privacidade) · [Ajudar](#achou-um-jeito-novo-mande-para-a-lista)
+[<img src="docs/botoes/comecar.png" height="42" alt="Começar agora">](#como-usar-mande-o-link-no-claude)&nbsp; [<img src="docs/botoes/como-funciona.png" height="42" alt="Ver como funciona">](#3-mande-a-foto-de-um-papel)&nbsp; [<img src="docs/botoes/estados.png" height="42" alt="Guias por estado">](fontes/estados.md)&nbsp; [<img src="docs/botoes/privacidade.png" height="42" alt="Privacidade">](#segurança-e-privacidade)&nbsp; [<img src="docs/botoes/ajudar.png" height="42" alt="Ajudar">](#achou-um-jeito-novo-mande-para-a-lista)
+
+[<img src="docs/botoes/estrela.png" height="32" alt="Dar uma estrela">](https://github.com/jotage0410/genealogia-brasil/stargazers)&nbsp; [<img src="docs/botoes/quem-ajudou.png" height="32" alt="Mais de 130 pessoas já ajudaram">](https://github.com/jotage0410/genealogia-brasil/graphs/contributors)&nbsp; [<img src="docs/botoes/licenca.png" height="32" alt="Licença MIT">](LICENSE)
 
 ## Como usar: mande o link no Claude
 
@@ -154,7 +154,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | Como pesquisar: 23 guias. [Veja qual abrir](#qual-guia-abrir) |
+| [`metodos/`](metodos/) | Como pesquisar: 24 guias. [Veja qual abrir](#qual-guia-abrir) |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
