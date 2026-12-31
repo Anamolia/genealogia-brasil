@@ -62,6 +62,18 @@ Exemplo inventado: o histórico de Bento Jatobá mostra, no mesmo dia, uma uniã
 
 Testado em 29/12/2026, em uma união. *Engana* porque a coluna "antes" é a foto do momento da união: não diz quem pôs cada ligação nem quando. Para isso, veja o histórico da ficha do filho. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 629](https://github.com/jotage0410/genealogia-brasil/pull/629).
 
+## O que a ficha esconde: nomes alternativos e os pais de antes da união
+Serve para achar grafias novas para buscar, e para saber quem disse primeiro quem eram os pais de alguém.
+
+1. Na ficha, aba Detalhes, abra o bloco **Outras informações**. Ele pode vir recolhido, com os nomes alternativos dentro.
+2. Toque em cada nome: aparecem a conta e o dia em que ele foi posto.
+3. Em **Últimas alterações**, toque em **Mostrar todos**. Ache as linhas "Unificar" e anote o código da "Pessoa excluída".
+4. Abra `familysearch.org/pt/tree/person/changelog/CÓDIGO` com esse código. O histórico da ficha excluída ainda mostra os pais que ela tinha e quem os pôs.
+
+Exemplo inventado: a ficha de Rita Curió esconde o nome "Ritinha Coriol", posto por um primo em 2022. A ficha unida a ela, de 2019, já dizia que os pais eram Simão Curió e Ana Jatobá: é a memória de outro ramo.
+
+Testado em 29/12/2026, em cinco fichas e três históricos: apareceram quatro nomes alternativos que a leitura da ficha não tinha mostrado. *Engana:* quem criou a ficha pode ter copiado de outra árvore. Vale como memória da família, não como registro. Dica de [marcosteixeira](https://github.com/marcosteixeira).
+
 ## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
 
 Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.
