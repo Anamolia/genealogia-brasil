@@ -57,6 +57,17 @@ Serve para achar quem a busca pelo sobrenome não mostra: a mulher com o nome de
 
 Testado em 28/12/2026. Dica de [araujogbs](https://github.com/araujogbs), no [PR 102](https://github.com/jotage0410/genealogia-brasil/pull/102).
 
+**Sobrenome comum? Filtre pelo ano e abra cada chefe.** A lista mostra quase só o chefe da família, que pode ser o sogro ou o avô. Por isso a busca pela mulher ou pelo filho pode dar zero com a família toda no livro.
+1. Escreva um pedaço do sobrenome, sem partículas: "Bianc" pega Bianchi, Bianco e Bianconi.
+2. Em **Selecione o Ano**, escolha o ano da chegada. Repita um por um, do último filho nascido lá até o primeiro nascido aqui.
+3. Abra **Ver Mais** em cada chefe, mesmo que o nome não seja o que você procura, e leia os **Registros relacionados**.
+4. Leia também **Fazendeiro**, que diz quem contratou a família e ajuda a achar os primeiros registros no Brasil, e **Observação**, que pode dizer "já esteve no Brasil": então houve outra viagem.
+5. Abra a **Imagem do Registro**, em PDF, e confira.
+
+Exemplo inventado: "Jatob" traz 400 nomes, e "Rita" com "Jatob" dá zero. Com o ano de 1897 aparece só Tibúrcio Jatobá, de 64 anos. Na ficha dele estão o filho Bento, a nora Rita e os netos.
+
+*Engana* porque o índice troca o sexo e arredonda a idade de alguns, e zero num ano pode ser grafia: tente outra e o ano seguinte. No teste, a página do livro não dizia a cidade de origem. Testado em 30/12/2026 com um sobrenome italiano comum: sem ano, a lista não passou da letra G; com ano, vieram de 1 a 5 nomes; e o casal estava na ficha do pai do marido. No mesmo dia, repetindo só a busca, "Bianc" deu 108 páginas sem ano e 6 com 1897. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [786](https://github.com/jotage0410/genealogia-brasil/issues/786).
+
 ### Pirassununga: os livros da igreja, de casa
 
 Serve para achar família da região antes do cartório, ou quando o livro do cartório está fechado: os dois filmes de cartório da cidade que tentamos, 008154960 e 008154961, estavam com cadeado.
