@@ -84,6 +84,7 @@ function htmlFamilia(n, c) {
   }).join('');
   const ir = irmaosDo(n.id).filter(x => ve(x.id)), dito = x => { const r = fichaDe(x.id).rel; return [r || '', x.meio ? `só por parte de ${x.meio === 'pai' ? 'pai' : 'mãe'}` : ''].filter(Boolean).join(', '); };
   if (ir.length) h += `<div class="irmaosP"><h4>${ir.length > 1 ? 'Irmãos' : porSexo(noDe(ir[0].id), 'Irmão', 'Irmã')}</h4>${comeco(ir, 4, (x, cls) => linhaGente(x.id, dito(x), { cls }), `Ver os ${ir.length} irmãos`)}</div>`;
+  const ou = n.outros.filter(ve); if (ou.length) h += `<div class="irmaosP"><h4>${ou.length > 1 ? 'Outros parentes' : 'Outro parente'}</h4>${comeco(ou, 4, (q, cls) => linhaGente(q, noDe(q).deQuem.rel, { cls }), `Ver os ${ou.length} parentes`)}</div>`;
   const semNome = omite(n) ? [] : (c.irmaos_e_filhos || []).filter(x => /^outr[oa]s?\b/i.test(x.nome || '')); // filhos que o papel cita sem dar o nome
   return bloco('Família', h + semNome.map(x => `<p class="notaP">${T(frase(x.nome + (x.nota ? ': ' + x.nota : '')))}</p>`).join(''), 'famP');
 }
@@ -159,10 +160,10 @@ function htmlFicha(n, pos = n.pos || 0) {
   const c = fichaDe(n.id), vivo = omite(n), k = pos ? nivel(pos) : n.nivel, p = pos ? PES.get(pos) : null, tit = !vivo && (p || c).titulo, docs = vivo ? [] : pos ? docsDe(n.pos || pos) : [...new Set([...n.docs, ...(c.fatos || []).flatMap(f => f.docs || [])])].map(s => DOCS.get(s)).filter(Boolean);
   const duvida = !vivo && pos !== 1 && FORCA[k] < 4, aberto = !vivo && !!(c.alerta || p?.alerta), nm = pos ? (vivo && estado.esconder ? ESCONDIDO : p.nome) : nomeDe(n.id);
   const seloB = vivo || pos === 1 ? '' : `<button type="button" class="seloB${duvida || aberto ? ' dito' : ''}" data-sabe aria-label="${NIVEIS[k].rot}${aberto ? ', com uma dúvida' : ''}. Ver como sabemos" title="Ver como sabemos">${selo(k, n.ramo ?? 0)}${duvida ? NIVEIS[k].rot : aberto ? 'Com uma dúvida' : ''}</button>`;
-  const irmao = !pos && irmaosDo(n.id).map(x => ({ ...x, n: noDe(x.id) })).find(x => x.n.pos > 1), rel = pos ? parentesco(pos) : maiuscula(relacaoCom(n.id)) + daRaiz();
+  const outro = !pos && n.deQuem, irmao = !pos && !outro && irmaosDo(n.id).map(x => ({ ...x, n: noDe(x.id) })).find(x => x.n.pos > 1), rel = pos ? parentesco(pos) : maiuscula(relacaoCom(n.id)) + daRaiz();
   const vida = vivo ? [] : vidaDe(n, c), anosT = n.semNoticia ? maiuscula(SEM_NOTICIA) : n.vivo ? porSexo(n, 'Vivo', 'Viva') + (vida.length || !n.anos ? '' : ', ' + n.anos) : vida.length < 2 && n.anos ? maiuscula(n.anos) : '';
   const cab = `<header class="pcab t${n.ramo ?? 0}"><div class="nomeP"><h2 tabindex="-1">${tit ? `<span class="titulo">${T(tit)} </span>` : ''}${semPartir(T(nm))}</h2>${seloB ? ' ' + seloB : ''}</div>
-    <p class="par">${T(frase(rel))}${irmao ? ` ${T(maiuscula(c.rel || porSexo(n, 'irmão', 'irmã')))} de ${T(nome(irmao.n.pos))}${irmao.meio ? `, só por parte de ${irmao.meio === 'pai' ? 'pai' : 'mãe'}` : ''}.` : ''}</p>${anosT ? `<p class="anosP">${T(anosT)}</p>` : ''}</header>`;
+    <p class="par">${outro ? `${T(maiuscula(outro.rel))} de ${T(nomeDe(outro.id))}.` : T(frase(rel))}${irmao ? ` ${T(maiuscula(c.rel || porSexo(n, 'irmão', 'irmã')))} de ${T(nome(irmao.n.pos))}${irmao.meio ? `, só por parte de ${irmao.meio === 'pai' ? 'pai' : 'mãe'}` : ''}.` : ''}</p>${anosT ? `<p class="anosP">${T(anosT)}</p>` : ''}</header>`;
   const outros = (vivo ? [] : c.outros_nomes || []).map(troca), hs = vivo ? [] : pos ? histDe(n.pos || pos) : HIST.filter(h => (c.hist || []).includes(h.slug));
   const hist = c.historia?.length ? paras(c.historia) : n.nota ? `<p>${T(frase(n.nota))}</p>` : '';
   return cab + `<div class="corpo t${n.ramo ?? 0}">${htmlVida(vida)}${n.vivo ? '' : fichaOrigem(n.id)}${acoes(n, !vivo && lugaresDe(n, c, docs).length > 0)}

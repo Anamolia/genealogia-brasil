@@ -701,6 +701,24 @@ class Familia(Casa):
           return { n, ruins: ruins.slice(0, 5) };""")
         self.assertGreater(r['n'], 500)
         self.assertEqual(r['ruins'], [])
+    def test_parente_a_confirmar_nao_vira_irmao(self):
+        """O rel que não diz irmão nem irmã não dá pai, irmãos nem grau de tio a ninguém."""
+        gente = [{'nome': 'Gil Sabiá', 'sexo': 'M', 'anos': '1890 a 1950'}, {'nome': 'Rita Curió', 'sexo': 'F', 'anos': '1888 a 1940', 'rel': 'meia-irmã', 'lado': 'pai'},
+                 {'nome': 'Dita Curió', 'sexo': 'F', 'anos': '1885 a 1940', 'rel': 'Parente a confirmar', 'pares': [{'nome': 'Caio Ipê', 'sexo': 'M', 'anos': '1880 a 1930'}], 'filhos': [{'nome': 'Lia Ipê', 'sexo': 'F', 'anos': '1910 a 1980', 'par': 'Caio Ipê'}]},
+                 {'nome': 'Nilo Jatobá', 'sexo': 'M', 'anos': '1887 a 1940', 'rel': 'primo-irmão', 'irmaos': [{'nome': 'Zeca Jatobá', 'sexo': 'M', 'anos': '1889 a 1941', 'rel': 'irmão gêmeo'}]}]
+        for com_pai in (True, False):
+            casa = [{**p, 'irmaos': gente} if p['pos'] == 4 else p for p in self.CASA if com_pai or p['pos'] < 8]
+            if com_pai and not any(p['pos'] == 8 for p in casa):
+                casa.append({'pos': 8, 'nome': 'Tomé Sabiá', 'sexo': 'M', 'nivel': 'certo', 'anos': '1850 a 1920'})
+            self.grava(pessoas=casa)
+            _, self.d, _, _ = self.monta()
+            r = self.js("""const q = n => [...GENTE.values()].find(x => x.nome === n), nomes = l => l.map(x => nomeDe(x.id || x)), o = {};
+              for (const n of ['Gil Sabiá', 'Rita Curió', 'Dita Curió', 'Caio Ipê', 'Lia Ipê', 'Nilo Jatobá', 'Zeca Jatobá']) o[n] = [relacaoCom(q(n).id), nomes(paisDe(q(n).id)), gerDe(q(n).id)];
+              return { o, irmaos: nomes(irmaosDo('p4')), dela: irmaosDo(q('Dita Curió').id), outros: nomes(noDe('p4').outros), volta: [...GENTE.values()].filter(n => achaRef(refDe(n.id)) !== n.id || caminhoAte(n.id).at(-1) !== n.id).map(n => n.nome) };""")
+            pai = ['Tomé Sabiá'] if com_pai else []
+            self.assertEqual(r['o'], {'Gil Sabiá': ['tio-avô', pai, 2], 'Rita Curió': ['tia-avó', pai, 2], 'Dita Curió': ['parente a confirmar do avô', [], 2], 'Caio Ipê': ['marido da parente a confirmar do avô', [], 2],
+                                      'Lia Ipê': ['filha da parente a confirmar do avô', ['Caio Ipê', 'Dita Curió'], 1], 'Nilo Jatobá': ['primo-irmão do avô', [], 2], 'Zeca Jatobá': ['irmão do primo-irmão do avô', [], 2]})
+            self.assertEqual([sorted(r['irmaos']), r['dela'], r['outros'], r['volta']], [['Gil Sabiá', 'Rita Curió'], [], ['Dita Curió', 'Nilo Jatobá'], []])
 
     def test_casamentos_em_ordem(self):
         self.exemplo()

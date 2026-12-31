@@ -42,7 +42,8 @@ function gruposDe(c) {
     const par = u.par && seVe(u.par); poe(par ? 'par' : 'so', q, u, { chave: `${c}|${q}-${u.par || ''}`, meio: true, sub: par ? deUniao(u) : `só por parte de ${eMulher(q) ? 'mãe' : 'pai'}` });
   }
   const l = irmaosDo(eu).map(x => x.id).filter(id => !usado.has(id) && seVe(id) && !temLugar(id)); if (l.length) r.push({ c, tipo: 'solto', itens: l, chave: c + '|solto', sub: '' });
-  return r.map(g => ({ ...g, rot: g.meio ? meios(g.itens) : irmaos(g.itens) }));
+  const o = noDe(eu).outros.filter(id => !usado.has(id) && seVe(id) && !temLugar(id)); if (o.length) r.push({ c, tipo: 'solto', itens: o, chave: c + '|outros', sub: '', outro: o.length > 1 ? `${o.length} outros parentes` : noDe(o[0]).deQuem.rel });
+  return r.map(g => ({ ...g, rot: g.outro || (g.meio ? meios(g.itens) : irmaos(g.itens)) }));
 }
 const deUniao = u => !u.ordem ? '' : u.casados ? `do ${u.ordem}º casamento` : `da ${u.ordem}ª união`;
 /* Os filhos de quem está na posição 1, um grupo por casamento */
@@ -80,7 +81,9 @@ function medeAnos(s, cabe, f) {
 function medeNome(nm, cabe, f, min, linhas) { let q; for (; f >= min; f -= .5) for (let n = 1; n <= linhas; n++) { q = quebra(nm, n); if (q && q.w * f <= cabe) return { l: q.l, f }; } q = quebra(nm, linhas) || quebra(nm, 1); return { l: q.l, f: Math.min(min, cabe / q.w) }; }
 function medeLado(id, w) {
   const k = id + '|' + w; if (memoCard.has(k)) return memoCard.get(k);
-  const n = noDe(id), x = omite(n) ? 12 : 23, cabe = w - x - 8, q = medeNome(nomeDe(id), cabe, 13, 10, 3), a = medeAnos(anosDe(id), cabe, 12), an = a.l, m = { ...q, an, fa: a.f, x, h: Math.round(9 + q.l.length * q.f * 1.18 + an.length * 14 + 8) };
+  const n = noDe(id), x = omite(n) ? 12 : 23, cabe = w - x - 8, q = medeNome(nomeDe(id), cabe, 13, 10, 3), a = medeAnos(anosDe(id), cabe, 12), o = medeAnos(n.deQuem ? maiuscula(n.deQuem.rel) : '', cabe, 12), an = [...o.l, ...a.l], // quem não é irmão diz no cartão o que é
+    m = { ...q, an, fa: Math.min(a.f, o.f),
+     x, h: Math.round(9 + q.l.length * q.f * 1.18 + an.length * 14 + 8) };
   memoCard.set(k, m); return m;
 }
 const rotFamilia = l => { const f = [...new Set(l.flatMap(u => u.filhos))]; return f.length ? contaDe(f, 'filho', 'filha', 'filhos', 'filhas') : l.length > 1 ? `${l.length} casamentos` : l[0].casados ? 'Casamento' : 'União'; };

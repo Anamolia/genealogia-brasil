@@ -1,11 +1,11 @@
 /* A família inteira num lugar só: quem é filho de quem, quem casou com quem, e os parentes de lado.
    GENTE: Map(id -> no). Uma pessoa, um nó, mesmo que ela apareça em três fichas.
-   no = { id, pos, nome, sexo, vivo, semNoticia, anos, nivel, nasc, morte, nota, por_que, docs, ramo, novo, pais:[id], soltos:[id], mesmo,
+   no = { id, pos, nome, sexo, vivo, semNoticia, anos, nivel, nasc, morte, nota, por_que, docs, ramo, novo, pais:[id], soltos:[id], outros:[id], deQuem, mesmo,
           unioes:[{ par:id|null, ordem, ano, texto, data, lugar, nivel, casados, filhos:[id] }] }
    Os endereços (id) são os mesmos do monta.py:
      p8 posição 8 | 8:3 irmão dela | 8:p0 outro par | 8:f0 outro filho | 8:3/0 filho do irmão | 8:3/p0 par dele | 8:e2 veio de irmaos_e_filhos
      s:slug veio de parentes.json | n:slug foi anotado na página
-   soltos: irmãos de quem ainda não se sabe os pais. mesmo: esta posição é a mesma pessoa de outra (implexo). Ao contar gente, pule quem tem mesmo.
+   soltos: irmãos de quem ainda não se sabe os pais. outros: quem foi escrito em irmaos com um rel que não é de irmão ("primo", "parente a confirmar"), e deQuem é o caminho de volta: { id, rel }. mesmo: esta posição é a mesma pessoa de outra (implexo). Ao contar gente, pule quem tem mesmo.
    semNoticia: ninguém disse que vive, só não se achou a morte. Vem com vivo: true, para ficar protegido, mas a página não diz que está vivo.
    casados: há notícia do casamento. Sem ela, só se sabe que tiveram filhos.
    fichaDe(id): a ficha como está no arquivo, com tudo que ela tem. De quem está vivo vem vazia.
@@ -30,11 +30,13 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   const emOrdem = l => { const com = l.filter(id => nasceu(GENTE.get(id))).sort((a, b) => nasceu(GENTE.get(a)) - nasceu(GENTE.get(b))); return l.map(id => nasceu(GENTE.get(id)) ? com.shift() : id); };
 
   /* ---------- montar ---------- */
-  let ligas, uni;
+  let ligas, uni, outr;
+  /* "meia-irmã" e "irmão gêmeo" são irmãos. "Primo-irmão", "primo" e "parente a confirmar", não: esses ficam sem pais e sem grau de tio. Palavra inteira: "confirmar" também tem "irma" dentro. */
+  const ehIrmao = y => { const r = chato(y.rel || ''); return !r || /\birma[os]*\b|\bgeme/.test(r) && !/\bprim[oa]s?\b/.test(r); };
   function poe(id, x, r) {
     if (x.mesmo_que && !ePos(id)) { igual.set(id, typeof x.mesmo_que === 'number' ? 'p' + x.mesmo_que : x.mesmo_que); return; }
     crus.set(id, x); const viva = !!x.vivo;
-    const no = { id, pos: ePos(id) ? +id.slice(1) : null, nome: x.nome, sexo: x.sexo || null, vivo: viva, semNoticia: viva && !!x.sem_noticia, nivel: eNivel(x.nivel) ? x.nivel : 'certo', ramo: r, novo: !!x.novo, pais: [], soltos: [], mesmo: null, unioes: [] };
+    const no = { id, pos: ePos(id) ? +id.slice(1) : null, nome: x.nome, sexo: x.sexo || null, vivo: viva, semNoticia: viva && !!x.sem_noticia, nivel: eNivel(x.nivel) ? x.nivel : 'certo', ramo: r, novo: !!x.novo, pais: [], soltos: [], outros: [], deQuem: null, mesmo: null, unioes: [] };
     for (const k of ['anos', 'nasc', 'morte', 'nota', 'por_que', 'docs']) { let v = x[k] ?? null; Object.defineProperty(no, k, { enumerable: true, get: () => k === 'docs' ? !omite(no) && v || [] : omite(no) ? null : v, set: y => { v = y; } }); } // de quem está vivo, só nome, sexo e lugar na família
     GENTE.set(id, no);
   }
@@ -46,10 +48,11 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
       const k = dentro(id, pos ? 'f' + i : i), j = pares.findIndex(p => p.nome === y.par);
       poe(k, y, r); uni.push([k, [id, com || y.par_id || (j >= 0 ? dentro(id, 'p' + j) : null)]]); desce(k, y, r);
     });
-    if (!pos) { fichas(x.irmaos).forEach((y, i) => { const k = `${id}/i${i}`; poe(k, y, r); uni.push([k, [], id]); desce(k, y, r); }); return; }
+    if (!pos) { fichas(x.irmaos).forEach((y, i) => { const k = `${id}/i${i}`; poe(k, y, r); if (ehIrmao(y)) uni.push([k, [], id]); else outr.push([k, id, y.rel]); desce(k, y, r); }); return; }
     const eu = +C(id).slice(1), pais = [2 * eu, 2 * eu + 1].filter(q => PES.has(q) && !FORA.has(q));
     fichas(x.irmaos).forEach((y, i) => {
-      const k = `${pos}:${i}`, meus = pais.filter(q => !y.lado || (y.lado === 'mae') === !!(q % 2)).map(q => 'p' + q);
+      const k = `${pos}:${i}`; if (!ehIrmao(y)) { poe(k, y, r); outr.push([k, id, y.rel]); desce(k, y, r); return; }
+      const meus = pais.filter(q => !y.lado || (y.lado === 'mae') === !!(q % 2)).map(q => 'p' + q);
       const par = y.par_id || (y.par && meus.flatMap(q => fichas(PES.get(+C(q).slice(1)).pares).map((p, j) => [p.nome, `${C(q).slice(1)}:p${j}`])).find(p => p[0] === y.par)?.[1]);
       poe(k, y, r); uni.push([k, par ? [`p${2 * eu + (y.lado === 'mae' ? 1 : 0)}`, par] : meus, meus.length ? null : id]); desce(k, y, r);
     });
@@ -64,7 +67,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   }
 
   function monta(anotados) {
-    GENTE.clear(); igual.clear(); geracao.clear(); memoRel.clear(); crus.clear(); ligas = []; uni = [];
+    GENTE.clear(); igual.clear(); geracao.clear(); memoRel.clear(); crus.clear(); ligas = []; uni = []; outr = [];
     const pessoas = D.pessoas.filter(p => !FORA.has(p.pos));
     for (const p of pessoas) { poe('p' + p.pos, p, ramo(p.pos)); if (ePonteiro(p.pos)) igual.set('p' + p.pos, 'p' + p.mesmo_que); }
     for (const p of pessoas) { desce('p' + p.pos, p, ramo(p.pos)); if (!ePonteiro(p.pos)) uni.push(['p' + p.pos, [2 * p.pos, 2 * p.pos + 1].filter(q => PES.has(q) && !FORA.has(q)).map(q => 'p' + q)]); }
@@ -76,7 +79,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     liga(); if (anotados.length) { anota(anotados); liga(); }
     geracoes();
     for (const [id, no] of GENTE) { // o ponteiro mostra a família da pessoa de verdade
-      const c = C(id), v = c !== id && GENTE.get(c); if (v) Object.assign(no, { mesmo: c, pais: v.pais, unioes: v.unioes, soltos: v.soltos });
+      const c = C(id), v = c !== id && GENTE.get(c); if (v) Object.assign(no, { mesmo: c, pais: v.pais, unioes: v.unioes, soltos: v.soltos, outros: v.outros, deQuem: v.deQuem });
     }
   }
 
@@ -84,12 +87,13 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   function liga() {
     const casais = new Map(), chave = (a, b) => b ? [a, b].sort().join('+') : a + '+?';
     const casal = (a, b) => { const k = chave(a, b); if (!casais.has(k)) casais.set(k, { a, b, filhos: [], ordem: {} }); return casais.get(k); };
-    for (const n of GENTE.values()) { n.pais = []; n.unioes = []; n.soltos = []; }
+    for (const n of GENTE.values()) { n.pais = []; n.unioes = []; n.soltos = []; n.outros = []; n.deQuem = null; }
     for (const [f, pais, solto] of uni) {
       const n = GENTE.get(C(f)); if (!n) continue;
       for (const q of pais) { const c = q && C(q); if (c && c !== n.id && GENTE.has(c) && n.pais.length < 2) soma(n.pais, c); }
       const s = solto && GENTE.get(C(solto)); if (s && s !== n) { soma(n.soltos, s.id); soma(s.soltos, n.id); }
     }
+    for (const [f, dono, rel] of outr) { const n = GENTE.get(C(f)), h = GENTE.get(C(dono)); if (n && h && n !== h && !n.deQuem) { soma(h.outros, n.id); n.deQuem = { id: h.id, rel }; } }
     for (const n of GENTE.values()) { n.pais.sort((a, b) => (GENTE.get(a).sexo === 'F') - (GENTE.get(b).sexo === 'F')); if (n.pais.length) soma(casal(...n.pais).filhos, n.id); }
     for (const [x, y, info] of ligas) {
       const a = GENTE.get(C(x)), b = GENTE.get(C(y)); if (!a || !b || a === b) continue;
@@ -117,7 +121,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   function geracoes() { // 0 é a pessoa 1, 1 os pais, -1 os filhos. A cor vem de quem a pessoa se liga.
     const fila = [...GENTE.values()].filter(n => n.pos).map(n => { geracao.set(n.id, ger(n.pos) - 1); return n; });
     for (const n of fila) {
-      const viz = [...n.pais.map(q => [q, 1]), ...n.soltos.map(q => [q, 0]), ...n.unioes.flatMap(u => [[u.par, 0], ...u.filhos.map(f => [f, -1])])];
+      const viz = [...n.pais.map(q => [q, 1]), ...[...n.soltos, ...n.outros, n.deQuem?.id].map(q => [q, 0]), ...n.unioes.flatMap(u => [[u.par, 0], ...u.filhos.map(f => [f, -1])])];
       for (const [q, d] of viz) {
         const m = GENTE.get(q); if (!m) continue;
         m.ramo ??= n.pos && d < 0 ? ramo(n.pos >>> 1 || 1) : n.ramo;
@@ -236,11 +240,19 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
     const n = noDe(id); if (!n || n.pos === 1) return '';
     if (!memoRel.has(n.id)) memoRel.set(n.id, acha(n)); return memoRel.get(n.id);
   }
+  /* O parentesco que a família escreveu, sem inventar grau: "primo do bisavô", "filha do primo do bisavô" */
+  function doOutro(n, o) {
+    const { id, rel } = GENTE.get(o).deQuem, base = rel[0].toLowerCase() + rel.slice(1).replace(/[.\s]+$/, '') + (id === 'p1' ? '' : ' ' + dO(id, relacaoCom(id))), s = sangue(o, n.id);
+    if (s) return s.u || s.d ? `${graus(s)} ${dO(o, base)}` : base;
+    for (const u of n.unioes) { const q = u.par && sangue(o, u.par); if (q) return `${conjuge(n.id, u)} ${q.u || q.d ? `${dO(u.par, graus(q))} ` : ''}${dO(o, base)}`; }
+    return '';
+  }
   function acha(n) {
     const s = sangue('p1', n.id); if (s) return graus(s);
     let r = null; const tenta = (peso, t) => { if (!r || peso < r.peso) r = { peso, t }; };
     for (const u of n.unioes) if (u.par) { const q = u.par === 'p1' ? { u: 0, d: 0 } : sangue('p1', u.par); if (q) tenta(q.u + q.d, conjuge(n.id, u) + (q.u + q.d ? ' ' + dO(u.par, graus(q)) : '')); }
     if (r) return r.t;
+    const o = caminhoAte(n.id).findLast(q => GENTE.get(q).deQuem && !sangue('p1', q)), deO = o && doOutro(n, o); if (deO) return deO;
     for (const b of GENTE.values()) if (!b.mesmo) for (const u of b.unioes) if (u.par && sangue(u.par, n.id)) { // a família de quem casou com alguém da família
       const q = b.pos === 1 ? { u: 0, d: 0 } : sangue('p1', b.id); if (!q || sangue('p1', u.par)) continue;
       const c = sangue(u.par, n.id), eu = b.pos === 1;
@@ -264,12 +276,12 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   }
   function caminhoAte(id) { // de quem está na posição 1 até a pessoa, passando por pais, filhos e casamentos
     const fim = noDe(id)?.id, de = new Map([['p1', null]]); if (!fim) return [];
-    for (const q of de.keys()) { if (q === fim) break; const n = GENTE.get(q); for (const v of [...n.pais, ...n.unioes.flatMap(u => u.filhos), ...n.soltos, ...n.unioes.map(u => u.par)]) if (v && !de.has(v)) de.set(v, q); }
+    for (const q of de.keys()) { if (q === fim) break; const n = GENTE.get(q); for (const v of [...n.pais, ...n.unioes.flatMap(u => u.filhos), ...n.soltos, ...n.unioes.map(u => u.par), ...n.outros, n.deQuem?.id]) if (v && !de.has(v)) de.set(v, q); }
     if (!de.has(fim)) return []; const r = []; for (let q = fim; q; q = de.get(q)) r.unshift(q); return r;
   }
 
   /* ---------- endereços escritos em arquivo ---------- */
-  const perto = id => [...new Set([...irmaosDo(id).map(x => x.id), ...unioesDe(id).map(u => u.par), ...filhosDe(id)])].filter(Boolean);
+  const perto = id => [...new Set([...irmaosDo(id).map(x => x.id), ...unioesDe(id).map(u => u.par), ...filhosDe(id), ...noDe(id).outros])].filter(Boolean);
   function achaRef(ref) { // "p4", 4, "p4>Zulmira Jequitibá", "marcos-andiroba" ou o próprio id
     const [a, ...resto] = String(ref ?? '').split('>').map(s => s.trim()), m = /^p?\s*(\d+)$/i.exec(a), s = apelido(a);
     let id = m ? 'p' + +m[1] : GENTE.has(a) || igual.has(a) ? a : s && ['s:' + s, 'n:' + s].find(k => GENTE.has(k) || igual.has(k)); if (!id || !noDe(id)) return null; id = C(id);
