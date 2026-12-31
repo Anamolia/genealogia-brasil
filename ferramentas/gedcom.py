@@ -708,7 +708,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 fichas.append({"pos": pos, "nome": p["nome"], "sexo": p["sexo"] or None, "vivo": True})
             else:
                 fatos = []
-                if p.get("nasc") and p["nasc"]["ano"]:
+                if p.get("nasc") and p["nasc"]["ano"] and not re.match(r"^(?:entre|antes|depois)\b", str(p["nasc"].get("texto") or ""), re.I):
                     verbo = ("É batizada" if p["sexo"] == "F" else "É batizado") if p["nasc"]["tag"] in ("CHR", "BAPM") else "Nasce"
                     onde = f" em {p['nasc']['lugar']}" if p["nasc"]["lugar"] else ""
                     fatos.append({"ano": p["nasc"]["ano"], "data": p["nasc"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})

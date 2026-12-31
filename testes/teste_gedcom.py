@@ -821,6 +821,19 @@ class Privacidade(unittest.TestCase):
         self.assertEqual(por_pos[4]["morte"]["texto"], "1921")
         self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
 
+    def test_importar_nascimento_com_limite_nao_gera_fato_nasce(self):
+        def ficha(tag, data):
+            ged = f"0 HEAD\n0 @I1@ INDI\n1 NAME Simão /Jatobá/\n1 SEX M\n1 {tag}\n2 DATE {data}\n1 DEAT\n2 DATE 1920\n0 TRLR\n"
+            dados = self.pasta / "arvore" / "dados"
+            self.importa(ged, para_arvore=dados, raiz_id="@I1@", substituir=True)
+            p = json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"][0]
+            return p["nasc"]["texto"], [f["texto"] for f in p["fatos"]]
+        self.assertEqual(ficha("BIRT", "BEF 1870"), ("antes de 1870", ["Morre."]))
+        self.assertEqual(ficha("BIRT", "BET 1880 AND 1885"), ("entre 1880 e 1885", ["Morre."]))
+        self.assertEqual(ficha("CHR", "AFT 1870"), ("batizado depois de 1870", ["Morre."]))
+        self.assertEqual(ficha("BIRT", "1870"), ("1870", ["Nasce.", "Morre."]))
+        self.assertEqual(ficha("BIRT", "ABT 1870"), ("por volta de 1870", ["Nasce.", "Morre."]))
+
 
 class TesteVerificarVivos(unittest.TestCase):
     """Árvore inventada: Bento Jatobá e Rita Curió já morreram; a filha deles, Serena Jatobá, está viva."""
