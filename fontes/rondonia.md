@@ -34,12 +34,15 @@ Serve para não pedir busca a um cartório que ainda não existia.
 | 2º Ofício | 07/10/1984 |
 | 3º Ofício | 15/08/2001 |
 | 4º Ofício | 01/10/2004 |
+| 5º | data não achada |
 
-Papel da sede de antes de outubro de 1984 só pode estar no 1º. De 1984 a 2001, pergunte no 1º e no 2º. Depois, some o 3º e o 4º.
+Papel da sede de antes de outubro de 1984: comece pelo 1º. De 1984 a 2001, pergunte no 1º e no 2º. Depois, some o 3º e o 4º. O 5º fica por último, até alguém achar desde quando existe.
 
-Exemplo inventado: Bento Jatobá morreu em Porto Velho em 1979. Pergunte só no 1º Ofício.
+Endereço e telefone dos cinco, e dos cartórios dos distritos, estão no [Portal da Transparência do Registro Civil](https://transparencia.registrocivil.org.br/cartorios), grátis e sem cadastro: clique em Rondônia, escreva Porto Velho no campo de busca e clique na cidade.
 
-*Engana* porque as datas vêm de uma [lista particular](https://sistemafederal.com.br/cartorios/RO/porto-velho), que também vende certidão: use só para ver a data e o telefone, e confirme com o cartório. O site do Tribunal de Rondônia não abriu no teste. Os distritos têm cartório próprio, e registro feito com atraso pode estar em cartório mais novo. Lido em 30/12/2026, sem cadastro. Bateu com dois papéis de épocas diferentes. Nenhum pedido foi feito.
+Exemplo inventado: Bento Jatobá morreu em Porto Velho em 1979. Pergunte primeiro no 1º Ofício.
+
+*Engana* porque as datas vêm de uma [lista particular](https://sistemafederal.com.br/cartorios/RO/porto-velho), que também vende certidão e não traz o 5º: use só para ver a data, e confirme com o cartório. O site do Tribunal de Rondônia não abriu no teste. Os distritos têm cartório próprio, e registro feito com atraso pode estar em cartório mais novo. Lido em 30/12/2026, sem cadastro. Bateu com dois papéis de épocas diferentes. Nenhum pedido foi feito.
 
 ## Presencial
 - **Tribunal de Justiça de Rondônia, Centro Cultural e de Documentação Histórica**, em Porto Velho: mais de 3 mil processos de Santo Antônio (1912 a 1930), Porto Velho (1914 a 1969) e Guajará-Mirim (1929 a 1960), e livros com casamentos, nascimentos e procurações ([notícia de 2009](https://www.cnj.jus.br/acervo-de-material-historico-para-pesquisa-esta-disponivel-no-tjro/)). O artigo de 2025 usou um processo de lá.
