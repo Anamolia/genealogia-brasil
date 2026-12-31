@@ -396,6 +396,15 @@ Tipos de bloco:
 | `candidatos` | pessoas que podem ser a mesma | `l` com `n` (nome), `f` (frase), `x` (texto), `v` (conclusão) |
 | `conta` | uma lista de valores | `tit`, `l` com pares `["texto", "valor"]`, `f` (frases) |
 
+**Caso curto, para contar no almoço da família.** História não precisa ser comprida: um parágrafo e uma pergunta já servem. A pergunta ajuda, porque a resposta de um parente pode virar pista. Sem fonte, o caso não entra. A ideia é de [GeSalla27](https://github.com/GeSalla27) (PR 725).
+
+```json
+{"slug": "rasgado-no-nome-da-mae", "titulo": "Rasgado bem no nome da mãe", "anos": "1868", "lugar": "Guimarães", "quem": [16], "liga": [16],
+ "blocos": [{"t": "p", "x": ["O batismo de Manuel perdeu justo o pedaço com o nome da mãe."]},
+            {"t": "saiba", "tit": "Para perguntar na mesa", "x": ["Quem foi a primeira pessoa a falar o nome de Rita?"]}],
+ "fontes": ["Batismo de 1868"]}
+```
+
 ### familia.json
 
 Opcional. Sem ele, valem os padrões.

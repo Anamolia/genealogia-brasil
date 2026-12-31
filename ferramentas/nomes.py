@@ -35,7 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from buscar_texto import ler_texto, paginas  # noqa: E402
-from grafias import curingas, expressao, variantes  # noqa: E402
+from grafias import VOGAIS, curingas, expressao, pedacos, variantes  # noqa: E402
 import tabela_csv  # noqa: E402
 
 LISTA = Path(__file__).resolve().parent.parent / "minha-familia" / "nomes.csv"
@@ -259,6 +259,17 @@ def abrevia(escrito, sobrenome):
     return all(letra in comeco for letra in m.group(1))
 
 
+def iniciais(palavra):
+    """As letras com que pode começar o que grafias.expressao aceita: "elena" começa com e, i ou h."""
+    p = pedacos(palavra)
+    letras = {"h"} if p and p[0][0] in VOGAIS else set()
+    for atual, trocas in p:
+        letras.update(x[0] for x in (atual, *trocas) if x)
+        if "" not in trocas:  # só o h pode cair, e aí quem abre a palavra é o pedaço seguinte
+            break
+    return letras
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
@@ -266,8 +277,9 @@ class Leitor:
         self.vocabulario = vocabulario
         self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
-        self.por_corte = {}
+        self.por_inicial, self.por_corte = {}, {}
         for v in vocabulario:
+            self.por_inicial.setdefault(v[:1], []).append(v)
             if len(v) >= 7 and v.isalpha():
                 for c in cortes(v):
                     self.por_corte.setdefault(c, []).append(v)
@@ -283,7 +295,9 @@ class Leitor:
                         achadas[v] = 2
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
-                achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+                # em livro grande, só as palavras que começam com uma letra possível
+                letras = iniciais(palavra) if len(self.vocabulario) > 256 else self.por_inicial
+                achadas.update((v, 1) for x in letras for v in self.por_inicial.get(x, ()) if rx.fullmatch(v))
             if not prenome and len(palavra) > 3:
                 for v in self.abreviadas:
                     if abrevia(v, palavra):
