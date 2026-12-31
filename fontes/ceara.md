@@ -59,6 +59,9 @@ Exemplo inventado: a certidão de Rita Curió diz "2º Ofício de Sobral". Na pl
 - Documento só com agendamento, segundo [reportagem de dezembro de 2024](https://mais.opovo.com.br/jornal/cidades/2024/12/11/documentos-do-periodo-colonial-sao-restaurados-no-arquivo-publico-do-ceara.html).
 - Não achamos busca oficial no site do arquivo, mas o [Portal Genealogia do Ceará](https://genealogiadoceara.net/indices) traz tabelas abertas de inventários, testamentos, partilhas e cartório de órfãos de várias comarcas da APEC, com ano, pacote e número do processo.
 
+### BrasilisGen: 76 cidades do Ceará
+O acervo aberto do BrasilisGen tem índices do Arquivo Público, inventários fotografados, registros de terras, livros de igreja e de cartório. Veja [a lista por cidade, com os anos e o modo de usar](brasilisgen.md#ceará).
+
 ### Habilitações de casamento do Arquivo Público
 Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem quando o casamento na igreja não diz quem eram os pais, o que é comum com noivo viúvo.
 
