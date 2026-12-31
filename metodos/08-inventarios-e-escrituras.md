@@ -148,6 +148,21 @@ Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterio
 - **Sesmaria**: arquivo do estado, Arquivo Nacional e Projeto Resgate.
 - **Recenseamento de 1920**: lista de donos de estabelecimentos rurais por município, com o nome do sítio.
 
+### Divisão de fazenda: de quem cada dono é filho
+Quando a fazenda tinha muitos donos, um deles podia pedir ao juiz a divisão. O processo chama todos, casa por casa, e muitas vezes escreve "fulano e sua mulher, e os filhos destes". Serve quando faltam o batismo e o inventário.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), escreva o nome do parente entre aspas e, no lugar, a cidade que era sede da comarca.
+2. Abra os grupos com "partilha e petição" ou "Property Partition Records" no título.
+3. Volte ao começo do processo. Leia a **petição inicial**, o **mandado** e as **procurações**: é ali que estão os donos, com mulher e filhos.
+4. Compare a petição com o mandado. Um repete o outro, e completa o que está rasgado.
+5. Leia as escrituras juntadas. Elas dizem de quem veio cada pedaço, como "herança de nossa mãe e sogra", e citam gente que já tinha morrido.
+
+Exemplo inventado: não há batismo de Bento Jatobá. Na divisão da Fazenda Boa Vista, a petição diz "Pedro Jatobá e sua mulher, seus filhos Bento e Joaquim". Uma escritura do mesmo processo conta que uma filha vendeu ao pai "a herança de nossa mãe", e dá o nome dela.
+
+*Engana* a mulher citada, que pode ser a segunda, e não a mãe dos filhos. Só aparece quem tinha parte na terra: filho que falta ali pode ser filho assim mesmo. A transcrição erra sobrenome, então confira na imagem.
+
+Testado em 30/12/2026 em um processo só, do século 19, da Zona da Mata de Minas: a petição e o mandado, lidos na imagem, deram o pai de vários irmãos. As escrituras, lidas na transcrição, deram o nome da primeira mulher. Dica de [nicolasbicalho](https://github.com/nicolasbicalho), na issue [783](https://github.com/jotage0410/genealogia-brasil/issues/783).
+
 ### Como o dono adquiriu a terra
 Registro de terras não é só nome de sítio. A frase "havida por..." muitas vezes diz o parentesco: "herança de seu falecido pai", "meação por morte do marido", "por cabeça de sua mulher, no inventário do sogro".
 
