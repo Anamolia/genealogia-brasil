@@ -95,6 +95,14 @@ Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não es
 
 *Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas. Dica de [otavioxfran](https://github.com/otavioxfran), no [PR 449](https://github.com/jotage0410/genealogia-brasil/pull/449).
 
+### Inventários de arquivos nos anais da ANPUH
+
+Os anais dos simpósios [V](https://www.snh2011.anpuh.org/resources/anais/anpuhnacional/ANPUH.S05.pdf) e [VI](https://www.snh2011.anpuh.org/resources/anais/anpuhnacional/ANPUH.S06.pdf) da ANPUH incluem inventários de arquivos municipais e eclesiásticos do Paraná. Abra os PDFs integrais. Busque o município, a paróquia ou a cúria. Confira as tabelas até o fim do artigo e anote o nome da série, o item, as datas e a página impressa.
+
+Para um casamento fictício de 1915, confira o índice da paróquia e se algum maço de dispensas da cúria cobre esse ano. O inventário histórico não garante a guarda atual nem a conservação da numeração antiga. Confirme com o arquivo.
+
+**Consulta de 30/12/2026.** Os dois volumes gratuitos abriram sem cadastro. As tabelas completas revelaram pastas e intervalos ausentes da prévia indexada.
+
 ## Antes de 1853 (São Paulo)
 
 Até **1853**, o atual Paraná pertencia à Capitania e depois à Província de São Paulo (Ouvidoria/Comarca de Paranaguá desde 1723; **5ª Comarca de São Paulo — Curitiba e Paranaguá** desde 1812). A emancipação veio pela **Lei Imperial nº 704, de 29/08/1853**, com instalação da Província do Paraná em **19/12/1853**. Na Igreja, o vínculo com a Diocese de São Paulo durou até **1892**.
