@@ -25,6 +25,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |
 | `viagem.py` | Vai à cidade dos avós? O que pedir no cartório e na igreja e o que ver no cemitério, em uma folha |
 | `datas.py` | Lê a data escrita por extenso, com grafia de época ("dezaseis de 8bro de mil oitocentos e secenta"), e o que depende do dia do papel ("a cinco do corrente"). Confere o ano pelo dia da semana, acha o nascimento pela idade, dá o dia das festas da igreja e converte data francesa, japonesa e russa |
+| `medidas.py` | Alqueire, légua, braça e contos de réis em medida de hoje, conforme o estado. Soma os bens da lista e confere o total |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
 | `familias.py` | Junta os batismos de uma tabela por casal, mesmo com grafia diferente, e avisa quando devem ser dois casais de nome igual |
 | `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
