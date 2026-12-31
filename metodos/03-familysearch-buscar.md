@@ -381,6 +381,8 @@ Testado em 28/12/2026, uma vez: duas buscas por nome, lugar e década tinham dad
 
 **Olhe também a aba Colaborar da ficha.** Quem pesquisou antes pode ter deixado ali a transcrição de um registro com o link da imagem, sem anexar nada em Fontes. Exemplo inventado: a ficha de Rita Curió não tem fonte nenhuma, mas uma nota em Colaborar copia o batismo dela e dá o endereço da foto. *Engana* porque a transcrição é de outra pessoa: abra a imagem. Visto em 29/12/2026, em uma ficha. Dica de [Avila237](https://github.com/Avila237).
 
+**E a aba Memórias.** Ali os parentes sobem fotos de páginas de livro, de inventário e de jornal, e histórias copiadas de livros da região, às vezes com a página citada. Abra cada foto em tamanho grande (as setas no alto passam para a seguinte) e clique na história para ler o texto inteiro. Faça o mesmo na ficha dos pais e dos filhos. Exemplo inventado: a ficha de Bento Jatobá tem 2 fontes e 9 memórias; quatro são fotos das páginas 30 a 33 de um livro sobre a vila, grifadas, e dizem onde os filhos nasceram e com quem a viúva casou de novo. *Engana* de três jeitos: foto de livro é fonte secundária e vale o que o autor apurou; memória sem título nem página não dá para citar; e memória anexada não prova que a ficha juntou a pessoa certa, então confira se o papel fala mesmo dela. Visto em 31/12/2026, em uma ficha com 12 fontes e 13 memórias: três páginas de um livro estavam só em Memórias.
+
 ## O índice deste livro serve? Faça a conta
 Antes de aceitar um zero, veja quanto do livro está no índice:
 
