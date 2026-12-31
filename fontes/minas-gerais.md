@@ -345,6 +345,18 @@ Para casamento, abra o grupo 004449440. O site diz 1922, mas ele chega pelo meno
 
 Testado em 30/12/2026: li na imagem as Marias de 1906 a 1911 e a letra S. No livro de casamentos, li pela transcrição automática de 1925 a maio de 1927.
 
+### Luz: o índice de batismos feito pela paróquia
+A paróquia de Nossa Senhora da Luz fez cadernos com os batismos separados pela letra do primeiro nome. Cada linha traz a criança, o pai ou a mãe, a folha e o ano. O [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/koha:343809) dá os anos de 1863 a 1963, que mudam de letra para letra. Serve para achar um batismo sem folhear o livro e para ver quantas crianças de mesmo nome tinham pai de mesmo sobrenome.
+
+1. Com a conta grátis aberta, abra o [filme 004640353](https://www.familysearch.org/pt/search/film/004640353), das letras A a T. De U a Z, o índice está no começo do filme 004640354.
+2. Escreva o número no campo "Imagem". O F começa na 330, o G perto da 344 e o J na 393.
+3. Dê dois cliques na página e leia pela coluna do ano. Anote a folha.
+4. Procure o assento nos livros de batismo, nos filmes 004640354 e 004640355.
+
+Exemplo inventado: para Jacinto, filho de Bento Jatobá, batizado em 1885, leia a letra J nas linhas de 1885.
+
+*Testado em 30/12/2026:* na letra J, um batismo já lido no livro apareceu com o pai e o ano certos. *Engana:* o índice tem falhas, e um batismo de 1884 que está na busca do FamilySearch não apareceu nele. O caderno do F começa em 1894. Muitas imagens têm cadeado. No catálogo, os casamentos de Luz vão só de 1902 a 1919.
+
 ## Cuidados daqui
 
 - **Mudanças de nome de vilas e distritos:** muitas cidades mineiras tinham nomes coloniais diferentes (Vila Rica virou Ouro Preto; São José del-Rei virou Tiradentes; Vila do Príncipe virou Serro; Tamanduá virou Itapecerica; Santo Antônio do Monte, Curvelo, Baependi e Campanha originaram dezenas de municípios). Confira sempre a formação administrativa antes de aceitar zero ([toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md)).
